@@ -84,6 +84,79 @@ __all__ = [
     "BalancePlan",
     "BalancePlanCreditPrice",
     "BalancePlanPrice",
+    "BookingHotelsGetOptions",
+    "BookingHotelsGetRecord",
+    "BookingHotelsGetRecordCalendar",
+    "BookingHotelsGetRecordCalendarDaysItem",
+    "BookingHotelsGetRecordChildren",
+    "BookingHotelsGetRecordChildrenRulesItem",
+    "BookingHotelsGetRecordExternalRating",
+    "BookingHotelsGetRecordFacilitiesItem",
+    "BookingHotelsGetRecordFacilitiesItemPrice",
+    "BookingHotelsGetRecordFacilitiesItemScheduleItem",
+    "BookingHotelsGetRecordFacilitiesItemSubFacilitiesItem",
+    "BookingHotelsGetRecordFacilityGroupsItem",
+    "BookingHotelsGetRecordFaqItem",
+    "BookingHotelsGetRecordHighlightedFacilitiesItem",
+    "BookingHotelsGetRecordLocation",
+    "BookingHotelsGetRecordLocationBeach",
+    "BookingHotelsGetRecordOffer",
+    "BookingHotelsGetRecordOfferChildrenStayFree",
+    "BookingHotelsGetRecordOfferMealPlan",
+    "BookingHotelsGetRecordOfferUnitsItem",
+    "BookingHotelsGetRecordOfferUnitsItemArea",
+    "BookingHotelsGetRecordOfferUnitsItemBedsItem",
+    "BookingHotelsGetRecordOfferUnitsItemRoomsItem",
+    "BookingHotelsGetRecordPrice",
+    "BookingHotelsGetRecordPriceDealsItem",
+    "BookingHotelsGetRecordPriceDiscountsItem",
+    "BookingHotelsGetRecordPriceExcludedCharges",
+    "BookingHotelsGetRecordPriceExcludedChargesItemsItem",
+    "BookingHotelsGetRecordPriceInHotelCurrency",
+    "BookingHotelsGetRecordRating",
+    "BookingHotelsGetRecordRatingHighlight",
+    "BookingHotelsGetRecordReviewScoresItem",
+    "BookingHotelsGetRecordReviewSummary",
+    "BookingHotelsGetRecordRoomsItem",
+    "BookingHotelsGetRecordRoomsItemBedOptionsItemItem",
+    "BookingHotelsGetRecordRoomsItemFacilitiesItem",
+    "BookingHotelsGetRecordRoomsItemHighlightsItem",
+    "BookingHotelsGetRecordRoomsItemOccupancy",
+    "BookingHotelsGetRecordRoomsItemPartner",
+    "BookingHotelsGetRecordRoomsItemRoomsItem",
+    "BookingHotelsGetRecordStars",
+    "BookingHotelsGetRecordSurroundingsItem",
+    "BookingHotelsGetRecordSurroundingsItemBest",
+    "BookingHotelsGetRecordSurroundingsItemByCar",
+    "BookingHotelsGetRecordSurroundingsItemOnFoot",
+    "BookingHotelsGetRecordType",
+    "BookingHotelsSearchOptions",
+    "BookingHotelsSearchOptionsMinReviewScore",
+    "BookingHotelsSearchOptionsSort",
+    "BookingHotelsSearchOptionsStarsItem",
+    "BookingHotelsSearchRecord",
+    "BookingHotelsSearchRecordAd",
+    "BookingHotelsSearchRecordExternalRating",
+    "BookingHotelsSearchRecordLocation",
+    "BookingHotelsSearchRecordLocationBeach",
+    "BookingHotelsSearchRecordOffer",
+    "BookingHotelsSearchRecordOfferChildrenStayFree",
+    "BookingHotelsSearchRecordOfferMealPlan",
+    "BookingHotelsSearchRecordOfferUnitsItem",
+    "BookingHotelsSearchRecordOfferUnitsItemArea",
+    "BookingHotelsSearchRecordOfferUnitsItemBedsItem",
+    "BookingHotelsSearchRecordOfferUnitsItemRoomsItem",
+    "BookingHotelsSearchRecordPrice",
+    "BookingHotelsSearchRecordPriceDealsItem",
+    "BookingHotelsSearchRecordPriceDiscountsItem",
+    "BookingHotelsSearchRecordPriceExcludedCharges",
+    "BookingHotelsSearchRecordPriceExcludedChargesItemsItem",
+    "BookingHotelsSearchRecordPriceInHotelCurrency",
+    "BookingHotelsSearchRecordRating",
+    "BookingHotelsSearchRecordRatingHighlight",
+    "BookingHotelsSearchRecordReviewSummary",
+    "BookingHotelsSearchRecordStars",
+    "BookingHotelsSearchRecordType",
     "BookingReviewsListOptions",
     "BookingReviewsListOptionsScore",
     "BookingReviewsListOptionsSort",
@@ -716,11 +789,13 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (42), as ``source/resource/verb``.
+#: Every operation this module knows (44), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
     "airbnb/reviews/list",
+    "booking/hotels/get",
+    "booking/hotels/search",
     "booking/reviews/list",
     "facebook_marketplace/conversations/list",
     "facebook_marketplace/listings/get",
@@ -828,6 +903,10 @@ class BalancePlan(TypedDict, total=False):
     price: BalancePlanPrice
     credit_price: Optional[BalancePlanCreditPrice]
     """What one credit costs on the plan; null on a free plan."""
+    renews_at: Optional[str]
+    """When the plan's credits come back, UTC: the start of its next period (the next day on a
+    daily plan).
+    """
 
 
 class _BalanceRequired(TypedDict):
@@ -1758,6 +1837,1050 @@ class AirbnbReviewsListRecord(TypedDict):
     """
     source_url: str
     """The home's reviews on Airbnb, where a person reads them."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- booking/hotels/get
+
+
+class _BookingHotelsGetOptionsRequired(TypedDict):
+    hotel: str
+    """The hotel: its page's address on Booking.com, as the browser shows it
+    (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of Booking's
+    sites and languages, or its country and page name written short
+    (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`. Examples:
+    "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+    """
+
+
+class BookingHotelsGetOptions(_BookingHotelsGetOptionsRequired, total=False):
+    """The options of ``booking/hotels/get``."""
+
+    check_in: str
+    """The first night, YYYY-MM-DD, with `check_out`: the stay's price and offer, and the
+    calendar's month. Without dates, no price for a stay, and the calendar is this month's.
+    Examples: "2026-12-14".
+    """
+    check_out: str
+    """The day the guests leave, YYYY-MM-DD, after `check_in`. Examples: "2026-12-15"."""
+    adults: int
+    """The adults, as the page's guests. Default: 2."""
+    children: List[int]
+    """The children's ages, one for each child ([4, 9]). Default: []."""
+    rooms: int
+    """The rooms, at most one for each adult. Default: 1."""
+    currency: str
+    """The currency of the prices, by its code (USD, EUR, GBP...). Default: "USD"."""
+    locale: str
+    """The language of Booking's words in the answer (rooms, facilities, places, the FAQ), as
+    Booking.com writes its languages: en-us, en-gb, fr, de, es... Default: "en-us". Examples:
+    "en-us".
+    """
+
+
+class BookingHotelsGetRecordType(TypedDict, total=False):
+    """What kind of stay it is."""
+
+    id: Optional[int]
+    """Booking's id for the kind: 204 hotels, 201 apartments, 206 resorts..."""
+    name: Optional[str]
+    """The kind as the search's own filter names it: Hotels, Apartments..."""
+
+
+class BookingHotelsGetRecordStars(TypedDict, total=False):
+    """Its stars, when it has some."""
+
+    value: float
+    """From 1 to 5."""
+    symbol: Optional[str]
+    """How Booking shows them: stars (the property's official rating) or tiles (homes)."""
+
+
+class BookingHotelsGetRecordRatingHighlight(TypedDict, total=False):
+    """One topic Booking puts forward with its own score, when it does."""
+
+    topic: Optional[str]
+    """Location, Staff, Cleanliness..."""
+    tag: Optional[str]
+    """Booking's name for the topic: hotel_location..."""
+    value: Optional[float]
+    """From 1 to 10."""
+
+
+class BookingHotelsGetRecordRating(TypedDict, total=False):
+    """Its guests' score on Booking.com, when it has reviews."""
+
+    value: Optional[float]
+    """From 1 to 10."""
+    scale: Literal[10]
+    count: Optional[int]
+    """The reviews it is from."""
+    label: Optional[str]
+    """Booking's word for it: Wonderful, Very Good, Good..."""
+    highlight: Optional[BookingHotelsGetRecordRatingHighlight]
+    """One topic Booking puts forward with its own score, when it does."""
+
+
+class BookingHotelsGetRecordExternalRating(TypedDict, total=False):
+    """A score from reviews written on other sites, which Booking shows for some stays (homes, new
+    ones).
+    """
+
+    value: Optional[float]
+    scale: Literal[10]
+    count: Optional[int]
+    label: Optional[str]
+    highlight: None
+
+
+class BookingHotelsGetRecordReviewSummary(TypedDict, total=False):
+    """Booking's summary of its guests' reviews, when it shows one."""
+
+    text: str
+    language: Optional[str]
+    reviews_count: Optional[int]
+    """The reviews it sums up."""
+
+
+class BookingHotelsGetRecordLocationBeach(TypedDict, total=False):
+    names: List[str]
+    distance: Optional[str]
+    """Beachfront, 2.3 km from beach..."""
+
+
+class BookingHotelsGetRecordLocation(TypedDict, total=False):
+    """Where it is, from the search's card of it: none when the search does not give the hotel's
+    card.
+    """
+
+    address: Optional[str]
+    city: Optional[str]
+    """San Diego (California)."""
+    area: Optional[str]
+    """Its neighborhood and city, as the card shows them."""
+    district: Optional[str]
+    """A popular district it is in, when Booking says one."""
+    country_code: Optional[str]
+    latitude: Optional[float]
+    longitude: Optional[float]
+    city_id: Optional[int]
+    """Booking's id for its city (city/<city_id> as a `destination`)."""
+    distance: Optional[str]
+    """Its distance from the center, as the card says it."""
+    transit: Optional[str]
+    """The nearest public transport, when the card says it."""
+    central: bool
+    """Booking says it is centrally located."""
+    best_rated_area: bool
+    """It is in the area guests rate best for its location."""
+    beach: Optional[BookingHotelsGetRecordLocationBeach]
+
+
+class BookingHotelsGetRecordPriceInHotelCurrency(TypedDict, total=False):
+    """The same price in the hotel's own currency, when Booking gives it (a Paris hotel's euros for
+    a visitor in dollars).
+    """
+
+    amount: float
+    currency: str
+    text: Optional[str]
+
+
+class BookingHotelsGetRecordPriceExcludedChargesItemsItem(TypedDict, total=False):
+    type_id: Optional[int]
+    """Booking's id for the charge."""
+    mode: Optional[str]
+    """How it is counted: PERCENTAGE, PER_NIGHT..."""
+    inclusion: Optional[str]
+    """EXCLUDED, or INCLUDED."""
+    amount: Optional[float]
+
+
+class BookingHotelsGetRecordPriceExcludedCharges(TypedDict, total=False):
+    """The taxes and fees the price leaves out, to be paid on top, when there are some: a visitor
+    from the US is shown prices before taxes (27/11, every stay of a San Diego search).
+    """
+
+    amount: Optional[float]
+    """Their total for the stay."""
+    items: List[BookingHotelsGetRecordPriceExcludedChargesItemsItem]
+
+
+class BookingHotelsGetRecordPriceDiscountsItem(TypedDict, total=False):
+    id: Optional[str]
+    """Booking's name for it: basic-deal, early-booker-deal, last-minute-deal..."""
+    name: Optional[str]
+    kind: Optional[str]
+    """rate (on the rate) or total (on the stay)."""
+    amount: Optional[float]
+    description: Optional[str]
+
+
+class BookingHotelsGetRecordPriceDealsItem(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    """Black Friday Deal..."""
+    description: Optional[str]
+
+
+class BookingHotelsGetRecordPrice(TypedDict, total=False):
+    """The whole stay's price for the guests and rooms asked, as a search shows it for this hotel:
+    none without dates, or when no offer fits. The page's own table of every room's prices is in
+    its HTML only (see `rooms`).
+    """
+
+    amount: float
+    currency: str
+    text: Optional[str]
+    """As the page writes it: US$106.33."""
+    per_night: Optional[float]
+    """Booking's average price per night, when it shows one."""
+    in_hotel_currency: Optional[BookingHotelsGetRecordPriceInHotelCurrency]
+    """The same price in the hotel's own currency, when Booking gives it (a Paris hotel's euros for
+    a visitor in dollars).
+    """
+    before_discount: Optional[float]
+    """What it was before a discount, when there is one."""
+    charges: Optional[str]
+    """What the price includes, when the page says it: Includes taxes and fees."""
+    excluded_charges: Optional[BookingHotelsGetRecordPriceExcludedCharges]
+    """The taxes and fees the price leaves out, to be paid on top, when there are some: a visitor
+    from the US is shown prices before taxes (27/11, every stay of a San Diego search).
+    """
+    discounts: List[BookingHotelsGetRecordPriceDiscountsItem]
+    deals: List[BookingHotelsGetRecordPriceDealsItem]
+
+
+class BookingHotelsGetRecordOfferMealPlan(TypedDict, total=False):
+    id: Optional[int]
+    """Booking's id for the offer's meal plan; `text` says it when a meal is included."""
+    text: Optional[str]
+    """Breakfast included..."""
+    type: Optional[str]
+
+
+class BookingHotelsGetRecordOfferChildrenStayFree(TypedDict, total=False):
+    ages: List[int]
+
+
+class BookingHotelsGetRecordOfferUnitsItemBedsItem(TypedDict, total=False):
+    type_id: Optional[int]
+    """Booking's id for the kind of bed."""
+    count: Optional[int]
+
+
+class BookingHotelsGetRecordOfferUnitsItemArea(TypedDict, total=False):
+    """Its area as Booking gives it for the visitor: m², or ft² for a visitor from the US (27/11)."""
+
+    value: Optional[float]
+    """The area as a number: 1023 for 1,023."""
+    unit: Optional[str]
+    """m², ft²"""
+    text: str
+    """As Booking writes it: 1,023."""
+
+
+class BookingHotelsGetRecordOfferUnitsItemRoomsItem(TypedDict, total=False):
+    id: Optional[str]
+    type: Optional[str]
+    name: Optional[str]
+    bed_type_id: Optional[int]
+    bed_count: Optional[int]
+
+
+class BookingHotelsGetRecordOfferUnitsItem(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    """King Room with Sofa Bed..."""
+    type_id: Optional[int]
+    type_name: Optional[str]
+    """Entire studio... (homes)"""
+    count: Optional[int]
+    beds: List[BookingHotelsGetRecordOfferUnitsItemBedsItem]
+    bed_count: Optional[int]
+    area: Optional[BookingHotelsGetRecordOfferUnitsItemArea]
+    """Its area as Booking gives it for the visitor: m², or ft² for a visitor from the US (27/11)."""
+    bedrooms: Optional[int]
+    bathrooms: Optional[int]
+    kitchens: Optional[int]
+    living_rooms: Optional[int]
+    rooms: List[BookingHotelsGetRecordOfferUnitsItemRoomsItem]
+    """A home's rooms, when Booking lists them."""
+
+
+class BookingHotelsGetRecordOffer(TypedDict, total=False):
+    """The offer the price is for: Booking.com's cheapest that fits the guests, as the card shows
+    it.
+    """
+
+    room_id: Optional[str]
+    occupancy: Optional[int]
+    """The guests it is for."""
+    meal_plan: Optional[BookingHotelsGetRecordOfferMealPlan]
+    free_cancellation_until: Optional[str]
+    """Free cancellation until then, UTC."""
+    no_prepayment: bool
+    """No payment needed in advance."""
+    only_left: Optional[str]
+    """We have 1 left at this price..."""
+    children_stay_free: Optional[BookingHotelsGetRecordOfferChildrenStayFree]
+    third_party: bool
+    """The offer is a partner's, sold on Booking.com."""
+    bundle_id: Optional[str]
+    """A rate with extras, when it is one."""
+    policy_group_id: Optional[str]
+    """Booking's id for the rate's policies."""
+    units: List[BookingHotelsGetRecordOfferUnitsItem]
+    """The rooms or homes the offer is for."""
+
+
+class BookingHotelsGetRecordReviewScoresItem(TypedDict, total=False):
+    tag: Optional[str]
+    """Booking's name for the topic: hotel_staff, hotel_clean..."""
+    topic: Optional[str]
+    """Staff, Cleanliness, Location, Comfort, Facilities, Value..."""
+    value: Optional[float]
+    """From 1 to 10."""
+    count: Optional[int]
+    """The reviews it is from."""
+
+
+class BookingHotelsGetRecordRoomsItemPartner(TypedDict, total=False):
+    code: Optional[str]
+    """The partner's code on Booking: ag (Agoda)."""
+    room_id: Optional[str]
+    """The room's id at the partner."""
+    title: Optional[str]
+    amenity_ids: List[int]
+    smoking: Optional[str]
+    """SMOKING, NON_SMOKING..."""
+    extra_bed: bool
+
+
+class BookingHotelsGetRecordRoomsItemOccupancy(TypedDict, total=False):
+    max_persons: Optional[int]
+    max_guests: Optional[int]
+    max_children: Optional[int]
+
+
+class BookingHotelsGetRecordRoomsItemBedOptionsItemItem(TypedDict, total=False):
+    type: Optional[str]
+    """LARGE_DOUBLE_BED, EXTRA_LARGE_DOUBLE_BED, SOFA_BED..."""
+    count: Optional[int]
+
+
+class BookingHotelsGetRecordRoomsItemRoomsItem(TypedDict, total=False):
+    id: Optional[str]
+    type: Optional[str]
+    """Bedroom, Living room..."""
+    max_persons: Optional[int]
+    ensuite_bathroom: bool
+    beds: List[Dict[str, Any]]
+
+
+class BookingHotelsGetRecordRoomsItemFacilitiesItem(TypedDict, total=False):
+    id: Optional[int]
+    name: Optional[str]
+    category: Optional[str]
+    """BATHROOM_GROUP, ROOM_AMENITIES_GROUP..."""
+
+
+class BookingHotelsGetRecordRoomsItemHighlightsItem(TypedDict, total=False):
+    id: Optional[int]
+    name: Optional[str]
+    """Air conditioning, City view, 24 m²..."""
+    area: Optional[float]
+    privacy: Optional[str]
+
+
+class BookingHotelsGetRecordRoomsItem(TypedDict, total=False):
+    id: Optional[str]
+    """Booking's id for the room (none for a partner's)."""
+    key: Optional[str]
+    """Booking's key for it: its id, or tpi:<partner>:<the partner's id>."""
+    source: Literal["booking", "partner"]
+    partner: Optional[BookingHotelsGetRecordRoomsItemPartner]
+    name: Optional[str]
+    description: Optional[str]
+    type_id: Optional[int]
+    """Booking's id for the kind of room."""
+    size_m2: Optional[float]
+    bigger_than_average: bool
+    """Bigger than the average room of its city, Booking says."""
+    floors: List[int]
+    """The floors it is on."""
+    bathrooms: Optional[int]
+    occupancy: BookingHotelsGetRecordRoomsItemOccupancy
+    bed_options: List[List[BookingHotelsGetRecordRoomsItemBedOptionsItemItem]]
+    """The ways its beds come, one list of beds each (2 queen beds; or 1 king bed)."""
+    rooms: List[BookingHotelsGetRecordRoomsItemRoomsItem]
+    """A home's rooms, when Booking lists them."""
+    photos: List[str]
+    extra_beds: Optional[int]
+    cribs: Optional[int]
+    cribs_and_extra_beds_allowed: bool
+    cribs_free: bool
+    facilities: List[BookingHotelsGetRecordRoomsItemFacilitiesItem]
+    highlights: List[BookingHotelsGetRecordRoomsItemHighlightsItem]
+
+
+class BookingHotelsGetRecordChildrenRulesItem(TypedDict, total=False):
+    type: Optional[str]
+    """EXISTING_BED, CRIB, EXTRA_BED..."""
+    age_from: Optional[int]
+    age_to: Optional[int]
+    price: Optional[float]
+    price_text: Optional[str]
+    price_mode: Optional[str]
+    """PER_NIGHT, PER_STAY..."""
+    price_type: Optional[str]
+    """FREE, FIXED..."""
+
+
+class BookingHotelsGetRecordChildren(TypedDict, total=False):
+    """The children and beds policy."""
+
+    allowed: bool
+    cribs_allowed: bool
+    existing_beds_allowed: bool
+    """Children may sleep in the beds already there."""
+    rules: List[BookingHotelsGetRecordChildrenRulesItem]
+
+
+class BookingHotelsGetRecordFacilitiesItemPrice(TypedDict, total=False):
+    amount: Optional[float]
+    currency: Optional[str]
+    frequency: Optional[str]
+
+
+_BookingHotelsGetRecordFacilitiesItemScheduleItemOptional = TypedDict(
+    "_BookingHotelsGetRecordFacilitiesItemScheduleItemOptional",
+    {
+        "day": Optional[str],
+        "from": Optional[str],  # HH:MM
+        "to": Optional[str],  # HH:MM
+    },
+    total=False,
+)
+
+
+class BookingHotelsGetRecordFacilitiesItemScheduleItem(
+    _BookingHotelsGetRecordFacilitiesItemScheduleItemOptional
+):
+    pass
+
+
+class BookingHotelsGetRecordFacilitiesItemSubFacilitiesItem(TypedDict, total=False):
+    id: Optional[int]
+    slug: Optional[str]
+    name: Optional[str]
+
+
+class BookingHotelsGetRecordFacilitiesItem(TypedDict, total=False):
+    id: Optional[int]
+    slug: Optional[str]
+    name: Optional[str]
+    group_id: Optional[int]
+    """Its group, among `facility_groups`."""
+    charge: Optional[str]
+    """FREE or PAID, when the page says it."""
+    price: Optional[BookingHotelsGetRecordFacilitiesItemPrice]
+    place_name: Optional[str]
+    """A restaurant's or a bar's own name."""
+    schedule: List[BookingHotelsGetRecordFacilitiesItemScheduleItem]
+    attributes: Dict[str, Any]
+    """What Booking says of it: location OUTDOOR, isHeated, coverageArea..."""
+    sub_facilities: List[BookingHotelsGetRecordFacilitiesItemSubFacilitiesItem]
+
+
+class BookingHotelsGetRecordFacilityGroupsItem(TypedDict, total=False):
+    id: Optional[int]
+    slug: Optional[str]
+    name: Optional[str]
+    """General, Parking, Internet..."""
+    summary: Optional[str]
+    """Pets are allowed. Charges may apply..."""
+
+
+class BookingHotelsGetRecordHighlightedFacilitiesItem(TypedDict, total=False):
+    id: Optional[int]
+    name: Optional[str]
+    level: Optional[str]
+    """property or room."""
+
+
+class BookingHotelsGetRecordFaqItem(TypedDict, total=False):
+    question: Optional[str]
+    answer: Optional[str]
+
+
+class BookingHotelsGetRecordSurroundingsItemBest(TypedDict, total=False):
+    """The shortest way, as Booking reckons it."""
+
+    by: Optional[str]
+    """foot or car."""
+    distance_m: Optional[int]
+    distance: Optional[str]
+    seconds: Optional[int]
+    time: Optional[str]
+
+
+class BookingHotelsGetRecordSurroundingsItemOnFoot(TypedDict, total=False):
+    distance_m: Optional[int]
+    distance: Optional[str]
+    time: Optional[str]
+
+
+class BookingHotelsGetRecordSurroundingsItemByCar(TypedDict, total=False):
+    distance_m: Optional[int]
+    distance: Optional[str]
+    time: Optional[str]
+
+
+class BookingHotelsGetRecordSurroundingsItem(TypedDict, total=False):
+    category: str
+    """Booking's group: airports, beaches, dining.restaurants, landmarks.top,
+    publicTransport.train...
+    """
+    id: Optional[str]
+    name: Optional[str]
+    kind: Optional[str]
+    """Restaurants, Rail Stations, Urban Parks..."""
+    latitude: Optional[float]
+    longitude: Optional[float]
+    distance_km: Optional[float]
+    """As the crow flies."""
+    distance: Optional[str]
+    """As the page writes it: 2.3 km."""
+    best: Optional[BookingHotelsGetRecordSurroundingsItemBest]
+    """The shortest way, as Booking reckons it."""
+    on_foot: Optional[BookingHotelsGetRecordSurroundingsItemOnFoot]
+    by_car: Optional[BookingHotelsGetRecordSurroundingsItemByCar]
+
+
+class BookingHotelsGetRecordCalendarDaysItem(TypedDict, total=False):
+    date: Optional[str]
+    price: Optional[float]
+    """The price as a number, when Booking writes it whole (it rounds some: 1K)."""
+    price_text: Optional[str]
+    """As the date picker writes it: 120, € 279."""
+    available: bool
+    min_nights: Optional[int]
+    """The fewest nights a stay starting that day takes."""
+
+
+class BookingHotelsGetRecordCalendar(TypedDict, total=False):
+    """The average price a night for each day of the check-in's month (this month's without dates),
+    for the guests and rooms asked, as the page's date picker shows it.
+    """
+
+    currency: str
+    days: List[BookingHotelsGetRecordCalendarDaysItem]
+
+
+class BookingHotelsGetRecord(TypedDict):
+    """A record of ``booking/hotels/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["hotel"]
+    id: str
+    """The hotel's id on Booking.com."""
+    name: Optional[str]
+    """Its name, as the page shows it."""
+    page: Optional[str]
+    """Its country and page name on Booking.com (us/doubletree-san-diego-del-mar):
+    booking/reviews/list's `hotel`.
+    """
+    url: Optional[str]
+    """Its page on Booking.com."""
+    type: BookingHotelsGetRecordType
+    """What kind of stay it is."""
+    stars: Optional[BookingHotelsGetRecordStars]
+    """Its stars, when it has some."""
+    rating: Optional[BookingHotelsGetRecordRating]
+    """Its guests' score on Booking.com, when it has reviews."""
+    external_rating: Optional[BookingHotelsGetRecordExternalRating]
+    """A score from reviews written on other sites, which Booking shows for some stays (homes, new
+    ones).
+    """
+    review_summary: Optional[BookingHotelsGetRecordReviewSummary]
+    """Booking's summary of its guests' reviews, when it shows one."""
+    description: Optional[str]
+    """Its description, when the search shows one."""
+    location: Optional[BookingHotelsGetRecordLocation]
+    """Where it is, from the search's card of it: none when the search does not give the hotel's
+    card.
+    """
+    photo_url: Optional[str]
+    """Its main photo, 600 pixels square."""
+    price: Optional[BookingHotelsGetRecordPrice]
+    """The whole stay's price for the guests and rooms asked, as a search shows it for this hotel:
+    none without dates, or when no offer fits. The page's own table of every room's prices is in
+    its HTML only (see `rooms`).
+    """
+    offer: Optional[BookingHotelsGetRecordOffer]
+    """The offer the price is for: Booking.com's cheapest that fits the guests, as the card shows
+    it.
+    """
+    preferred: bool
+    """In Booking's Preferred Partner Program."""
+    preferred_plus: bool
+    """In Booking's Preferred Plus program."""
+    visibility_booster: bool
+    """In Booking's Visibility Booster (a higher commission for a better rank)."""
+    newly_opened: bool
+    host: Optional[str]
+    """professional, or private for a host who is a person."""
+    sustainability: List[str]
+    """Its sustainability certifications, when Booking says it is a sustainable stay."""
+    review_scores: List[BookingHotelsGetRecordReviewScoresItem]
+    """Its guests' scores by topic, as the reviews block shows them (none for a stay without
+    reviews).
+    """
+    rooms: List[BookingHotelsGetRecordRoomsItem]
+    """Every room the page's rooms block knows, without prices: Booking's own, and those partners
+    sell on Booking (`source: partner`, Agoda's on 27/11: 71 of a San Diego hotel's 81).
+    """
+    area_unit: Optional[str]
+    """The unit of the rooms' sizes as the page writes them: SQUARE_METER."""
+    children: Optional[BookingHotelsGetRecordChildren]
+    """The children and beds policy."""
+    high_floor_starts_at: Optional[int]
+    """The floor from which Booking calls a room high."""
+    smoking_area: bool
+    """It has a designated smoking area."""
+    facilities: List[BookingHotelsGetRecordFacilitiesItem]
+    """Its facilities, as the page lists them."""
+    facility_groups: List[BookingHotelsGetRecordFacilityGroupsItem]
+    highlighted_facilities: List[BookingHotelsGetRecordHighlightedFacilitiesItem]
+    """The facilities the page puts forward for the trip."""
+    languages: List[str]
+    """The languages its staff speaks, by code."""
+    faq: List[BookingHotelsGetRecordFaqItem]
+    surroundings: List[BookingHotelsGetRecordSurroundingsItem]
+    """The places around it, as the page lists them, with the shortest way there."""
+    calendar: BookingHotelsGetRecordCalendar
+    """The average price a night for each day of the check-in's month (this month's without dates),
+    for the guests and rooms asked, as the page's date picker shows it.
+    """
+    source_url: str
+    """The hotel's page on Booking.com, for the stay asked."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- booking/hotels/search
+
+
+BookingHotelsSearchOptionsSort = Literal[
+    "top_picks",
+    "homes_first",
+    "lowest_price",
+    "highest_price",
+    "best_reviewed_lowest_price",
+    "most_stars",
+    "fewest_stars",
+    "stars_and_price",
+    "distance_from_center",
+    "top_reviewed",
+    "distance_from_beach",
+]
+
+
+BookingHotelsSearchOptionsStarsItem = Literal[1, 2, 3, 4, 5]
+
+
+BookingHotelsSearchOptionsMinReviewScore = Literal[6, 7, 8, 9]
+
+
+class _BookingHotelsSearchOptionsRequired(TypedDict):
+    destination: str
+    """Where: a city, region, neighborhood, landmark or address as a person types it in
+    Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times Square), which
+    Booking resolves itself, or Booking's id for a destination with its kind, as a search page's
+    address writes them (`dest_type` and `dest_id`): city/20015725, region/1234, district/2092,
+    landmark/16546. Examples: "San Diego", "city/20015725".
+    """
+
+
+class BookingHotelsSearchOptions(_BookingHotelsSearchOptionsRequired, total=False):
+    """The options of ``booking/hotels/search``."""
+
+    check_in: str
+    """The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking lists every stay of
+    the destination, without prices. Examples: "2026-12-14".
+    """
+    check_out: str
+    """The day the guests leave, YYYY-MM-DD, after `check_in`. Examples: "2026-12-15"."""
+    adults: int
+    """The adults, as the search box's guests. Default: 2."""
+    children: List[int]
+    """The children's ages, one for each child, as the search box asks them ([4, 9]). Default: [].
+    Examples: [4, 9].
+    """
+    rooms: int
+    """The rooms, at most one for each adult. Default: 1."""
+    sort: BookingHotelsSearchOptionsSort
+    """The order, as the search page's Sort by menu offers it: Booking's top picks, homes and
+    apartments first, the lowest or highest price first, the best reviewed at the lowest price,
+    the most or fewest stars first, stars and price, the nearest to the center, the top
+    reviewed, the nearest to a beach (a destination with beaches). Default: "top_picks".
+    """
+    stars: List[BookingHotelsSearchOptionsStarsItem]
+    """The stays of these star ratings only, as the page's Property rating filter ([4, 5]). All
+    when empty. Default: []. Examples: [4, 5].
+    """
+    min_review_score: BookingHotelsSearchOptionsMinReviewScore
+    """The stays whose guests score them this or more out of 10 only, as the page's Review score
+    filter: 9 (wonderful), 8 (very good), 7 (good), 6 (pleasant). All when not set.
+    """
+    free_cancellation: bool
+    """The stays with free cancellation only, as the page's Reservation policy filter. Default:
+    false.
+    """
+    breakfast_included: bool
+    """The stays with breakfast included only, as the page's Meals filter. Default: false."""
+    filters: List[str]
+    """Any other of the page's filters, as its address writes them once ticked (`nflt`): ht_id=204
+    (hotels), ht_id=201 (apartments), chaincode=1078 (a brand), di=2092 (a neighborhood),
+    hotelfacility=107 (free WiFi). They combine with the options above. Default: []. Examples:
+    ["ht_id=204"].
+    """
+    currency: str
+    """The currency of the prices, by its code (USD, EUR, GBP...). Default: "USD"."""
+    locale: str
+    """The language of Booking's own words in the answer (names, kinds, distances, deals), as
+    Booking.com writes its languages: en-us, en-gb, fr, de, es... Default: "en-us". Examples:
+    "en-us".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class BookingHotelsSearchRecordType(TypedDict, total=False):
+    """What kind of stay it is."""
+
+    id: Optional[int]
+    """Booking's id for the kind: 204 hotels, 201 apartments, 206 resorts..."""
+    name: Optional[str]
+    """The kind as the search's own filter names it: Hotels, Apartments..."""
+
+
+class BookingHotelsSearchRecordStars(TypedDict, total=False):
+    """Its stars, when it has some."""
+
+    value: float
+    """From 1 to 5."""
+    symbol: Optional[str]
+    """How Booking shows them: stars (the property's official rating) or tiles (homes)."""
+
+
+class BookingHotelsSearchRecordRatingHighlight(TypedDict, total=False):
+    """One topic Booking puts forward with its own score, when it does."""
+
+    topic: Optional[str]
+    """Location, Staff, Cleanliness..."""
+    tag: Optional[str]
+    """Booking's name for the topic: hotel_location..."""
+    value: Optional[float]
+    """From 1 to 10."""
+
+
+class BookingHotelsSearchRecordRating(TypedDict, total=False):
+    """Its guests' score on Booking.com, when it has reviews."""
+
+    value: Optional[float]
+    """From 1 to 10."""
+    scale: Literal[10]
+    count: Optional[int]
+    """The reviews it is from."""
+    label: Optional[str]
+    """Booking's word for it: Wonderful, Very Good, Good..."""
+    highlight: Optional[BookingHotelsSearchRecordRatingHighlight]
+    """One topic Booking puts forward with its own score, when it does."""
+
+
+class BookingHotelsSearchRecordExternalRating(TypedDict, total=False):
+    """A score from reviews written on other sites, which Booking shows for some stays (homes, new
+    ones).
+    """
+
+    value: Optional[float]
+    scale: Literal[10]
+    count: Optional[int]
+    label: Optional[str]
+    highlight: None
+
+
+class BookingHotelsSearchRecordReviewSummary(TypedDict, total=False):
+    """Booking's summary of its guests' reviews, when it shows one."""
+
+    text: str
+    language: Optional[str]
+    reviews_count: Optional[int]
+    """The reviews it sums up."""
+
+
+class BookingHotelsSearchRecordLocationBeach(TypedDict, total=False):
+    names: List[str]
+    distance: Optional[str]
+    """Beachfront, 2.3 km from beach..."""
+
+
+class BookingHotelsSearchRecordLocation(TypedDict, total=False):
+    address: Optional[str]
+    city: Optional[str]
+    """San Diego (California)."""
+    area: Optional[str]
+    """Its neighborhood and city, as the card shows them."""
+    district: Optional[str]
+    """A popular district it is in, when Booking says one."""
+    country_code: Optional[str]
+    latitude: Optional[float]
+    longitude: Optional[float]
+    city_id: Optional[int]
+    """Booking's id for its city (city/<city_id> as a `destination`)."""
+    distance: Optional[str]
+    """Its distance from the center, as the card says it."""
+    transit: Optional[str]
+    """The nearest public transport, when the card says it."""
+    central: bool
+    """Booking says it is centrally located."""
+    best_rated_area: bool
+    """It is in the area guests rate best for its location."""
+    beach: Optional[BookingHotelsSearchRecordLocationBeach]
+
+
+class BookingHotelsSearchRecordPriceInHotelCurrency(TypedDict, total=False):
+    """The same price in the hotel's own currency, when Booking gives it (a Paris hotel's euros for
+    a visitor in dollars).
+    """
+
+    amount: float
+    currency: str
+    text: Optional[str]
+
+
+class BookingHotelsSearchRecordPriceExcludedChargesItemsItem(TypedDict, total=False):
+    type_id: Optional[int]
+    """Booking's id for the charge."""
+    mode: Optional[str]
+    """How it is counted: PERCENTAGE, PER_NIGHT..."""
+    inclusion: Optional[str]
+    """EXCLUDED, or INCLUDED."""
+    amount: Optional[float]
+
+
+class BookingHotelsSearchRecordPriceExcludedCharges(TypedDict, total=False):
+    """The taxes and fees the price leaves out, to be paid on top, when there are some: a visitor
+    from the US is shown prices before taxes (27/11, every stay of a San Diego search).
+    """
+
+    amount: Optional[float]
+    """Their total for the stay."""
+    items: List[BookingHotelsSearchRecordPriceExcludedChargesItemsItem]
+
+
+class BookingHotelsSearchRecordPriceDiscountsItem(TypedDict, total=False):
+    id: Optional[str]
+    """Booking's name for it: basic-deal, early-booker-deal, last-minute-deal..."""
+    name: Optional[str]
+    kind: Optional[str]
+    """rate (on the rate) or total (on the stay)."""
+    amount: Optional[float]
+    description: Optional[str]
+
+
+class BookingHotelsSearchRecordPriceDealsItem(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    """Black Friday Deal..."""
+    description: Optional[str]
+
+
+class BookingHotelsSearchRecordPrice(TypedDict, total=False):
+    """The whole stay's price for the guests and rooms asked, as the page shows it: none without
+    dates, or when no offer fits.
+    """
+
+    amount: float
+    currency: str
+    text: Optional[str]
+    """As the page writes it: US$106.33."""
+    per_night: Optional[float]
+    """Booking's average price per night, when it shows one."""
+    in_hotel_currency: Optional[BookingHotelsSearchRecordPriceInHotelCurrency]
+    """The same price in the hotel's own currency, when Booking gives it (a Paris hotel's euros for
+    a visitor in dollars).
+    """
+    before_discount: Optional[float]
+    """What it was before a discount, when there is one."""
+    charges: Optional[str]
+    """What the price includes, when the page says it: Includes taxes and fees."""
+    excluded_charges: Optional[BookingHotelsSearchRecordPriceExcludedCharges]
+    """The taxes and fees the price leaves out, to be paid on top, when there are some: a visitor
+    from the US is shown prices before taxes (27/11, every stay of a San Diego search).
+    """
+    discounts: List[BookingHotelsSearchRecordPriceDiscountsItem]
+    deals: List[BookingHotelsSearchRecordPriceDealsItem]
+
+
+class BookingHotelsSearchRecordOfferMealPlan(TypedDict, total=False):
+    id: Optional[int]
+    """Booking's id for the offer's meal plan; `text` says it when a meal is included."""
+    text: Optional[str]
+    """Breakfast included..."""
+    type: Optional[str]
+
+
+class BookingHotelsSearchRecordOfferChildrenStayFree(TypedDict, total=False):
+    ages: List[int]
+
+
+class BookingHotelsSearchRecordOfferUnitsItemBedsItem(TypedDict, total=False):
+    type_id: Optional[int]
+    """Booking's id for the kind of bed."""
+    count: Optional[int]
+
+
+class BookingHotelsSearchRecordOfferUnitsItemArea(TypedDict, total=False):
+    """Its area as Booking gives it for the visitor: m², or ft² for a visitor from the US (27/11)."""
+
+    value: Optional[float]
+    """The area as a number: 1023 for 1,023."""
+    unit: Optional[str]
+    """m², ft²"""
+    text: str
+    """As Booking writes it: 1,023."""
+
+
+class BookingHotelsSearchRecordOfferUnitsItemRoomsItem(TypedDict, total=False):
+    id: Optional[str]
+    type: Optional[str]
+    name: Optional[str]
+    bed_type_id: Optional[int]
+    bed_count: Optional[int]
+
+
+class BookingHotelsSearchRecordOfferUnitsItem(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    """King Room with Sofa Bed..."""
+    type_id: Optional[int]
+    type_name: Optional[str]
+    """Entire studio... (homes)"""
+    count: Optional[int]
+    beds: List[BookingHotelsSearchRecordOfferUnitsItemBedsItem]
+    bed_count: Optional[int]
+    area: Optional[BookingHotelsSearchRecordOfferUnitsItemArea]
+    """Its area as Booking gives it for the visitor: m², or ft² for a visitor from the US (27/11)."""
+    bedrooms: Optional[int]
+    bathrooms: Optional[int]
+    kitchens: Optional[int]
+    living_rooms: Optional[int]
+    rooms: List[BookingHotelsSearchRecordOfferUnitsItemRoomsItem]
+    """A home's rooms, when Booking lists them."""
+
+
+class BookingHotelsSearchRecordOffer(TypedDict, total=False):
+    """The offer the price is for: Booking.com's cheapest that fits the guests, as the card shows
+    it.
+    """
+
+    room_id: Optional[str]
+    occupancy: Optional[int]
+    """The guests it is for."""
+    meal_plan: Optional[BookingHotelsSearchRecordOfferMealPlan]
+    free_cancellation_until: Optional[str]
+    """Free cancellation until then, UTC."""
+    no_prepayment: bool
+    """No payment needed in advance."""
+    only_left: Optional[str]
+    """We have 1 left at this price..."""
+    children_stay_free: Optional[BookingHotelsSearchRecordOfferChildrenStayFree]
+    third_party: bool
+    """The offer is a partner's, sold on Booking.com."""
+    bundle_id: Optional[str]
+    """A rate with extras, when it is one."""
+    policy_group_id: Optional[str]
+    """Booking's id for the rate's policies."""
+    units: List[BookingHotelsSearchRecordOfferUnitsItem]
+    """The rooms or homes the offer is for."""
+
+
+class BookingHotelsSearchRecordAd(TypedDict, total=False):
+    """The stay is an ad Booking places in the list (Sponsored), when it is one: a visitor from the
+    US sees some (27/11, three in a first page of San Diego). The same stay can come again
+    further on, in its own place.
+    """
+
+    id: Optional[str]
+    """The ad's id in Booking's auction."""
+    cpc: Optional[float]
+    """What its click costs, as Booking's answer says it (`cpc`); the currency is not said."""
+
+
+class BookingHotelsSearchRecord(TypedDict):
+    """A record of ``booking/hotels/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["hotel"]
+    id: str
+    """The stay's id on Booking.com."""
+    position: int
+    """Its rank in the list as Booking shows it, ads included, across pages."""
+    name: Optional[str]
+    """Its name, as the page shows it."""
+    page: Optional[str]
+    """Its country and page name on Booking.com (us/doubletree-san-diego-del-mar):
+    booking/reviews/list's `hotel`.
+    """
+    url: Optional[str]
+    """Its page on Booking.com."""
+    type: BookingHotelsSearchRecordType
+    """What kind of stay it is."""
+    stars: Optional[BookingHotelsSearchRecordStars]
+    """Its stars, when it has some."""
+    rating: Optional[BookingHotelsSearchRecordRating]
+    """Its guests' score on Booking.com, when it has reviews."""
+    external_rating: Optional[BookingHotelsSearchRecordExternalRating]
+    """A score from reviews written on other sites, which Booking shows for some stays (homes, new
+    ones).
+    """
+    review_summary: Optional[BookingHotelsSearchRecordReviewSummary]
+    """Booking's summary of its guests' reviews, when it shows one."""
+    description: Optional[str]
+    """Its description, when the search shows one."""
+    location: BookingHotelsSearchRecordLocation
+    photo_url: Optional[str]
+    """Its main photo, 600 pixels square."""
+    price: Optional[BookingHotelsSearchRecordPrice]
+    """The whole stay's price for the guests and rooms asked, as the page shows it: none without
+    dates, or when no offer fits.
+    """
+    offer: Optional[BookingHotelsSearchRecordOffer]
+    """The offer the price is for: Booking.com's cheapest that fits the guests, as the card shows
+    it.
+    """
+    ad: Optional[BookingHotelsSearchRecordAd]
+    """The stay is an ad Booking places in the list (Sponsored), when it is one: a visitor from the
+    US sees some (27/11, three in a first page of San Diego). The same stay can come again
+    further on, in its own place.
+    """
+    preferred: bool
+    """In Booking's Preferred Partner Program."""
+    preferred_plus: bool
+    """In Booking's Preferred Plus program."""
+    visibility_booster: bool
+    """In Booking's Visibility Booster (a higher commission for a better rank)."""
+    newly_opened: bool
+    host: Optional[str]
+    """professional, or private for a host who is a person."""
+    sustainability: List[str]
+    """Its sustainability certifications, when Booking says it is a sustainable stay."""
+    source_url: str
+    """The search on Booking.com, where a person sees it."""
     observed_at: str
     """When it was read, UTC."""
 
@@ -11601,6 +12724,314 @@ class _AirbnbReviewsListOperation:
         return cast("Iterator[AirbnbReviewsListRecord]", records)
 
 
+class _BookingHotelsGetOperation:
+    """``booking/hotels/get``: A Booking.com hotel's page: what it is, where, its guests' scores by
+    topic, every room, its facilities, what is around it, its FAQ, the average price a night for
+    each day of a month, and for dates the price of the stay.
+    """
+
+    operation = "booking/hotels/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        hotel: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[BookingHotelsGetRecord]":
+        """A Booking.com hotel's page: what it is, where, its guests' scores by topic, every room,
+        its facilities, what is around it, its FAQ, the average price a night for each day of a
+        month, and for dates the price of the stay.
+
+        Args:
+            hotel: The hotel: its page's address on Booking.com, as the browser shows it
+                (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of
+                Booking's sites and languages, or its country and page name written short
+                (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`.
+                Examples: "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+            check_in: The first night, YYYY-MM-DD, with `check_out`: the stay's price and offer,
+                and the calendar's month. Without dates, no price for a stay, and the calendar is
+                this month's. Examples: "2026-12-14".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2026-12-15".
+            adults: The adults, as the page's guests. Default: 2.
+            children: The children's ages, one for each child ([4, 9]). Default: [].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's words in the answer (rooms, facilities, places,
+                the FAQ), as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default:
+                "en-us". Examples: "en-us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``BookingHotelsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/booking/hotels/get
+        """
+        run = self._client.run(
+            "booking/hotels/get",
+            _options(
+                {
+                    "hotel": hotel,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "currency": currency,
+                    "locale": locale,
+                }
+            ),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[BookingHotelsGetRecord]", run)
+
+
+class _BookingHotelsSearchOperation:
+    """``booking/hotels/search``: One page of the stays Booking.com lists for a destination, 50 at
+    most, for dates and guests, each with its price for the whole stay, stars, guest score,
+    address, coordinates and the offer the price is for.
+    """
+
+    operation = "booking/hotels/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[BookingHotelsSearchOptionsSort] = None,
+        stars: Optional[List[BookingHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[BookingHotelsSearchOptionsMinReviewScore] = None,
+        free_cancellation: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        filters: Optional[List[str]] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[BookingHotelsSearchRecord]":
+        """One page of the stays Booking.com lists for a destination, 50 at most, for dates and
+        guests, each with its price for the whole stay, stars, guest score, address, coordinates
+        and the offer the price is for.
+
+        Args:
+            destination: Where: a city, region, neighborhood, landmark or address as a person
+                types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
+                Square), which Booking resolves itself, or Booking's id for a destination with its
+                kind, as a search page's address writes them (`dest_type` and `dest_id`):
+                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
+                "city/20015725".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
+                lists every stay of the destination, without prices. Examples: "2026-12-14".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2026-12-15".
+            adults: The adults, as the search box's guests. Default: 2.
+            children: The children's ages, one for each child, as the search box asks them ([4,
+                9]). Default: []. Examples: [4, 9].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            sort: The order, as the search page's Sort by menu offers it: Booking's top picks,
+                homes and apartments first, the lowest or highest price first, the best reviewed at
+                the lowest price, the most or fewest stars first, stars and price, the nearest to
+                the center, the top reviewed, the nearest to a beach (a destination with beaches).
+                Default: "top_picks".
+            stars: The stays of these star ratings only, as the page's Property rating filter
+                ([4, 5]). All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                the page's Review score filter: 9 (wonderful), 8 (very good), 7 (good), 6
+                (pleasant). All when not set.
+            free_cancellation: The stays with free cancellation only, as the page's Reservation
+                policy filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as the page's Meals
+                filter. Default: false.
+            filters: Any other of the page's filters, as its address writes them once ticked
+                (`nflt`): ht_id=204 (hotels), ht_id=201 (apartments), chaincode=1078 (a brand),
+                di=2092 (a neighborhood), hotelfacility=107 (free WiFi). They combine with the
+                options above. Default: []. Examples: ["ht_id=204"].
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's own words in the answer (names, kinds, distances,
+                deals), as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default:
+                "en-us". Examples: "en-us".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``BookingHotelsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/booking/hotels/search
+        """
+        run = self._client.run(
+            "booking/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "free_cancellation": free_cancellation,
+                    "breakfast_included": breakfast_included,
+                    "filters": filters,
+                    "currency": currency,
+                    "locale": locale,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[BookingHotelsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[BookingHotelsSearchOptionsSort] = None,
+        stars: Optional[List[BookingHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[BookingHotelsSearchOptionsMinReviewScore] = None,
+        free_cancellation: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        filters: Optional[List[str]] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[BookingHotelsSearchRecord]":
+        """Every page's records of ``booking/hotels/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            destination: Where: a city, region, neighborhood, landmark or address as a person
+                types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
+                Square), which Booking resolves itself, or Booking's id for a destination with its
+                kind, as a search page's address writes them (`dest_type` and `dest_id`):
+                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
+                "city/20015725".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
+                lists every stay of the destination, without prices. Examples: "2026-12-14".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2026-12-15".
+            adults: The adults, as the search box's guests. Default: 2.
+            children: The children's ages, one for each child, as the search box asks them ([4,
+                9]). Default: []. Examples: [4, 9].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            sort: The order, as the search page's Sort by menu offers it: Booking's top picks,
+                homes and apartments first, the lowest or highest price first, the best reviewed at
+                the lowest price, the most or fewest stars first, stars and price, the nearest to
+                the center, the top reviewed, the nearest to a beach (a destination with beaches).
+                Default: "top_picks".
+            stars: The stays of these star ratings only, as the page's Property rating filter
+                ([4, 5]). All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                the page's Review score filter: 9 (wonderful), 8 (very good), 7 (good), 6
+                (pleasant). All when not set.
+            free_cancellation: The stays with free cancellation only, as the page's Reservation
+                policy filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as the page's Meals
+                filter. Default: false.
+            filters: Any other of the page's filters, as its address writes them once ticked
+                (`nflt`): ht_id=204 (hotels), ht_id=201 (apartments), chaincode=1078 (a brand),
+                di=2092 (a neighborhood), hotelfacility=107 (free WiFi). They combine with the
+                options above. Default: []. Examples: ["ht_id=204"].
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's own words in the answer (names, kinds, distances,
+                deals), as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default:
+                "en-us". Examples: "en-us".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "booking/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "free_cancellation": free_cancellation,
+                    "breakfast_included": breakfast_included,
+                    "filters": filters,
+                    "currency": currency,
+                    "locale": locale,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[BookingHotelsSearchRecord]", records)
+
+
 class _BookingReviewsListOperation:
     """``booking/reviews/list``: One page of a Booking.com hotel's guest reviews, 25 at most, each
     with its score out of 10, title, what the guest liked and disliked, the stay (dates, nights,
@@ -15470,6 +16901,17 @@ class _AirbnbSource:
         self.reviews = _AirbnbReviewsResource(client)
 
 
+class _BookingHotelsResource:
+    """``booking/hotels/...``"""
+
+    get: _BookingHotelsGetOperation
+    search: _BookingHotelsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _BookingHotelsGetOperation(client)
+        self.search = _BookingHotelsSearchOperation(client)
+
+
 class _BookingReviewsResource:
     """``booking/reviews/...``"""
 
@@ -15482,9 +16924,11 @@ class _BookingReviewsResource:
 class _BookingSource:
     """The operations on ``booking``."""
 
+    hotels: _BookingHotelsResource
     reviews: _BookingReviewsResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.hotels = _BookingHotelsResource(client)
         self.reviews = _BookingReviewsResource(client)
 
 
@@ -16307,6 +17751,314 @@ class _AsyncAirbnbReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[AirbnbReviewsListRecord]", records)
+
+
+class _AsyncBookingHotelsGetOperation:
+    """``booking/hotels/get``: A Booking.com hotel's page: what it is, where, its guests' scores by
+    topic, every room, its facilities, what is around it, its FAQ, the average price a night for
+    each day of a month, and for dates the price of the stay.
+    """
+
+    operation = "booking/hotels/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        hotel: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[BookingHotelsGetRecord]":
+        """A Booking.com hotel's page: what it is, where, its guests' scores by topic, every room,
+        its facilities, what is around it, its FAQ, the average price a night for each day of a
+        month, and for dates the price of the stay.
+
+        Args:
+            hotel: The hotel: its page's address on Booking.com, as the browser shows it
+                (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of
+                Booking's sites and languages, or its country and page name written short
+                (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`.
+                Examples: "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+            check_in: The first night, YYYY-MM-DD, with `check_out`: the stay's price and offer,
+                and the calendar's month. Without dates, no price for a stay, and the calendar is
+                this month's. Examples: "2026-12-14".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2026-12-15".
+            adults: The adults, as the page's guests. Default: 2.
+            children: The children's ages, one for each child ([4, 9]). Default: [].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's words in the answer (rooms, facilities, places,
+                the FAQ), as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default:
+                "en-us". Examples: "en-us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``BookingHotelsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/booking/hotels/get
+        """
+        run = await self._client.run(
+            "booking/hotels/get",
+            _options(
+                {
+                    "hotel": hotel,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "currency": currency,
+                    "locale": locale,
+                }
+            ),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[BookingHotelsGetRecord]", run)
+
+
+class _AsyncBookingHotelsSearchOperation:
+    """``booking/hotels/search``: One page of the stays Booking.com lists for a destination, 50 at
+    most, for dates and guests, each with its price for the whole stay, stars, guest score,
+    address, coordinates and the offer the price is for.
+    """
+
+    operation = "booking/hotels/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[BookingHotelsSearchOptionsSort] = None,
+        stars: Optional[List[BookingHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[BookingHotelsSearchOptionsMinReviewScore] = None,
+        free_cancellation: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        filters: Optional[List[str]] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[BookingHotelsSearchRecord]":
+        """One page of the stays Booking.com lists for a destination, 50 at most, for dates and
+        guests, each with its price for the whole stay, stars, guest score, address, coordinates
+        and the offer the price is for.
+
+        Args:
+            destination: Where: a city, region, neighborhood, landmark or address as a person
+                types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
+                Square), which Booking resolves itself, or Booking's id for a destination with its
+                kind, as a search page's address writes them (`dest_type` and `dest_id`):
+                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
+                "city/20015725".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
+                lists every stay of the destination, without prices. Examples: "2026-12-14".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2026-12-15".
+            adults: The adults, as the search box's guests. Default: 2.
+            children: The children's ages, one for each child, as the search box asks them ([4,
+                9]). Default: []. Examples: [4, 9].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            sort: The order, as the search page's Sort by menu offers it: Booking's top picks,
+                homes and apartments first, the lowest or highest price first, the best reviewed at
+                the lowest price, the most or fewest stars first, stars and price, the nearest to
+                the center, the top reviewed, the nearest to a beach (a destination with beaches).
+                Default: "top_picks".
+            stars: The stays of these star ratings only, as the page's Property rating filter
+                ([4, 5]). All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                the page's Review score filter: 9 (wonderful), 8 (very good), 7 (good), 6
+                (pleasant). All when not set.
+            free_cancellation: The stays with free cancellation only, as the page's Reservation
+                policy filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as the page's Meals
+                filter. Default: false.
+            filters: Any other of the page's filters, as its address writes them once ticked
+                (`nflt`): ht_id=204 (hotels), ht_id=201 (apartments), chaincode=1078 (a brand),
+                di=2092 (a neighborhood), hotelfacility=107 (free WiFi). They combine with the
+                options above. Default: []. Examples: ["ht_id=204"].
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's own words in the answer (names, kinds, distances,
+                deals), as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default:
+                "en-us". Examples: "en-us".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``BookingHotelsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/booking/hotels/search
+        """
+        run = await self._client.run(
+            "booking/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "free_cancellation": free_cancellation,
+                    "breakfast_included": breakfast_included,
+                    "filters": filters,
+                    "currency": currency,
+                    "locale": locale,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[BookingHotelsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[BookingHotelsSearchOptionsSort] = None,
+        stars: Optional[List[BookingHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[BookingHotelsSearchOptionsMinReviewScore] = None,
+        free_cancellation: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        filters: Optional[List[str]] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[BookingHotelsSearchRecord]":
+        """Every page's records of ``booking/hotels/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            destination: Where: a city, region, neighborhood, landmark or address as a person
+                types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
+                Square), which Booking resolves itself, or Booking's id for a destination with its
+                kind, as a search page's address writes them (`dest_type` and `dest_id`):
+                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
+                "city/20015725".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
+                lists every stay of the destination, without prices. Examples: "2026-12-14".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2026-12-15".
+            adults: The adults, as the search box's guests. Default: 2.
+            children: The children's ages, one for each child, as the search box asks them ([4,
+                9]). Default: []. Examples: [4, 9].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            sort: The order, as the search page's Sort by menu offers it: Booking's top picks,
+                homes and apartments first, the lowest or highest price first, the best reviewed at
+                the lowest price, the most or fewest stars first, stars and price, the nearest to
+                the center, the top reviewed, the nearest to a beach (a destination with beaches).
+                Default: "top_picks".
+            stars: The stays of these star ratings only, as the page's Property rating filter
+                ([4, 5]). All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                the page's Review score filter: 9 (wonderful), 8 (very good), 7 (good), 6
+                (pleasant). All when not set.
+            free_cancellation: The stays with free cancellation only, as the page's Reservation
+                policy filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as the page's Meals
+                filter. Default: false.
+            filters: Any other of the page's filters, as its address writes them once ticked
+                (`nflt`): ht_id=204 (hotels), ht_id=201 (apartments), chaincode=1078 (a brand),
+                di=2092 (a neighborhood), hotelfacility=107 (free WiFi). They combine with the
+                options above. Default: []. Examples: ["ht_id=204"].
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's own words in the answer (names, kinds, distances,
+                deals), as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default:
+                "en-us". Examples: "en-us".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "booking/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "free_cancellation": free_cancellation,
+                    "breakfast_included": breakfast_included,
+                    "filters": filters,
+                    "currency": currency,
+                    "locale": locale,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[BookingHotelsSearchRecord]", records)
 
 
 class _AsyncBookingReviewsListOperation:
@@ -20178,6 +21930,17 @@ class _AsyncAirbnbSource:
         self.reviews = _AsyncAirbnbReviewsResource(client)
 
 
+class _AsyncBookingHotelsResource:
+    """``booking/hotels/...``"""
+
+    get: _AsyncBookingHotelsGetOperation
+    search: _AsyncBookingHotelsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncBookingHotelsGetOperation(client)
+        self.search = _AsyncBookingHotelsSearchOperation(client)
+
+
 class _AsyncBookingReviewsResource:
     """``booking/reviews/...``"""
 
@@ -20190,9 +21953,11 @@ class _AsyncBookingReviewsResource:
 class _AsyncBookingSource:
     """The operations on ``booking``."""
 
+    hotels: _AsyncBookingHotelsResource
     reviews: _AsyncBookingReviewsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.hotels = _AsyncBookingHotelsResource(client)
         self.reviews = _AsyncBookingReviewsResource(client)
 
 
