@@ -4,6 +4,12 @@ All notable changes to `lobstrio`, the Python SDK and CLI of lobstr.io's API v2,
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.1] - 2026-11-29
+
+### Changed
+
+- Types and descriptions regenerated from the API's OpenAPI: options, fields or wording of existing operations.
+
 ## [1.3.0] - 2026-11-28
 
 ### Added
@@ -74,6 +80,7 @@ The SDK of the API v2. It replaces the archived v1 CLI published as `lobstrio` 0
 - `scripts/generate.py`, which writes `src/lobstrio/_generated.py` from the OpenAPI, joining back the
   descriptions the OpenAPI cuts at a comma.
 
+[1.3.1]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.3.1
 [1.3.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.3.0
 [1.2.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.2.0
 [1.1.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.1.0

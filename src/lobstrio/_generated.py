@@ -9834,12 +9834,13 @@ class XBookmarksListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, quoted_tweet, retweeted_tweet,
-    source_url and observed_at. Null when it quotes none, or one X no longer shows
-    (ids.quoted_tweet_id still says which).
+    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
+    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
+    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
+    which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
-    """The tweet it reposts, with the same fields as quoted_tweet."""
+    """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
     urls: List[XBookmarksListRecordUrlsItem]
     hashtags: List[Optional[str]]
     """Without the #."""
@@ -10652,12 +10653,13 @@ class XRepliesListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, quoted_tweet, retweeted_tweet,
-    source_url and observed_at. Null when it quotes none, or one X no longer shows
-    (ids.quoted_tweet_id still says which).
+    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
+    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
+    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
+    which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
-    """The tweet it reposts, with the same fields as quoted_tweet."""
+    """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
     urls: List[XRepliesListRecordUrlsItem]
     hashtags: List[Optional[str]]
     """Without the #."""
@@ -11000,12 +11002,13 @@ class XTimelineListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, quoted_tweet, retweeted_tweet,
-    source_url and observed_at. Null when it quotes none, or one X no longer shows
-    (ids.quoted_tweet_id still says which).
+    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
+    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
+    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
+    which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
-    """The tweet it reposts, with the same fields as quoted_tweet."""
+    """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
     urls: List[XTimelineListRecordUrlsItem]
     hashtags: List[Optional[str]]
     """Without the #."""
@@ -11338,12 +11341,13 @@ class XTweetsGetRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, quoted_tweet, retweeted_tweet,
-    source_url and observed_at. Null when it quotes none, or one X no longer shows
-    (ids.quoted_tweet_id still says which).
+    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
+    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
+    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
+    which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
-    """The tweet it reposts, with the same fields as quoted_tweet."""
+    """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
     urls: List[XTweetsGetRecordUrlsItem]
     hashtags: List[Optional[str]]
     """Without the #."""
@@ -11696,12 +11700,13 @@ class XTweetsListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, quoted_tweet, retweeted_tweet,
-    source_url and observed_at. Null when it quotes none, or one X no longer shows
-    (ids.quoted_tweet_id still says which).
+    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
+    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
+    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
+    which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
-    """The tweet it reposts, with the same fields as quoted_tweet."""
+    """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
     urls: List[XTweetsListRecordUrlsItem]
     hashtags: List[Optional[str]]
     """Without the #."""
@@ -12055,12 +12060,13 @@ class XTweetsSearchRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, quoted_tweet, retweeted_tweet,
-    source_url and observed_at. Null when it quotes none, or one X no longer shows
-    (ids.quoted_tweet_id still says which).
+    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
+    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
+    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
+    which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
-    """The tweet it reposts, with the same fields as quoted_tweet."""
+    """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
     urls: List[XTweetsSearchRecordUrlsItem]
     hashtags: List[Optional[str]]
     """Without the #."""
