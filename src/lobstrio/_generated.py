@@ -174,6 +174,16 @@ __all__ = [
     "BookingReviewsListRecordTraveler",
     "ConnectAccountParams",
     "DeletedAccount",
+    "ExpediaReviewsListOptions",
+    "ExpediaReviewsListOptionsRating",
+    "ExpediaReviewsListOptionsSort",
+    "ExpediaReviewsListOptionsTravelerType",
+    "ExpediaReviewsListRecord",
+    "ExpediaReviewsListRecordRating",
+    "ExpediaReviewsListRecordResponse",
+    "ExpediaReviewsListRecordReviewer",
+    "ExpediaReviewsListRecordStay",
+    "ExpediaReviewsListRecordTraveler",
     "FacebookMarketplaceConversationsListOptions",
     "FacebookMarketplaceConversationsListOptionsRole",
     "FacebookMarketplaceConversationsListRecord",
@@ -213,6 +223,13 @@ __all__ = [
     "FacebookMarketplaceListingsSearchRecordPhoto",
     "FacebookMarketplaceListingsSearchRecordPrice",
     "FacebookMarketplaceListingsSearchRecordSeller",
+    "FacebookMarketplaceMessagesListOptions",
+    "FacebookMarketplaceMessagesListRecord",
+    "FacebookMarketplaceMessagesListRecordAttachmentsItem",
+    "FacebookMarketplaceMessagesListRecordMentionsItem",
+    "FacebookMarketplaceMessagesListRecordReactionsItem",
+    "FacebookMarketplaceMessagesListRecordReplyTo",
+    "FacebookMarketplaceMessagesListRecordSender",
     "FacebookMarketplaceReviewsListOptions",
     "FacebookMarketplaceReviewsListRecord",
     "FacebookMarketplaceReviewsListRecordAuthor",
@@ -468,6 +485,28 @@ __all__ = [
     "LeboncoinPhonesGetOptions",
     "LeboncoinPhonesGetRecord",
     "LeboncoinPhonesGetRecordPhone",
+    "PinterestPinsSearchOptions",
+    "PinterestPinsSearchRecord",
+    "PinterestPinsSearchRecordAd",
+    "PinterestPinsSearchRecordAdAdvertiser",
+    "PinterestPinsSearchRecordAdCarouselItem",
+    "PinterestPinsSearchRecordAdTargeting",
+    "PinterestPinsSearchRecordBoard",
+    "PinterestPinsSearchRecordCreator",
+    "PinterestPinsSearchRecordIds",
+    "PinterestPinsSearchRecordImage",
+    "PinterestPinsSearchRecordImageSizesItem",
+    "PinterestPinsSearchRecordLinkedPage",
+    "PinterestPinsSearchRecordLinkedPageProduct",
+    "PinterestPinsSearchRecordLinkedPageProductPrice",
+    "PinterestPinsSearchRecordLinkedPageProductRating",
+    "PinterestPinsSearchRecordPinner",
+    "PinterestPinsSearchRecordProductsItem",
+    "PinterestPinsSearchRecordProductsItemPrice",
+    "PinterestPinsSearchRecordSiteAccount",
+    "PinterestPinsSearchRecordTopicsItem",
+    "PinterestPinsSearchRecordVideo",
+    "PinterestPinsSearchRecordVideoCaptionsItem",
     "RealtorListingsGetOptions",
     "RealtorListingsGetRecord",
     "RealtorListingsGetRecordAddress",
@@ -789,7 +828,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (44), as ``source/resource/verb``.
+#: Every operation this module knows (47), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -797,9 +836,11 @@ OPERATIONS: Tuple[str, ...] = (
     "booking/hotels/get",
     "booking/hotels/search",
     "booking/reviews/list",
+    "expedia/reviews/list",
     "facebook_marketplace/conversations/list",
     "facebook_marketplace/listings/get",
     "facebook_marketplace/listings/search",
+    "facebook_marketplace/messages/list",
     "facebook_marketplace/reviews/list",
     "facebook_marketplace/sellers/get",
     "google_lens/matches/search",
@@ -815,6 +856,7 @@ OPERATIONS: Tuple[str, ...] = (
     "leboncoin/listings/get",
     "leboncoin/listings/search",
     "leboncoin/phones/get",
+    "pinterest/pins/search",
     "realtor/listings/get",
     "realtor/listings/search",
     "sales_navigator/companies/get",
@@ -852,7 +894,7 @@ class _AccountRequired(TypedDict):
     object: Literal["account"]
     id: str
     """acc_..."""
-    site: Literal["facebook", "leboncoin", "sales_navigator", "x"]
+    site: Literal["facebook", "leboncoin", "pinterest", "sales_navigator", "x"]
     name: str
     """The login as the site shows it."""
     status: Literal["ok", "paused", "expired"]
@@ -920,7 +962,7 @@ class Balance(_BalanceRequired, total=False):
 
 
 class _ConnectAccountParamsRequired(TypedDict):
-    site: Literal["facebook", "leboncoin", "sales_navigator", "x"]
+    site: Literal["facebook", "leboncoin", "pinterest", "sales_navigator", "x"]
     cookies: Union[Dict[str, str], List[Dict[str, Any]]]
     """The site's cookies from a browser where you are logged in: {name: value}, or a cookie
     editor's export (a list of {name, value, domain}).
@@ -3097,6 +3139,150 @@ class BookingReviewsListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- expedia/reviews/list
+
+
+ExpediaReviewsListOptionsSort = Literal["newest", "most_relevant", "highest_rated", "lowest_rated"]
+
+
+ExpediaReviewsListOptionsRating = Literal["excellent", "good", "okay", "poor", "terrible"]
+
+
+ExpediaReviewsListOptionsTravelerType = Literal[
+    "business_travelers",
+    "couples",
+    "families",
+    "families_with_young_children",
+    "groups",
+    "solo_travelers",
+    "travelers_with_pets",
+]
+
+
+class _ExpediaReviewsListOptionsRequired(TypedDict):
+    hotel: str
+    """The hotel: its page's address on expedia.com, as the browser shows it
+    (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
+    or its id, the number after `.h` in that address (15236). Examples:
+    "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
+    "15236".
+    """
+
+
+class ExpediaReviewsListOptions(_ExpediaReviewsListOptionsRequired, total=False):
+    """The options of ``expedia/reviews/list``."""
+
+    sort: ExpediaReviewsListOptionsSort
+    """The order, as the reviews panel's Sort by menu offers it: the newest first, Expedia's most
+    relevant, the highest or the lowest ratings first. Default: "newest".
+    """
+    rating: ExpediaReviewsListOptionsRating
+    """One band of ratings only, as the panel's Guest rating filter: excellent (10), good (8), okay
+    (6), poor (4), terrible (2). All when not set.
+    """
+    traveler_type: ExpediaReviewsListOptionsTravelerType
+    """The reviews of one kind of traveler only, as the panel's Traveler type filter. All when not
+    set.
+    """
+    query: str
+    """A word or a few to search the reviews for, as the panel's search does (pool); the words
+    found come in `matched`. Expedia searches widely: a word no review has can still match a
+    few. Examples: "pool".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the hotel, sort and
+    filters it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class ExpediaReviewsListRecordRating(TypedDict, total=False):
+    """The rating the guest gave."""
+
+    value: float
+    """From 2 to 10, as Expedia shows it (out of 10)."""
+    scale: int
+    """10."""
+    label: Optional[str]
+    """Expedia's word for it: Excellent, Good, Okay, Poor, Terrible."""
+
+
+class ExpediaReviewsListRecordReviewer(TypedDict, total=False):
+    name: Optional[str]
+    """The reviewer's first name, as Expedia shows it."""
+
+
+class ExpediaReviewsListRecordTraveler(TypedDict, total=False):
+    """The kind of traveler, when the guest said it."""
+
+    text: str
+    """As Expedia writes it: Traveled with family, Business traveler, solo traveler."""
+    types: List[str]
+    """Each kind, when the guest said several."""
+
+
+class ExpediaReviewsListRecordStay(TypedDict, total=False):
+    nights: Optional[int]
+    month: Optional[str]
+    """The month of the stay, YYYY-MM."""
+    text: Optional[str]
+    """As Expedia writes it: Stayed 2 nights in Nov 2026."""
+
+
+class ExpediaReviewsListRecordResponse(TypedDict, total=False):
+    """The hotel's response, when there is one."""
+
+    author: Optional[str]
+    """Who answered, as signed: Payton."""
+    date: Optional[str]
+    title: Optional[str]
+    """Response from Payton on Nov 14, 2026."""
+    text: Optional[str]
+
+
+class ExpediaReviewsListRecord(TypedDict):
+    """A record of ``expedia/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    id: str
+    """The review's id on Expedia."""
+    position: int
+    """Its rank in the list, across pages."""
+    hotel_id: str
+    """The hotel's id on Expedia."""
+    rating: Optional[ExpediaReviewsListRecordRating]
+    """The rating the guest gave."""
+    title: Optional[str]
+    """The title the guest gave it, when there is one (older reviews)."""
+    text: Optional[str]
+    """What the guest wrote, as written."""
+    matched: List[str]
+    """The words of `query` found in the text, as the panel marks them."""
+    created_at: Optional[str]
+    """The day it was written."""
+    reviewer: ExpediaReviewsListRecordReviewer
+    traveler: Optional[ExpediaReviewsListRecordTraveler]
+    """The kind of traveler, when the guest said it."""
+    stay: Optional[ExpediaReviewsListRecordStay]
+    liked: List[str]
+    """The topics the guest liked, as Expedia sums them up: cleanliness, staff & service,
+    amenities...
+    """
+    disliked: List[str]
+    """The topics the guest disliked, as Expedia sums them up."""
+    response: Optional[ExpediaReviewsListRecordResponse]
+    """The hotel's response, when there is one."""
+    photos: List[str]
+    """The review's photos, at the size Expedia serves them."""
+    verified: bool
+    """A verified stay, as Expedia marks it (every review on 29/11)."""
+    translatable: bool
+    """Written in another language than the panel's; Expedia offers to translate it."""
+    source_url: str
+    """The hotel's page on Expedia, where a person opens its reviews."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- facebook_marketplace/conversations/list
 
 
@@ -3701,6 +3887,135 @@ class FacebookMarketplaceListingsSearchRecord(TypedDict):
     """The Marketplace page, where a person sees these listings."""
     observed_at: str
     """When it was read, UTC."""
+
+
+# -- facebook_marketplace/messages/list
+
+
+class _FacebookMarketplaceMessagesListOptionsRequired(TypedDict):
+    conversation: str
+    """The conversation: its id, or its link in Messenger (facebook.com/messages/t/<id>), as
+    facebook_marketplace/conversations/list gives them (`id`, `url`). Examples:
+    "3023645970986157", "https://www.facebook.com/messages/t/3023645970986157/".
+    """
+
+
+class FacebookMarketplaceMessagesListOptions(
+    _FacebookMarketplaceMessagesListOptionsRequired, total=False
+):
+    """The options of ``facebook_marketplace/messages/list``."""
+
+    account: str
+    """The connected Facebook account the conversation is in (GET /v2/accounts). Left out, the
+    platform takes the first of your Facebook accounts with a free slot. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to continue, from `next` in an answer, as it is: opaque, and only for the conversation
+    it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class FacebookMarketplaceMessagesListRecordSender(TypedDict, total=False):
+    id: Optional[str]
+    """Their Facebook id: facebook_marketplace/sellers/get reads a seller by it."""
+    name: Optional[str]
+    photo_url: Optional[str]
+    is_account: Optional[bool]
+    """Whether the connected account wrote it."""
+
+
+class FacebookMarketplaceMessagesListRecordAttachmentsItem(TypedDict):
+    kind: Literal["file", "card"]
+    id: Optional[str]
+    index: Optional[int]
+    type: Optional[int]
+    """Messenger's code for it (2: a photo, 7: a card...)."""
+    filename: Optional[str]
+    size: Optional[int]
+    """In bytes."""
+    url: Optional[str]
+    """The file itself; Facebook signs the link for a few days."""
+    mime_type: Optional[str]
+    preview_url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+    duration_ms: Optional[int]
+    """A video or a voice message."""
+    title: Optional[str]
+    """A card's title (Facebook's own line when it is gone)."""
+    subtitle: Optional[str]
+    description: Optional[str]
+    action_url: Optional[str]
+    """Where a card leads."""
+
+
+class FacebookMarketplaceMessagesListRecordReactionsItem(TypedDict, total=False):
+    reaction: Optional[str]
+    """The emoji."""
+    by_id: Optional[str]
+    at: Optional[str]
+
+
+class FacebookMarketplaceMessagesListRecordReplyTo(TypedDict, total=False):
+    """The message it answers, when it is a reply."""
+
+    message_id: Optional[str]
+    text: Optional[str]
+    sender_id: Optional[str]
+    media_url: Optional[str]
+    sent_at: Optional[str]
+
+
+class FacebookMarketplaceMessagesListRecordMentionsItem(TypedDict, total=False):
+    offset: Optional[int]
+    length: Optional[int]
+    id: Optional[str]
+    type: Optional[str]
+
+
+class FacebookMarketplaceMessagesListRecord(TypedDict):
+    """A record of ``facebook_marketplace/messages/list``. With ``fields``, only the fields asked
+    come.
+    """
+
+    object: Literal["message"]
+    id: str
+    """The message's id on Facebook (mid.$...)."""
+    position: int
+    """Its rank from the latest: 1 is the last message written."""
+    conversation_id: str
+    """The conversation's id, as conversations/list's `id`."""
+    text: Optional[str]
+    """As written; Facebook's own line for an event (Daniel sold 1 Bed 1 Bath Apartment/condo.)
+    when `is_admin_message`; null for a message of photos or a sticker only.
+    """
+    sent_at: Optional[str]
+    sender: FacebookMarketplaceMessagesListRecordSender
+    is_admin_message: bool
+    """Facebook's own line (a listing sold, a name changed), not a person's."""
+    attachments: List[FacebookMarketplaceMessagesListRecordAttachmentsItem]
+    """Its photos, videos, voice messages and files (`kind: file`), and shared cards (`kind:
+    card`), in order.
+    """
+    sticker_id: Optional[str]
+    reactions: List[FacebookMarketplaceMessagesListRecordReactionsItem]
+    reply_to: Optional[FacebookMarketplaceMessagesListRecordReplyTo]
+    """The message it answers, when it is a reply."""
+    mentions: List[FacebookMarketplaceMessagesListRecordMentionsItem]
+    read_by_other: Optional[bool]
+    """For the account's own messages: whether the person on the other side has read it (how far
+    they read, as Messenger says). Null for their messages, or when Facebook does not say.
+    """
+    is_forwarded: bool
+    is_unsent: bool
+    """Taken back by its sender: its text is gone."""
+    unsent_at: Optional[str]
+    edit_count: int
+    url: str
+    """The conversation in Messenger."""
+    source_url: str
+    observed_at: str
 
 
 # -- facebook_marketplace/reviews/list
@@ -7258,6 +7573,381 @@ class LeboncoinPhonesGetRecord(TypedDict):
     """The connected account the number was read with."""
     source_url: str
     """The page these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- pinterest/pins/search
+
+
+class _PinterestPinsSearchOptionsRequired(TypedDict):
+    query: str
+    """The words to search, as typed in Pinterest's search box, in any language. Pinterest corrects
+    words it reads as a typo and searches the correction. Examples: "scandinavian living room",
+    "salon scandinave", "japandi bedroom ideas".
+    """
+
+
+class PinterestPinsSearchOptions(_PinterestPinsSearchOptionsRequired, total=False):
+    """The options of ``pinterest/pins/search``."""
+
+    account: str
+    """A connected Pinterest account to read with, connected with POST /v2/accounts {"site":
+    "pinterest", "cookies": ...} (GET /v2/accounts lists yours). With it, each pin comes whole
+    (its title, description, link, pinner, board...). Left out, the call goes out signed out, as
+    a visitor's browser: each pin is its image, colour and id, the other fields null. Never an
+    account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    less_ai: bool
+    """Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest offers it to
+    logged-in members only: with an `account` (`account_required` without). Default: false.
+    Examples: true.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class PinterestPinsSearchRecordImage(TypedDict):
+    """The image as it was saved, its largest (`originals` on Pinterest's servers)."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class PinterestPinsSearchRecordImageSizesItem(TypedDict):
+    name: str
+    """236x, 474x, 736x."""
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class PinterestPinsSearchRecordVideoCaptionsItem(TypedDict):
+    language: str
+    """As Pinterest writes it: en-us."""
+    url: str
+
+
+class PinterestPinsSearchRecordVideo(TypedDict):
+    """The pin's video, when it has one (an ad's, on 30/11); null signed out."""
+
+    id: Optional[str]
+    url: str
+    """The video's stream (HLS, .m3u8), as the web plays it."""
+    duration_s: Optional[float]
+    width: Optional[int]
+    height: Optional[int]
+    thumbnail_url: Optional[str]
+    captions: List[PinterestPinsSearchRecordVideoCaptionsItem]
+
+
+class PinterestPinsSearchRecordTopicsItem(TypedDict):
+    id: str
+    """Pinterest's id of the topic."""
+    name: Optional[str]
+
+
+class PinterestPinsSearchRecordPinner(TypedDict):
+    """Who saved the pin; null signed out."""
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    """Whether Pinterest verified who it is."""
+    is_verified_merchant: bool
+    """Whether Pinterest verified it as a merchant."""
+    has_verified_website: bool
+    """Whether it claimed its website on Pinterest."""
+
+
+class PinterestPinsSearchRecordCreator(TypedDict):
+    """Who Pinterest credits the pin to, on its page (the pinner, or the account it was first saved
+    by); null signed out.
+    """
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    """Whether Pinterest verified who it is."""
+    is_verified_merchant: bool
+    """Whether Pinterest verified it as a merchant."""
+    has_verified_website: bool
+    """Whether it claimed its website on Pinterest."""
+
+
+class PinterestPinsSearchRecordSiteAccount(TypedDict):
+    """The Pinterest account of the site the pin links to, as Pinterest credits it on the grid
+    (amazon, behance); null when it credits none, and signed out.
+    """
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    """Whether Pinterest verified who it is."""
+    is_verified_merchant: bool
+    """Whether Pinterest verified it as a merchant."""
+    has_verified_website: bool
+    """Whether it claimed its website on Pinterest."""
+
+
+class PinterestPinsSearchRecordBoard(TypedDict):
+    """The board the pin is saved on; null signed out."""
+
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+    pins_count: Optional[int]
+    sections_count: Optional[int]
+    is_collaborative: bool
+    """Whether several people pin on it."""
+
+
+class PinterestPinsSearchRecordProductsItemPrice(TypedDict):
+    """Its price, as its shop's offer says it, when Pinterest gives it."""
+
+    amount: float
+    currency: str
+    """ISO 4217: USD."""
+
+
+class PinterestPinsSearchRecordProductsItem(TypedDict):
+    pin_id: Optional[str]
+    """The product's own pin."""
+    title: Optional[str]
+    link: Optional[str]
+    """The product's page at its shop."""
+    image_url: Optional[str]
+    price: Optional[PinterestPinsSearchRecordProductsItemPrice]
+    """Its price, as its shop's offer says it, when Pinterest gives it."""
+
+
+class PinterestPinsSearchRecordLinkedPageProductPrice(TypedDict):
+    amount: float
+    currency: str
+    """ISO 4217: USD."""
+
+
+class PinterestPinsSearchRecordLinkedPageProductRating(TypedDict):
+    value: float
+    scale: Literal[5]
+    count: Optional[int]
+    reviews_count: Optional[int]
+
+
+class PinterestPinsSearchRecordLinkedPageProduct(TypedDict):
+    """The product the page sells, as Pinterest read its offer; null for a page that sells none."""
+
+    name: Optional[str]
+    price: Optional[PinterestPinsSearchRecordLinkedPageProductPrice]
+    price_text: Optional[str]
+    """The price as Pinterest writes it, in the account's language: $1,079.00."""
+    original_price_text: Optional[str]
+    """The price before a discount, as Pinterest writes it."""
+    discount_percent: Optional[float]
+    in_stock: Optional[bool]
+    rating: Optional[PinterestPinsSearchRecordLinkedPageProductRating]
+
+
+class PinterestPinsSearchRecordLinkedPage(TypedDict):
+    """The page the pin links to, as Pinterest read it (an article's title and site, a product's
+    offer), when it did; null signed out.
+    """
+
+    url: Optional[str]
+    title: Optional[str]
+    site_name: Optional[str]
+    type: Optional[str]
+    """article, product..."""
+    product: Optional[PinterestPinsSearchRecordLinkedPageProduct]
+    """The product the page sells, as Pinterest read its offer; null for a page that sells none."""
+
+
+class PinterestPinsSearchRecordAdAdvertiser(TypedDict):
+    """The advertiser's Pinterest account."""
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    is_verified_merchant: bool
+    has_verified_website: bool
+
+
+class PinterestPinsSearchRecordAdCarouselItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    link: Optional[str]
+    image_url: Optional[str]
+
+
+class PinterestPinsSearchRecordAdTargeting(TypedDict):
+    """Why Pinterest showed the ad to the account that reads: what of the advertiser's targeting it
+    matched, as Pinterest says it to that account. Null when Pinterest says nothing.
+    """
+
+    matched_keyword: Optional[str]
+    """The advertiser's keyword the search matched: scandinavian living room."""
+    matched_interest: Optional[str]
+    """The interest it targeted: luxury interior design."""
+    matched_age_range: Optional[str]
+    """The age range it targeted, the reader's: 25-34."""
+    matched_locale: Optional[str]
+    """The language it targeted: en."""
+    is_expanded_targeting: Optional[bool]
+    """Shown by Pinterest's expanded targeting, beyond the advertiser's own."""
+    is_shopping_retargeting: Optional[bool]
+    """Shown by a shopping campaign's retargeting."""
+    is_shopping_prospecting: Optional[bool]
+    """Shown by a shopping campaign's prospecting."""
+    has_first_party_personalization: Optional[bool]
+    """Whether the reader allows ads personalized from Pinterest's own data."""
+    has_third_party_personalization: Optional[bool]
+    """Whether the reader allows ads personalized from partners' data."""
+
+
+class PinterestPinsSearchRecordAd(TypedDict):
+    """A sponsored pin's ad (`is_promoted`); null for the search's own pins, and signed out."""
+
+    advertiser: Optional[PinterestPinsSearchRecordAdAdvertiser]
+    """The advertiser's Pinterest account."""
+    advertiser_id: Optional[str]
+    """Pinterest's id of the advertiser's ad account."""
+    campaign_id: Optional[str]
+    promotion_id: Optional[str]
+    """Pinterest's id of this promotion of the pin."""
+    objective_code: Optional[int]
+    """Pinterest's code of the campaign's objective, which it does not name (11 on 30/11)."""
+    destination_url: Optional[str]
+    """Where the ad leads, with the advertiser's and Pinterest's marks (utm_..., epik)."""
+    call_to_action: Optional[str]
+    """Its button, in the account's language: Shop, Visit site."""
+    offer: Optional[str]
+    """The offer it shows: Up to 30% off."""
+    badge: Optional[str]
+    """The badge Pinterest puts on it: Popular Pins."""
+    carousel: List[PinterestPinsSearchRecordAdCarouselItem]
+    """A carousel ad's cards, in their order; [] for another ad."""
+    targeting: Optional[PinterestPinsSearchRecordAdTargeting]
+    """Why Pinterest showed the ad to the account that reads: what of the advertiser's targeting it
+    matched, as Pinterest says it to that account. Null when Pinterest says nothing.
+    """
+
+
+class PinterestPinsSearchRecordIds(TypedDict):
+    """Every id Pinterest gives with the pin."""
+
+    pin_id: str
+    """The pin, as `id`."""
+    image_signature: Optional[str]
+    """The image's signature, the same for an image signed out and signed in, and in every pin of
+    it.
+    """
+
+
+class PinterestPinsSearchRecord(TypedDict):
+    """A record of ``pinterest/pins/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["pin"]
+    id: str
+    """Pinterest's id of the pin, which its page opens (pinterest.com/pin/<id>/). With an
+    `account`, its number (an ad's: an opaque id, Ae...); signed out, Pinterest gives an id of
+    its own instead (e1_...), the same for a pin from one search to the next. The same image in
+    both ways is `ids.image_signature`.
+    """
+    position: int
+    """Its rank in the search as Pinterest shows it, the pages before and the ads included."""
+    is_promoted: bool
+    """Whether it is an ad Pinterest places among the search's pins: a pin an advertiser pays for,
+    shown to the connected account that reads (none signed out), described in `ad`. Given where
+    Pinterest puts it.
+    """
+    url: str
+    """The pin's page on Pinterest."""
+    title: Optional[str]
+    """Its title, as its pinner wrote it; null signed out."""
+    description: Optional[str]
+    """Its description, as its pinner wrote it; null signed out."""
+    alt_text: Optional[str]
+    """The image's alt text, its pinner's or Pinterest's; null signed out and when there is none."""
+    link: Optional[str]
+    """The page the pin links to (the source of the image, a shop); null for an image uploaded
+    without one, and signed out.
+    """
+    domain: Optional[str]
+    """The domain of `link` (nikkisplate.com); null signed out and for an image uploaded without a
+    link.
+    """
+    created_at: Optional[str]
+    """When the pin was saved, UTC; null signed out."""
+    image: Optional[PinterestPinsSearchRecordImage]
+    """The image as it was saved, its largest (`originals` on Pinterest's servers)."""
+    image_sizes: List[PinterestPinsSearchRecordImageSizesItem]
+    """The copies Pinterest serves of the image, smallest first, each by Pinterest's name for it
+    (236x: 236 pixels wide).
+    """
+    dominant_color: Optional[str]
+    """The image's dominant colour, as Pinterest reads it: #d2b9a6."""
+    video: Optional[PinterestPinsSearchRecordVideo]
+    """The pin's video, when it has one (an ad's, on 30/11); null signed out."""
+    digital_source_type: Optional[int]
+    """Pinterest's code of how the image was made, when it says one: set on the images its Less AI
+    filter leaves out (54 of 80 in a plain search on 30/11, 3 of 43 with the filter), so a mark
+    of an image made or changed by AI (11, 15, 16, 18 seen); Pinterest does not name its codes.
+    Null when it says none, and signed out.
+    """
+    topics: Optional[List[PinterestPinsSearchRecordTopicsItem]]
+    """The topics Pinterest finds in the pin (home decor), in the account's language; null signed
+    out.
+    """
+    reactions_count: Optional[int]
+    """How many reactions (hearts and others) the pin has; null signed out."""
+    pinner: Optional[PinterestPinsSearchRecordPinner]
+    """Who saved the pin; null signed out."""
+    creator: Optional[PinterestPinsSearchRecordCreator]
+    """Who Pinterest credits the pin to, on its page (the pinner, or the account it was first saved
+    by); null signed out.
+    """
+    site_account: Optional[PinterestPinsSearchRecordSiteAccount]
+    """The Pinterest account of the site the pin links to, as Pinterest credits it on the grid
+    (amazon, behance); null when it credits none, and signed out.
+    """
+    board: Optional[PinterestPinsSearchRecordBoard]
+    """The board the pin is saved on; null signed out."""
+    products: Optional[List[PinterestPinsSearchRecordProductsItem]]
+    """The products tagged in the pin (Pinterest's shop the look), each a pin of its own; [] when
+    there is none; null signed out.
+    """
+    linked_page: Optional[PinterestPinsSearchRecordLinkedPage]
+    """The page the pin links to, as Pinterest read it (an article's title and site, a product's
+    offer), when it did; null signed out.
+    """
+    ad: Optional[PinterestPinsSearchRecordAd]
+    """A sponsored pin's ad (`is_promoted`); null for the search's own pins, and signed out."""
+    ids: PinterestPinsSearchRecordIds
+    """Every id Pinterest gives with the pin."""
+    source_url: str
+    """The search on pinterest.com these values were read from."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -13236,6 +13926,150 @@ class _BookingReviewsListOperation:
         return cast("Iterator[BookingReviewsListRecord]", records)
 
 
+class _ExpediaReviewsListOperation:
+    """``expedia/reviews/list``: One page of an Expedia hotel's verified guest reviews, 50 at most,
+    each with its rating out of 10, text, date, the stay, the kind of traveler, what the guest
+    liked and disliked, the hotel's response and photos.
+    """
+
+    operation = "expedia/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        hotel: str,
+        sort: Optional[ExpediaReviewsListOptionsSort] = None,
+        rating: Optional[ExpediaReviewsListOptionsRating] = None,
+        traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ExpediaReviewsListRecord]":
+        """One page of an Expedia hotel's verified guest reviews, 50 at most, each with its rating
+        out of 10, text, date, the stay, the kind of traveler, what the guest liked and
+        disliked, the hotel's response and photos.
+
+        Args:
+            hotel: The hotel: its page's address on expedia.com, as the browser shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
+                or its id, the number after `.h` in that address (15236). Examples:
+                "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
+                "15236".
+            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
+                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            rating: One band of ratings only, as the panel's Guest rating filter: excellent
+                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
+                type filter. All when not set.
+            query: A word or a few to search the reviews for, as the panel's search does (pool);
+                the words found come in `matched`. Expedia searches widely: a word no review has can
+                still match a few. Examples: "pool".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ExpediaReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/expedia/reviews/list
+        """
+        run = self._client.run(
+            "expedia/reviews/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "sort": sort,
+                    "rating": rating,
+                    "traveler_type": traveler_type,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ExpediaReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        hotel: str,
+        sort: Optional[ExpediaReviewsListOptionsSort] = None,
+        rating: Optional[ExpediaReviewsListOptionsRating] = None,
+        traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[ExpediaReviewsListRecord]":
+        """Every page's records of ``expedia/reviews/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            hotel: The hotel: its page's address on expedia.com, as the browser shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
+                or its id, the number after `.h` in that address (15236). Examples:
+                "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
+                "15236".
+            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
+                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            rating: One band of ratings only, as the panel's Guest rating filter: excellent
+                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
+                type filter. All when not set.
+            query: A word or a few to search the reviews for, as the panel's search does (pool);
+                the words found come in `matched`. Expedia searches widely: a word no review has can
+                still match a few. Examples: "pool".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "expedia/reviews/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "sort": sort,
+                    "rating": rating,
+                    "traveler_type": traveler_type,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[ExpediaReviewsListRecord]", records)
+
+
 class _FacebookMarketplaceConversationsListOperation:
     """``facebook_marketplace/conversations/list``: A connected Facebook account's Marketplace
     inbox, page after page: each conversation with its listing, the person on the other side,
@@ -13556,6 +14390,113 @@ class _FacebookMarketplaceListingsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[FacebookMarketplaceListingsSearchRecord]", records)
+
+
+class _FacebookMarketplaceMessagesListOperation:
+    """``facebook_marketplace/messages/list``: The messages of one of a connected Facebook
+    account's Marketplace conversations, the latest first and page after page back to the first:
+    who wrote, what, when, with the photos, cards and reactions, and whether the other side read
+    it.
+    """
+
+    operation = "facebook_marketplace/messages/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookMarketplaceMessagesListRecord]":
+        """The messages of one of a connected Facebook account's Marketplace conversations, the
+        latest first and page after page back to the first: who wrote, what, when, with the
+        photos, cards and reactions, and whether the other side read it.
+
+        Args:
+            conversation: The conversation: its id, or its link in Messenger
+                (facebook.com/messages/t/<id>), as facebook_marketplace/conversations/list gives
+                them (`id`, `url`). Examples: "3023645970986157",
+                "https://www.facebook.com/messages/t/3023645970986157/".
+            account: The connected Facebook account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Facebook accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookMarketplaceMessagesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_marketplace/messages/list
+        """
+        run = self._client.run(
+            "facebook_marketplace/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookMarketplaceMessagesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookMarketplaceMessagesListRecord]":
+        """Every page's records of ``facebook_marketplace/messages/list``, following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            conversation: The conversation: its id, or its link in Messenger
+                (facebook.com/messages/t/<id>), as facebook_marketplace/conversations/list gives
+                them (`id`, `url`). Examples: "3023645970986157",
+                "https://www.facebook.com/messages/t/3023645970986157/".
+            account: The connected Facebook account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Facebook accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_marketplace/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookMarketplaceMessagesListRecord]", records)
 
 
 class _FacebookMarketplaceReviewsListOperation:
@@ -14950,6 +15891,122 @@ class _LeboncoinPhonesGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("Run[LeboncoinPhonesGetRecord]", run)
+
+
+class _PinterestPinsSearchOperation:
+    """``pinterest/pins/search``: The pins of a Pinterest search, page after page, as Pinterest
+    ranks them, each with its image at full size.
+    """
+
+    operation = "pinterest/pins/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        less_ai: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[PinterestPinsSearchRecord]":
+        """The pins of a Pinterest search, page after page, as Pinterest ranks them, each with its
+        image at full size.
+
+        Args:
+            query: The words to search, as typed in Pinterest's search box, in any language.
+                Pinterest corrects words it reads as a typo and searches the correction. Examples:
+                "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
+            account: A connected Pinterest account to read with, connected with POST
+                /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
+                With it, each pin comes whole (its title, description, link, pinner, board...). Left
+                out, the call goes out signed out, as a visitor's browser: each pin is its image,
+                colour and id, the other fields null. Never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
+                offers it to logged-in members only: with an `account` (`account_required` without).
+                Default: false. Examples: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``PinterestPinsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/pinterest/pins/search
+        """
+        run = self._client.run(
+            "pinterest/pins/search",
+            _options({"query": query, "account": account, "less_ai": less_ai, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[PinterestPinsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        less_ai: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[PinterestPinsSearchRecord]":
+        """Every page's records of ``pinterest/pins/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            query: The words to search, as typed in Pinterest's search box, in any language.
+                Pinterest corrects words it reads as a typo and searches the correction. Examples:
+                "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
+            account: A connected Pinterest account to read with, connected with POST
+                /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
+                With it, each pin comes whole (its title, description, link, pinner, board...). Left
+                out, the call goes out signed out, as a visitor's browser: each pin is its image,
+                colour and id, the other fields null. Never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
+                offers it to logged-in members only: with an `account` (`account_required` without).
+                Default: false. Examples: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "pinterest/pins/search",
+            _options({"query": query, "account": account, "less_ai": less_ai, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[PinterestPinsSearchRecord]", records)
 
 
 class _RealtorListingsGetOperation:
@@ -16938,6 +17995,24 @@ class _BookingSource:
         self.reviews = _BookingReviewsResource(client)
 
 
+class _ExpediaReviewsResource:
+    """``expedia/reviews/...``"""
+
+    list: _ExpediaReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _ExpediaReviewsListOperation(client)
+
+
+class _ExpediaSource:
+    """The operations on ``expedia``."""
+
+    reviews: _ExpediaReviewsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.reviews = _ExpediaReviewsResource(client)
+
+
 class _FacebookMarketplaceConversationsResource:
     """``facebook_marketplace/conversations/...``"""
 
@@ -16956,6 +18031,15 @@ class _FacebookMarketplaceListingsResource:
     def __init__(self, client: "Lobstr") -> None:
         self.get = _FacebookMarketplaceListingsGetOperation(client)
         self.search = _FacebookMarketplaceListingsSearchOperation(client)
+
+
+class _FacebookMarketplaceMessagesResource:
+    """``facebook_marketplace/messages/...``"""
+
+    list: _FacebookMarketplaceMessagesListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _FacebookMarketplaceMessagesListOperation(client)
 
 
 class _FacebookMarketplaceReviewsResource:
@@ -16981,12 +18065,14 @@ class _FacebookMarketplaceSource:
 
     conversations: _FacebookMarketplaceConversationsResource
     listings: _FacebookMarketplaceListingsResource
+    messages: _FacebookMarketplaceMessagesResource
     reviews: _FacebookMarketplaceReviewsResource
     sellers: _FacebookMarketplaceSellersResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.conversations = _FacebookMarketplaceConversationsResource(client)
         self.listings = _FacebookMarketplaceListingsResource(client)
+        self.messages = _FacebookMarketplaceMessagesResource(client)
         self.reviews = _FacebookMarketplaceReviewsResource(client)
         self.sellers = _FacebookMarketplaceSellersResource(client)
 
@@ -17129,6 +18215,24 @@ class _LeboncoinSource:
     def __init__(self, client: "Lobstr") -> None:
         self.listings = _LeboncoinListingsResource(client)
         self.phones = _LeboncoinPhonesResource(client)
+
+
+class _PinterestPinsResource:
+    """``pinterest/pins/...``"""
+
+    search: _PinterestPinsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.search = _PinterestPinsSearchOperation(client)
+
+
+class _PinterestSource:
+    """The operations on ``pinterest``."""
+
+    pins: _PinterestPinsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.pins = _PinterestPinsResource(client)
 
 
 class _RealtorListingsResource:
@@ -17351,6 +18455,7 @@ class SyncOperations:
 
     airbnb: _AirbnbSource
     booking: _BookingSource
+    expedia: _ExpediaSource
     facebook_marketplace: _FacebookMarketplaceSource
     google_lens: _GoogleLensSource
     google_maps: _GoogleMapsSource
@@ -17358,6 +18463,7 @@ class SyncOperations:
     google_shopping: _GoogleShoppingSource
     lacentrale: _LacentraleSource
     leboncoin: _LeboncoinSource
+    pinterest: _PinterestSource
     realtor: _RealtorSource
     sales_navigator: _SalesNavigatorSource
     seloger: _SelogerSource
@@ -17370,6 +18476,7 @@ class SyncOperations:
         client = cast("Lobstr", self)
         self.airbnb = _AirbnbSource(client)
         self.booking = _BookingSource(client)
+        self.expedia = _ExpediaSource(client)
         self.facebook_marketplace = _FacebookMarketplaceSource(client)
         self.google_lens = _GoogleLensSource(client)
         self.google_maps = _GoogleMapsSource(client)
@@ -17377,6 +18484,7 @@ class SyncOperations:
         self.google_shopping = _GoogleShoppingSource(client)
         self.lacentrale = _LacentraleSource(client)
         self.leboncoin = _LeboncoinSource(client)
+        self.pinterest = _PinterestSource(client)
         self.realtor = _RealtorSource(client)
         self.sales_navigator = _SalesNavigatorSource(client)
         self.seloger = _SelogerSource(client)
@@ -18265,6 +19373,150 @@ class _AsyncBookingReviewsListOperation:
         return cast("AsyncIterator[BookingReviewsListRecord]", records)
 
 
+class _AsyncExpediaReviewsListOperation:
+    """``expedia/reviews/list``: One page of an Expedia hotel's verified guest reviews, 50 at most,
+    each with its rating out of 10, text, date, the stay, the kind of traveler, what the guest
+    liked and disliked, the hotel's response and photos.
+    """
+
+    operation = "expedia/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        hotel: str,
+        sort: Optional[ExpediaReviewsListOptionsSort] = None,
+        rating: Optional[ExpediaReviewsListOptionsRating] = None,
+        traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ExpediaReviewsListRecord]":
+        """One page of an Expedia hotel's verified guest reviews, 50 at most, each with its rating
+        out of 10, text, date, the stay, the kind of traveler, what the guest liked and
+        disliked, the hotel's response and photos.
+
+        Args:
+            hotel: The hotel: its page's address on expedia.com, as the browser shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
+                or its id, the number after `.h` in that address (15236). Examples:
+                "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
+                "15236".
+            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
+                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            rating: One band of ratings only, as the panel's Guest rating filter: excellent
+                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
+                type filter. All when not set.
+            query: A word or a few to search the reviews for, as the panel's search does (pool);
+                the words found come in `matched`. Expedia searches widely: a word no review has can
+                still match a few. Examples: "pool".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ExpediaReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/expedia/reviews/list
+        """
+        run = await self._client.run(
+            "expedia/reviews/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "sort": sort,
+                    "rating": rating,
+                    "traveler_type": traveler_type,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ExpediaReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        hotel: str,
+        sort: Optional[ExpediaReviewsListOptionsSort] = None,
+        rating: Optional[ExpediaReviewsListOptionsRating] = None,
+        traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[ExpediaReviewsListRecord]":
+        """Every page's records of ``expedia/reviews/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            hotel: The hotel: its page's address on expedia.com, as the browser shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
+                or its id, the number after `.h` in that address (15236). Examples:
+                "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
+                "15236".
+            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
+                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            rating: One band of ratings only, as the panel's Guest rating filter: excellent
+                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
+                type filter. All when not set.
+            query: A word or a few to search the reviews for, as the panel's search does (pool);
+                the words found come in `matched`. Expedia searches widely: a word no review has can
+                still match a few. Examples: "pool".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "expedia/reviews/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "sort": sort,
+                    "rating": rating,
+                    "traveler_type": traveler_type,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[ExpediaReviewsListRecord]", records)
+
+
 class _AsyncFacebookMarketplaceConversationsListOperation:
     """``facebook_marketplace/conversations/list``: A connected Facebook account's Marketplace
     inbox, page after page: each conversation with its listing, the person on the other side,
@@ -18585,6 +19837,113 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[FacebookMarketplaceListingsSearchRecord]", records)
+
+
+class _AsyncFacebookMarketplaceMessagesListOperation:
+    """``facebook_marketplace/messages/list``: The messages of one of a connected Facebook
+    account's Marketplace conversations, the latest first and page after page back to the first:
+    who wrote, what, when, with the photos, cards and reactions, and whether the other side read
+    it.
+    """
+
+    operation = "facebook_marketplace/messages/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookMarketplaceMessagesListRecord]":
+        """The messages of one of a connected Facebook account's Marketplace conversations, the
+        latest first and page after page back to the first: who wrote, what, when, with the
+        photos, cards and reactions, and whether the other side read it.
+
+        Args:
+            conversation: The conversation: its id, or its link in Messenger
+                (facebook.com/messages/t/<id>), as facebook_marketplace/conversations/list gives
+                them (`id`, `url`). Examples: "3023645970986157",
+                "https://www.facebook.com/messages/t/3023645970986157/".
+            account: The connected Facebook account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Facebook accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookMarketplaceMessagesListRecord``) in ``results``.
+                ``await run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_marketplace/messages/list
+        """
+        run = await self._client.run(
+            "facebook_marketplace/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookMarketplaceMessagesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookMarketplaceMessagesListRecord]":
+        """Every page's records of ``facebook_marketplace/messages/list`` (``async for``),
+        following ``next`` until it is null or a cap is hit.
+
+        Args:
+            conversation: The conversation: its id, or its link in Messenger
+                (facebook.com/messages/t/<id>), as facebook_marketplace/conversations/list gives
+                them (`id`, `url`). Examples: "3023645970986157",
+                "https://www.facebook.com/messages/t/3023645970986157/".
+            account: The connected Facebook account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Facebook accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_marketplace/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookMarketplaceMessagesListRecord]", records)
 
 
 class _AsyncFacebookMarketplaceReviewsListOperation:
@@ -19979,6 +21338,122 @@ class _AsyncLeboncoinPhonesGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("AsyncRun[LeboncoinPhonesGetRecord]", run)
+
+
+class _AsyncPinterestPinsSearchOperation:
+    """``pinterest/pins/search``: The pins of a Pinterest search, page after page, as Pinterest
+    ranks them, each with its image at full size.
+    """
+
+    operation = "pinterest/pins/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        less_ai: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[PinterestPinsSearchRecord]":
+        """The pins of a Pinterest search, page after page, as Pinterest ranks them, each with its
+        image at full size.
+
+        Args:
+            query: The words to search, as typed in Pinterest's search box, in any language.
+                Pinterest corrects words it reads as a typo and searches the correction. Examples:
+                "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
+            account: A connected Pinterest account to read with, connected with POST
+                /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
+                With it, each pin comes whole (its title, description, link, pinner, board...). Left
+                out, the call goes out signed out, as a visitor's browser: each pin is its image,
+                colour and id, the other fields null. Never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
+                offers it to logged-in members only: with an `account` (`account_required` without).
+                Default: false. Examples: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``PinterestPinsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/pinterest/pins/search
+        """
+        run = await self._client.run(
+            "pinterest/pins/search",
+            _options({"query": query, "account": account, "less_ai": less_ai, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[PinterestPinsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        less_ai: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[PinterestPinsSearchRecord]":
+        """Every page's records of ``pinterest/pins/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to search, as typed in Pinterest's search box, in any language.
+                Pinterest corrects words it reads as a typo and searches the correction. Examples:
+                "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
+            account: A connected Pinterest account to read with, connected with POST
+                /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
+                With it, each pin comes whole (its title, description, link, pinner, board...). Left
+                out, the call goes out signed out, as a visitor's browser: each pin is its image,
+                colour and id, the other fields null. Never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
+                offers it to logged-in members only: with an `account` (`account_required` without).
+                Default: false. Examples: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "pinterest/pins/search",
+            _options({"query": query, "account": account, "less_ai": less_ai, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[PinterestPinsSearchRecord]", records)
 
 
 class _AsyncRealtorListingsGetOperation:
@@ -21967,6 +23442,24 @@ class _AsyncBookingSource:
         self.reviews = _AsyncBookingReviewsResource(client)
 
 
+class _AsyncExpediaReviewsResource:
+    """``expedia/reviews/...``"""
+
+    list: _AsyncExpediaReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncExpediaReviewsListOperation(client)
+
+
+class _AsyncExpediaSource:
+    """The operations on ``expedia``."""
+
+    reviews: _AsyncExpediaReviewsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.reviews = _AsyncExpediaReviewsResource(client)
+
+
 class _AsyncFacebookMarketplaceConversationsResource:
     """``facebook_marketplace/conversations/...``"""
 
@@ -21985,6 +23478,15 @@ class _AsyncFacebookMarketplaceListingsResource:
     def __init__(self, client: "AsyncLobstr") -> None:
         self.get = _AsyncFacebookMarketplaceListingsGetOperation(client)
         self.search = _AsyncFacebookMarketplaceListingsSearchOperation(client)
+
+
+class _AsyncFacebookMarketplaceMessagesResource:
+    """``facebook_marketplace/messages/...``"""
+
+    list: _AsyncFacebookMarketplaceMessagesListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncFacebookMarketplaceMessagesListOperation(client)
 
 
 class _AsyncFacebookMarketplaceReviewsResource:
@@ -22010,12 +23512,14 @@ class _AsyncFacebookMarketplaceSource:
 
     conversations: _AsyncFacebookMarketplaceConversationsResource
     listings: _AsyncFacebookMarketplaceListingsResource
+    messages: _AsyncFacebookMarketplaceMessagesResource
     reviews: _AsyncFacebookMarketplaceReviewsResource
     sellers: _AsyncFacebookMarketplaceSellersResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.conversations = _AsyncFacebookMarketplaceConversationsResource(client)
         self.listings = _AsyncFacebookMarketplaceListingsResource(client)
+        self.messages = _AsyncFacebookMarketplaceMessagesResource(client)
         self.reviews = _AsyncFacebookMarketplaceReviewsResource(client)
         self.sellers = _AsyncFacebookMarketplaceSellersResource(client)
 
@@ -22158,6 +23662,24 @@ class _AsyncLeboncoinSource:
     def __init__(self, client: "AsyncLobstr") -> None:
         self.listings = _AsyncLeboncoinListingsResource(client)
         self.phones = _AsyncLeboncoinPhonesResource(client)
+
+
+class _AsyncPinterestPinsResource:
+    """``pinterest/pins/...``"""
+
+    search: _AsyncPinterestPinsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.search = _AsyncPinterestPinsSearchOperation(client)
+
+
+class _AsyncPinterestSource:
+    """The operations on ``pinterest``."""
+
+    pins: _AsyncPinterestPinsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.pins = _AsyncPinterestPinsResource(client)
 
 
 class _AsyncRealtorListingsResource:
@@ -22380,6 +23902,7 @@ class AsyncOperations:
 
     airbnb: _AsyncAirbnbSource
     booking: _AsyncBookingSource
+    expedia: _AsyncExpediaSource
     facebook_marketplace: _AsyncFacebookMarketplaceSource
     google_lens: _AsyncGoogleLensSource
     google_maps: _AsyncGoogleMapsSource
@@ -22387,6 +23910,7 @@ class AsyncOperations:
     google_shopping: _AsyncGoogleShoppingSource
     lacentrale: _AsyncLacentraleSource
     leboncoin: _AsyncLeboncoinSource
+    pinterest: _AsyncPinterestSource
     realtor: _AsyncRealtorSource
     sales_navigator: _AsyncSalesNavigatorSource
     seloger: _AsyncSelogerSource
@@ -22399,6 +23923,7 @@ class AsyncOperations:
         client = cast("AsyncLobstr", self)
         self.airbnb = _AsyncAirbnbSource(client)
         self.booking = _AsyncBookingSource(client)
+        self.expedia = _AsyncExpediaSource(client)
         self.facebook_marketplace = _AsyncFacebookMarketplaceSource(client)
         self.google_lens = _AsyncGoogleLensSource(client)
         self.google_maps = _AsyncGoogleMapsSource(client)
@@ -22406,6 +23931,7 @@ class AsyncOperations:
         self.google_shopping = _AsyncGoogleShoppingSource(client)
         self.lacentrale = _AsyncLacentraleSource(client)
         self.leboncoin = _AsyncLeboncoinSource(client)
+        self.pinterest = _AsyncPinterestSource(client)
         self.realtor = _AsyncRealtorSource(client)
         self.sales_navigator = _AsyncSalesNavigatorSource(client)
         self.seloger = _AsyncSelogerSource(client)
