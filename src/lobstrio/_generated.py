@@ -179,11 +179,13 @@ __all__ = [
     "ExpediaReviewsListOptionsSort",
     "ExpediaReviewsListOptionsTravelerType",
     "ExpediaReviewsListRecord",
+    "ExpediaReviewsListRecordPlace",
     "ExpediaReviewsListRecordRating",
+    "ExpediaReviewsListRecordRecommendedFor",
     "ExpediaReviewsListRecordResponse",
     "ExpediaReviewsListRecordReviewer",
-    "ExpediaReviewsListRecordStay",
     "ExpediaReviewsListRecordTraveler",
+    "ExpediaReviewsListRecordVisit",
     "FacebookMarketplaceConversationsListOptions",
     "FacebookMarketplaceConversationsListOptionsRole",
     "FacebookMarketplaceConversationsListRecord",
@@ -230,6 +232,13 @@ __all__ = [
     "FacebookMarketplaceMessagesListRecordReactionsItem",
     "FacebookMarketplaceMessagesListRecordReplyTo",
     "FacebookMarketplaceMessagesListRecordSender",
+    "FacebookMarketplaceMessagesSendOptions",
+    "FacebookMarketplaceMessagesSendRecord",
+    "FacebookMarketplaceMessagesSendRecordAttachmentsItem",
+    "FacebookMarketplaceMessagesSendRecordMentionsItem",
+    "FacebookMarketplaceMessagesSendRecordReactionsItem",
+    "FacebookMarketplaceMessagesSendRecordReplyTo",
+    "FacebookMarketplaceMessagesSendRecordSender",
     "FacebookMarketplaceReviewsListOptions",
     "FacebookMarketplaceReviewsListRecord",
     "FacebookMarketplaceReviewsListRecordAuthor",
@@ -257,9 +266,20 @@ __all__ = [
     "GoogleLensMatchesSearchRecordIds",
     "GoogleLensMatchesSearchRecordImage",
     "GoogleLensMatchesSearchRecordPrice",
+    "GoogleLensMatchesSearchRecordProduct",
+    "GoogleLensMatchesSearchRecordProductPrice",
     "GoogleLensMatchesSearchRecordRating",
     "GoogleLensMatchesSearchRecordSource",
     "GoogleLensMatchesSearchRecordThumbnail",
+    "GoogleMapsPhotosListOptions",
+    "GoogleMapsPhotosListOptionsCategory",
+    "GoogleMapsPhotosListRecord",
+    "GoogleMapsPhotosListRecordAuthor",
+    "GoogleMapsPhotosListRecordLocation",
+    "GoogleMapsPhotosListRecordPlace",
+    "GoogleMapsPhotosListRecordVideo",
+    "GoogleMapsPhotosListRecordVideoFilesItem",
+    "GoogleMapsPhotosListRecordView",
     "GoogleMapsPlacesGetOptions",
     "GoogleMapsPlacesGetRecord",
     "GoogleMapsPlacesGetRecordActionsItem",
@@ -438,6 +458,12 @@ __all__ = [
     "LacentraleListingsSearchRecordSellerSourcePhonesItem",
     "LacentraleListingsSearchRecordVehicle",
     "LacentraleListingsSearchRecordWarranty",
+    "LeboncoinConversationsListOptions",
+    "LeboncoinConversationsListOptionsRole",
+    "LeboncoinConversationsListRecord",
+    "LeboncoinConversationsListRecordLastMessage",
+    "LeboncoinConversationsListRecordListing",
+    "LeboncoinConversationsListRecordOther",
     "LeboncoinListingsCheckOptions",
     "LeboncoinListingsCheckRecord",
     "LeboncoinListingsGetOptions",
@@ -482,9 +508,33 @@ __all__ = [
     "LeboncoinListingsSearchRecordShippingItemBasePrice",
     "LeboncoinListingsSearchRecordShippingItemPrice",
     "LeboncoinListingsSearchRecordVideosItem",
+    "LeboncoinMessagesListOptions",
+    "LeboncoinMessagesListRecord",
+    "LeboncoinMessagesListRecordTemplate",
+    "LeboncoinMessagesSendOptions",
+    "LeboncoinMessagesSendRecord",
+    "LeboncoinMessagesSendRecordTemplate",
     "LeboncoinPhonesGetOptions",
     "LeboncoinPhonesGetRecord",
     "LeboncoinPhonesGetRecordPhone",
+    "PinterestPinsGetOptions",
+    "PinterestPinsGetRecord",
+    "PinterestPinsGetRecordAd",
+    "PinterestPinsGetRecordAdAdvertiser",
+    "PinterestPinsGetRecordAdTargeting",
+    "PinterestPinsGetRecordAnnotationsItem",
+    "PinterestPinsGetRecordBoard",
+    "PinterestPinsGetRecordCreator",
+    "PinterestPinsGetRecordIds",
+    "PinterestPinsGetRecordImage",
+    "PinterestPinsGetRecordImageSizesItem",
+    "PinterestPinsGetRecordInterestsItem",
+    "PinterestPinsGetRecordLinkedPage",
+    "PinterestPinsGetRecordPinner",
+    "PinterestPinsGetRecordSiteAccount",
+    "PinterestPinsGetRecordTopicsItem",
+    "PinterestPinsGetRecordVideo",
+    "PinterestPinsGetRecordVisualObjectsItem",
     "PinterestPinsSearchOptions",
     "PinterestPinsSearchRecord",
     "PinterestPinsSearchRecordAd",
@@ -492,6 +542,7 @@ __all__ = [
     "PinterestPinsSearchRecordAdCarouselItem",
     "PinterestPinsSearchRecordAdTargeting",
     "PinterestPinsSearchRecordBoard",
+    "PinterestPinsSearchRecordCarouselItem",
     "PinterestPinsSearchRecordCreator",
     "PinterestPinsSearchRecordIds",
     "PinterestPinsSearchRecordImage",
@@ -828,7 +879,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (47), as ``source/resource/verb``.
+#: Every operation this module knows (53), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -841,9 +892,11 @@ OPERATIONS: Tuple[str, ...] = (
     "facebook_marketplace/listings/get",
     "facebook_marketplace/listings/search",
     "facebook_marketplace/messages/list",
+    "facebook_marketplace/messages/send",
     "facebook_marketplace/reviews/list",
     "facebook_marketplace/sellers/get",
     "google_lens/matches/search",
+    "google_maps/photos/list",
     "google_maps/places/get",
     "google_maps/places/search",
     "google_maps/reviews/list",
@@ -852,10 +905,14 @@ OPERATIONS: Tuple[str, ...] = (
     "lacentrale/listings/check",
     "lacentrale/listings/get",
     "lacentrale/listings/search",
+    "leboncoin/conversations/list",
     "leboncoin/listings/check",
     "leboncoin/listings/get",
     "leboncoin/listings/search",
+    "leboncoin/messages/list",
+    "leboncoin/messages/send",
     "leboncoin/phones/get",
+    "pinterest/pins/get",
     "pinterest/pins/search",
     "realtor/listings/get",
     "realtor/listings/search",
@@ -3160,12 +3217,15 @@ ExpediaReviewsListOptionsTravelerType = Literal[
 
 
 class _ExpediaReviewsListOptionsRequired(TypedDict):
-    hotel: str
-    """The hotel: its page's address on expedia.com, as the browser shows it
-    (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
-    or its id, the number after `.h` in that address (15236). Examples:
+    place: str
+    """The hotel or the activity: its page's address on expedia.com, as the browser shows it
+    (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information,
+    https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details),
+    or its id as that address writes it: h and the hotel's number (h15236), a and the activity's
+    (a183589). A number alone is refused: Expedia numbers hotels and activities apart. Examples:
     "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
-    "15236".
+    "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
+    "h15236".
     """
 
 
@@ -3177,42 +3237,62 @@ class ExpediaReviewsListOptions(_ExpediaReviewsListOptionsRequired, total=False)
     relevant, the highest or the lowest ratings first. Default: "newest".
     """
     rating: ExpediaReviewsListOptionsRating
-    """One band of ratings only, as the panel's Guest rating filter: excellent (10), good (8), okay
-    (6), poor (4), terrible (2). All when not set.
+    """One band of ratings only: excellent (10), good (8), okay (6), poor (4), terrible (2). All
+    when not set.
     """
     traveler_type: ExpediaReviewsListOptionsTravelerType
-    """The reviews of one kind of traveler only, as the panel's Traveler type filter. All when not
-    set.
+    """The reviews of one kind of traveler only. A hotel's: who traveled, as its panel's Traveler
+    type filter. An activity's: whom the reviewer recommends it for, as its panel's
+    Recommendations filter, which has business_travelers, couples, families, groups and
+    solo_travelers. All when not set.
     """
     query: str
-    """A word or a few to search the reviews for, as the panel's search does (pool); the words
-    found come in `matched`. Expedia searches widely: a word no review has can still match a
-    few. Examples: "pool".
+    """A hotel's reviews only: a word or a few to search them for, as the panel's search does
+    (pool); the words found come in `matched`. Expedia searches widely: a word no review has can
+    still match a few. An activity's panel has no search. Examples: "pool".
     """
     cursor: str
-    """Where to go on, from `next` in an answer, as it is: opaque, and only for the hotel, sort and
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the place, sort and
     filters it was given with (otherwise `invalid_cursor`).
     """
 
 
+class ExpediaReviewsListRecordPlace(TypedDict, total=False):
+    """The hotel or the activity reviewed."""
+
+    id: str
+    """Its number on Expedia, without the letter: 15236."""
+    type: Literal["hotel", "activity"]
+    url: str
+    """Its page on expedia.com."""
+
+
 class ExpediaReviewsListRecordRating(TypedDict, total=False):
-    """The rating the guest gave."""
+    """The rating the reviewer gave."""
 
     value: float
     """From 2 to 10, as Expedia shows it (out of 10)."""
     scale: int
     """10."""
     label: Optional[str]
-    """Expedia's word for it: Excellent, Good, Okay, Poor, Terrible."""
+    """Expedia's word for it on a hotel's review: Excellent, Good, Okay, Poor, Terrible. Null on an
+    activity's, which shows none.
+    """
 
 
 class ExpediaReviewsListRecordReviewer(TypedDict, total=False):
     name: Optional[str]
-    """The reviewer's first name, as Expedia shows it."""
+    """The reviewer's name as Expedia shows it: a first name (Jane), a first name and an initial
+    (Jane D), or Verified traveler when the reviewer gave none.
+    """
+    country: Optional[str]
+    """The reviewer's country, as an activity's review says it: United States. Null on a hotel's,
+    which does not say it.
+    """
 
 
 class ExpediaReviewsListRecordTraveler(TypedDict, total=False):
-    """The kind of traveler, when the guest said it."""
+    """Who traveled, as a hotel's review says it when the guest said it. Null on an activity's."""
 
     text: str
     """As Expedia writes it: Traveled with family, Business traveler, solo traveler."""
@@ -3220,12 +3300,26 @@ class ExpediaReviewsListRecordTraveler(TypedDict, total=False):
     """Each kind, when the guest said several."""
 
 
-class ExpediaReviewsListRecordStay(TypedDict, total=False):
-    nights: Optional[int]
+class ExpediaReviewsListRecordRecommendedFor(TypedDict, total=False):
+    """Whom the reviewer recommends the activity for, as an activity's review says it when the
+    reviewer said it. Null on a hotel's.
+    """
+
+    text: str
+    """As Expedia writes it: Recommends it for families and couples."""
+    types: List[str]
+    """Each one named: families, couples; everyone; a wide range of people."""
+
+
+class ExpediaReviewsListRecordVisit(TypedDict, total=False):
+    """When the reviewer came."""
+
     month: Optional[str]
-    """The month of the stay, YYYY-MM."""
+    """The month of the stay or of the activity, YYYY-MM."""
+    nights: Optional[int]
+    """A hotel stay's nights. Null for an activity."""
     text: Optional[str]
-    """As Expedia writes it: Stayed 2 nights in Nov 2026."""
+    """As Expedia writes it: Stayed 2 nights in Nov 2026, Attended in Nov 2026."""
 
 
 class ExpediaReviewsListRecordResponse(TypedDict, total=False):
@@ -3247,38 +3341,47 @@ class ExpediaReviewsListRecord(TypedDict):
     """The review's id on Expedia."""
     position: int
     """Its rank in the list, across pages."""
-    hotel_id: str
-    """The hotel's id on Expedia."""
+    place: ExpediaReviewsListRecordPlace
+    """The hotel or the activity reviewed."""
     rating: Optional[ExpediaReviewsListRecordRating]
-    """The rating the guest gave."""
+    """The rating the reviewer gave."""
     title: Optional[str]
-    """The title the guest gave it, when there is one (older reviews)."""
+    """The title the reviewer gave it, when there is one (older reviews)."""
     text: Optional[str]
-    """What the guest wrote, as written."""
+    """What the reviewer wrote, as written. Null for a rating alone."""
     matched: List[str]
     """The words of `query` found in the text, as the panel marks them."""
     created_at: Optional[str]
     """The day it was written."""
     reviewer: ExpediaReviewsListRecordReviewer
     traveler: Optional[ExpediaReviewsListRecordTraveler]
-    """The kind of traveler, when the guest said it."""
-    stay: Optional[ExpediaReviewsListRecordStay]
+    """Who traveled, as a hotel's review says it when the guest said it. Null on an activity's."""
+    recommended_for: Optional[ExpediaReviewsListRecordRecommendedFor]
+    """Whom the reviewer recommends the activity for, as an activity's review says it when the
+    reviewer said it. Null on a hotel's.
+    """
+    visit: Optional[ExpediaReviewsListRecordVisit]
+    """When the reviewer came."""
     liked: List[str]
-    """The topics the guest liked, as Expedia sums them up: cleanliness, staff & service,
-    amenities...
+    """The topics the reviewer liked, as Expedia sums them up: a hotel's cleanliness, staff &
+    service, amenities...; an activity's ease of entry.
     """
     disliked: List[str]
-    """The topics the guest disliked, as Expedia sums them up."""
+    """The topics the reviewer disliked, as Expedia sums them up."""
     response: Optional[ExpediaReviewsListRecordResponse]
     """The hotel's response, when there is one."""
     photos: List[str]
     """The review's photos, at the size Expedia serves them."""
     verified: bool
-    """A verified stay, as Expedia marks it (every review on 29/11)."""
+    """A verified review, as Expedia says it: a hotel's review carries the mark (every one on
+    29/11); an activity's panel says all its reviews are, written by travelers who booked it.
+    """
+    reviewed_on: Optional[str]
+    """Where an activity's review was written, as it says it: Expedia. Null on a hotel's."""
     translatable: bool
     """Written in another language than the panel's; Expedia offers to translate it."""
     source_url: str
-    """The hotel's page on Expedia, where a person opens its reviews."""
+    """The place's page on Expedia, where a person opens its reviews."""
     observed_at: str
     """When it was read, UTC."""
 
@@ -4018,6 +4121,144 @@ class FacebookMarketplaceMessagesListRecord(TypedDict):
     observed_at: str
 
 
+# -- facebook_marketplace/messages/send
+
+
+class _FacebookMarketplaceMessagesSendOptionsRequired(TypedDict):
+    text: str
+    """The message, as the person reading it will see it: plain text, line breaks kept, 2,000
+    characters at most. Examples: "Hi! Is this still available? I can pick it up this week.".
+    """
+
+
+class FacebookMarketplaceMessagesSendOptions(
+    _FacebookMarketplaceMessagesSendOptionsRequired, total=False
+):
+    """The options of ``facebook_marketplace/messages/send``."""
+
+    listing: str
+    """For a first message to its seller: the listing's id, or the link of its page
+    (facebook.com/marketplace/item/<id>), as facebook_marketplace/listings/search and
+    listings/get give them. Give it or `conversation`, never both. Examples: "1438514411597979",
+    "https://www.facebook.com/marketplace/item/1438514411597979/".
+    """
+    conversation: str
+    """For a reply: the conversation's id, or its link in Messenger (facebook.com/messages/t/<id>),
+    as facebook_marketplace/conversations/list gives them, or as a first message's answer says
+    it (`conversation_id`). Give it or `listing`, never both. Examples: "1674007894521163",
+    "https://www.facebook.com/messages/t/1674007894521163/".
+    """
+    account: str
+    """The connected Facebook account that writes (GET /v2/accounts). Left out, the platform takes
+    the first of your Facebook accounts with a message left today and a free slot. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class FacebookMarketplaceMessagesSendRecordSender(TypedDict, total=False):
+    id: Optional[str]
+    """Their Facebook id: facebook_marketplace/sellers/get reads a seller by it."""
+    name: Optional[str]
+    photo_url: Optional[str]
+    is_account: Optional[bool]
+    """Whether the connected account wrote it."""
+
+
+class FacebookMarketplaceMessagesSendRecordAttachmentsItem(TypedDict):
+    kind: Literal["file", "card"]
+    id: Optional[str]
+    index: Optional[int]
+    type: Optional[int]
+    """Messenger's code for it (2: a photo, 7: a card...)."""
+    filename: Optional[str]
+    size: Optional[int]
+    """In bytes."""
+    url: Optional[str]
+    """The file itself; Facebook signs the link for a few days."""
+    mime_type: Optional[str]
+    preview_url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+    duration_ms: Optional[int]
+    """A video or a voice message."""
+    title: Optional[str]
+    """A card's title (Facebook's own line when it is gone)."""
+    subtitle: Optional[str]
+    description: Optional[str]
+    action_url: Optional[str]
+    """Where a card leads."""
+
+
+class FacebookMarketplaceMessagesSendRecordReactionsItem(TypedDict, total=False):
+    reaction: Optional[str]
+    """The emoji."""
+    by_id: Optional[str]
+    at: Optional[str]
+
+
+class FacebookMarketplaceMessagesSendRecordReplyTo(TypedDict, total=False):
+    """The message it answers, when it is a reply."""
+
+    message_id: Optional[str]
+    text: Optional[str]
+    sender_id: Optional[str]
+    media_url: Optional[str]
+    sent_at: Optional[str]
+
+
+class FacebookMarketplaceMessagesSendRecordMentionsItem(TypedDict, total=False):
+    offset: Optional[int]
+    length: Optional[int]
+    id: Optional[str]
+    type: Optional[str]
+
+
+class FacebookMarketplaceMessagesSendRecord(TypedDict):
+    """A record of ``facebook_marketplace/messages/send``. With ``fields``, only the fields asked
+    come.
+    """
+
+    object: Literal["message"]
+    id: Optional[str]
+    """The message's id on Facebook (mid.$...), as messages/list gives it; null when Facebook
+    confirmed the message but its conversation did not show it yet.
+    """
+    position: int
+    """Its rank from the latest: 1, the message just sent."""
+    conversation_id: str
+    """The conversation's id, as conversations/list's `id`."""
+    text: Optional[str]
+    """As written; Facebook's own line for an event (Daniel sold 1 Bed 1 Bath Apartment/condo.)
+    when `is_admin_message`; null for a message of photos or a sticker only.
+    """
+    sent_at: Optional[str]
+    sender: FacebookMarketplaceMessagesSendRecordSender
+    is_admin_message: bool
+    """Facebook's own line (a listing sold, a name changed), not a person's."""
+    attachments: List[FacebookMarketplaceMessagesSendRecordAttachmentsItem]
+    """Its photos, videos, voice messages and files (`kind: file`), and shared cards (`kind:
+    card`), in order.
+    """
+    sticker_id: Optional[str]
+    reactions: List[FacebookMarketplaceMessagesSendRecordReactionsItem]
+    reply_to: Optional[FacebookMarketplaceMessagesSendRecordReplyTo]
+    """The message it answers, when it is a reply."""
+    mentions: List[FacebookMarketplaceMessagesSendRecordMentionsItem]
+    read_by_other: Optional[bool]
+    """For the account's own messages: whether the person on the other side has read it (how far
+    they read, as Messenger says). Null for their messages, or when Facebook does not say.
+    """
+    is_forwarded: bool
+    is_unsent: bool
+    """Taken back by its sender: its text is gone."""
+    unsent_at: Optional[str]
+    edit_count: int
+    url: str
+    """The conversation in Messenger."""
+    source_url: str
+    observed_at: str
+
+
 # -- facebook_marketplace/reviews/list
 
 
@@ -4405,6 +4646,32 @@ class GoogleLensMatchesSearchRecordRating(TypedDict):
     count: Optional[int]
 
 
+class GoogleLensMatchesSearchRecordProductPrice(TypedDict):
+    """Its price, exact (399.99 where the card shows "$400*")."""
+
+    amount: float
+    currency: str
+
+
+class GoogleLensMatchesSearchRecordProduct(TypedDict):
+    """The product Google Shopping knows the page sells, when Lens says it (a store's page: 18
+    visual matches of 60 on 01/12); null otherwise, and for an exact match.
+    """
+
+    id: str
+    """Google Shopping's id of the product (4593364531341020711)."""
+    title: Optional[str]
+    """Its title as Google Shopping gives it, longer than the card's (cut too when long, ending in
+    ...).
+    """
+    brand: Optional[str]
+    """Its brand (Ledrem), when Google says one."""
+    description: Optional[str]
+    """The store's words about it, as Google cuts them (ending in ...)."""
+    price: Optional[GoogleLensMatchesSearchRecordProductPrice]
+    """Its price, exact (399.99 where the card shows "$400*")."""
+
+
 class GoogleLensMatchesSearchRecordThumbnail(TypedDict):
     """The image as Lens shows it, its size in pixels when Lens says it."""
 
@@ -4459,6 +4726,10 @@ class GoogleLensMatchesSearchRecord(TypedDict):
     """true when Lens says it is in stock, false when out of stock, null when it says neither."""
     rating: Optional[GoogleLensMatchesSearchRecordRating]
     """The product's rating on the page and its reviews count, when Lens shows them."""
+    product: Optional[GoogleLensMatchesSearchRecordProduct]
+    """The product Google Shopping knows the page sells, when Lens says it (a store's page: 18
+    visual matches of 60 on 01/12); null otherwise, and for an exact match.
+    """
     date_text: Optional[str]
     """The date Lens gives an exact match's page, as it writes it in `language` ("13 Jan 2021");
     null for a visual match.
@@ -4473,6 +4744,160 @@ class GoogleLensMatchesSearchRecord(TypedDict):
     """The image's search on Lens."""
     observed_at: str
     """When it was read, UTC."""
+
+
+# -- google_maps/photos/list
+
+
+GoogleMapsPhotosListOptionsCategory = Literal[
+    "all", "latest", "videos", "by_owner", "menu", "food_and_drink", "vibe", "street_view"
+]
+
+
+class _GoogleMapsPhotosListOptionsRequired(TypedDict):
+    place: str
+    """The place: its Google place id (ChIJ..., the `id` google_maps/places/search and places/get
+    return), its cid (`ids.cid`, the number in a maps?cid= link), its feature id
+    (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps as the browser shows
+    it. A short link (maps.app.goo.gl) is not taken: open it and copy the page's link. With only
+    a name, get the place with google_maps/places/get first (1 credit). Examples:
+    "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+    """
+
+
+class GoogleMapsPhotosListOptions(_GoogleMapsPhotosListOptionsRequired, total=False):
+    """The options of ``google_maps/photos/list``."""
+
+    category: GoogleMapsPhotosListOptionsCategory
+    """The tab of the place's photos, as Google Maps names them: all of them in Google's order, the
+    latest first, videos only, those its owner posted, its menu, food and drink, its vibe (the
+    place inside and out), Street View and 360° photos. A tab the place does not have answers an
+    empty page. Default: "all".
+    """
+    language: str
+    """An ISO 639-1 code: the language of Google's own words around a photo. A caption is as its
+    author wrote it. Default: "en".
+    """
+    cursor: str
+    """Where to continue, from `next` in an answer, as it is: opaque, and only for the place and
+    tab it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class GoogleMapsPhotosListRecordVideoFilesItem(TypedDict):
+    url: str
+    """Google signs these links for a few hours."""
+    width: Optional[int]
+    height: Optional[int]
+    format: Optional[Literal["mp4", "dash", "hls"]]
+    """A file (mp4), or a stream (dash, hls)."""
+
+
+class GoogleMapsPhotosListRecordVideo(TypedDict):
+    """A video's length and files, null for a photo."""
+
+    duration_ms: Optional[int]
+    files: List[GoogleMapsPhotosListRecordVideoFilesItem]
+    """The video at each size Google keeps, and its streams."""
+
+
+class GoogleMapsPhotosListRecordLocation(TypedDict):
+    """Where the photo was taken, as Google places it."""
+
+    lat: float
+    lng: float
+
+
+class GoogleMapsPhotosListRecordView(TypedDict):
+    """Where a 360° photo or a Street View panorama looks first, in Google Maps' terms (its links
+    say 75y,90t): null for a flat photo.
+    """
+
+    heading: Optional[float]
+    """Degrees from north."""
+    tilt: Optional[float]
+    """90 is level."""
+    fov: Optional[float]
+    """The field of view, in degrees."""
+
+
+class GoogleMapsPhotosListRecordAuthor(TypedDict):
+    """Who posted it; null when Google does not say (a Street View panorama of its own)."""
+
+    name: Optional[str]
+    id: Optional[str]
+    """Their contributor id on Google Maps."""
+    url: Optional[str]
+    """Their contributions on Google Maps."""
+    photo_url: Optional[str]
+    is_owner: Optional[bool]
+    """Whether the place's owner posted it."""
+
+
+class GoogleMapsPhotosListRecordPlace(TypedDict):
+    """The place, so photos of several places can be told apart."""
+
+    feature_id: str
+    """As google_maps/places/search gives it in `ids.feature_id`."""
+    cid: str
+    """As google_maps/places/search gives it in `ids.cid`."""
+    url: str
+    """The place on Google Maps."""
+
+
+class GoogleMapsPhotosListRecord(TypedDict):
+    """A record of ``google_maps/photos/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["photo"]
+    """The kind of record: a photo or a video of a place."""
+    id: str
+    """Google's id of the photo, the same in every tab and language."""
+    position: int
+    """Its rank in this tab, across pages: 11 is the first of page 2."""
+    kind: Optional[Literal["photo", "video", "photo_sphere", "street_view"]]
+    """A photo, a video, a 360° photo a person posted (photo_sphere), or Google's own Street View
+    panorama.
+    """
+    url: Optional[str]
+    """The photo itself, the link to show: Google serves it 512 pixels at most on its longest side;
+    add =s0 to the link for the original (`width` by `height`), or =w800 for 800 pixels wide. A
+    video's is its still, its files are in `video`; Street View's is Google's thumbnail of the
+    panorama.
+    """
+    width: Optional[int]
+    """The original width in pixels."""
+    height: Optional[int]
+    """The original height in pixels."""
+    video: Optional[GoogleMapsPhotosListRecordVideo]
+    """A video's length and files, null for a photo."""
+    location: Optional[GoogleMapsPhotosListRecordLocation]
+    """Where the photo was taken, as Google places it."""
+    view: Optional[GoogleMapsPhotosListRecordView]
+    """Where a 360° photo or a Street View panorama looks first, in Google Maps' terms (its links
+    say 75y,90t): null for a flat photo.
+    """
+    uploaded_on: Optional[str]
+    """The day it was posted, YYYY-MM-DD."""
+    taken_on: Optional[str]
+    """The day it was taken, as its camera said, YYYY-MM-DD (or YYYY-MM)."""
+    uploaded_from: Optional[str]
+    """Where it was posted from, as Google names it: photos:gmm_android and photos:gmm_ios (the
+    Google Maps app), with _review_post when it came with a review, bizbuilder:gmb_web (the
+    owner, from its Business Profile), photos:street_view_ios and _android (the Street View
+    app).
+    """
+    caption: Optional[str]
+    """The caption posted with it, shown over it on Google Maps (people add one to the photos of a
+    review, sometimes from the app's suggestion); null when it has none.
+    """
+    author: Optional[GoogleMapsPhotosListRecordAuthor]
+    """Who posted it; null when Google does not say (a Street View panorama of its own)."""
+    place: GoogleMapsPhotosListRecordPlace
+    """The place, so photos of several places can be told apart."""
+    source_url: str
+    """The place's page the photos were read from."""
+    observed_at: str
+    """When they were read, UTC."""
 
 
 # -- google_maps/places/get
@@ -4903,7 +5328,10 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     observed_at: str
     """When they were read, UTC."""
     photos: List[GoogleMapsPlacesGetRecordPhotosItem]
-    """The photos on the place's page, full size."""
+    """The first 4 photos the place's page shows, at Google's default size (512 pixels at most; add
+    =s0 to a link for the original). All of a place's photos and videos, with their authors:
+    google_maps/photos/list.
+    """
     related: List[GoogleMapsPlacesGetRecordRelatedItem]
     """What Google shows as "People also search for", by group, each place by its feature id (read
     it with places/get).
@@ -6916,6 +7344,94 @@ class LacentraleListingsSearchRecord(TypedDict):
     """Time the response was read, in UTC."""
 
 
+# -- leboncoin/conversations/list
+
+
+LeboncoinConversationsListOptionsRole = Literal["all", "buyer", "seller"]
+
+
+class LeboncoinConversationsListOptions(TypedDict, total=False):
+    """The options of ``leboncoin/conversations/list``."""
+
+    role: LeboncoinConversationsListOptionsRole
+    """Which conversations: `buyer`, those about listings the account wrote to (Leboncoin's Achats
+    tab); `seller`, those about the account's own listings (Ventes); `all`, both. Default:
+    "all".
+    """
+    unread: bool
+    """Only the conversations with messages the account has not seen (Leboncoin's Non lus tab).
+    Default: false.
+    """
+    account: str
+    """The connected Leboncoin account whose inbox to read (GET /v2/accounts). Left out, the
+    platform takes the first of your Leboncoin accounts with a free slot. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to continue, from `next` in an answer, as it is: opaque, and only for the inbox and
+    filters it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class LeboncoinConversationsListRecordListing(TypedDict, total=False):
+    """The listing the conversation is about."""
+
+    id: Optional[str]
+    """leboncoin/listings/get reads it whole."""
+    title: Optional[str]
+    status: Optional[str]
+    """As Leboncoin says it: active, deleted (no longer online)."""
+    category_id: Optional[str]
+    """Leboncoin's category number: 2 for cars, 9 for flats and houses for sale."""
+    photo_url: Optional[str]
+    owner_id: Optional[str]
+    """Its seller's id: the account's own when `role` is seller."""
+    owner_type: Optional[str]
+    """professional or private; null once the listing is deleted."""
+
+
+class LeboncoinConversationsListRecordOther(TypedDict, total=False):
+    """The person on the other side: the seller when the account buys, the buyer when it sells."""
+
+    id: Optional[str]
+    name: Optional[str]
+    """As Leboncoin shows it: a pseudonym, or a pro store name (RENAULT ETAMPES)."""
+
+
+class LeboncoinConversationsListRecordLastMessage(TypedDict, total=False):
+    text: Optional[str]
+    """Its preview, as written."""
+    sent_at: Optional[str]
+    attachments_count: Optional[int]
+    """How many photos or files it carries."""
+
+
+class LeboncoinConversationsListRecord(TypedDict):
+    """A record of ``leboncoin/conversations/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["conversation"]
+    id: str
+    """The conversation's id on Leboncoin: leboncoin/messages/list reads its messages."""
+    position: int
+    """Its rank in the inbox, across pages (51 is the first of page 2); a filter leaves gaps."""
+    role: Literal["buyer", "seller"]
+    """buyer: the account wrote about someone else's listing; seller: about the account's own."""
+    url: str
+    """The conversation on leboncoin.fr (www.leboncoin.fr/messages/id/<id>)."""
+    listing: Optional[LeboncoinConversationsListRecordListing]
+    """The listing the conversation is about."""
+    other: Optional[LeboncoinConversationsListRecordOther]
+    """The person on the other side: the seller when the account buys, the buyer when it sells."""
+    last_message: Optional[LeboncoinConversationsListRecordLastMessage]
+    unread_count: Optional[int]
+    """How many messages the account has not seen."""
+    account: Optional[str]
+    """The connected account it was read with, when one was named."""
+    source_url: str
+    """The inbox on leboncoin.fr."""
+    observed_at: str
+
+
 # -- leboncoin/listings/check
 
 
@@ -7522,6 +8038,140 @@ class LeboncoinListingsSearchRecord(TypedDict):
     """When they were read, UTC."""
 
 
+# -- leboncoin/messages/list
+
+
+class _LeboncoinMessagesListOptionsRequired(TypedDict):
+    conversation: str
+    """The conversation: its id, or its link (https://www.leboncoin.fr/messages/id/<id>), as
+    leboncoin/conversations/list gives them (`id`, `url`). Examples:
+    "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+    "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+    """
+
+
+class LeboncoinMessagesListOptions(_LeboncoinMessagesListOptionsRequired, total=False):
+    """The options of ``leboncoin/messages/list``."""
+
+    account: str
+    """The connected Leboncoin account the conversation is in (GET /v2/accounts). Left out, the
+    platform takes the first of your Leboncoin accounts with a free slot. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to continue, from `next` in an answer, as it is: opaque, and only for the conversation
+    it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class LeboncoinMessagesListRecordTemplate(TypedDict, total=False):
+    """A ready-made message: which one, and whether its writer changed its words."""
+
+    id: Optional[str]
+    """Leboncoin's name for it: vehicles_availability (is the car still available?),
+    consumergoods_availability, seller_availability_1 (a seller's answer).
+    """
+    modified: Optional[bool]
+    """Whether its writer changed its words before sending it."""
+
+
+class LeboncoinMessagesListRecord(TypedDict):
+    """A record of ``leboncoin/messages/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["message"]
+    id: str
+    """The message's id on Leboncoin."""
+    position: int
+    """Its rank from the first message written: 1 opened the conversation."""
+    conversation_id: str
+    """The conversation's id, as conversations/list's `id`."""
+    text: Optional[str]
+    """As written, a ready-made message as its writer left it."""
+    kind: Optional[str]
+    """text, or template: one of the ready-made messages Leboncoin offers."""
+    template: Optional[LeboncoinMessagesListRecordTemplate]
+    """A ready-made message: which one, and whether its writer changed its words."""
+    sent_at: Optional[str]
+    from_account: Optional[bool]
+    """Whether the connected account wrote it; false: the person on the other side did."""
+    read: Optional[bool]
+    """Whether the account has read it."""
+    read_by_other: Optional[bool]
+    """Whether the person on the other side has read the account's messages up to this one."""
+    attachments: List[Dict[str, Any]]
+    """Its photos and files, as Leboncoin gives them."""
+    source_url: str
+    """The conversation on leboncoin.fr."""
+    observed_at: str
+
+
+# -- leboncoin/messages/send
+
+
+class _LeboncoinMessagesSendOptionsRequired(TypedDict):
+    conversation: str
+    """The conversation to reply in: its id, or its link
+    (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives them.
+    Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+    "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+    """
+    text: str
+    """The message, as the person reading it will see it: plain text, line breaks kept, 2,000
+    characters at most. Examples: "Merci pour votre retour, je reviens vers vous rapidement.".
+    """
+
+
+class LeboncoinMessagesSendOptions(_LeboncoinMessagesSendOptionsRequired, total=False):
+    """The options of ``leboncoin/messages/send``."""
+
+    account: str
+    """The connected Leboncoin account that writes, the conversation's own (GET /v2/accounts). Left
+    out, the platform takes the first of your Leboncoin accounts with a message left today and a
+    free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class LeboncoinMessagesSendRecordTemplate(TypedDict, total=False):
+    """A ready-made message: which one, and whether its writer changed its words."""
+
+    id: Optional[str]
+    """Leboncoin's name for it: vehicles_availability (is the car still available?),
+    consumergoods_availability, seller_availability_1 (a seller's answer).
+    """
+    modified: Optional[bool]
+    """Whether its writer changed its words before sending it."""
+
+
+class LeboncoinMessagesSendRecord(TypedDict):
+    """A record of ``leboncoin/messages/send``. With ``fields``, only the fields asked come."""
+
+    object: Literal["message"]
+    id: str
+    """The message's id on Leboncoin."""
+    position: int
+    """1: the message just sent."""
+    conversation_id: str
+    """The conversation's id, as conversations/list's `id`."""
+    text: Optional[str]
+    """As Leboncoin keeps it."""
+    kind: Optional[str]
+    """text, or template: one of the ready-made messages Leboncoin offers."""
+    template: Optional[LeboncoinMessagesSendRecordTemplate]
+    """A ready-made message: which one, and whether its writer changed its words."""
+    sent_at: Optional[str]
+    from_account: Optional[bool]
+    """Whether the connected account wrote it; false: the person on the other side did."""
+    read: Optional[bool]
+    """Whether the account has read it."""
+    read_by_other: Optional[bool]
+    """Whether the person on the other side has read the account's messages up to this one."""
+    attachments: List[Dict[str, Any]]
+    """Its photos and files, as Leboncoin gives them."""
+    source_url: str
+    """The conversation on leboncoin.fr."""
+    observed_at: str
+
+
 # -- leboncoin/phones/get
 
 
@@ -7577,6 +8227,287 @@ class LeboncoinPhonesGetRecord(TypedDict):
     """When they were read, UTC."""
 
 
+# -- pinterest/pins/get
+
+
+class PinterestPinsGetOptions(TypedDict):
+    """The options of ``pinterest/pins/get``."""
+
+    pin: str
+    """The pin: its number (1109855901966859324), an ad's id (AQ..., from pinterest/pins/search
+    with an account), or its address as the browser shows it, on any of Pinterest's domains
+    (pinterest.com/pin/1109855901966859324/, pinterest.fr/pin/...). A pin.it short link is not
+    taken: open it and copy the page's address. The id a search signed out gives (e1_...) opens
+    no pin (`invalid_pin`). Examples: "1109855901966859324",
+    "https://www.pinterest.com/pin/1109855901966859324/".
+    """
+
+
+class PinterestPinsGetRecordImage(TypedDict):
+    """The image as it was saved (`originals` on Pinterest's servers), and its largest copy."""
+
+    url: str
+    width: Optional[int]
+    """Null: Pinterest does not say the original size."""
+    height: Optional[int]
+    large_url: Optional[str]
+    """Its largest copy, 1200 pixels wide."""
+
+
+class PinterestPinsGetRecordImageSizesItem(TypedDict):
+    name: str
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class PinterestPinsGetRecordVideo(TypedDict):
+    """The pin's video, when it has one."""
+
+    id: Optional[str]
+    url: Optional[str]
+    """Its stream (HLS, .m3u8), as the web plays it."""
+    mp4_url: Optional[str]
+    """The same video as an MP4 file, 720p."""
+    duration_s: Optional[float]
+    width: Optional[int]
+    height: Optional[int]
+    thumbnail_url: Optional[str]
+    views_count: Optional[int]
+    """How many times it was viewed, as Pinterest tells search engines."""
+
+
+class PinterestPinsGetRecordTopicsItem(TypedDict):
+    id: str
+    name: Optional[str]
+
+
+class PinterestPinsGetRecordInterestsItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class PinterestPinsGetRecordAnnotationsItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class PinterestPinsGetRecordPinner(TypedDict):
+    """Who saved the pin."""
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    website: Optional[str]
+    """The website it claimed on Pinterest."""
+    has_verified_website: bool
+
+
+class PinterestPinsGetRecordCreator(TypedDict):
+    """Who created the pin, as Pinterest credits it (the pinner, or the account it was first saved
+    by), with its website.
+    """
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    website: Optional[str]
+    has_verified_website: bool
+
+
+class PinterestPinsGetRecordSiteAccount(TypedDict):
+    """The Pinterest account of the site the pin links to, when it has one."""
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    website: Optional[str]
+    has_verified_website: bool
+
+
+class PinterestPinsGetRecordBoard(TypedDict):
+    """The board the pin is saved on."""
+
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+    pins_count: Optional[int]
+    sections_count: Optional[int]
+    privacy: Optional[str]
+    """public, protected..."""
+
+
+class PinterestPinsGetRecordLinkedPage(TypedDict):
+    """The page the pin links to, as Pinterest read it (an article's title, site and date), when it
+    did.
+    """
+
+    url: Optional[str]
+    title: Optional[str]
+    name: Optional[str]
+    """The article's or product's name."""
+    description: Optional[str]
+    site_name: Optional[str]
+    type: Optional[str]
+    """article, product..."""
+    published_at: Optional[str]
+
+
+class PinterestPinsGetRecordVisualObjectsItem(TypedDict):
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class PinterestPinsGetRecordAdAdvertiser(TypedDict):
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    website: Optional[str]
+    has_verified_website: bool
+
+
+class PinterestPinsGetRecordAdTargeting(TypedDict):
+    """What of the advertiser's targeting the visit matched, as Pinterest says it."""
+
+    matched_keyword: Optional[str]
+    matched_interest: Optional[str]
+    matched_age_range: Optional[str]
+    """25-34."""
+    matched_locale: Optional[str]
+    is_expanded_targeting: Optional[bool]
+    is_shopping_retargeting: Optional[bool]
+    is_shopping_prospecting: Optional[bool]
+    has_first_party_personalization: Optional[bool]
+    has_third_party_personalization: Optional[bool]
+
+
+class PinterestPinsGetRecordAd(TypedDict):
+    """An ad's advertiser and campaign; null for a pin that is no ad."""
+
+    advertiser: Optional[PinterestPinsGetRecordAdAdvertiser]
+    advertiser_id: Optional[str]
+    campaign_id: Optional[str]
+    promotion_id: Optional[str]
+    targeting: Optional[PinterestPinsGetRecordAdTargeting]
+    """What of the advertiser's targeting the visit matched, as Pinterest says it."""
+
+
+class PinterestPinsGetRecordIds(TypedDict):
+    """Every id Pinterest gives with the pin."""
+
+    pin_id: str
+    image_signature: Optional[str]
+    """The image's signature, the same in every pin of it and in pinterest/pins/search."""
+    board_id: Optional[str]
+    link_id: Optional[str]
+    """Pinterest's id of the link."""
+
+
+class PinterestPinsGetRecord(TypedDict):
+    """A record of ``pinterest/pins/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["pin"]
+    id: str
+    """The pin's number on Pinterest (an ad's too), which its page opens."""
+    url: str
+    """The pin's page on Pinterest."""
+    title: Optional[str]
+    """Its title, as its pinner wrote it."""
+    description: Optional[str]
+    """Its description, as its pinner wrote it."""
+    alt_text: Optional[str]
+    """The image's alt text, its pinner's or Pinterest's."""
+    link: Optional[str]
+    """The page the pin links to: where the image comes from, or a shop. Null for an image uploaded
+    without one.
+    """
+    domain: Optional[str]
+    """The domain of `link` (aesthetic-home-decor.com); null for an image uploaded without a link."""
+    created_at: Optional[str]
+    """When the pin was saved, UTC."""
+    image: Optional[PinterestPinsGetRecordImage]
+    """The image as it was saved (`originals` on Pinterest's servers), and its largest copy."""
+    image_sizes: List[PinterestPinsGetRecordImageSizesItem]
+    """The copies Pinterest serves of the image, smallest first, by Pinterest's name for each
+    (236x: 236 pixels wide; 600x315: cropped for sharing).
+    """
+    dominant_color: Optional[str]
+    """The image's dominant colour, as Pinterest reads it: #b29479."""
+    video: Optional[PinterestPinsGetRecordVideo]
+    """The pin's video, when it has one."""
+    digital_source_type: Optional[int]
+    """Pinterest's code of how the image was made, when it says one: set on the images its Less AI
+    filter leaves out, so a mark of an image made or changed by AI (11, 15, 16, 18 seen);
+    Pinterest does not name its codes.
+    """
+    is_unsafe: Optional[bool]
+    """Pinterest's mark of a pin it hides from safe browsing."""
+    topics: List[PinterestPinsGetRecordTopicsItem]
+    """The topics Pinterest finds in the pin (home decor)."""
+    interests: List[PinterestPinsGetRecordInterestsItem]
+    """The ideas Pinterest relates to the pin, each with its page (Laundry Room Ideas): its own
+    words for the pin's themes.
+    """
+    annotations: List[PinterestPinsGetRecordAnnotationsItem]
+    """What Pinterest reads in the image, each with its page (Decorating A New Home)."""
+    saves_count: Optional[int]
+    """How many times people saved it; null when Pinterest does not say (an ad)."""
+    comments_count: Optional[int]
+    shares_count: Optional[int]
+    repins_count: Optional[int]
+    reactions_count: Optional[int]
+    """Its reactions (hearts and others), all kinds together."""
+    pinner: Optional[PinterestPinsGetRecordPinner]
+    """Who saved the pin."""
+    creator: Optional[PinterestPinsGetRecordCreator]
+    """Who created the pin, as Pinterest credits it (the pinner, or the account it was first saved
+    by), with its website.
+    """
+    site_account: Optional[PinterestPinsGetRecordSiteAccount]
+    """The Pinterest account of the site the pin links to, when it has one."""
+    board: Optional[PinterestPinsGetRecordBoard]
+    """The board the pin is saved on."""
+    product_pin_ids: List[str]
+    """The products tagged in the pin (Pinterest's shop the look), each a pin of its own: get them
+    with this operation.
+    """
+    linked_page: Optional[PinterestPinsGetRecordLinkedPage]
+    """The page the pin links to, as Pinterest read it (an article's title, site and date), when it
+    did.
+    """
+    visual_objects: List[PinterestPinsGetRecordVisualObjectsItem]
+    """The objects Pinterest outlines in the image, each its box as fractions of the image (0 to
+    1).
+    """
+    is_promoted: bool
+    """Whether the pin is an ad (an id from pinterest/pins/search signed in)."""
+    ad: Optional[PinterestPinsGetRecordAd]
+    """An ad's advertiser and campaign; null for a pin that is no ad."""
+    disclosure: Optional[str]
+    """What Pinterest says of a paid link beside the pin: Paid link."""
+    ids: PinterestPinsGetRecordIds
+    """Every id Pinterest gives with the pin."""
+    source_url: str
+    """The pin's page on pinterest.com these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
 # -- pinterest/pins/search
 
 
@@ -7593,15 +8524,18 @@ class PinterestPinsSearchOptions(_PinterestPinsSearchOptionsRequired, total=Fals
 
     account: str
     """A connected Pinterest account to read with, connected with POST /v2/accounts {"site":
-    "pinterest", "cookies": ...} (GET /v2/accounts lists yours). With it, each pin comes whole
-    (its title, description, link, pinner, board...). Left out, the call goes out signed out, as
-    a visitor's browser: each pin is its image, colour and id, the other fields null. Never an
-    account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+    "pinterest", "cookies": ...} (GET /v2/accounts lists yours). With it, each pin also has
+    Pinterest's number and its page (`url`), the account Pinterest credits it to (`creator`),
+    and the search's ads come with its pins. Left out, the call goes out signed out, as a
+    visitor's browser: each pin whole but for those. Never an account taken in silence.
+    Examples: "acc_7Hq2Kd9mX4pL".
     """
     less_ai: bool
-    """Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest offers it to
-    logged-in members only: with an `account` (`account_required` without). Default: false.
-    Examples: true.
+    """Pinterest's Less AI filter: fewer images made or changed by AI, for photos of real things
+    (an article's illustrations). With or without an `account`. Pinterest applies it only to the
+    searches it offers it on: not to one it treats as sensitive (words about tobacco) nor to
+    some others (cognac, 01/12), where it answers the same pins. `less_ai_applied` says whether
+    it was applied. Default: false. Examples: true.
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
@@ -7632,16 +8566,29 @@ class PinterestPinsSearchRecordVideoCaptionsItem(TypedDict):
 
 
 class PinterestPinsSearchRecordVideo(TypedDict):
-    """The pin's video, when it has one (an ad's, on 30/11); null signed out."""
+    """The pin's video, when it has one."""
 
     id: Optional[str]
     url: str
     """The video's stream (HLS, .m3u8), as the web plays it."""
+    mp4_url: Optional[str]
+    """The same video as an MP4 file, 720p; null when Pinterest gives none."""
     duration_s: Optional[float]
     width: Optional[int]
     height: Optional[int]
     thumbnail_url: Optional[str]
     captions: List[PinterestPinsSearchRecordVideoCaptionsItem]
+
+
+class PinterestPinsSearchRecordCarouselItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    description: Optional[str]
+    """The words its pinner wrote for this card."""
+    link: Optional[str]
+    """The page this card links to; null when it links to none."""
+    image_url: Optional[str]
+    """Its image, the largest copy Pinterest serves."""
 
 
 class PinterestPinsSearchRecordTopicsItem(TypedDict):
@@ -7651,7 +8598,7 @@ class PinterestPinsSearchRecordTopicsItem(TypedDict):
 
 
 class PinterestPinsSearchRecordPinner(TypedDict):
-    """Who saved the pin; null signed out."""
+    """Who saved the pin."""
 
     id: str
     username: Optional[str]
@@ -7666,6 +8613,11 @@ class PinterestPinsSearchRecordPinner(TypedDict):
     """Whether Pinterest verified it as a merchant."""
     has_verified_website: bool
     """Whether it claimed its website on Pinterest."""
+    is_ads_only_profile: bool
+    """Whether Pinterest marks it an ads-only profile: each one seen was an account Pinterest made
+    for a site, Pinterest Preview <site> (preview_<site>), holding the pins saved from it, not a
+    person (30 pinners of 515 on 01/12).
+    """
 
 
 class PinterestPinsSearchRecordCreator(TypedDict):
@@ -7686,11 +8638,16 @@ class PinterestPinsSearchRecordCreator(TypedDict):
     """Whether Pinterest verified it as a merchant."""
     has_verified_website: bool
     """Whether it claimed its website on Pinterest."""
+    is_ads_only_profile: bool
+    """Whether Pinterest marks it an ads-only profile: each one seen was an account Pinterest made
+    for a site, Pinterest Preview <site> (preview_<site>), holding the pins saved from it, not a
+    person (30 pinners of 515 on 01/12).
+    """
 
 
 class PinterestPinsSearchRecordSiteAccount(TypedDict):
     """The Pinterest account of the site the pin links to, as Pinterest credits it on the grid
-    (amazon, behance); null when it credits none, and signed out.
+    (amazon, behance); null when it credits none.
     """
 
     id: str
@@ -7706,10 +8663,15 @@ class PinterestPinsSearchRecordSiteAccount(TypedDict):
     """Whether Pinterest verified it as a merchant."""
     has_verified_website: bool
     """Whether it claimed its website on Pinterest."""
+    is_ads_only_profile: bool
+    """Whether Pinterest marks it an ads-only profile: each one seen was an account Pinterest made
+    for a site, Pinterest Preview <site> (preview_<site>), holding the pins saved from it, not a
+    person (30 pinners of 515 on 01/12).
+    """
 
 
 class PinterestPinsSearchRecordBoard(TypedDict):
-    """The board the pin is saved on; null signed out."""
+    """The board the pin is saved on."""
 
     id: str
     name: Optional[str]
@@ -7768,7 +8730,7 @@ class PinterestPinsSearchRecordLinkedPageProduct(TypedDict):
 
 class PinterestPinsSearchRecordLinkedPage(TypedDict):
     """The page the pin links to, as Pinterest read it (an article's title and site, a product's
-    offer), when it did; null signed out.
+    offer), when it did.
     """
 
     url: Optional[str]
@@ -7792,6 +8754,7 @@ class PinterestPinsSearchRecordAdAdvertiser(TypedDict):
     is_verified: bool
     is_verified_merchant: bool
     has_verified_website: bool
+    is_ads_only_profile: bool
 
 
 class PinterestPinsSearchRecordAdCarouselItem(TypedDict):
@@ -7870,36 +8833,39 @@ class PinterestPinsSearchRecord(TypedDict):
 
     object: Literal["pin"]
     id: str
-    """Pinterest's id of the pin, which its page opens (pinterest.com/pin/<id>/). With an
-    `account`, its number (an ad's: an opaque id, Ae...); signed out, Pinterest gives an id of
-    its own instead (e1_...), the same for a pin from one search to the next. The same image in
-    both ways is `ids.image_signature`.
+    """Pinterest's id of the pin. With an `account`, its number (an ad's: an opaque id, AQ...),
+    which its page opens (pinterest.com/pin/<id>/); signed out, Pinterest gives an id of its own
+    instead (e1_...), the same for a pin from one search to the next, which opens no page. The
+    same image in both ways is `ids.image_signature`.
     """
     position: int
     """Its rank in the search as Pinterest shows it, the pages before and the ads included."""
     is_promoted: bool
     """Whether it is an ad Pinterest places among the search's pins: a pin an advertiser pays for,
-    shown to the connected account that reads (none signed out), described in `ad`. Given where
-    Pinterest puts it.
+    shown to the connected account that reads, described in `ad`, where Pinterest puts it.
+    Always false signed out: the ads come with an `account` only, so a page read signed out says
+    nothing of them.
     """
-    url: str
-    """The pin's page on Pinterest."""
+    url: Optional[str]
+    """The pin's page on Pinterest, with an `account` only: null signed out, where Pinterest's id
+    of a pin (e1_...) opens no page. The image's source page is `link`, signed out too.
+    """
     title: Optional[str]
-    """Its title, as its pinner wrote it; null signed out."""
+    """Its title, as its pinner wrote it; null when there is none."""
     description: Optional[str]
-    """Its description, as its pinner wrote it; null signed out."""
+    """Its description, as its pinner wrote it; null when there is none."""
     alt_text: Optional[str]
-    """The image's alt text, its pinner's or Pinterest's; null signed out and when there is none."""
+    """The image's alt text: its pinner's, else, signed out, the one Pinterest writes for it; null
+    when there is none.
+    """
     link: Optional[str]
     """The page the pin links to (the source of the image, a shop); null for an image uploaded
-    without one, and signed out.
+    without one.
     """
     domain: Optional[str]
-    """The domain of `link` (nikkisplate.com); null signed out and for an image uploaded without a
-    link.
-    """
+    """The domain of `link` (nikkisplate.com); null for an image uploaded without a link."""
     created_at: Optional[str]
-    """When the pin was saved, UTC; null signed out."""
+    """When the pin was saved, UTC."""
     image: Optional[PinterestPinsSearchRecordImage]
     """The image as it was saved, its largest (`originals` on Pinterest's servers)."""
     image_sizes: List[PinterestPinsSearchRecordImageSizesItem]
@@ -7909,43 +8875,60 @@ class PinterestPinsSearchRecord(TypedDict):
     dominant_color: Optional[str]
     """The image's dominant colour, as Pinterest reads it: #d2b9a6."""
     video: Optional[PinterestPinsSearchRecordVideo]
-    """The pin's video, when it has one (an ad's, on 30/11); null signed out."""
+    """The pin's video, when it has one."""
+    carousel: List[PinterestPinsSearchRecordCarouselItem]
+    """A carousel pin's cards, in their order, each an image with its own words and link: a
+    pinner's carousel and an ad's alike (an ad's are in `ad.carousel` too); [] for a pin of one
+    image.
+    """
     digital_source_type: Optional[int]
     """Pinterest's code of how the image was made, when it says one: set on the images its Less AI
     filter leaves out (54 of 80 in a plain search on 30/11, 3 of 43 with the filter), so a mark
     of an image made or changed by AI (11, 15, 16, 18 seen); Pinterest does not name its codes.
-    Null when it says none, and signed out.
+    Null when it says none.
     """
     topics: Optional[List[PinterestPinsSearchRecordTopicsItem]]
-    """The topics Pinterest finds in the pin (home decor), in the account's language; null signed
-    out.
+    """The topics Pinterest finds in the pin (home decor), in the account's language (English
+    signed out).
+    """
+    annotations: Optional[List[str]]
+    """What Pinterest reads in the image, by name (Scandinavian Style Home Decor), as it gives them
+    a visitor; [] when it read nothing. Null with an `account`: Pinterest gives a member's
+    search none (pinterest/pins/get gives them with their pages).
     """
     reactions_count: Optional[int]
-    """How many reactions (hearts and others) the pin has; null signed out."""
+    """How many reactions (hearts and others) the pin has."""
     pinner: Optional[PinterestPinsSearchRecordPinner]
-    """Who saved the pin; null signed out."""
+    """Who saved the pin."""
     creator: Optional[PinterestPinsSearchRecordCreator]
     """Who Pinterest credits the pin to, on its page (the pinner, or the account it was first saved
     by); null signed out.
     """
     site_account: Optional[PinterestPinsSearchRecordSiteAccount]
     """The Pinterest account of the site the pin links to, as Pinterest credits it on the grid
-    (amazon, behance); null when it credits none, and signed out.
+    (amazon, behance); null when it credits none.
     """
     board: Optional[PinterestPinsSearchRecordBoard]
-    """The board the pin is saved on; null signed out."""
+    """The board the pin is saved on."""
     products: Optional[List[PinterestPinsSearchRecordProductsItem]]
     """The products tagged in the pin (Pinterest's shop the look), each a pin of its own; [] when
-    there is none; null signed out.
+    there is none.
     """
     linked_page: Optional[PinterestPinsSearchRecordLinkedPage]
     """The page the pin links to, as Pinterest read it (an article's title and site, a product's
-    offer), when it did; null signed out.
+    offer), when it did.
     """
     ad: Optional[PinterestPinsSearchRecordAd]
     """A sponsored pin's ad (`is_promoted`); null for the search's own pins, and signed out."""
     ids: PinterestPinsSearchRecordIds
     """Every id Pinterest gives with the pin."""
+    less_ai_applied: Optional[bool]
+    """Whether Pinterest applied its Less AI filter to the search this pin comes from, as its
+    filter bar says (its Less AI chip selected); the same for every pin of a search. False when
+    `less_ai` was not asked, and when Pinterest does not offer the filter on this search (one it
+    treats as sensitive, such as words about tobacco). Null on a next page reached with a cursor
+    given before 2.4.0.
+    """
     source_url: str
     """The search on pinterest.com these values were read from."""
     observed_at: str
@@ -13927,9 +14910,10 @@ class _BookingReviewsListOperation:
 
 
 class _ExpediaReviewsListOperation:
-    """``expedia/reviews/list``: One page of an Expedia hotel's verified guest reviews, 50 at most,
-    each with its rating out of 10, text, date, the stay, the kind of traveler, what the guest
-    liked and disliked, the hotel's response and photos.
+    """``expedia/reviews/list``: One page of the verified reviews of an Expedia hotel or activity
+    (a tour, a ticket, an attraction), 50 at most, each with its rating out of 10, text, date,
+    the visit, what the reviewer liked and disliked, who traveled or whom they recommend it for,
+    the reviewer's country, the hotel's response and photos.
     """
 
     operation = "expedia/reviews/list"
@@ -13940,7 +14924,7 @@ class _ExpediaReviewsListOperation:
     def __call__(
         self,
         *,
-        hotel: str,
+        place: str,
         sort: Optional[ExpediaReviewsListOptionsSort] = None,
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
@@ -13951,27 +14935,36 @@ class _ExpediaReviewsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[ExpediaReviewsListRecord]":
-        """One page of an Expedia hotel's verified guest reviews, 50 at most, each with its rating
-        out of 10, text, date, the stay, the kind of traveler, what the guest liked and
-        disliked, the hotel's response and photos.
+        """One page of the verified reviews of an Expedia hotel or activity (a tour, a ticket, an
+        attraction), 50 at most, each with its rating out of 10, text, date, the visit, what the
+        reviewer liked and disliked, who traveled or whom they recommend it for, the reviewer's
+        country, the hotel's response and photos.
 
         Args:
-            hotel: The hotel: its page's address on expedia.com, as the browser shows it
-                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
-                or its id, the number after `.h` in that address (15236). Examples:
+            place: The hotel or the activity: its page's address on expedia.com, as the browser
+                shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information,
+                https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details),
+                or its id as that address writes it: h and the hotel's number (h15236), a and the
+                activity's (a183589). A number alone is refused: Expedia numbers hotels and
+                activities apart. Examples:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
-                "15236".
+                "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
+                "h15236".
             sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
                 Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
-            rating: One band of ratings only, as the panel's Guest rating filter: excellent
-                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
-            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
-                type filter. All when not set.
-            query: A word or a few to search the reviews for, as the panel's search does (pool);
-                the words found come in `matched`. Expedia searches widely: a word no review has can
-                still match a few. Examples: "pool".
+            rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
+                terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
+                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
+                for, as its panel's Recommendations filter, which has business_travelers, couples,
+                families, groups and solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as the panel's
+                search does (pool); the words found come in `matched`. Expedia searches widely: a
+                word no review has can still match a few. An activity's panel has no search.
+                Examples: "pool".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+                place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -13990,7 +14983,7 @@ class _ExpediaReviewsListOperation:
             "expedia/reviews/list",
             _options(
                 {
-                    "hotel": hotel,
+                    "place": place,
                     "sort": sort,
                     "rating": rating,
                     "traveler_type": traveler_type,
@@ -14008,7 +15001,7 @@ class _ExpediaReviewsListOperation:
     def iterate(
         self,
         *,
-        hotel: str,
+        place: str,
         sort: Optional[ExpediaReviewsListOptionsSort] = None,
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
@@ -14024,22 +15017,30 @@ class _ExpediaReviewsListOperation:
         a cap is hit.
 
         Args:
-            hotel: The hotel: its page's address on expedia.com, as the browser shows it
-                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
-                or its id, the number after `.h` in that address (15236). Examples:
+            place: The hotel or the activity: its page's address on expedia.com, as the browser
+                shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information,
+                https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details),
+                or its id as that address writes it: h and the hotel's number (h15236), a and the
+                activity's (a183589). A number alone is refused: Expedia numbers hotels and
+                activities apart. Examples:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
-                "15236".
+                "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
+                "h15236".
             sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
                 Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
-            rating: One band of ratings only, as the panel's Guest rating filter: excellent
-                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
-            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
-                type filter. All when not set.
-            query: A word or a few to search the reviews for, as the panel's search does (pool);
-                the words found come in `matched`. Expedia searches widely: a word no review has can
-                still match a few. Examples: "pool".
+            rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
+                terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
+                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
+                for, as its panel's Recommendations filter, which has business_travelers, couples,
+                families, groups and solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as the panel's
+                search does (pool); the words found come in `matched`. Expedia searches widely: a
+                word no review has can still match a few. An activity's panel has no search.
+                Examples: "pool".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+                place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -14053,7 +15054,7 @@ class _ExpediaReviewsListOperation:
             "expedia/reviews/list",
             _options(
                 {
-                    "hotel": hotel,
+                    "place": place,
                     "sort": sort,
                     "rating": rating,
                     "traveler_type": traveler_type,
@@ -14499,6 +15500,72 @@ class _FacebookMarketplaceMessagesListOperation:
         return cast("Iterator[FacebookMarketplaceMessagesListRecord]", records)
 
 
+class _FacebookMarketplaceMessagesSendOperation:
+    """``facebook_marketplace/messages/send``: Sends a message with a connected Facebook account:
+    the first one to a Marketplace listing's seller, or a reply in one of the account's
+    Marketplace conversations. Answers the message as Facebook keeps it.
+    """
+
+    operation = "facebook_marketplace/messages/send"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        text: str,
+        listing: Optional[str] = None,
+        conversation: Optional[str] = None,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookMarketplaceMessagesSendRecord]":
+        """Sends a message with a connected Facebook account: the first one to a Marketplace
+        listing's seller, or a reply in one of the account's Marketplace conversations. Answers
+        the message as Facebook keeps it.
+
+        Args:
+            text: The message, as the person reading it will see it: plain text, line breaks
+                kept, 2,000 characters at most. Examples: "Hi! Is this still available? I can pick
+                it up this week.".
+            listing: For a first message to its seller: the listing's id, or the link of its
+                page (facebook.com/marketplace/item/<id>), as facebook_marketplace/listings/search
+                and listings/get give them. Give it or `conversation`, never both. Examples:
+                "1438514411597979", "https://www.facebook.com/marketplace/item/1438514411597979/".
+            conversation: For a reply: the conversation's id, or its link in Messenger
+                (facebook.com/messages/t/<id>), as facebook_marketplace/conversations/list gives
+                them, or as a first message's answer says it (`conversation_id`). Give it or
+                `listing`, never both. Examples: "1674007894521163",
+                "https://www.facebook.com/messages/t/1674007894521163/".
+            account: The connected Facebook account that writes (GET /v2/accounts). Left out,
+                the platform takes the first of your Facebook accounts with a message left today and
+                a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``FacebookMarketplaceMessagesSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_marketplace/messages/send
+        """
+        run = self._client.run(
+            "facebook_marketplace/messages/send",
+            _options(
+                {"text": text, "listing": listing, "conversation": conversation, "account": account}
+            ),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookMarketplaceMessagesSendRecord]", run)
+
+
 class _FacebookMarketplaceReviewsListOperation:
     """``facebook_marketplace/reviews/list``: Every rating a Facebook Marketplace seller received
     from their buyers, page after page: the stars, what the buyer praised, who rated and when.
@@ -14802,9 +15869,129 @@ class _GoogleLensMatchesSearchOperation:
         return cast("Iterator[GoogleLensMatchesSearchRecord]", records)
 
 
+class _GoogleMapsPhotosListOperation:
+    """``google_maps/photos/list``: One page of a Google Maps place's photos and videos, 10 at
+    most, each with its author, its dates and where it was taken.
+    """
+
+    operation = "google_maps/photos/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        place: str,
+        category: Optional[GoogleMapsPhotosListOptionsCategory] = None,
+        language: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[GoogleMapsPhotosListRecord]":
+        """One page of a Google Maps place's photos and videos, 10 at most, each with its author,
+        its dates and where it was taken.
+
+        Args:
+            place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
+                and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
+                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
+                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
+                copy the page's link. With only a name, get the place with google_maps/places/get
+                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+            category: The tab of the place's photos, as Google Maps names them: all of them in
+                Google's order, the latest first, videos only, those its owner posted, its menu,
+                food and drink, its vibe (the place inside and out), Street View and 360° photos. A
+                tab the place does not have answers an empty page. Default: "all".
+            language: An ISO 639-1 code: the language of Google's own words around a photo. A
+                caption is as its author wrote it. Default: "en".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the place and tab it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleMapsPhotosListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_maps/photos/list
+        """
+        run = self._client.run(
+            "google_maps/photos/list",
+            _options(
+                {"place": place, "category": category, "language": language, "cursor": cursor}
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[GoogleMapsPhotosListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        place: str,
+        category: Optional[GoogleMapsPhotosListOptionsCategory] = None,
+        language: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[GoogleMapsPhotosListRecord]":
+        """Every page's records of ``google_maps/photos/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
+                and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
+                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
+                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
+                copy the page's link. With only a name, get the place with google_maps/places/get
+                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+            category: The tab of the place's photos, as Google Maps names them: all of them in
+                Google's order, the latest first, videos only, those its owner posted, its menu,
+                food and drink, its vibe (the place inside and out), Street View and 360° photos. A
+                tab the place does not have answers an empty page. Default: "all".
+            language: An ISO 639-1 code: the language of Google's own words around a photo. A
+                caption is as its author wrote it. Default: "en".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the place and tab it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_maps/photos/list",
+            _options(
+                {"place": place, "category": category, "language": language, "cursor": cursor}
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[GoogleMapsPhotosListRecord]", records)
+
+
 class _GoogleMapsPlacesGetOperation:
     """``google_maps/places/get``: One place's page on Google Maps, by its id, its link or its
-    name, with everything places/search gives and its photos.
+    name, with everything places/search gives and its first 4 photos.
     """
 
     operation = "google_maps/places/get"
@@ -14823,7 +16010,7 @@ class _GoogleMapsPlacesGetOperation:
         idempotency_key: Optional[str] = None,
     ) -> "Run[GoogleMapsPlacesGetRecord]":
         """One place's page on Google Maps, by its id, its link or its name, with everything
-        places/search gives and its photos.
+        places/search gives and its first 4 photos.
 
         Args:
             place: The place, however you know it: its Google place id (ChIJ..., a search's
@@ -15640,6 +16827,116 @@ class _LacentraleListingsSearchOperation:
         return cast("Iterator[LacentraleListingsSearchRecord]", records)
 
 
+class _LeboncoinConversationsListOperation:
+    """``leboncoin/conversations/list``: A connected Leboncoin account's inbox, page after page:
+    each conversation with its listing, the person on the other side, the last message and its
+    date, and its count of unseen messages.
+    """
+
+    operation = "leboncoin/conversations/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        role: Optional[LeboncoinConversationsListOptionsRole] = None,
+        unread: Optional[bool] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LeboncoinConversationsListRecord]":
+        """A connected Leboncoin account's inbox, page after page: each conversation with its
+        listing, the person on the other side, the last message and its date, and its count of
+        unseen messages.
+
+        Args:
+            role: Which conversations: `buyer`, those about listings the account wrote to
+                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                `all`, both. Default: "all".
+            unread: Only the conversations with messages the account has not seen (Leboncoin's
+                Non lus tab). Default: false.
+            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the inbox and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LeboncoinConversationsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/leboncoin/conversations/list
+        """
+        run = self._client.run(
+            "leboncoin/conversations/list",
+            _options({"role": role, "unread": unread, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LeboncoinConversationsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        role: Optional[LeboncoinConversationsListOptionsRole] = None,
+        unread: Optional[bool] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LeboncoinConversationsListRecord]":
+        """Every page's records of ``leboncoin/conversations/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            role: Which conversations: `buyer`, those about listings the account wrote to
+                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                `all`, both. Default: "all".
+            unread: Only the conversations with messages the account has not seen (Leboncoin's
+                Non lus tab). Default: false.
+            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the inbox and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "leboncoin/conversations/list",
+            _options({"role": role, "unread": unread, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LeboncoinConversationsListRecord]", records)
+
+
 class _LeboncoinListingsCheckOperation:
     """``leboncoin/listings/check``: Whether a leboncoin.fr listing is still online (active, paused
     by its seller, or gone), with its dates.
@@ -15844,6 +17141,168 @@ class _LeboncoinListingsSearchOperation:
         return cast("Iterator[LeboncoinListingsSearchRecord]", records)
 
 
+class _LeboncoinMessagesListOperation:
+    """``leboncoin/messages/list``: The messages of one of a connected Leboncoin account's
+    conversations, oldest first, page after page: who wrote, what, when, whether each side has
+    read it, and Leboncoin's ready-made messages told apart.
+    """
+
+    operation = "leboncoin/messages/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LeboncoinMessagesListRecord]":
+        """The messages of one of a connected Leboncoin account's conversations, oldest first, page
+        after page: who wrote, what, when, whether each side has read it, and Leboncoin's
+        ready-made messages told apart.
+
+        Args:
+            conversation: The conversation: its id, or its link
+                (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
+                them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LeboncoinMessagesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/leboncoin/messages/list
+        """
+        run = self._client.run(
+            "leboncoin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LeboncoinMessagesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LeboncoinMessagesListRecord]":
+        """Every page's records of ``leboncoin/messages/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            conversation: The conversation: its id, or its link
+                (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
+                them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "leboncoin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LeboncoinMessagesListRecord]", records)
+
+
+class _LeboncoinMessagesSendOperation:
+    """``leboncoin/messages/send``: Sends a reply with a connected Leboncoin account in one of its
+    conversations, as its messages page does, and answers the message as Leboncoin keeps it.
+    """
+
+    operation = "leboncoin/messages/send"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        conversation: str,
+        text: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LeboncoinMessagesSendRecord]":
+        """Sends a reply with a connected Leboncoin account in one of its conversations, as its
+        messages page does, and answers the message as Leboncoin keeps it.
+
+        Args:
+            conversation: The conversation to reply in: its id, or its link
+                (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
+                them. Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+            text: The message, as the person reading it will see it: plain text, line breaks
+                kept, 2,000 characters at most. Examples: "Merci pour votre retour, je reviens vers
+                vous rapidement.".
+            account: The connected Leboncoin account that writes, the conversation's own (GET
+                /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts
+                with a message left today and a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LeboncoinMessagesSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/leboncoin/messages/send
+        """
+        run = self._client.run(
+            "leboncoin/messages/send",
+            _options({"conversation": conversation, "text": text, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LeboncoinMessagesSendRecord]", run)
+
+
 class _LeboncoinPhonesGetOperation:
     """``leboncoin/phones/get``: The phone number a seller shows on one leboncoin.fr listing, read
     with a connected Leboncoin account.
@@ -15893,6 +17352,57 @@ class _LeboncoinPhonesGetOperation:
         return cast("Run[LeboncoinPhonesGetRecord]", run)
 
 
+class _PinterestPinsGetOperation:
+    """``pinterest/pins/get``: One Pinterest pin whole, by its number or its address, with the page
+    its image comes from and its saves.
+    """
+
+    operation = "pinterest/pins/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        pin: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[PinterestPinsGetRecord]":
+        """One Pinterest pin whole, by its number or its address, with the page its image comes
+        from and its saves.
+
+        Args:
+            pin: The pin: its number (1109855901966859324), an ad's id (AQ..., from
+                pinterest/pins/search with an account), or its address as the browser shows it, on
+                any of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
+                pinterest.fr/pin/...). A pin.it short link is not taken: open it and copy the page's
+                address. The id a search signed out gives (e1_...) opens no pin (`invalid_pin`).
+                Examples: "1109855901966859324",
+                "https://www.pinterest.com/pin/1109855901966859324/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``PinterestPinsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/pinterest/pins/get
+        """
+        run = self._client.run(
+            "pinterest/pins/get",
+            _options({"pin": pin}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[PinterestPinsGetRecord]", run)
+
+
 class _PinterestPinsSearchOperation:
     """``pinterest/pins/search``: The pins of a Pinterest search, page after page, as Pinterest
     ranks them, each with its image at full size.
@@ -15924,13 +17434,15 @@ class _PinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin comes whole (its title, description, link, pinner, board...). Left
-                out, the call goes out signed out, as a visitor's browser: each pin is its image,
-                colour and id, the other fields null. Never an account taken in silence. Examples:
-                "acc_7Hq2Kd9mX4pL".
-            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
-                offers it to logged-in members only: with an `account` (`account_required` without).
-                Default: false. Examples: true.
+                With it, each pin also has Pinterest's number and its page (`url`), the account
+                Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
+                out, the call goes out signed out, as a visitor's browser: each pin whole but for
+                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
+                of real things (an article's illustrations). With or without an `account`. Pinterest
+                applies it only to the searches it offers it on: not to one it treats as sensitive
+                (words about tobacco) nor to some others (cognac, 01/12), where it answers the same
+                pins. `less_ai_applied` says whether it was applied. Default: false. Examples: true.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -15979,13 +17491,15 @@ class _PinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin comes whole (its title, description, link, pinner, board...). Left
-                out, the call goes out signed out, as a visitor's browser: each pin is its image,
-                colour and id, the other fields null. Never an account taken in silence. Examples:
-                "acc_7Hq2Kd9mX4pL".
-            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
-                offers it to logged-in members only: with an `account` (`account_required` without).
-                Default: false. Examples: true.
+                With it, each pin also has Pinterest's number and its page (`url`), the account
+                Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
+                out, the call goes out signed out, as a visitor's browser: each pin whole but for
+                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
+                of real things (an article's illustrations). With or without an `account`. Pinterest
+                applies it only to the searches it offers it on: not to one it treats as sensitive
+                (words about tobacco) nor to some others (cognac, 01/12), where it answers the same
+                pins. `less_ai_applied` says whether it was applied. Default: false. Examples: true.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -18037,9 +19551,11 @@ class _FacebookMarketplaceMessagesResource:
     """``facebook_marketplace/messages/...``"""
 
     list: _FacebookMarketplaceMessagesListOperation
+    send: _FacebookMarketplaceMessagesSendOperation
 
     def __init__(self, client: "Lobstr") -> None:
         self.list = _FacebookMarketplaceMessagesListOperation(client)
+        self.send = _FacebookMarketplaceMessagesSendOperation(client)
 
 
 class _FacebookMarketplaceReviewsResource:
@@ -18095,6 +19611,15 @@ class _GoogleLensSource:
         self.matches = _GoogleLensMatchesResource(client)
 
 
+class _GoogleMapsPhotosResource:
+    """``google_maps/photos/...``"""
+
+    list: _GoogleMapsPhotosListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _GoogleMapsPhotosListOperation(client)
+
+
 class _GoogleMapsPlacesResource:
     """``google_maps/places/...``"""
 
@@ -18118,10 +19643,12 @@ class _GoogleMapsReviewsResource:
 class _GoogleMapsSource:
     """The operations on ``google_maps``."""
 
+    photos: _GoogleMapsPhotosResource
     places: _GoogleMapsPlacesResource
     reviews: _GoogleMapsReviewsResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.photos = _GoogleMapsPhotosResource(client)
         self.places = _GoogleMapsPlacesResource(client)
         self.reviews = _GoogleMapsReviewsResource(client)
 
@@ -18184,6 +19711,15 @@ class _LacentraleSource:
         self.listings = _LacentraleListingsResource(client)
 
 
+class _LeboncoinConversationsResource:
+    """``leboncoin/conversations/...``"""
+
+    list: _LeboncoinConversationsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LeboncoinConversationsListOperation(client)
+
+
 class _LeboncoinListingsResource:
     """``leboncoin/listings/...``"""
 
@@ -18195,6 +19731,17 @@ class _LeboncoinListingsResource:
         self.check = _LeboncoinListingsCheckOperation(client)
         self.get = _LeboncoinListingsGetOperation(client)
         self.search = _LeboncoinListingsSearchOperation(client)
+
+
+class _LeboncoinMessagesResource:
+    """``leboncoin/messages/...``"""
+
+    list: _LeboncoinMessagesListOperation
+    send: _LeboncoinMessagesSendOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LeboncoinMessagesListOperation(client)
+        self.send = _LeboncoinMessagesSendOperation(client)
 
 
 class _LeboncoinPhonesResource:
@@ -18209,20 +19756,26 @@ class _LeboncoinPhonesResource:
 class _LeboncoinSource:
     """The operations on ``leboncoin``."""
 
+    conversations: _LeboncoinConversationsResource
     listings: _LeboncoinListingsResource
+    messages: _LeboncoinMessagesResource
     phones: _LeboncoinPhonesResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.conversations = _LeboncoinConversationsResource(client)
         self.listings = _LeboncoinListingsResource(client)
+        self.messages = _LeboncoinMessagesResource(client)
         self.phones = _LeboncoinPhonesResource(client)
 
 
 class _PinterestPinsResource:
     """``pinterest/pins/...``"""
 
+    get: _PinterestPinsGetOperation
     search: _PinterestPinsSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
+        self.get = _PinterestPinsGetOperation(client)
         self.search = _PinterestPinsSearchOperation(client)
 
 
@@ -19374,9 +20927,10 @@ class _AsyncBookingReviewsListOperation:
 
 
 class _AsyncExpediaReviewsListOperation:
-    """``expedia/reviews/list``: One page of an Expedia hotel's verified guest reviews, 50 at most,
-    each with its rating out of 10, text, date, the stay, the kind of traveler, what the guest
-    liked and disliked, the hotel's response and photos.
+    """``expedia/reviews/list``: One page of the verified reviews of an Expedia hotel or activity
+    (a tour, a ticket, an attraction), 50 at most, each with its rating out of 10, text, date,
+    the visit, what the reviewer liked and disliked, who traveled or whom they recommend it for,
+    the reviewer's country, the hotel's response and photos.
     """
 
     operation = "expedia/reviews/list"
@@ -19387,7 +20941,7 @@ class _AsyncExpediaReviewsListOperation:
     async def __call__(
         self,
         *,
-        hotel: str,
+        place: str,
         sort: Optional[ExpediaReviewsListOptionsSort] = None,
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
@@ -19398,27 +20952,36 @@ class _AsyncExpediaReviewsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[ExpediaReviewsListRecord]":
-        """One page of an Expedia hotel's verified guest reviews, 50 at most, each with its rating
-        out of 10, text, date, the stay, the kind of traveler, what the guest liked and
-        disliked, the hotel's response and photos.
+        """One page of the verified reviews of an Expedia hotel or activity (a tour, a ticket, an
+        attraction), 50 at most, each with its rating out of 10, text, date, the visit, what the
+        reviewer liked and disliked, who traveled or whom they recommend it for, the reviewer's
+        country, the hotel's response and photos.
 
         Args:
-            hotel: The hotel: its page's address on expedia.com, as the browser shows it
-                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
-                or its id, the number after `.h` in that address (15236). Examples:
+            place: The hotel or the activity: its page's address on expedia.com, as the browser
+                shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information,
+                https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details),
+                or its id as that address writes it: h and the hotel's number (h15236), a and the
+                activity's (a183589). A number alone is refused: Expedia numbers hotels and
+                activities apart. Examples:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
-                "15236".
+                "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
+                "h15236".
             sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
                 Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
-            rating: One band of ratings only, as the panel's Guest rating filter: excellent
-                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
-            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
-                type filter. All when not set.
-            query: A word or a few to search the reviews for, as the panel's search does (pool);
-                the words found come in `matched`. Expedia searches widely: a word no review has can
-                still match a few. Examples: "pool".
+            rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
+                terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
+                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
+                for, as its panel's Recommendations filter, which has business_travelers, couples,
+                families, groups and solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as the panel's
+                search does (pool); the words found come in `matched`. Expedia searches widely: a
+                word no review has can still match a few. An activity's panel has no search.
+                Examples: "pool".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+                place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -19437,7 +21000,7 @@ class _AsyncExpediaReviewsListOperation:
             "expedia/reviews/list",
             _options(
                 {
-                    "hotel": hotel,
+                    "place": place,
                     "sort": sort,
                     "rating": rating,
                     "traveler_type": traveler_type,
@@ -19455,7 +21018,7 @@ class _AsyncExpediaReviewsListOperation:
     def iterate(
         self,
         *,
-        hotel: str,
+        place: str,
         sort: Optional[ExpediaReviewsListOptionsSort] = None,
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
@@ -19471,22 +21034,30 @@ class _AsyncExpediaReviewsListOperation:
         until it is null or a cap is hit.
 
         Args:
-            hotel: The hotel: its page's address on expedia.com, as the browser shows it
-                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information),
-                or its id, the number after `.h` in that address (15236). Examples:
+            place: The hotel or the activity: its page's address on expedia.com, as the browser
+                shows it
+                (https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information,
+                https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details),
+                or its id as that address writes it: h and the hotel's number (h15236), a and the
+                activity's (a183589). A number alone is refused: Expedia numbers hotels and
+                activities apart. Examples:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
-                "15236".
+                "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
+                "h15236".
             sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
                 Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
-            rating: One band of ratings only, as the panel's Guest rating filter: excellent
-                (10), good (8), okay (6), poor (4), terrible (2). All when not set.
-            traveler_type: The reviews of one kind of traveler only, as the panel's Traveler
-                type filter. All when not set.
-            query: A word or a few to search the reviews for, as the panel's search does (pool);
-                the words found come in `matched`. Expedia searches widely: a word no review has can
-                still match a few. Examples: "pool".
+            rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
+                terrible (2). All when not set.
+            traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
+                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
+                for, as its panel's Recommendations filter, which has business_travelers, couples,
+                families, groups and solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as the panel's
+                search does (pool); the words found come in `matched`. Expedia searches widely: a
+                word no review has can still match a few. An activity's panel has no search.
+                Examples: "pool".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                hotel, sort and filters it was given with (otherwise `invalid_cursor`).
+                place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -19500,7 +21071,7 @@ class _AsyncExpediaReviewsListOperation:
             "expedia/reviews/list",
             _options(
                 {
-                    "hotel": hotel,
+                    "place": place,
                     "sort": sort,
                     "rating": rating,
                     "traveler_type": traveler_type,
@@ -19946,6 +21517,72 @@ class _AsyncFacebookMarketplaceMessagesListOperation:
         return cast("AsyncIterator[FacebookMarketplaceMessagesListRecord]", records)
 
 
+class _AsyncFacebookMarketplaceMessagesSendOperation:
+    """``facebook_marketplace/messages/send``: Sends a message with a connected Facebook account:
+    the first one to a Marketplace listing's seller, or a reply in one of the account's
+    Marketplace conversations. Answers the message as Facebook keeps it.
+    """
+
+    operation = "facebook_marketplace/messages/send"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        text: str,
+        listing: Optional[str] = None,
+        conversation: Optional[str] = None,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookMarketplaceMessagesSendRecord]":
+        """Sends a message with a connected Facebook account: the first one to a Marketplace
+        listing's seller, or a reply in one of the account's Marketplace conversations. Answers
+        the message as Facebook keeps it.
+
+        Args:
+            text: The message, as the person reading it will see it: plain text, line breaks
+                kept, 2,000 characters at most. Examples: "Hi! Is this still available? I can pick
+                it up this week.".
+            listing: For a first message to its seller: the listing's id, or the link of its
+                page (facebook.com/marketplace/item/<id>), as facebook_marketplace/listings/search
+                and listings/get give them. Give it or `conversation`, never both. Examples:
+                "1438514411597979", "https://www.facebook.com/marketplace/item/1438514411597979/".
+            conversation: For a reply: the conversation's id, or its link in Messenger
+                (facebook.com/messages/t/<id>), as facebook_marketplace/conversations/list gives
+                them, or as a first message's answer says it (`conversation_id`). Give it or
+                `listing`, never both. Examples: "1674007894521163",
+                "https://www.facebook.com/messages/t/1674007894521163/".
+            account: The connected Facebook account that writes (GET /v2/accounts). Left out,
+                the platform takes the first of your Facebook accounts with a message left today and
+                a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``FacebookMarketplaceMessagesSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_marketplace/messages/send
+        """
+        run = await self._client.run(
+            "facebook_marketplace/messages/send",
+            _options(
+                {"text": text, "listing": listing, "conversation": conversation, "account": account}
+            ),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookMarketplaceMessagesSendRecord]", run)
+
+
 class _AsyncFacebookMarketplaceReviewsListOperation:
     """``facebook_marketplace/reviews/list``: Every rating a Facebook Marketplace seller received
     from their buyers, page after page: the stars, what the buyer praised, who rated and when.
@@ -20249,9 +21886,129 @@ class _AsyncGoogleLensMatchesSearchOperation:
         return cast("AsyncIterator[GoogleLensMatchesSearchRecord]", records)
 
 
+class _AsyncGoogleMapsPhotosListOperation:
+    """``google_maps/photos/list``: One page of a Google Maps place's photos and videos, 10 at
+    most, each with its author, its dates and where it was taken.
+    """
+
+    operation = "google_maps/photos/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        place: str,
+        category: Optional[GoogleMapsPhotosListOptionsCategory] = None,
+        language: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[GoogleMapsPhotosListRecord]":
+        """One page of a Google Maps place's photos and videos, 10 at most, each with its author,
+        its dates and where it was taken.
+
+        Args:
+            place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
+                and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
+                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
+                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
+                copy the page's link. With only a name, get the place with google_maps/places/get
+                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+            category: The tab of the place's photos, as Google Maps names them: all of them in
+                Google's order, the latest first, videos only, those its owner posted, its menu,
+                food and drink, its vibe (the place inside and out), Street View and 360° photos. A
+                tab the place does not have answers an empty page. Default: "all".
+            language: An ISO 639-1 code: the language of Google's own words around a photo. A
+                caption is as its author wrote it. Default: "en".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the place and tab it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleMapsPhotosListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_maps/photos/list
+        """
+        run = await self._client.run(
+            "google_maps/photos/list",
+            _options(
+                {"place": place, "category": category, "language": language, "cursor": cursor}
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[GoogleMapsPhotosListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        place: str,
+        category: Optional[GoogleMapsPhotosListOptionsCategory] = None,
+        language: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[GoogleMapsPhotosListRecord]":
+        """Every page's records of ``google_maps/photos/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
+                and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
+                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
+                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
+                copy the page's link. With only a name, get the place with google_maps/places/get
+                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+            category: The tab of the place's photos, as Google Maps names them: all of them in
+                Google's order, the latest first, videos only, those its owner posted, its menu,
+                food and drink, its vibe (the place inside and out), Street View and 360° photos. A
+                tab the place does not have answers an empty page. Default: "all".
+            language: An ISO 639-1 code: the language of Google's own words around a photo. A
+                caption is as its author wrote it. Default: "en".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the place and tab it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_maps/photos/list",
+            _options(
+                {"place": place, "category": category, "language": language, "cursor": cursor}
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[GoogleMapsPhotosListRecord]", records)
+
+
 class _AsyncGoogleMapsPlacesGetOperation:
     """``google_maps/places/get``: One place's page on Google Maps, by its id, its link or its
-    name, with everything places/search gives and its photos.
+    name, with everything places/search gives and its first 4 photos.
     """
 
     operation = "google_maps/places/get"
@@ -20270,7 +22027,7 @@ class _AsyncGoogleMapsPlacesGetOperation:
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[GoogleMapsPlacesGetRecord]":
         """One place's page on Google Maps, by its id, its link or its name, with everything
-        places/search gives and its photos.
+        places/search gives and its first 4 photos.
 
         Args:
             place: The place, however you know it: its Google place id (ChIJ..., a search's
@@ -21087,6 +22844,116 @@ class _AsyncLacentraleListingsSearchOperation:
         return cast("AsyncIterator[LacentraleListingsSearchRecord]", records)
 
 
+class _AsyncLeboncoinConversationsListOperation:
+    """``leboncoin/conversations/list``: A connected Leboncoin account's inbox, page after page:
+    each conversation with its listing, the person on the other side, the last message and its
+    date, and its count of unseen messages.
+    """
+
+    operation = "leboncoin/conversations/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        role: Optional[LeboncoinConversationsListOptionsRole] = None,
+        unread: Optional[bool] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LeboncoinConversationsListRecord]":
+        """A connected Leboncoin account's inbox, page after page: each conversation with its
+        listing, the person on the other side, the last message and its date, and its count of
+        unseen messages.
+
+        Args:
+            role: Which conversations: `buyer`, those about listings the account wrote to
+                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                `all`, both. Default: "all".
+            unread: Only the conversations with messages the account has not seen (Leboncoin's
+                Non lus tab). Default: false.
+            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the inbox and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LeboncoinConversationsListRecord``) in ``results``.
+                ``await run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/leboncoin/conversations/list
+        """
+        run = await self._client.run(
+            "leboncoin/conversations/list",
+            _options({"role": role, "unread": unread, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LeboncoinConversationsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        role: Optional[LeboncoinConversationsListOptionsRole] = None,
+        unread: Optional[bool] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LeboncoinConversationsListRecord]":
+        """Every page's records of ``leboncoin/conversations/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            role: Which conversations: `buyer`, those about listings the account wrote to
+                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                `all`, both. Default: "all".
+            unread: Only the conversations with messages the account has not seen (Leboncoin's
+                Non lus tab). Default: false.
+            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the inbox and filters it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "leboncoin/conversations/list",
+            _options({"role": role, "unread": unread, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LeboncoinConversationsListRecord]", records)
+
+
 class _AsyncLeboncoinListingsCheckOperation:
     """``leboncoin/listings/check``: Whether a leboncoin.fr listing is still online (active, paused
     by its seller, or gone), with its dates.
@@ -21291,6 +23158,168 @@ class _AsyncLeboncoinListingsSearchOperation:
         return cast("AsyncIterator[LeboncoinListingsSearchRecord]", records)
 
 
+class _AsyncLeboncoinMessagesListOperation:
+    """``leboncoin/messages/list``: The messages of one of a connected Leboncoin account's
+    conversations, oldest first, page after page: who wrote, what, when, whether each side has
+    read it, and Leboncoin's ready-made messages told apart.
+    """
+
+    operation = "leboncoin/messages/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LeboncoinMessagesListRecord]":
+        """The messages of one of a connected Leboncoin account's conversations, oldest first, page
+        after page: who wrote, what, when, whether each side has read it, and Leboncoin's
+        ready-made messages told apart.
+
+        Args:
+            conversation: The conversation: its id, or its link
+                (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
+                them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LeboncoinMessagesListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/leboncoin/messages/list
+        """
+        run = await self._client.run(
+            "leboncoin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LeboncoinMessagesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LeboncoinMessagesListRecord]":
+        """Every page's records of ``leboncoin/messages/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            conversation: The conversation: its id, or its link
+                (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
+                them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the conversation it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "leboncoin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LeboncoinMessagesListRecord]", records)
+
+
+class _AsyncLeboncoinMessagesSendOperation:
+    """``leboncoin/messages/send``: Sends a reply with a connected Leboncoin account in one of its
+    conversations, as its messages page does, and answers the message as Leboncoin keeps it.
+    """
+
+    operation = "leboncoin/messages/send"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        conversation: str,
+        text: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LeboncoinMessagesSendRecord]":
+        """Sends a reply with a connected Leboncoin account in one of its conversations, as its
+        messages page does, and answers the message as Leboncoin keeps it.
+
+        Args:
+            conversation: The conversation to reply in: its id, or its link
+                (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
+                them. Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+                "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
+            text: The message, as the person reading it will see it: plain text, line breaks
+                kept, 2,000 characters at most. Examples: "Merci pour votre retour, je reviens vers
+                vous rapidement.".
+            account: The connected Leboncoin account that writes, the conversation's own (GET
+                /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts
+                with a message left today and a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LeboncoinMessagesSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/leboncoin/messages/send
+        """
+        run = await self._client.run(
+            "leboncoin/messages/send",
+            _options({"conversation": conversation, "text": text, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LeboncoinMessagesSendRecord]", run)
+
+
 class _AsyncLeboncoinPhonesGetOperation:
     """``leboncoin/phones/get``: The phone number a seller shows on one leboncoin.fr listing, read
     with a connected Leboncoin account.
@@ -21340,6 +23369,57 @@ class _AsyncLeboncoinPhonesGetOperation:
         return cast("AsyncRun[LeboncoinPhonesGetRecord]", run)
 
 
+class _AsyncPinterestPinsGetOperation:
+    """``pinterest/pins/get``: One Pinterest pin whole, by its number or its address, with the page
+    its image comes from and its saves.
+    """
+
+    operation = "pinterest/pins/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        pin: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[PinterestPinsGetRecord]":
+        """One Pinterest pin whole, by its number or its address, with the page its image comes
+        from and its saves.
+
+        Args:
+            pin: The pin: its number (1109855901966859324), an ad's id (AQ..., from
+                pinterest/pins/search with an account), or its address as the browser shows it, on
+                any of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
+                pinterest.fr/pin/...). A pin.it short link is not taken: open it and copy the page's
+                address. The id a search signed out gives (e1_...) opens no pin (`invalid_pin`).
+                Examples: "1109855901966859324",
+                "https://www.pinterest.com/pin/1109855901966859324/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``PinterestPinsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/pinterest/pins/get
+        """
+        run = await self._client.run(
+            "pinterest/pins/get",
+            _options({"pin": pin}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[PinterestPinsGetRecord]", run)
+
+
 class _AsyncPinterestPinsSearchOperation:
     """``pinterest/pins/search``: The pins of a Pinterest search, page after page, as Pinterest
     ranks them, each with its image at full size.
@@ -21371,13 +23451,15 @@ class _AsyncPinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin comes whole (its title, description, link, pinner, board...). Left
-                out, the call goes out signed out, as a visitor's browser: each pin is its image,
-                colour and id, the other fields null. Never an account taken in silence. Examples:
-                "acc_7Hq2Kd9mX4pL".
-            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
-                offers it to logged-in members only: with an `account` (`account_required` without).
-                Default: false. Examples: true.
+                With it, each pin also has Pinterest's number and its page (`url`), the account
+                Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
+                out, the call goes out signed out, as a visitor's browser: each pin whole but for
+                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
+                of real things (an article's illustrations). With or without an `account`. Pinterest
+                applies it only to the searches it offers it on: not to one it treats as sensitive
+                (words about tobacco) nor to some others (cognac, 01/12), where it answers the same
+                pins. `less_ai_applied` says whether it was applied. Default: false. Examples: true.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -21426,13 +23508,15 @@ class _AsyncPinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin comes whole (its title, description, link, pinner, board...). Left
-                out, the call goes out signed out, as a visitor's browser: each pin is its image,
-                colour and id, the other fields null. Never an account taken in silence. Examples:
-                "acc_7Hq2Kd9mX4pL".
-            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI. Pinterest
-                offers it to logged-in members only: with an `account` (`account_required` without).
-                Default: false. Examples: true.
+                With it, each pin also has Pinterest's number and its page (`url`), the account
+                Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
+                out, the call goes out signed out, as a visitor's browser: each pin whole but for
+                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+            less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
+                of real things (an article's illustrations). With or without an `account`. Pinterest
+                applies it only to the searches it offers it on: not to one it treats as sensitive
+                (words about tobacco) nor to some others (cognac, 01/12), where it answers the same
+                pins. `less_ai_applied` says whether it was applied. Default: false. Examples: true.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -23484,9 +25568,11 @@ class _AsyncFacebookMarketplaceMessagesResource:
     """``facebook_marketplace/messages/...``"""
 
     list: _AsyncFacebookMarketplaceMessagesListOperation
+    send: _AsyncFacebookMarketplaceMessagesSendOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.list = _AsyncFacebookMarketplaceMessagesListOperation(client)
+        self.send = _AsyncFacebookMarketplaceMessagesSendOperation(client)
 
 
 class _AsyncFacebookMarketplaceReviewsResource:
@@ -23542,6 +25628,15 @@ class _AsyncGoogleLensSource:
         self.matches = _AsyncGoogleLensMatchesResource(client)
 
 
+class _AsyncGoogleMapsPhotosResource:
+    """``google_maps/photos/...``"""
+
+    list: _AsyncGoogleMapsPhotosListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncGoogleMapsPhotosListOperation(client)
+
+
 class _AsyncGoogleMapsPlacesResource:
     """``google_maps/places/...``"""
 
@@ -23565,10 +25660,12 @@ class _AsyncGoogleMapsReviewsResource:
 class _AsyncGoogleMapsSource:
     """The operations on ``google_maps``."""
 
+    photos: _AsyncGoogleMapsPhotosResource
     places: _AsyncGoogleMapsPlacesResource
     reviews: _AsyncGoogleMapsReviewsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.photos = _AsyncGoogleMapsPhotosResource(client)
         self.places = _AsyncGoogleMapsPlacesResource(client)
         self.reviews = _AsyncGoogleMapsReviewsResource(client)
 
@@ -23631,6 +25728,15 @@ class _AsyncLacentraleSource:
         self.listings = _AsyncLacentraleListingsResource(client)
 
 
+class _AsyncLeboncoinConversationsResource:
+    """``leboncoin/conversations/...``"""
+
+    list: _AsyncLeboncoinConversationsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLeboncoinConversationsListOperation(client)
+
+
 class _AsyncLeboncoinListingsResource:
     """``leboncoin/listings/...``"""
 
@@ -23642,6 +25748,17 @@ class _AsyncLeboncoinListingsResource:
         self.check = _AsyncLeboncoinListingsCheckOperation(client)
         self.get = _AsyncLeboncoinListingsGetOperation(client)
         self.search = _AsyncLeboncoinListingsSearchOperation(client)
+
+
+class _AsyncLeboncoinMessagesResource:
+    """``leboncoin/messages/...``"""
+
+    list: _AsyncLeboncoinMessagesListOperation
+    send: _AsyncLeboncoinMessagesSendOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLeboncoinMessagesListOperation(client)
+        self.send = _AsyncLeboncoinMessagesSendOperation(client)
 
 
 class _AsyncLeboncoinPhonesResource:
@@ -23656,20 +25773,26 @@ class _AsyncLeboncoinPhonesResource:
 class _AsyncLeboncoinSource:
     """The operations on ``leboncoin``."""
 
+    conversations: _AsyncLeboncoinConversationsResource
     listings: _AsyncLeboncoinListingsResource
+    messages: _AsyncLeboncoinMessagesResource
     phones: _AsyncLeboncoinPhonesResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.conversations = _AsyncLeboncoinConversationsResource(client)
         self.listings = _AsyncLeboncoinListingsResource(client)
+        self.messages = _AsyncLeboncoinMessagesResource(client)
         self.phones = _AsyncLeboncoinPhonesResource(client)
 
 
 class _AsyncPinterestPinsResource:
     """``pinterest/pins/...``"""
 
+    get: _AsyncPinterestPinsGetOperation
     search: _AsyncPinterestPinsSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncPinterestPinsGetOperation(client)
         self.search = _AsyncPinterestPinsSearchOperation(client)
 
 
