@@ -4,6 +4,15 @@ All notable changes to `lobstrio`, the Python SDK and CLI of lobstr.io's API v2,
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.6.0] - 2026-12-03
+
+### Added
+
+- `bienici/listings/get`: its typed method, options and record.
+- `bienici/listings/search`: its typed method, options and record.
+- `stackoverflow/questions/get`: its typed method, options and record.
+- `stackoverflow/questions/search`: its typed method, options and record.
+
 ## [1.5.0] - 2026-12-01
 
 ### Added
@@ -99,6 +108,7 @@ The SDK of the API v2. It replaces the archived v1 CLI published as `lobstrio` 0
 - `scripts/generate.py`, which writes `src/lobstrio/_generated.py` from the OpenAPI, joining back the
   descriptions the OpenAPI cuts at a comma.
 
+[1.6.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.6.0
 [1.5.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.5.0
 [1.4.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.4.0
 [1.3.1]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.3.1

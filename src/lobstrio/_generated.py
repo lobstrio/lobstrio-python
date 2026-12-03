@@ -84,6 +84,58 @@ __all__ = [
     "BalancePlan",
     "BalancePlanCreditPrice",
     "BalancePlanPrice",
+    "BieniciListingsGetOptions",
+    "BieniciListingsGetRecord",
+    "BieniciListingsGetRecordCondominium",
+    "BieniciListingsGetRecordDocumentsItem",
+    "BieniciListingsGetRecordEnergy",
+    "BieniciListingsGetRecordFeatures",
+    "BieniciListingsGetRecordFees",
+    "BieniciListingsGetRecordIds",
+    "BieniciListingsGetRecordLifeAnnuity",
+    "BieniciListingsGetRecordLocation",
+    "BieniciListingsGetRecordLocationDistrict",
+    "BieniciListingsGetRecordPhotosItem",
+    "BieniciListingsGetRecordPrice",
+    "BieniciListingsGetRecordProgramme",
+    "BieniciListingsGetRecordProgrammeLotsItem",
+    "BieniciListingsGetRecordProgrammeSalesOffice",
+    "BieniciListingsGetRecordRent",
+    "BieniciListingsGetRecordSeller",
+    "BieniciListingsGetRecordSellerAddress",
+    "BieniciListingsGetRecordSellerPhone",
+    "BieniciListingsGetRecordSpecialOffer",
+    "BieniciListingsGetRecordStatus",
+    "BieniciListingsGetRecordVirtualToursItem",
+    "BieniciListingsSearchOptions",
+    "BieniciListingsSearchOptionsCondition",
+    "BieniciListingsSearchOptionsEnergyClassesItem",
+    "BieniciListingsSearchOptionsFeaturesItem",
+    "BieniciListingsSearchOptionsPropertyTypesItem",
+    "BieniciListingsSearchOptionsSort",
+    "BieniciListingsSearchOptionsTransaction",
+    "BieniciListingsSearchRecord",
+    "BieniciListingsSearchRecordCondominium",
+    "BieniciListingsSearchRecordDocumentsItem",
+    "BieniciListingsSearchRecordEnergy",
+    "BieniciListingsSearchRecordFeatures",
+    "BieniciListingsSearchRecordFees",
+    "BieniciListingsSearchRecordIds",
+    "BieniciListingsSearchRecordLifeAnnuity",
+    "BieniciListingsSearchRecordLocation",
+    "BieniciListingsSearchRecordLocationDistrict",
+    "BieniciListingsSearchRecordPhotosItem",
+    "BieniciListingsSearchRecordPrice",
+    "BieniciListingsSearchRecordProgramme",
+    "BieniciListingsSearchRecordProgrammeLotsItem",
+    "BieniciListingsSearchRecordProgrammeSalesOffice",
+    "BieniciListingsSearchRecordRent",
+    "BieniciListingsSearchRecordSeller",
+    "BieniciListingsSearchRecordSellerAddress",
+    "BieniciListingsSearchRecordSellerPhone",
+    "BieniciListingsSearchRecordSpecialOffer",
+    "BieniciListingsSearchRecordStatus",
+    "BieniciListingsSearchRecordVirtualToursItem",
     "BookingHotelsGetOptions",
     "BookingHotelsGetRecord",
     "BookingHotelsGetRecordCalendar",
@@ -697,6 +749,92 @@ __all__ = [
     "SelogerListingsSearchRecordPrice",
     "SelogerListingsSearchRecordSeller",
     "SelogerListingsSearchRecordSellerPhonesItem",
+    "StackoverflowQuestionsGetOptions",
+    "StackoverflowQuestionsGetRecord",
+    "StackoverflowQuestionsGetRecordAnswersItem",
+    "StackoverflowQuestionsGetRecordAnswersItemBountyAwarded",
+    "StackoverflowQuestionsGetRecordAnswersItemBountyAwardedUsersItem",
+    "StackoverflowQuestionsGetRecordAnswersItemBountyAwardedUsersItemBadges",
+    "StackoverflowQuestionsGetRecordAnswersItemCommentsItem",
+    "StackoverflowQuestionsGetRecordAnswersItemCommentsItemOwner",
+    "StackoverflowQuestionsGetRecordAnswersItemCommentsItemOwnerBadges",
+    "StackoverflowQuestionsGetRecordAnswersItemCommentsItemReplyToUser",
+    "StackoverflowQuestionsGetRecordAnswersItemCommentsItemReplyToUserBadges",
+    "StackoverflowQuestionsGetRecordAnswersItemLastEditor",
+    "StackoverflowQuestionsGetRecordAnswersItemLastEditorBadges",
+    "StackoverflowQuestionsGetRecordAnswersItemOwner",
+    "StackoverflowQuestionsGetRecordAnswersItemOwnerBadges",
+    "StackoverflowQuestionsGetRecordAnswersItemPostedByCollectivesItem",
+    "StackoverflowQuestionsGetRecordAnswersItemPostedByCollectivesItemExternalLinksItem",
+    "StackoverflowQuestionsGetRecordAnswersItemRecommendedByItem",
+    "StackoverflowQuestionsGetRecordAnswersItemRecommendedByItemCollective",
+    "StackoverflowQuestionsGetRecordAnswersItemRecommendedByItemCollectiveExternalLinksItem",
+    "StackoverflowQuestionsGetRecordBounty",
+    "StackoverflowQuestionsGetRecordBountyUser",
+    "StackoverflowQuestionsGetRecordBountyUserBadges",
+    "StackoverflowQuestionsGetRecordClosed",
+    "StackoverflowQuestionsGetRecordClosedByUsersItem",
+    "StackoverflowQuestionsGetRecordClosedByUsersItemBadges",
+    "StackoverflowQuestionsGetRecordClosedOriginalQuestionsItem",
+    "StackoverflowQuestionsGetRecordCommentsItem",
+    "StackoverflowQuestionsGetRecordCommentsItemOwner",
+    "StackoverflowQuestionsGetRecordCommentsItemOwnerBadges",
+    "StackoverflowQuestionsGetRecordCommentsItemReplyToUser",
+    "StackoverflowQuestionsGetRecordCommentsItemReplyToUserBadges",
+    "StackoverflowQuestionsGetRecordIds",
+    "StackoverflowQuestionsGetRecordLastEditor",
+    "StackoverflowQuestionsGetRecordLastEditorBadges",
+    "StackoverflowQuestionsGetRecordMigratedFrom",
+    "StackoverflowQuestionsGetRecordMigratedFromSite",
+    "StackoverflowQuestionsGetRecordMigratedTo",
+    "StackoverflowQuestionsGetRecordMigratedToSite",
+    "StackoverflowQuestionsGetRecordNotice",
+    "StackoverflowQuestionsGetRecordOwner",
+    "StackoverflowQuestionsGetRecordOwnerBadges",
+    "StackoverflowQuestionsSearchOptions",
+    "StackoverflowQuestionsSearchOptionsOrder",
+    "StackoverflowQuestionsSearchOptionsSort",
+    "StackoverflowQuestionsSearchRecord",
+    "StackoverflowQuestionsSearchRecordAnswersItem",
+    "StackoverflowQuestionsSearchRecordAnswersItemBountyAwarded",
+    "StackoverflowQuestionsSearchRecordAnswersItemBountyAwardedUsersItem",
+    "StackoverflowQuestionsSearchRecordAnswersItemBountyAwardedUsersItemBadges",
+    "StackoverflowQuestionsSearchRecordAnswersItemCommentsItem",
+    "StackoverflowQuestionsSearchRecordAnswersItemCommentsItemOwner",
+    "StackoverflowQuestionsSearchRecordAnswersItemCommentsItemOwnerBadges",
+    "StackoverflowQuestionsSearchRecordAnswersItemCommentsItemReplyToUser",
+    "StackoverflowQuestionsSearchRecordAnswersItemCommentsItemReplyToUserBadges",
+    "StackoverflowQuestionsSearchRecordAnswersItemLastEditor",
+    "StackoverflowQuestionsSearchRecordAnswersItemLastEditorBadges",
+    "StackoverflowQuestionsSearchRecordAnswersItemOwner",
+    "StackoverflowQuestionsSearchRecordAnswersItemOwnerBadges",
+    "StackoverflowQuestionsSearchRecordAnswersItemPostedByCollectivesItem",
+    "StackoverflowQuestionsSearchRecordAnswersItemPostedByCollectivesItemExternalLinksItem",
+    "StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItem",
+    "StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItemCollective",
+    "StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItemCollectiveExternalLinksItem",
+    "StackoverflowQuestionsSearchRecordBounty",
+    "StackoverflowQuestionsSearchRecordBountyUser",
+    "StackoverflowQuestionsSearchRecordBountyUserBadges",
+    "StackoverflowQuestionsSearchRecordClosed",
+    "StackoverflowQuestionsSearchRecordClosedByUsersItem",
+    "StackoverflowQuestionsSearchRecordClosedByUsersItemBadges",
+    "StackoverflowQuestionsSearchRecordClosedOriginalQuestionsItem",
+    "StackoverflowQuestionsSearchRecordCommentsItem",
+    "StackoverflowQuestionsSearchRecordCommentsItemOwner",
+    "StackoverflowQuestionsSearchRecordCommentsItemOwnerBadges",
+    "StackoverflowQuestionsSearchRecordCommentsItemReplyToUser",
+    "StackoverflowQuestionsSearchRecordCommentsItemReplyToUserBadges",
+    "StackoverflowQuestionsSearchRecordIds",
+    "StackoverflowQuestionsSearchRecordLastEditor",
+    "StackoverflowQuestionsSearchRecordLastEditorBadges",
+    "StackoverflowQuestionsSearchRecordMigratedFrom",
+    "StackoverflowQuestionsSearchRecordMigratedFromSite",
+    "StackoverflowQuestionsSearchRecordMigratedTo",
+    "StackoverflowQuestionsSearchRecordMigratedToSite",
+    "StackoverflowQuestionsSearchRecordNotice",
+    "StackoverflowQuestionsSearchRecordOwner",
+    "StackoverflowQuestionsSearchRecordOwnerBadges",
     "TripadvisorReviewsListOptions",
     "TripadvisorReviewsListOptionsSort",
     "TripadvisorReviewsListOptionsTravelerTypesItem",
@@ -861,6 +999,7 @@ __all__ = [
     "XTweetsSearchRecordTimestampsItem",
     "XTweetsSearchRecordUrlsItem",
     "YelpReviewsListOptions",
+    "YelpReviewsListOptionsSection",
     "YelpReviewsListOptionsSort",
     "YelpReviewsListRecord",
     "YelpReviewsListRecordAppreciatedBy",
@@ -879,11 +1018,13 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (53), as ``source/resource/verb``.
+#: Every operation this module knows (57), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
     "airbnb/reviews/list",
+    "bienici/listings/get",
+    "bienici/listings/search",
     "booking/hotels/get",
     "booking/hotels/search",
     "booking/reviews/list",
@@ -922,6 +1063,8 @@ OPERATIONS: Tuple[str, ...] = (
     "sales_navigator/leads/search",
     "seloger/listings/get",
     "seloger/listings/search",
+    "stackoverflow/questions/get",
+    "stackoverflow/questions/search",
     "tripadvisor/reviews/list",
     "websites/contacts/get",
     "x/bookmarks/list",
@@ -1938,6 +2081,1209 @@ class AirbnbReviewsListRecord(TypedDict):
     """The home's reviews on Airbnb, where a person reads them."""
     observed_at: str
     """When it was read, UTC."""
+
+
+# -- bienici/listings/get
+
+
+class BieniciListingsGetOptions(TypedDict):
+    """The options of ``bienici/listings/get``."""
+
+    listing: str
+    """The listing's id (apimo-86794775, the `id` of a bienici/listings/search record, or a
+    programme's lot), or its address as the browser shows it
+    (https://www.bienici.com/annonce/vente/lyon-3e/appartement/3pieces/apimo-86794775).
+    Examples: "apimo-86794775",
+    "https://www.bienici.com/annonce/vente/lyon-3e/appartement/3pieces/apimo-86794775".
+    """
+
+
+class BieniciListingsGetRecordPrice(TypedDict):
+    """The price: a sale's, fees included, or a month's rent; a life annuity sale's down payment
+    (bouquet); null for a programme (its range in programme).
+    """
+
+    amount: float
+    currency: str
+    """ISO 4217: EUR."""
+
+
+class BieniciListingsGetRecordLifeAnnuity(TypedDict):
+    """A life annuity sale (viager, ad_type lifeAnnuitySale): the buyer pays the price as a down
+    payment, then an annuity to the sellers for life. Null on any other sale.
+    """
+
+    monthly_annuity: Optional[float]
+    """The annuity, in euros a month (« Rente » on the page); null when the seller does not give
+    it.
+    """
+    annuitant_man_age: Optional[int]
+    """The age of the man the annuity is paid to, as the seller gives it."""
+    annuitant_woman_age: Optional[int]
+    """The age of the woman the annuity is paid to, as the seller gives it."""
+
+
+class BieniciListingsGetRecordFees(TypedDict):
+    """The agency's fees of a sale."""
+
+    charged_to: Optional[str]
+    """Who pays them: seller, purchaser, both."""
+    percentage: Optional[float]
+    """Their rate, in percent of the price without fees."""
+    scale_url: Optional[str]
+    """The agency's scale of fees (a PDF or a page)."""
+
+
+class BieniciListingsGetRecordRent(TypedDict):
+    """A rent's details, in euros; null for a sale."""
+
+    charges: Optional[float]
+    """A month's charges."""
+    charges_method: Optional[str]
+    """How they are paid: flat-rate, advance (an advance settled each year), real."""
+    without_charges: Optional[float]
+    """A month's rent without the charges."""
+    extra: Optional[float]
+    """The rent supplement (complément de loyer) above the reference rent."""
+    max_reference_rent: Optional[float]
+    """The highest reference rent (loyer de référence majoré) where rents are controlled."""
+    is_rent_controlled: Optional[bool]
+    """The rent is under rent control (encadrement des loyers)."""
+    deposit: Optional[float]
+    """The security deposit."""
+    agency_fee: Optional[float]
+    """The tenant's share of the agency's fees."""
+    inventory_fee: Optional[float]
+    """The tenant's share of the inventory of fixtures (état des lieux)."""
+    lease_term: Optional[float]
+    """The lease's term, as Bien'Ici gives it."""
+
+
+class BieniciListingsGetRecordCondominium(TypedDict):
+    is_in_condominium: Optional[bool]
+    """In a co-ownership (copropriété)."""
+    lots: Optional[int]
+    """The co-ownership's lots."""
+    annual_fees: Optional[float]
+    """A year's charges of the co-ownership, in euros."""
+    is_in_procedure: Optional[bool]
+    """The co-ownership is in a legal procedure."""
+    procedure: Optional[str]
+    """The procedure, as written: Pas de procédure en cours."""
+
+
+class BieniciListingsGetRecordFeatures(TypedDict):
+    """What the property has, as the listing says it; null when it says nothing. And how many."""
+
+    has_air_conditioning: Optional[bool]
+    has_alarm: Optional[bool]
+    has_balcony: Optional[bool]
+    has_cable_tv: Optional[bool]
+    is_calm: Optional[bool]
+    has_caretaker: Optional[bool]
+    has_cellar: Optional[bool]
+    has_conservatory: Optional[bool]
+    is_disabled_accessible: Optional[bool]
+    has_door_code: Optional[bool]
+    is_duplex: Optional[bool]
+    has_elevator: Optional[bool]
+    has_enclosed_parking: Optional[bool]
+    has_fireplace: Optional[bool]
+    is_furnished: Optional[bool]
+    has_garage: Optional[bool]
+    has_garden: Optional[bool]
+    has_intercom: Optional[bool]
+    has_parking: Optional[bool]
+    has_pool: Optional[bool]
+    has_separate_toilet: Optional[bool]
+    is_studio: Optional[bool]
+    has_terrace: Optional[bool]
+    has_unobstructed_view: Optional[bool]
+    has_videophone: Optional[bool]
+    balcony_count: Optional[int]
+    cellar_count: Optional[int]
+    """Cellars or underground rooms."""
+    enclosed_parking_count: Optional[int]
+    fireplace_count: Optional[int]
+    garage_count: Optional[int]
+    indoor_parking_count: Optional[int]
+    parking_place_count: Optional[int]
+    terrace_count: Optional[int]
+    outdoor_parking_count: Optional[int]
+    is_flat_sharing_allowed: Optional[bool]
+    """Flat sharing allowed (colocation)."""
+    is_building_plot: Optional[bool]
+    """Land one may build on (constructible)."""
+    is_serviced_lot: Optional[bool]
+    """Land connected to water, power and sewers (viabilisé)."""
+    is_sloping_ground: Optional[bool]
+    """Land on a slope."""
+    is_in_student_residence: Optional[bool]
+    is_in_senior_residence: Optional[bool]
+    is_in_tourism_residence: Optional[bool]
+    is_denormandie_eligible: Optional[bool]
+    """Eligible for the Denormandie law's tax relief on a renovated rental."""
+
+
+_BieniciListingsGetRecordEnergyRequired = TypedDict(
+    "_BieniciListingsGetRecordEnergyRequired",
+    {
+        "class": Optional[str],  # The energy class, A to G (NS: not subject).
+        "value": Optional[float],  # The primary energy used, kWh per m² a year.
+        "ghg_class": Optional[str],  # The greenhouse gas class, A to G.
+        "ghg_value": Optional[float],  # The greenhouse gases emitted, kg CO2 per m² a year.
+        "final_consumption": Optional[float],  # The final energy used, kWh per m² a year.
+        "diagnostic_date": Optional[str],  # When the diagnostic was made.
+        "is_july_2021_method": Optional[bool],  # Made with the method in force since July 2021.
+        "annual_cost_min": Optional[
+            float
+        ],  # The diagnostic's lowest estimate of a year's energy, in euros.
+        "annual_cost_max": Optional[float],  # Its highest estimate, in euros.
+        "annual_cost": Optional[
+            float
+        ],  # A diagnostic before July 2021: its estimate of a year's energy, in euros, as the seller wrote it (0 or 1 when not said).
+        "prices_of": Optional[str],  # The date of the energy prices the estimates use (2021-01-01).
+        "has_georisques_mention": Optional[
+            bool
+        ],  # The listing points to the Géorisques information on natural and technological risks.
+    },
+)
+
+
+class BieniciListingsGetRecordEnergy(_BieniciListingsGetRecordEnergyRequired):
+    """The energy performance diagnostic (DPE)."""
+
+
+class BieniciListingsGetRecordLocationDistrict(TypedDict):
+    """Bien'Ici's neighbourhood or city the listing is in."""
+
+    id: Optional[int]
+    kind: Optional[str]
+    """neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île);
+    town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole
+    (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'Ici knows the postal code alone.
+    Another word or number is a kind Bien'Ici added since 02/12/2026.
+    """
+    name: Optional[str]
+    """Lyon 8e Arrondissement - Grand Trou - Moulin à vent - Petite Guille."""
+    insee_code: Optional[str]
+    postal_code: Optional[str]
+
+
+class BieniciListingsGetRecordLocation(TypedDict):
+    city: Optional[str]
+    """As Bien'Ici names it: Lyon 3e, La Tour-de-Salvagny."""
+    postal_code: Optional[str]
+    department_code: Optional[str]
+    """69, 2A."""
+    district: Optional[BieniciListingsGetRecordLocationDistrict]
+    """Bien'Ici's neighbourhood or city the listing is in."""
+    is_district_shown: Optional[bool]
+    """The page names the neighbourhood."""
+    is_address_known: Optional[bool]
+    """The seller gave the address to Bien'Ici (it is never shown)."""
+    latitude: Optional[float]
+    longitude: Optional[float]
+    precision: Optional[str]
+    """exact: the coordinates are the property's; disk: the property is within radius_m of them, as
+    the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the
+    centre of the city or postal code, all Bien'Ici knows; not-found: Bien'Ici could not place
+    it (no coordinates).
+    """
+    radius_m: Optional[float]
+    """A blurred position's radius, in metres."""
+    bbox: Optional[List[Optional[float]]]
+    """The area the property is in: west, south, east, north."""
+    precision_origin: Optional[str]
+    """Where the precision comes from, in Bien'Ici's words: accounts (the seller's account),
+    positionPrecision (the position the seller gave), standard.
+    """
+
+
+class BieniciListingsGetRecordPhotosItem(TypedDict):
+    url: str
+    """Bien'Ici's copy."""
+    original_url: Optional[str]
+    """The seller's own file."""
+    title: Optional[str]
+    """Its caption: La Rana : l'entrée."""
+    type: Optional[str]
+    """photo, plan."""
+
+
+class BieniciListingsGetRecordVirtualToursItem(TypedDict):
+    id: Optional[str]
+    url: str
+    original_url: Optional[str]
+    type: Optional[str]
+    """The tour, in French as written: photos 360, déplacements suivi."""
+    preview_url: Optional[str]
+    is_accepted: Optional[bool]
+    """Bien'Ici checked the tour and shows it."""
+    is_highlighted: Optional[bool]
+    error: Optional[str]
+    """Why Bien'Ici could not read it: 403 Forbidden."""
+    requires_account: Optional[bool]
+    """The tour opens with a Bien'Ici account's id alone, which the page adds to url."""
+
+
+class BieniciListingsGetRecordDocumentsItem(TypedDict):
+    type: Optional[str]
+    """brochure."""
+    url: Optional[str]
+    """Bien'Ici's copy."""
+    source_url: Optional[str]
+    """The seller's own file."""
+
+
+class BieniciListingsGetRecordProgrammeLotsItem(TypedDict):
+    id: Optional[str]
+    property_type: Optional[str]
+    is_on_the_market: Optional[bool]
+
+
+class BieniciListingsGetRecordProgrammeSalesOffice(TypedDict):
+    address: Optional[str]
+    postal_code: Optional[str]
+    city: Optional[str]
+
+
+class BieniciListingsGetRecordProgramme(TypedDict):
+    """A new-build programme's delivery and sales office; its ranges and lots are in a search's
+    answer alone.
+    """
+
+    price_min: Optional[float]
+    """Its lowest price, in euros."""
+    price_max: Optional[float]
+    """Its highest; null when not said."""
+    price_per_m2_min: Optional[float]
+    price_per_m2_max: Optional[float]
+    living_area_min: Optional[float]
+    """m²."""
+    living_area_max: Optional[float]
+    """m²."""
+    rooms_min: Optional[int]
+    rooms_max: Optional[int]
+    lots: List[BieniciListingsGetRecordProgrammeLotsItem]
+    """Its lots for sale, each a listing of its own (bienici/listings/get takes its id)."""
+    has_lots_with_360: Optional[bool]
+    state: Optional[str]
+    """preview: offered before its launch."""
+    name: Optional[str]
+    """The developer's name for its programme: KOSMO, NEST."""
+    delivery_date: Optional[str]
+    """When the homes are to be delivered."""
+    sales_office: Optional[BieniciListingsGetRecordProgrammeSalesOffice]
+
+
+class BieniciListingsGetRecordSpecialOffer(TypedDict):
+    """The seller's offer: notary fees paid, a discount."""
+
+    title: Optional[str]
+    description: Optional[str]
+    legal_notice: Optional[str]
+    start_date: Optional[str]
+    end_date: Optional[str]
+
+
+class BieniciListingsGetRecordStatus(TypedDict):
+    is_on_the_market: Optional[bool]
+    is_closed_by_user: Optional[bool]
+    """The seller closed the listing."""
+    is_auto_imported: Optional[bool]
+    """Imported from the seller's software, not typed on Bien'Ici."""
+    is_featured: Optional[bool]
+    """Paid to be put forward (À la une)."""
+    is_highlighted: Optional[bool]
+    """Paid to stand out in the list."""
+    is_highlighted_3d: Optional[bool]
+    """Paid to stand out on Bien'Ici's 3D map."""
+    is_boosted: Optional[bool]
+    """Put among a relevance page's listings by Bien'Ici's boost."""
+    is_exclusive_mandate: Optional[bool]
+    """Sold by this agency alone."""
+    is_bienici_exclusive: Optional[bool]
+    """Shown on Bien'Ici alone."""
+
+
+class BieniciListingsGetRecordSellerPhone(TypedDict):
+    """The number the listing's page shows (a call-tracking number when has_call_tracking)."""
+
+    number: Optional[str]
+    """E.164: +33472853200."""
+    as_written: str
+
+
+class BieniciListingsGetRecordSellerAddress(TypedDict):
+    street: Optional[str]
+    postal_code: Optional[str]
+    city: Optional[str]
+
+
+class BieniciListingsGetRecordSeller(TypedDict):
+    """The seller, with its contact (name, phone, address, RCS)."""
+
+    type: Optional[str]
+    """agency, mandatary (an independent agent), network, broker, developer."""
+    name: Optional[str]
+    """The agency's or developer's name."""
+    contact_name: Optional[str]
+    """The contact the page names: PIETRAPOLIS LYON 3 - Sébastien SUZET."""
+    phone: Optional[BieniciListingsGetRecordSellerPhone]
+    """The number the listing's page shows (a call-tracking number when has_call_tracking)."""
+    has_email: Optional[bool]
+    """The seller takes messages (its address is never shown)."""
+    email_type: Optional[str]
+    """How Bien'Ici forwards the messages: normal, or the developer's own system."""
+    is_pro: Optional[bool]
+    """A professional, not a private owner."""
+    is_agency: Optional[bool]
+    agency_id: Optional[str]
+    """Bien'Ici's id of the agency: netty-ag694470."""
+    agency_page_url: Optional[str]
+    """The agency's page on bienici.com."""
+    address: Optional[BieniciListingsGetRecordSellerAddress]
+    rcs: Optional[str]
+    """Its registration as written: Lyon 424 902 286 00055, 722032778."""
+    affiliations: List[str]
+    """The professional bodies it belongs to: fnaim."""
+    website_url: Optional[str]
+    has_call_tracking: Optional[bool]
+    """Calls go through a number of Bien'Ici's that counts them."""
+    logo_url: Optional[str]
+    meeting_url: Optional[str]
+    """Where to book a visit online."""
+    customer_id: Optional[str]
+    """The seller's id in its software's feed: pietrapolis-lyon-1."""
+    account_ids: List[str]
+    """The seller's accounts at Bien'Ici."""
+
+
+class BieniciListingsGetRecordIds(TypedDict):
+    """Every id Bien'Ici gives with the listing."""
+
+    listing_id: str
+    reference: Optional[str]
+    customer_id: Optional[str]
+    agency_id: Optional[str]
+
+
+class BieniciListingsGetRecord(TypedDict):
+    """A record of ``bienici/listings/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["listing"]
+    """The kind of record: a listing, whichever site it comes from."""
+    id: str
+    """Bien'Ici's listing id (apimo-86794775); repeated in ids.listing_id."""
+    url: str
+    """The listing on bienici.com."""
+    transaction: Optional[str]
+    """buy or rent."""
+    ad_type: Optional[str]
+    """Bien'Ici's kind of listing: buy, rent, prestige (a luxury property for sale),
+    lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in
+    life_annuity).
+    """
+    property_type: Optional[str]
+    """Bien'Ici's type: flat, house, programme (a new-build programme), parking, terrain, building,
+    office, premises, shop, castle, loft, townhouse, annexe, others.
+    """
+    property_subtype: Optional[str]
+    """Bien'Ici's subtype, when it gives one (unknown on most)."""
+    title: Optional[str]
+    """The seller's title for the listing."""
+    generated_title: Optional[str]
+    """Bien'Ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's
+    page alone gives it.
+    """
+    description: Optional[str]
+    """The seller's text, whole, as Bien'Ici holds it (its line breaks as <br>, a link as a
+    <span>).
+    """
+    reference: Optional[str]
+    """The seller's own reference for the property."""
+    price: Optional[BieniciListingsGetRecordPrice]
+    """The price: a sale's, fees included, or a month's rent; a life annuity sale's down payment
+    (bouquet); null for a programme (its range in programme).
+    """
+    price_without_fees: Optional[float]
+    """A sale's price without the agency's fees, in euros, as the seller gives it."""
+    price_per_m2: Optional[float]
+    """Bien'Ici's price per m²: price over living_area, in euros; null for a life annuity sale."""
+    has_price_dropped: Optional[bool]
+    """Bien'Ici's mark of a price that went down."""
+    has_reduced_vat: Optional[bool]
+    """A new build sold at a reduced VAT rate."""
+    life_annuity: Optional[BieniciListingsGetRecordLifeAnnuity]
+    """A life annuity sale (viager, ad_type lifeAnnuitySale): the buyer pays the price as a down
+    payment, then an annuity to the sellers for life. Null on any other sale.
+    """
+    is_bare_ownership: Optional[bool]
+    """Bare ownership (nue-propriété): the buyer owns the property without its use, kept by another
+    for a time.
+    """
+    fees: BieniciListingsGetRecordFees
+    """The agency's fees of a sale."""
+    rent: Optional[BieniciListingsGetRecordRent]
+    """A rent's details, in euros; null for a sale."""
+    rooms: Optional[int]
+    """The rooms (pièces); null for a programme (its range in programme)."""
+    bedrooms: Optional[int]
+    bathrooms: Optional[int]
+    shower_rooms: Optional[int]
+    toilets: Optional[int]
+    living_area: Optional[float]
+    """m²; null for a programme (its range in programme)."""
+    land_area: Optional[float]
+    """m²."""
+    garden_area: Optional[float]
+    """m²."""
+    balcony_area: Optional[float]
+    """m²."""
+    terrace_area: Optional[float]
+    """m²."""
+    floor: Optional[int]
+    """The floor; 0 is the ground floor."""
+    floors: Optional[int]
+    """The building's floors."""
+    year_built: Optional[int]
+    is_new_build: Optional[bool]
+    """A new build (neuf)."""
+    is_house_to_build: Optional[bool]
+    """Land and a new house to build on it, sold together (« Terrain + maison neuve »)."""
+    is_recent: Optional[bool]
+    """A recent building, as the seller says it."""
+    has_work_to_do: Optional[bool]
+    """Work to do, as the seller says it."""
+    is_refurbished: Optional[bool]
+    """Refurbished (« Refait à neuf »), as the seller says it."""
+    exposure: Optional[str]
+    """Where it faces, in French as written: Sud, Est Ouest."""
+    heating: Optional[str]
+    """The heating, in French as written: gaz individuel, sol individuel."""
+    fiber: Optional[str]
+    """The optical fibre at the address, Bien'Ici's words: deploye (deployed), en cours de
+    deploiement.
+    """
+    ev_charging_providers: List[str]
+    """The providers of electric vehicle charging points in the building: zeplug."""
+    condominium: BieniciListingsGetRecordCondominium
+    features: BieniciListingsGetRecordFeatures
+    """What the property has, as the listing says it; null when it says nothing. And how many."""
+    energy: BieniciListingsGetRecordEnergy
+    """The energy performance diagnostic (DPE)."""
+    location: BieniciListingsGetRecordLocation
+    photos: List[BieniciListingsGetRecordPhotosItem]
+    """Every photo, in the listing's order."""
+    virtual_tours: List[BieniciListingsGetRecordVirtualToursItem]
+    documents: List[BieniciListingsGetRecordDocumentsItem]
+    """The seller's documents: a programme's brochure."""
+    has_3d_model: Optional[bool]
+    """The listing has a 3D model of the property."""
+    has_360: Optional[bool]
+    """The listing has 360° photos."""
+    programme: Optional[BieniciListingsGetRecordProgramme]
+    """A new-build programme's delivery and sales office; its ranges and lots are in a search's
+    answer alone.
+    """
+    special_offer: Optional[BieniciListingsGetRecordSpecialOffer]
+    """The seller's offer: notary fees paid, a discount."""
+    status: BieniciListingsGetRecordStatus
+    published_at: Optional[str]
+    """When the listing was put online on Bien'Ici, UTC; null when Bien'Ici does not show it."""
+    updated_at: Optional[str]
+    """Its last change, UTC."""
+    available_date: Optional[str]
+    """When the property is free."""
+    seller: BieniciListingsGetRecordSeller
+    """The seller, with its contact (name, phone, address, RCS)."""
+    ids: BieniciListingsGetRecordIds
+    """Every id Bien'Ici gives with the listing."""
+    source_url: str
+    """The listing's page these values were read for."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- bienici/listings/search
+
+
+BieniciListingsSearchOptionsTransaction = Literal["buy", "rent"]
+
+
+BieniciListingsSearchOptionsPropertyTypesItem = Literal[
+    "flat",
+    "house",
+    "parking",
+    "land",
+    "building",
+    "castle",
+    "loft",
+    "office",
+    "premises",
+    "shop",
+    "townhouse",
+    "annexe",
+    "others",
+]
+
+
+BieniciListingsSearchOptionsEnergyClassesItem = Literal["A", "B", "C", "D", "E", "F", "G"]
+
+
+BieniciListingsSearchOptionsCondition = Literal["any", "new", "old"]
+
+
+BieniciListingsSearchOptionsFeaturesItem = Literal[
+    "balcony",
+    "terrace",
+    "balcony_or_terrace",
+    "cellar",
+    "parking",
+    "garden",
+    "door_code",
+    "intercom",
+    "caretaker",
+    "elevator",
+    "fireplace",
+    "pool",
+    "separate_toilet",
+    "furnished",
+    "unfurnished",
+    "building_plot",
+    "no_work_needed",
+    "work_needed",
+    "fiber",
+    "ev_charging",
+    "disabled_access",
+    "flat_sharing",
+    "duplex",
+    "top_floor",
+    "ground_floor",
+    "not_ground_floor",
+    "single_storey",
+    "exclusive_mandate",
+    "model_3d",
+    "preview",
+    "with_photos",
+    "life_annuity_only",
+    "no_life_annuity",
+    "bare_ownership_only",
+    "no_bare_ownership",
+    "student_residence",
+    "senior_residence",
+    "tourism_residence",
+    "managed_residence",
+    "not_in_residence",
+    "denormandie_eligible",
+]
+
+
+BieniciListingsSearchOptionsSort = Literal[
+    "relevance",
+    "newest",
+    "lowest_price",
+    "highest_price",
+    "lowest_price_per_m2",
+    "highest_price_per_m2",
+    "smallest",
+    "largest",
+]
+
+
+class _BieniciListingsSearchOptionsRequired(TypedDict):
+    locations: List[str]
+    """Where: places as a person types them in Bien'Ici's search box (a city, a district of Paris,
+    Lyon or Marseille, a department, a region, a postal code), each the first place the box
+    suggests for it; or a place by Bien'Ici's zone, as a search's request names it (zone/-120965
+    is Lyon); or France, the whole country. Several places are searched together. Name a
+    department with its number, as the box lists it (Rhône (69), Var (83)): the box suggests
+    Rhône alone as the region Auvergne-Rhône-Alpes first. Each record's location.department_code
+    says where it is. Examples: ["Lyon"], ["Paris 11e", "Paris 12e"], ["Rhône (69)"].
+    """
+
+
+class BieniciListingsSearchOptions(_BieniciListingsSearchOptionsRequired, total=False):
+    """The options of ``bienici/listings/search``."""
+
+    transaction: BieniciListingsSearchOptionsTransaction
+    """To buy or to rent. Default: "buy"."""
+    property_types: List[BieniciListingsSearchOptionsPropertyTypesItem]
+    """The kinds of property, as the search form offers them: flats, houses, parking spaces and
+    garages, land, buildings, castles, lofts, offices, commercial premises, shops, town houses
+    (hôtels particuliers), annexes, others. New-build programmes come with the flats and houses
+    they offer. Default: ["flat", "house"]. Examples: ["flat"].
+    """
+    price_min: float
+    """The lowest price, in euros: a sale's, or a month's rent."""
+    price_max: float
+    """The highest price, in euros: a sale's, or a month's rent."""
+    area_min: float
+    """The smallest living area, in m²."""
+    area_max: float
+    """The largest living area, in m²."""
+    land_area_min: float
+    """The smallest land, in m² (the form's « surface du terrain »)."""
+    land_area_max: float
+    """The largest land, in m²."""
+    rooms_min: int
+    """The fewest rooms (pièces: bedrooms and living rooms)."""
+    rooms_max: int
+    """The most rooms."""
+    bedrooms_min: int
+    """The fewest bedrooms."""
+    bedrooms_max: int
+    """The most bedrooms."""
+    energy_classes: List[BieniciListingsSearchOptionsEnergyClassesItem]
+    """The listings of these energy classes (DPE) only. All when empty. Default: []. Examples:
+    ["A", "B", "C"].
+    """
+    condition: BieniciListingsSearchOptionsCondition
+    """New builds only (neuf), old properties only (ancien), or both. Default: "any"."""
+    features: List[BieniciListingsSearchOptionsFeaturesItem]
+    """The boxes of Bien'Ici's advanced search, each one narrowing the search to the listings that
+    say it: a balcony, a terrace, either, a cellar, a parking space, a garden; a door code, an
+    intercom, a caretaker, an elevator, a fireplace, a pool, separate toilets, furnished,
+    unfurnished, a building plot, no work or work to do, fibre deployed, an electric vehicle
+    charging point, access for disabled people, flat sharing allowed; a duplex, the top floor,
+    the ground floor, not the ground floor, a single-storey house; an exclusive mandate, a 3D
+    model, in preview on Bien'Ici, with photos; life annuities only or excluded, bare ownership
+    only or excluded; in a student, senior, tourism or managed residence, or in none; eligible
+    to the Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+    listing can match while its own fields say nothing of it (02/12: 13 flats of 24 found with a
+    balcony said it in their description alone). Default: []. Examples: ["balcony", "elevator"].
+    """
+    sort: BieniciListingsSearchOptionsSort
+    """The order, as the search page's sort menu offers it: Bien'Ici's relevance, the newest first,
+    the lowest or highest price, the lowest or highest price per m², the smallest or largest
+    living area first. By price per m², Bien'Ici reads a sale's price before agency fees when
+    the seller gives one, not price_per_m2: to find the cheapest per m², compare price_per_m2
+    yourself. A life annuity sale prices its down payment alone: the feature no_life_annuity
+    leaves them out. Default: "relevance".
+    """
+    page: int
+    """The page to start at, 24 listings a page; `next` goes on from there. Default: 1."""
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class BieniciListingsSearchRecordPrice(TypedDict):
+    """The price: a sale's, fees included, or a month's rent; a life annuity sale's down payment
+    (bouquet); null for a programme (its range in programme).
+    """
+
+    amount: float
+    currency: str
+    """ISO 4217: EUR."""
+
+
+class BieniciListingsSearchRecordLifeAnnuity(TypedDict):
+    """A life annuity sale (viager, ad_type lifeAnnuitySale): the buyer pays the price as a down
+    payment, then an annuity to the sellers for life. Null on any other sale.
+    """
+
+    monthly_annuity: Optional[float]
+    """The annuity, in euros a month (« Rente » on the page); null when the seller does not give
+    it.
+    """
+    annuitant_man_age: Optional[int]
+    """The age of the man the annuity is paid to, as the seller gives it."""
+    annuitant_woman_age: Optional[int]
+    """The age of the woman the annuity is paid to, as the seller gives it."""
+
+
+class BieniciListingsSearchRecordFees(TypedDict):
+    """The agency's fees of a sale."""
+
+    charged_to: Optional[str]
+    """Who pays them: seller, purchaser, both."""
+    percentage: Optional[float]
+    """Their rate, in percent of the price without fees."""
+    scale_url: Optional[str]
+    """The agency's scale of fees (a PDF or a page)."""
+
+
+class BieniciListingsSearchRecordRent(TypedDict):
+    """A rent's details, in euros; null for a sale."""
+
+    charges: Optional[float]
+    """A month's charges."""
+    charges_method: Optional[str]
+    """How they are paid: flat-rate, advance (an advance settled each year), real."""
+    without_charges: Optional[float]
+    """A month's rent without the charges."""
+    extra: Optional[float]
+    """The rent supplement (complément de loyer) above the reference rent."""
+    max_reference_rent: Optional[float]
+    """The highest reference rent (loyer de référence majoré) where rents are controlled."""
+    is_rent_controlled: Optional[bool]
+    """The rent is under rent control (encadrement des loyers)."""
+    deposit: Optional[float]
+    """The security deposit."""
+    agency_fee: Optional[float]
+    """The tenant's share of the agency's fees."""
+    inventory_fee: Optional[float]
+    """The tenant's share of the inventory of fixtures (état des lieux)."""
+    lease_term: Optional[float]
+    """The lease's term, as Bien'Ici gives it."""
+
+
+class BieniciListingsSearchRecordCondominium(TypedDict):
+    is_in_condominium: Optional[bool]
+    """In a co-ownership (copropriété)."""
+    lots: Optional[int]
+    """The co-ownership's lots."""
+    annual_fees: Optional[float]
+    """A year's charges of the co-ownership, in euros."""
+    is_in_procedure: Optional[bool]
+    """The co-ownership is in a legal procedure."""
+    procedure: Optional[str]
+    """The procedure, as written: Pas de procédure en cours."""
+
+
+class BieniciListingsSearchRecordFeatures(TypedDict):
+    """What the property has, as the listing says it; null when it says nothing. And how many."""
+
+    has_air_conditioning: Optional[bool]
+    has_alarm: Optional[bool]
+    has_balcony: Optional[bool]
+    has_cable_tv: Optional[bool]
+    is_calm: Optional[bool]
+    has_caretaker: Optional[bool]
+    has_cellar: Optional[bool]
+    has_conservatory: Optional[bool]
+    is_disabled_accessible: Optional[bool]
+    has_door_code: Optional[bool]
+    is_duplex: Optional[bool]
+    has_elevator: Optional[bool]
+    has_enclosed_parking: Optional[bool]
+    has_fireplace: Optional[bool]
+    is_furnished: Optional[bool]
+    has_garage: Optional[bool]
+    has_garden: Optional[bool]
+    has_intercom: Optional[bool]
+    has_parking: Optional[bool]
+    has_pool: Optional[bool]
+    has_separate_toilet: Optional[bool]
+    is_studio: Optional[bool]
+    has_terrace: Optional[bool]
+    has_unobstructed_view: Optional[bool]
+    has_videophone: Optional[bool]
+    balcony_count: Optional[int]
+    cellar_count: Optional[int]
+    """Cellars or underground rooms."""
+    enclosed_parking_count: Optional[int]
+    fireplace_count: Optional[int]
+    garage_count: Optional[int]
+    indoor_parking_count: Optional[int]
+    parking_place_count: Optional[int]
+    terrace_count: Optional[int]
+    outdoor_parking_count: Optional[int]
+    is_flat_sharing_allowed: Optional[bool]
+    """Flat sharing allowed (colocation)."""
+    is_building_plot: Optional[bool]
+    """Land one may build on (constructible)."""
+    is_serviced_lot: Optional[bool]
+    """Land connected to water, power and sewers (viabilisé)."""
+    is_sloping_ground: Optional[bool]
+    """Land on a slope."""
+    is_in_student_residence: Optional[bool]
+    is_in_senior_residence: Optional[bool]
+    is_in_tourism_residence: Optional[bool]
+    is_denormandie_eligible: Optional[bool]
+    """Eligible for the Denormandie law's tax relief on a renovated rental."""
+
+
+_BieniciListingsSearchRecordEnergyRequired = TypedDict(
+    "_BieniciListingsSearchRecordEnergyRequired",
+    {
+        "class": Optional[str],  # The energy class, A to G (NS: not subject).
+        "value": Optional[float],  # The primary energy used, kWh per m² a year.
+        "ghg_class": Optional[str],  # The greenhouse gas class, A to G.
+        "ghg_value": Optional[float],  # The greenhouse gases emitted, kg CO2 per m² a year.
+        "final_consumption": Optional[float],  # The final energy used, kWh per m² a year.
+        "diagnostic_date": Optional[str],  # When the diagnostic was made.
+        "is_july_2021_method": Optional[bool],  # Made with the method in force since July 2021.
+        "annual_cost_min": Optional[
+            float
+        ],  # The diagnostic's lowest estimate of a year's energy, in euros.
+        "annual_cost_max": Optional[float],  # Its highest estimate, in euros.
+        "annual_cost": Optional[
+            float
+        ],  # A diagnostic before July 2021: its estimate of a year's energy, in euros, as the seller wrote it (0 or 1 when not said).
+        "prices_of": Optional[str],  # The date of the energy prices the estimates use (2021-01-01).
+        "has_georisques_mention": Optional[
+            bool
+        ],  # The listing points to the Géorisques information on natural and technological risks.
+    },
+)
+
+
+class BieniciListingsSearchRecordEnergy(_BieniciListingsSearchRecordEnergyRequired):
+    """The energy performance diagnostic (DPE)."""
+
+
+class BieniciListingsSearchRecordLocationDistrict(TypedDict):
+    """Bien'Ici's neighbourhood or city the listing is in."""
+
+    id: Optional[int]
+    kind: Optional[str]
+    """neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île);
+    town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole
+    (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'Ici knows the postal code alone.
+    Another word or number is a kind Bien'Ici added since 02/12/2026.
+    """
+    name: Optional[str]
+    """Lyon 8e Arrondissement - Grand Trou - Moulin à vent - Petite Guille."""
+    insee_code: Optional[str]
+    postal_code: Optional[str]
+
+
+class BieniciListingsSearchRecordLocation(TypedDict):
+    city: Optional[str]
+    """As Bien'Ici names it: Lyon 3e, La Tour-de-Salvagny."""
+    postal_code: Optional[str]
+    department_code: Optional[str]
+    """69, 2A."""
+    district: Optional[BieniciListingsSearchRecordLocationDistrict]
+    """Bien'Ici's neighbourhood or city the listing is in."""
+    is_district_shown: Optional[bool]
+    """The page names the neighbourhood."""
+    is_address_known: Optional[bool]
+    """The seller gave the address to Bien'Ici (it is never shown)."""
+    latitude: Optional[float]
+    longitude: Optional[float]
+    precision: Optional[str]
+    """exact: the coordinates are the property's; disk: the property is within radius_m of them, as
+    the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the
+    centre of the city or postal code, all Bien'Ici knows; not-found: Bien'Ici could not place
+    it (no coordinates).
+    """
+    radius_m: Optional[float]
+    """A blurred position's radius, in metres."""
+    bbox: Optional[List[Optional[float]]]
+    """The area the property is in: west, south, east, north."""
+    precision_origin: Optional[str]
+    """Where the precision comes from, in Bien'Ici's words: accounts (the seller's account),
+    positionPrecision (the position the seller gave), standard.
+    """
+
+
+class BieniciListingsSearchRecordPhotosItem(TypedDict):
+    url: str
+    """Bien'Ici's copy."""
+    original_url: Optional[str]
+    """The seller's own file."""
+    title: Optional[str]
+    """Its caption: La Rana : l'entrée."""
+    type: Optional[str]
+    """photo, plan."""
+
+
+class BieniciListingsSearchRecordVirtualToursItem(TypedDict):
+    id: Optional[str]
+    url: str
+    original_url: Optional[str]
+    type: Optional[str]
+    """The tour, in French as written: photos 360, déplacements suivi."""
+    preview_url: Optional[str]
+    is_accepted: Optional[bool]
+    """Bien'Ici checked the tour and shows it."""
+    is_highlighted: Optional[bool]
+    error: Optional[str]
+    """Why Bien'Ici could not read it: 403 Forbidden."""
+    requires_account: Optional[bool]
+    """The tour opens with a Bien'Ici account's id alone, which the page adds to url."""
+
+
+class BieniciListingsSearchRecordDocumentsItem(TypedDict):
+    type: Optional[str]
+    """brochure."""
+    url: Optional[str]
+    """Bien'Ici's copy."""
+    source_url: Optional[str]
+    """The seller's own file."""
+
+
+class BieniciListingsSearchRecordProgrammeLotsItem(TypedDict):
+    id: Optional[str]
+    property_type: Optional[str]
+    is_on_the_market: Optional[bool]
+
+
+class BieniciListingsSearchRecordProgrammeSalesOffice(TypedDict):
+    address: Optional[str]
+    postal_code: Optional[str]
+    city: Optional[str]
+
+
+class BieniciListingsSearchRecordProgramme(TypedDict):
+    """A new-build programme's ranges and lots (a search's answer gives its ranges and lots); null
+    otherwise.
+    """
+
+    price_min: Optional[float]
+    """Its lowest price, in euros."""
+    price_max: Optional[float]
+    """Its highest; null when not said."""
+    price_per_m2_min: Optional[float]
+    price_per_m2_max: Optional[float]
+    living_area_min: Optional[float]
+    """m²."""
+    living_area_max: Optional[float]
+    """m²."""
+    rooms_min: Optional[int]
+    rooms_max: Optional[int]
+    lots: List[BieniciListingsSearchRecordProgrammeLotsItem]
+    """Its lots for sale, each a listing of its own (bienici/listings/get takes its id)."""
+    has_lots_with_360: Optional[bool]
+    state: Optional[str]
+    """preview: offered before its launch."""
+    name: Optional[str]
+    """The developer's name for its programme: KOSMO, NEST."""
+    delivery_date: Optional[str]
+    """When the homes are to be delivered."""
+    sales_office: Optional[BieniciListingsSearchRecordProgrammeSalesOffice]
+
+
+class BieniciListingsSearchRecordSpecialOffer(TypedDict):
+    """The seller's offer: notary fees paid, a discount."""
+
+    title: Optional[str]
+    description: Optional[str]
+    legal_notice: Optional[str]
+    start_date: Optional[str]
+    end_date: Optional[str]
+
+
+class BieniciListingsSearchRecordStatus(TypedDict):
+    is_on_the_market: Optional[bool]
+    is_closed_by_user: Optional[bool]
+    """The seller closed the listing."""
+    is_auto_imported: Optional[bool]
+    """Imported from the seller's software, not typed on Bien'Ici."""
+    is_featured: Optional[bool]
+    """Paid to be put forward (À la une)."""
+    is_highlighted: Optional[bool]
+    """Paid to stand out in the list."""
+    is_highlighted_3d: Optional[bool]
+    """Paid to stand out on Bien'Ici's 3D map."""
+    is_boosted: Optional[bool]
+    """Put among a relevance page's listings by Bien'Ici's boost."""
+    is_exclusive_mandate: Optional[bool]
+    """Sold by this agency alone."""
+    is_bienici_exclusive: Optional[bool]
+    """Shown on Bien'Ici alone."""
+
+
+class BieniciListingsSearchRecordSellerPhone(TypedDict):
+    """The number the listing's page shows (a call-tracking number when has_call_tracking)."""
+
+    number: Optional[str]
+    """E.164: +33472853200."""
+    as_written: str
+
+
+class BieniciListingsSearchRecordSellerAddress(TypedDict):
+    street: Optional[str]
+    postal_code: Optional[str]
+    city: Optional[str]
+
+
+class BieniciListingsSearchRecordSeller(TypedDict):
+    """The seller; its contact (name, phone, address, RCS) is in a listing's answer alone
+    (bienici/listings/get).
+    """
+
+    type: Optional[str]
+    """agency, mandatary (an independent agent), network, broker, developer."""
+    name: Optional[str]
+    """The agency's or developer's name."""
+    contact_name: Optional[str]
+    """The contact the page names: PIETRAPOLIS LYON 3 - Sébastien SUZET."""
+    phone: Optional[BieniciListingsSearchRecordSellerPhone]
+    """The number the listing's page shows (a call-tracking number when has_call_tracking)."""
+    has_email: Optional[bool]
+    """The seller takes messages (its address is never shown)."""
+    email_type: Optional[str]
+    """How Bien'Ici forwards the messages: normal, or the developer's own system."""
+    is_pro: Optional[bool]
+    """A professional, not a private owner."""
+    is_agency: Optional[bool]
+    agency_id: Optional[str]
+    """Bien'Ici's id of the agency: netty-ag694470."""
+    agency_page_url: Optional[str]
+    """The agency's page on bienici.com."""
+    address: Optional[BieniciListingsSearchRecordSellerAddress]
+    rcs: Optional[str]
+    """Its registration as written: Lyon 424 902 286 00055, 722032778."""
+    affiliations: List[str]
+    """The professional bodies it belongs to: fnaim."""
+    website_url: Optional[str]
+    has_call_tracking: Optional[bool]
+    """Calls go through a number of Bien'Ici's that counts them."""
+    logo_url: Optional[str]
+    meeting_url: Optional[str]
+    """Where to book a visit online."""
+    customer_id: Optional[str]
+    """The seller's id in its software's feed: pietrapolis-lyon-1."""
+    account_ids: List[str]
+    """The seller's accounts at Bien'Ici."""
+
+
+class BieniciListingsSearchRecordIds(TypedDict):
+    """Every id Bien'Ici gives with the listing."""
+
+    listing_id: str
+    reference: Optional[str]
+    customer_id: Optional[str]
+    agency_id: Optional[str]
+
+
+class BieniciListingsSearchRecord(TypedDict):
+    """A record of ``bienici/listings/search``. With ``fields``, only the fields asked come."""
+
+    position: int
+    """Its place in the search, across pages of 24: page 2 starts at 25. A page sorted by relevance
+    can hold one or two listings more than 24 (Bien'Ici's boosted ones), numbered on.
+    """
+    object: Literal["listing"]
+    """The kind of record: a listing, whichever site it comes from."""
+    id: str
+    """Bien'Ici's listing id (apimo-86794775); repeated in ids.listing_id."""
+    url: str
+    """The listing on bienici.com."""
+    transaction: Optional[str]
+    """buy or rent."""
+    ad_type: Optional[str]
+    """Bien'Ici's kind of listing: buy, rent, prestige (a luxury property for sale),
+    lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in
+    life_annuity).
+    """
+    property_type: Optional[str]
+    """Bien'Ici's type: flat, house, programme (a new-build programme), parking, terrain, building,
+    office, premises, shop, castle, loft, townhouse, annexe, others.
+    """
+    property_subtype: Optional[str]
+    """Bien'Ici's subtype, when it gives one (unknown on most)."""
+    title: Optional[str]
+    """The seller's title for the listing."""
+    generated_title: Optional[str]
+    """Bien'Ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's
+    page alone gives it.
+    """
+    description: Optional[str]
+    """The seller's text, whole, as Bien'Ici holds it (its line breaks as <br>, a link as a
+    <span>).
+    """
+    reference: Optional[str]
+    """The seller's own reference for the property."""
+    price: Optional[BieniciListingsSearchRecordPrice]
+    """The price: a sale's, fees included, or a month's rent; a life annuity sale's down payment
+    (bouquet); null for a programme (its range in programme).
+    """
+    price_without_fees: Optional[float]
+    """A sale's price without the agency's fees, in euros, as the seller gives it."""
+    price_per_m2: Optional[float]
+    """Bien'Ici's price per m²: price over living_area, in euros; null for a life annuity sale."""
+    has_price_dropped: Optional[bool]
+    """Bien'Ici's mark of a price that went down."""
+    has_reduced_vat: Optional[bool]
+    """A new build sold at a reduced VAT rate."""
+    life_annuity: Optional[BieniciListingsSearchRecordLifeAnnuity]
+    """A life annuity sale (viager, ad_type lifeAnnuitySale): the buyer pays the price as a down
+    payment, then an annuity to the sellers for life. Null on any other sale.
+    """
+    is_bare_ownership: Optional[bool]
+    """Bare ownership (nue-propriété): the buyer owns the property without its use, kept by another
+    for a time.
+    """
+    fees: BieniciListingsSearchRecordFees
+    """The agency's fees of a sale."""
+    rent: Optional[BieniciListingsSearchRecordRent]
+    """A rent's details, in euros; null for a sale."""
+    rooms: Optional[int]
+    """The rooms (pièces); null for a programme (its range in programme)."""
+    bedrooms: Optional[int]
+    bathrooms: Optional[int]
+    shower_rooms: Optional[int]
+    toilets: Optional[int]
+    living_area: Optional[float]
+    """m²; null for a programme (its range in programme)."""
+    land_area: Optional[float]
+    """m²."""
+    garden_area: Optional[float]
+    """m²."""
+    balcony_area: Optional[float]
+    """m²."""
+    terrace_area: Optional[float]
+    """m²."""
+    floor: Optional[int]
+    """The floor; 0 is the ground floor."""
+    floors: Optional[int]
+    """The building's floors."""
+    year_built: Optional[int]
+    is_new_build: Optional[bool]
+    """A new build (neuf)."""
+    is_house_to_build: Optional[bool]
+    """Land and a new house to build on it, sold together (« Terrain + maison neuve »)."""
+    is_recent: Optional[bool]
+    """A recent building, as the seller says it."""
+    has_work_to_do: Optional[bool]
+    """Work to do, as the seller says it."""
+    is_refurbished: Optional[bool]
+    """Refurbished (« Refait à neuf »), as the seller says it."""
+    exposure: Optional[str]
+    """Where it faces, in French as written: Sud, Est Ouest."""
+    heating: Optional[str]
+    """The heating, in French as written: gaz individuel, sol individuel."""
+    fiber: Optional[str]
+    """The optical fibre at the address, Bien'Ici's words: deploye (deployed), en cours de
+    deploiement.
+    """
+    ev_charging_providers: List[str]
+    """The providers of electric vehicle charging points in the building: zeplug."""
+    condominium: BieniciListingsSearchRecordCondominium
+    features: BieniciListingsSearchRecordFeatures
+    """What the property has, as the listing says it; null when it says nothing. And how many."""
+    energy: BieniciListingsSearchRecordEnergy
+    """The energy performance diagnostic (DPE)."""
+    location: BieniciListingsSearchRecordLocation
+    photos: List[BieniciListingsSearchRecordPhotosItem]
+    """Every photo, in the listing's order."""
+    virtual_tours: List[BieniciListingsSearchRecordVirtualToursItem]
+    documents: List[BieniciListingsSearchRecordDocumentsItem]
+    """The seller's documents: a programme's brochure."""
+    has_3d_model: Optional[bool]
+    """The listing has a 3D model of the property."""
+    has_360: Optional[bool]
+    """The listing has 360° photos."""
+    programme: Optional[BieniciListingsSearchRecordProgramme]
+    """A new-build programme's ranges and lots (a search's answer gives its ranges and lots); null
+    otherwise.
+    """
+    special_offer: Optional[BieniciListingsSearchRecordSpecialOffer]
+    """The seller's offer: notary fees paid, a discount."""
+    status: BieniciListingsSearchRecordStatus
+    published_at: Optional[str]
+    """When the listing was put online on Bien'Ici, UTC; null when Bien'Ici does not show it."""
+    updated_at: Optional[str]
+    """Its last change, UTC."""
+    available_date: Optional[str]
+    """When the property is free."""
+    seller: BieniciListingsSearchRecordSeller
+    """The seller; its contact (name, phone, address, RCS) is in a listing's answer alone
+    (bienici/listings/get).
+    """
+    ids: BieniciListingsSearchRecordIds
+    """Every id Bien'Ici gives with the listing."""
+    source_url: str
+    """The call of Bien'Ici's API these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
 
 
 # -- booking/hotels/get
@@ -9041,6 +10387,10 @@ class RealtorListingsGetRecordFlags(TypedDict):
     coming_soon: bool
     plan: bool
     usda_eligible: bool
+    preview: bool
+    """Shown before it is on the MLS, as realtor.com's Preview badge says (from Zillow's feed,
+    02/12).
+    """
 
 
 class RealtorListingsGetRecordAgentsItemPhonesItem(TypedDict):
@@ -9206,6 +10556,10 @@ class RealtorListingsGetRecordMls(TypedDict):
     listing_id: str
     updated_at: Optional[str]
     disclaimer: Optional[str]
+    broker_phone: Optional[str]
+    """The listing broker's phone, as the listing's source gives it (E.164)."""
+    broker_logo_url: Optional[str]
+    """The listing broker's logo, as the listing's source gives it."""
     agents: List[RealtorListingsGetRecordMlsAgentsItem]
 
 
@@ -9670,6 +11024,8 @@ class RealtorListingsSearchRecordCommunity(TypedDict):
     name: Optional[str]
     promotions: List[str]
     """Its promotions by kind: flex_cash..."""
+    promotion_urls: List[str]
+    """Its promotions' pages on the builder's site, as realtor.com links them."""
 
 
 class RealtorListingsSearchRecordBrokerage(TypedDict):
@@ -10575,6 +11931,10 @@ class SelogerListingsGetRecord(TypedDict):
     """The seller's own reference of the listing (Référence annonce)."""
     price: Optional[SelogerListingsGetRecordPrice]
     """The price: a sale's, a month's rent, a life annuity's lump sum (its rent in price_details)."""
+    price_on_request: bool
+    """Whether SeLoger writes "Prix sur demande" in place of the price: the seller gives it on
+    request, and price is null.
+    """
     price_period: Optional[Literal["month"]]
     """month for a rent; null for a sale."""
     price_note: Optional[str]
@@ -10839,6 +12199,10 @@ class SelogerListingsSearchRecord(TypedDict):
     """The price: a sale's, a month's rent, a life annuity's lump sum (its monthly rent in
     price_note).
     """
+    price_on_request: bool
+    """Whether SeLoger writes "Prix sur demande" in place of the price: the seller gives it on
+    request, and price is null.
+    """
     price_period: Optional[Literal["month"]]
     """month for a rent; null for a sale."""
     price_note: Optional[str]
@@ -10896,6 +12260,1356 @@ class SelogerListingsSearchRecord(TypedDict):
     """The search page these values were read from, its page included."""
     observed_at: str
     """When they were read, UTC."""
+
+
+# -- stackoverflow/questions/get
+
+
+class StackoverflowQuestionsGetOptions(TypedDict):
+    """The options of ``stackoverflow/questions/get``."""
+
+    question: Union[str, int]
+    """The question: its id (11227809), its page
+    (https://stackoverflow.com/questions/11227809/...), its short link
+    (https://stackoverflow.com/q/11227809), or the link of one of its answers
+    (https://stackoverflow.com/a/11227902, whose question is found first). Examples:
+    "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+    11227809.
+    """
+
+
+class StackoverflowQuestionsGetRecordIds(TypedDict):
+    question_id: int
+
+
+class StackoverflowQuestionsGetRecordOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordOwner(TypedDict):
+    """Who asked it."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordOwnerBadges]
+
+
+class StackoverflowQuestionsGetRecordLastEditorBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordLastEditor(TypedDict):
+    """Who edited it last."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordLastEditorBadges]
+
+
+class StackoverflowQuestionsGetRecordClosedByUsersItemBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordClosedByUsersItem(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordClosedByUsersItemBadges]
+
+
+class StackoverflowQuestionsGetRecordClosedOriginalQuestionsItem(TypedDict):
+    id: Optional[int]
+    url: Optional[str]
+    title: Optional[str]
+    answer_count: Optional[int]
+    accepted_answer_id: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordClosed(TypedDict):
+    """Why and by whom the question is closed; null while it is open."""
+
+    closed_at: Optional[str]
+    reason: Optional[str]
+    """Duplicate, Opinion-based, Needs details or clarity..."""
+    description_html: Optional[str]
+    """The reason's own words, as the page shows them."""
+    by_users: List[Optional[StackoverflowQuestionsGetRecordClosedByUsersItem]]
+    """Who voted to close it."""
+    original_questions: List[StackoverflowQuestionsGetRecordClosedOriginalQuestionsItem]
+    """The questions it repeats, for a duplicate."""
+
+
+class StackoverflowQuestionsGetRecordBountyUserBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordBountyUser(TypedDict):
+    """Who offered it."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordBountyUserBadges]
+
+
+class StackoverflowQuestionsGetRecordBounty(TypedDict):
+    """An open bounty on the question; null when there is none."""
+
+    amount: Optional[int]
+    """Reputation offered."""
+    closes_at: Optional[str]
+    user: Optional[StackoverflowQuestionsGetRecordBountyUser]
+    """Who offered it."""
+
+
+class StackoverflowQuestionsGetRecordNotice(TypedDict):
+    """A moderator's notice on the question (a lock's reason, a call for better answers); null when
+    there is none.
+    """
+
+    body_html: Optional[str]
+    created_at: Optional[str]
+    owner_user_id: Optional[int]
+    """The id of the user who set it."""
+
+
+class StackoverflowQuestionsGetRecordMigratedFromSite(TypedDict):
+    name: Optional[str]
+    """Unix & Linux, Super User..."""
+    url: Optional[str]
+    api_site_parameter: Optional[str]
+    """The site's name in the Stack Exchange API (unix, superuser)."""
+
+
+class StackoverflowQuestionsGetRecordMigratedFrom(TypedDict):
+    """Where the question was moved from, when it came from another Stack Exchange site."""
+
+    question_id: Optional[int]
+    """The question's id on the other site."""
+    site: Optional[StackoverflowQuestionsGetRecordMigratedFromSite]
+    migrated_at: Optional[str]
+
+
+class StackoverflowQuestionsGetRecordMigratedToSite(TypedDict):
+    name: Optional[str]
+    """Unix & Linux, Super User..."""
+    url: Optional[str]
+    api_site_parameter: Optional[str]
+    """The site's name in the Stack Exchange API (unix, superuser)."""
+
+
+class StackoverflowQuestionsGetRecordMigratedTo(TypedDict):
+    """Where it was moved to, when Stack Overflow sent it to another site."""
+
+    question_id: Optional[int]
+    """The question's id on the other site."""
+    site: Optional[StackoverflowQuestionsGetRecordMigratedToSite]
+    migrated_at: Optional[str]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemOwner(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordAnswersItemOwnerBadges]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemLastEditorBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemLastEditor(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordAnswersItemLastEditorBadges]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemBountyAwardedUsersItemBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemBountyAwardedUsersItem(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordAnswersItemBountyAwardedUsersItemBadges]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemBountyAwarded(TypedDict):
+    """The bounty the answer won; null when it won none."""
+
+    amount: Optional[int]
+    """Reputation won."""
+    users: List[Optional[StackoverflowQuestionsGetRecordAnswersItemBountyAwardedUsersItem]]
+    """Who awarded it."""
+
+
+class StackoverflowQuestionsGetRecordAnswersItemRecommendedByItemCollectiveExternalLinksItem(
+    TypedDict
+):
+    type: Optional[str]
+    """website, twitter, github, facebook, instagram, support or linkedin."""
+    url: Optional[str]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemRecommendedByItemCollective(TypedDict):
+    """A collective of Stack Overflow: a company's or a technology's space on the site (Google
+    Cloud, Microsoft Azure).
+    """
+
+    name: Optional[str]
+    slug: Optional[str]
+    url: Optional[str]
+    description: Optional[str]
+    external_links: List[
+        StackoverflowQuestionsGetRecordAnswersItemRecommendedByItemCollectiveExternalLinksItem
+    ]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemRecommendedByItem(TypedDict):
+    collective: Optional[StackoverflowQuestionsGetRecordAnswersItemRecommendedByItemCollective]
+    """A collective of Stack Overflow: a company's or a technology's space on the site (Google
+    Cloud, Microsoft Azure).
+    """
+    recommended_at: Optional[str]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemPostedByCollectivesItemExternalLinksItem(TypedDict):
+    type: Optional[str]
+    """website, twitter, github, facebook, instagram, support or linkedin."""
+    url: Optional[str]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemPostedByCollectivesItem(TypedDict):
+    """A collective of Stack Overflow: a company's or a technology's space on the site (Google
+    Cloud, Microsoft Azure).
+    """
+
+    name: Optional[str]
+    slug: Optional[str]
+    url: Optional[str]
+    description: Optional[str]
+    external_links: List[
+        StackoverflowQuestionsGetRecordAnswersItemPostedByCollectivesItemExternalLinksItem
+    ]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemCommentsItemOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemCommentsItemOwner(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordAnswersItemCommentsItemOwnerBadges]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemCommentsItemReplyToUserBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemCommentsItemReplyToUser(TypedDict):
+    """The user the comment answers (@name), when it answers one."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordAnswersItemCommentsItemReplyToUserBadges]
+
+
+class StackoverflowQuestionsGetRecordAnswersItemCommentsItem(TypedDict):
+    id: int
+    url: Optional[str]
+    body_html: Optional[str]
+    """The comment as the page shows it, in HTML."""
+    body_markdown: Optional[str]
+    """The comment as its author wrote it, in Markdown."""
+    score: Optional[int]
+    """Its upvotes (comments have no downvotes)."""
+    is_edited: Optional[bool]
+    created_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsGetRecordAnswersItemCommentsItemOwner]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    reply_to_user: Optional[StackoverflowQuestionsGetRecordAnswersItemCommentsItemReplyToUser]
+    """The user the comment answers (@name), when it answers one."""
+    content_license: Optional[str]
+    """CC BY-SA 4.0, 3.0 or 2.5, by the date it was written."""
+
+
+class StackoverflowQuestionsGetRecordAnswersItem(TypedDict):
+    id: int
+    url: Optional[str]
+    share_url: Optional[str]
+    """Its short link (stackoverflow.com/a/<id>)."""
+    body_html: Optional[str]
+    body_markdown: Optional[str]
+    score: Optional[int]
+    upvote_count: Optional[int]
+    downvote_count: Optional[int]
+    is_accepted: Optional[bool]
+    created_at: Optional[str]
+    last_activity_at: Optional[str]
+    last_edited_at: Optional[str]
+    locked_at: Optional[str]
+    community_owned_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsGetRecordAnswersItemOwner]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    last_editor: Optional[StackoverflowQuestionsGetRecordAnswersItemLastEditor]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    bounty_awarded: Optional[StackoverflowQuestionsGetRecordAnswersItemBountyAwarded]
+    """The bounty the answer won; null when it won none."""
+    recommended_by: List[StackoverflowQuestionsGetRecordAnswersItemRecommendedByItem]
+    """The collectives that recommend the answer, and since when."""
+    posted_by_collectives: List[
+        Optional[StackoverflowQuestionsGetRecordAnswersItemPostedByCollectivesItem]
+    ]
+    """The collectives the answer was posted for."""
+    content_license: Optional[str]
+    comment_count: Optional[int]
+    comments: List[StackoverflowQuestionsGetRecordAnswersItemCommentsItem]
+
+
+class StackoverflowQuestionsGetRecordCommentsItemOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordCommentsItemOwner(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordCommentsItemOwnerBadges]
+
+
+class StackoverflowQuestionsGetRecordCommentsItemReplyToUserBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsGetRecordCommentsItemReplyToUser(TypedDict):
+    """The user the comment answers (@name), when it answers one."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsGetRecordCommentsItemReplyToUserBadges]
+
+
+class StackoverflowQuestionsGetRecordCommentsItem(TypedDict):
+    id: int
+    url: Optional[str]
+    body_html: Optional[str]
+    """The comment as the page shows it, in HTML."""
+    body_markdown: Optional[str]
+    """The comment as its author wrote it, in Markdown."""
+    score: Optional[int]
+    """Its upvotes (comments have no downvotes)."""
+    is_edited: Optional[bool]
+    created_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsGetRecordCommentsItemOwner]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    reply_to_user: Optional[StackoverflowQuestionsGetRecordCommentsItemReplyToUser]
+    """The user the comment answers (@name), when it answers one."""
+    content_license: Optional[str]
+    """CC BY-SA 4.0, 3.0 or 2.5, by the date it was written."""
+
+
+class StackoverflowQuestionsGetRecord(TypedDict):
+    """A record of ``stackoverflow/questions/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["question"]
+    id: int
+    """The question's id on Stack Overflow, as in its address."""
+    ids: StackoverflowQuestionsGetRecordIds
+    url: Optional[str]
+    """The question's page."""
+    share_url: Optional[str]
+    """Its short link (stackoverflow.com/q/<id>)."""
+    title: Optional[str]
+    """As written, not HTML-escaped."""
+    tags: List[str]
+    body_html: Optional[str]
+    """The question as the page shows it, in HTML."""
+    body_markdown: Optional[str]
+    """The question as its author wrote it, in Markdown."""
+    score: Optional[int]
+    """Upvotes less downvotes."""
+    upvote_count: Optional[int]
+    downvote_count: Optional[int]
+    favorite_count: Optional[int]
+    """What the API counts as the question's favorites. Stack Overflow's saves are private, and
+    this count is 0 on nearly every question however popular (273 of 274 read on 02/12/2026):
+    not a measure of interest.
+    """
+    view_count: Optional[int]
+    answer_count: Optional[int]
+    comment_count: Optional[int]
+    is_answered: Optional[bool]
+    """Whether it has an accepted answer or an answer scored above 0."""
+    accepted_answer_id: Optional[int]
+    """The accepted answer's id, among `answers`."""
+    close_vote_count: Optional[int]
+    """Votes to close it, cast and pending."""
+    reopen_vote_count: Optional[int]
+    """Votes to reopen it, cast and pending."""
+    delete_vote_count: Optional[int]
+    """Votes to delete it, cast and pending."""
+    created_at: Optional[str]
+    last_activity_at: Optional[str]
+    """Its last answer, comment or edit."""
+    last_edited_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsGetRecordOwner]
+    """Who asked it."""
+    last_editor: Optional[StackoverflowQuestionsGetRecordLastEditor]
+    """Who edited it last."""
+    closed: Optional[StackoverflowQuestionsGetRecordClosed]
+    """Why and by whom the question is closed; null while it is open."""
+    locked_at: Optional[str]
+    """When a moderator locked it: no votes, answers or edits since."""
+    protected_at: Optional[str]
+    """Since when only users with reputation may answer it."""
+    community_owned_at: Optional[str]
+    """Since when it is a community wiki."""
+    bounty: Optional[StackoverflowQuestionsGetRecordBounty]
+    """An open bounty on the question; null when there is none."""
+    notice: Optional[StackoverflowQuestionsGetRecordNotice]
+    """A moderator's notice on the question (a lock's reason, a call for better answers); null when
+    there is none.
+    """
+    migrated_from: Optional[StackoverflowQuestionsGetRecordMigratedFrom]
+    """Where the question was moved from, when it came from another Stack Exchange site."""
+    migrated_to: Optional[StackoverflowQuestionsGetRecordMigratedTo]
+    """Where it was moved to, when Stack Overflow sent it to another site."""
+    content_license: Optional[str]
+    """The question's licence (CC BY-SA 4.0), when the API says it: on few questions (1 of 153 on
+    02/12), where its answers and comments always do.
+    """
+    answers: List[StackoverflowQuestionsGetRecordAnswersItem]
+    """Every answer, whole, in the API's order."""
+    comments: List[StackoverflowQuestionsGetRecordCommentsItem]
+    """The question's own comments."""
+    source_url: str
+    """The API call the question was read from."""
+    observed_at: str
+
+
+# -- stackoverflow/questions/search
+
+
+StackoverflowQuestionsSearchOptionsSort = Literal["relevance", "newest", "activity", "votes"]
+
+
+StackoverflowQuestionsSearchOptionsOrder = Literal["desc", "asc"]
+
+
+class StackoverflowQuestionsSearchOptions(TypedDict, total=False):
+    """The options of ``stackoverflow/questions/search``."""
+
+    query: str
+    """Words to search for, anywhere in a question (its title, its text, its tags), as Stack
+    Overflow's own search reads them. Examples: "httpx timeout".
+    """
+    tags: List[str]
+    """Tags the questions must have, all of them (python and asyncio: the questions tagged both),
+    as Stack Overflow writes them (python, c++, asp.net-core). A question has at most five.
+    Examples: ["python", "python-asyncio"].
+    """
+    excluded_tags: List[str]
+    """Tags the questions must not have, none of them. Needs another criterion beside it (words,
+    tags...). Examples: ["django"].
+    """
+    title: str
+    """Words the question's title must hold, whole, side by side and in this order: `connection
+    pool` finds "Connection pool is full", not "Pool of connections"; `timeout` does not find
+    "ReadTimeout". To find a subject, `query` reaches further. Examples: "connection pool".
+    """
+    body: str
+    """Words the question's text must hold, whole, side by side and in this order (`read timeout`,
+    not `timeout read`). To find a subject, `query` reaches further. Examples: "read timeout".
+    """
+    user: Union[int, str]
+    """The questions of one author: their user id on Stack Overflow (22656), or the address of
+    their profile (https://stackoverflow.com/users/22656/...). Examples: 22656.
+    """
+    mentions_url: str
+    """A link that the question or one of its answers holds; `*` stands for any part of it
+    (https://github.com/encode/httpx*). Examples: "https://github.com/encode/httpx*".
+    """
+    has_accepted_answer: bool
+    """True for the questions with an accepted answer only, false for those without. Both when left
+    out.
+    """
+    is_closed: bool
+    """True for the closed questions only (duplicates, off-topic...), false for the open ones. Both
+    when left out.
+    """
+    is_migrated: bool
+    """True for the questions moved from Stack Overflow to another Stack Exchange site only, false
+    for the others. Both when left out.
+    """
+    has_notice: bool
+    """True for the questions with a moderator's notice only (a lock, a call for better
+    answers...), false for the others. Both when left out.
+    """
+    is_wiki: bool
+    """True for the community wiki questions only, false for the others. Both when left out."""
+    answers_min: int
+    """The questions with at least this many answers. Examples: 1."""
+    views_min: int
+    """The questions viewed at least this many times. Examples: 1000."""
+    created_after: str
+    """The questions asked from this date on (2024-01-31, from its midnight UTC) or from this
+    instant (2024-01-31T12:00:00Z). Examples: "2024-01-01".
+    """
+    created_before: str
+    """The questions asked before this date (before its midnight UTC: 2025-02-01 keeps January 31
+    whole) or this instant. A month is its first day in `created_after` and the next month's
+    here: 2025-01-01 and 2025-02-01. Examples: "2025-01-01".
+    """
+    sort: StackoverflowQuestionsSearchOptionsSort
+    """The order of the questions: relevance, Stack Overflow's own search order; newest, the latest
+    asked first; activity, the latest answered, commented or edited first; votes, the highest
+    scored first among every question that matches, however loosely (with `query`, popular
+    questions that only mention the words come first). For the most voted on a subject, sort by
+    relevance and compare their `score`. Default: "relevance".
+    """
+    order: StackoverflowQuestionsSearchOptionsOrder
+    """The sort's direction, desc as each sort says or asc to reverse it (the oldest first, the
+    lowest scored first). Default: "desc".
+    """
+    page: int
+    """The page to start at, 100 questions a page; `next` goes on from there, to page 25. Default:
+    1.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class StackoverflowQuestionsSearchRecordIds(TypedDict):
+    question_id: int
+
+
+class StackoverflowQuestionsSearchRecordOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordOwner(TypedDict):
+    """Who asked it."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordOwnerBadges]
+
+
+class StackoverflowQuestionsSearchRecordLastEditorBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordLastEditor(TypedDict):
+    """Who edited it last."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordLastEditorBadges]
+
+
+class StackoverflowQuestionsSearchRecordClosedByUsersItemBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordClosedByUsersItem(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordClosedByUsersItemBadges]
+
+
+class StackoverflowQuestionsSearchRecordClosedOriginalQuestionsItem(TypedDict):
+    id: Optional[int]
+    url: Optional[str]
+    title: Optional[str]
+    answer_count: Optional[int]
+    accepted_answer_id: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordClosed(TypedDict):
+    """Why and by whom the question is closed; null while it is open."""
+
+    closed_at: Optional[str]
+    reason: Optional[str]
+    """Duplicate, Opinion-based, Needs details or clarity..."""
+    description_html: Optional[str]
+    """The reason's own words, as the page shows them."""
+    by_users: List[Optional[StackoverflowQuestionsSearchRecordClosedByUsersItem]]
+    """Who voted to close it."""
+    original_questions: List[StackoverflowQuestionsSearchRecordClosedOriginalQuestionsItem]
+    """The questions it repeats, for a duplicate."""
+
+
+class StackoverflowQuestionsSearchRecordBountyUserBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordBountyUser(TypedDict):
+    """Who offered it."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordBountyUserBadges]
+
+
+class StackoverflowQuestionsSearchRecordBounty(TypedDict):
+    """An open bounty on the question; null when there is none."""
+
+    amount: Optional[int]
+    """Reputation offered."""
+    closes_at: Optional[str]
+    user: Optional[StackoverflowQuestionsSearchRecordBountyUser]
+    """Who offered it."""
+
+
+class StackoverflowQuestionsSearchRecordNotice(TypedDict):
+    """A moderator's notice on the question (a lock's reason, a call for better answers); null when
+    there is none.
+    """
+
+    body_html: Optional[str]
+    created_at: Optional[str]
+    owner_user_id: Optional[int]
+    """The id of the user who set it."""
+
+
+class StackoverflowQuestionsSearchRecordMigratedFromSite(TypedDict):
+    name: Optional[str]
+    """Unix & Linux, Super User..."""
+    url: Optional[str]
+    api_site_parameter: Optional[str]
+    """The site's name in the Stack Exchange API (unix, superuser)."""
+
+
+class StackoverflowQuestionsSearchRecordMigratedFrom(TypedDict):
+    """Where the question was moved from, when it came from another Stack Exchange site."""
+
+    question_id: Optional[int]
+    """The question's id on the other site."""
+    site: Optional[StackoverflowQuestionsSearchRecordMigratedFromSite]
+    migrated_at: Optional[str]
+
+
+class StackoverflowQuestionsSearchRecordMigratedToSite(TypedDict):
+    name: Optional[str]
+    """Unix & Linux, Super User..."""
+    url: Optional[str]
+    api_site_parameter: Optional[str]
+    """The site's name in the Stack Exchange API (unix, superuser)."""
+
+
+class StackoverflowQuestionsSearchRecordMigratedTo(TypedDict):
+    """Where it was moved to, when Stack Overflow sent it to another site."""
+
+    question_id: Optional[int]
+    """The question's id on the other site."""
+    site: Optional[StackoverflowQuestionsSearchRecordMigratedToSite]
+    migrated_at: Optional[str]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemOwner(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordAnswersItemOwnerBadges]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemLastEditorBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemLastEditor(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordAnswersItemLastEditorBadges]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemBountyAwardedUsersItemBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemBountyAwardedUsersItem(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordAnswersItemBountyAwardedUsersItemBadges]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemBountyAwarded(TypedDict):
+    """The bounty the answer won; null when it won none."""
+
+    amount: Optional[int]
+    """Reputation won."""
+    users: List[Optional[StackoverflowQuestionsSearchRecordAnswersItemBountyAwardedUsersItem]]
+    """Who awarded it."""
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItemCollectiveExternalLinksItem(
+    TypedDict
+):
+    type: Optional[str]
+    """website, twitter, github, facebook, instagram, support or linkedin."""
+    url: Optional[str]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItemCollective(TypedDict):
+    """A collective of Stack Overflow: a company's or a technology's space on the site (Google
+    Cloud, Microsoft Azure).
+    """
+
+    name: Optional[str]
+    slug: Optional[str]
+    url: Optional[str]
+    description: Optional[str]
+    external_links: List[
+        StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItemCollectiveExternalLinksItem
+    ]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItem(TypedDict):
+    collective: Optional[StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItemCollective]
+    """A collective of Stack Overflow: a company's or a technology's space on the site (Google
+    Cloud, Microsoft Azure).
+    """
+    recommended_at: Optional[str]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemPostedByCollectivesItemExternalLinksItem(
+    TypedDict
+):
+    type: Optional[str]
+    """website, twitter, github, facebook, instagram, support or linkedin."""
+    url: Optional[str]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemPostedByCollectivesItem(TypedDict):
+    """A collective of Stack Overflow: a company's or a technology's space on the site (Google
+    Cloud, Microsoft Azure).
+    """
+
+    name: Optional[str]
+    slug: Optional[str]
+    url: Optional[str]
+    description: Optional[str]
+    external_links: List[
+        StackoverflowQuestionsSearchRecordAnswersItemPostedByCollectivesItemExternalLinksItem
+    ]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemCommentsItemOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemCommentsItemOwner(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordAnswersItemCommentsItemOwnerBadges]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemCommentsItemReplyToUserBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemCommentsItemReplyToUser(TypedDict):
+    """The user the comment answers (@name), when it answers one."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordAnswersItemCommentsItemReplyToUserBadges]
+
+
+class StackoverflowQuestionsSearchRecordAnswersItemCommentsItem(TypedDict):
+    id: int
+    url: Optional[str]
+    body_html: Optional[str]
+    """The comment as the page shows it, in HTML."""
+    body_markdown: Optional[str]
+    """The comment as its author wrote it, in Markdown."""
+    score: Optional[int]
+    """Its upvotes (comments have no downvotes)."""
+    is_edited: Optional[bool]
+    created_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsSearchRecordAnswersItemCommentsItemOwner]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    reply_to_user: Optional[StackoverflowQuestionsSearchRecordAnswersItemCommentsItemReplyToUser]
+    """The user the comment answers (@name), when it answers one."""
+    content_license: Optional[str]
+    """CC BY-SA 4.0, 3.0 or 2.5, by the date it was written."""
+
+
+class StackoverflowQuestionsSearchRecordAnswersItem(TypedDict):
+    id: int
+    url: Optional[str]
+    share_url: Optional[str]
+    """Its short link (stackoverflow.com/a/<id>)."""
+    body_html: Optional[str]
+    body_markdown: Optional[str]
+    score: Optional[int]
+    upvote_count: Optional[int]
+    downvote_count: Optional[int]
+    is_accepted: Optional[bool]
+    created_at: Optional[str]
+    last_activity_at: Optional[str]
+    last_edited_at: Optional[str]
+    locked_at: Optional[str]
+    community_owned_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsSearchRecordAnswersItemOwner]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    last_editor: Optional[StackoverflowQuestionsSearchRecordAnswersItemLastEditor]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    bounty_awarded: Optional[StackoverflowQuestionsSearchRecordAnswersItemBountyAwarded]
+    """The bounty the answer won; null when it won none."""
+    recommended_by: List[StackoverflowQuestionsSearchRecordAnswersItemRecommendedByItem]
+    """The collectives that recommend the answer, and since when."""
+    posted_by_collectives: List[
+        Optional[StackoverflowQuestionsSearchRecordAnswersItemPostedByCollectivesItem]
+    ]
+    """The collectives the answer was posted for."""
+    content_license: Optional[str]
+    comment_count: Optional[int]
+    comments: List[StackoverflowQuestionsSearchRecordAnswersItemCommentsItem]
+
+
+class StackoverflowQuestionsSearchRecordCommentsItemOwnerBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordCommentsItemOwner(TypedDict):
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordCommentsItemOwnerBadges]
+
+
+class StackoverflowQuestionsSearchRecordCommentsItemReplyToUserBadges(TypedDict):
+    gold: Optional[int]
+    silver: Optional[int]
+    bronze: Optional[int]
+
+
+class StackoverflowQuestionsSearchRecordCommentsItemReplyToUser(TypedDict):
+    """The user the comment answers (@name), when it answers one."""
+
+    id: Optional[int]
+    """The user's id on Stack Overflow."""
+    account_id: Optional[int]
+    """Their network account's id, the same on every Stack Exchange site."""
+    name: Optional[str]
+    """Their display name, as written."""
+    url: Optional[str]
+    """Their profile on Stack Overflow."""
+    avatar_url: Optional[str]
+    type: Optional[str]
+    """registered, unregistered, moderator, team_admin or does_not_exist (deleted)."""
+    reputation: Optional[int]
+    accept_rate: Optional[int]
+    """The share of their questions' answers they accepted, in percent, when Stack Overflow shows
+    it.
+    """
+    badges: Optional[StackoverflowQuestionsSearchRecordCommentsItemReplyToUserBadges]
+
+
+class StackoverflowQuestionsSearchRecordCommentsItem(TypedDict):
+    id: int
+    url: Optional[str]
+    body_html: Optional[str]
+    """The comment as the page shows it, in HTML."""
+    body_markdown: Optional[str]
+    """The comment as its author wrote it, in Markdown."""
+    score: Optional[int]
+    """Its upvotes (comments have no downvotes)."""
+    is_edited: Optional[bool]
+    created_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsSearchRecordCommentsItemOwner]
+    """A user as a post shows them; null when the post has none. A deleted user keeps a name, the
+    type `does_not_exist` and no id; the Community user, which owns what nobody does, is -1.
+    """
+    reply_to_user: Optional[StackoverflowQuestionsSearchRecordCommentsItemReplyToUser]
+    """The user the comment answers (@name), when it answers one."""
+    content_license: Optional[str]
+    """CC BY-SA 4.0, 3.0 or 2.5, by the date it was written."""
+
+
+class StackoverflowQuestionsSearchRecord(TypedDict):
+    """A record of ``stackoverflow/questions/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["question"]
+    position: int
+    """The question's rank in the search, across pages."""
+    id: int
+    """The question's id on Stack Overflow, as in its address."""
+    ids: StackoverflowQuestionsSearchRecordIds
+    url: Optional[str]
+    """The question's page."""
+    share_url: Optional[str]
+    """Its short link (stackoverflow.com/q/<id>)."""
+    title: Optional[str]
+    """As written, not HTML-escaped."""
+    tags: List[str]
+    body_html: Optional[str]
+    """The question as the page shows it, in HTML."""
+    body_markdown: Optional[str]
+    """The question as its author wrote it, in Markdown."""
+    score: Optional[int]
+    """Upvotes less downvotes."""
+    upvote_count: Optional[int]
+    downvote_count: Optional[int]
+    favorite_count: Optional[int]
+    """What the API counts as the question's favorites. Stack Overflow's saves are private, and
+    this count is 0 on nearly every question however popular (273 of 274 read on 02/12/2026):
+    not a measure of interest.
+    """
+    view_count: Optional[int]
+    answer_count: Optional[int]
+    comment_count: Optional[int]
+    is_answered: Optional[bool]
+    """Whether it has an accepted answer or an answer scored above 0."""
+    accepted_answer_id: Optional[int]
+    """The accepted answer's id, among `answers`."""
+    close_vote_count: Optional[int]
+    """Votes to close it, cast and pending."""
+    reopen_vote_count: Optional[int]
+    """Votes to reopen it, cast and pending."""
+    delete_vote_count: Optional[int]
+    """Votes to delete it, cast and pending."""
+    created_at: Optional[str]
+    last_activity_at: Optional[str]
+    """Its last answer, comment or edit."""
+    last_edited_at: Optional[str]
+    owner: Optional[StackoverflowQuestionsSearchRecordOwner]
+    """Who asked it."""
+    last_editor: Optional[StackoverflowQuestionsSearchRecordLastEditor]
+    """Who edited it last."""
+    closed: Optional[StackoverflowQuestionsSearchRecordClosed]
+    """Why and by whom the question is closed; null while it is open."""
+    locked_at: Optional[str]
+    """When a moderator locked it: no votes, answers or edits since."""
+    protected_at: Optional[str]
+    """Since when only users with reputation may answer it."""
+    community_owned_at: Optional[str]
+    """Since when it is a community wiki."""
+    bounty: Optional[StackoverflowQuestionsSearchRecordBounty]
+    """An open bounty on the question; null when there is none."""
+    notice: Optional[StackoverflowQuestionsSearchRecordNotice]
+    """A moderator's notice on the question (a lock's reason, a call for better answers); null when
+    there is none.
+    """
+    migrated_from: Optional[StackoverflowQuestionsSearchRecordMigratedFrom]
+    """Where the question was moved from, when it came from another Stack Exchange site."""
+    migrated_to: Optional[StackoverflowQuestionsSearchRecordMigratedTo]
+    """Where it was moved to, when Stack Overflow sent it to another site."""
+    content_license: Optional[str]
+    """The question's licence (CC BY-SA 4.0), when the API says it: on few questions (1 of 153 on
+    02/12), where its answers and comments always do.
+    """
+    answers: List[StackoverflowQuestionsSearchRecordAnswersItem]
+    """Every answer, whole, in the API's order."""
+    comments: List[StackoverflowQuestionsSearchRecordCommentsItem]
+    """The question's own comments."""
+    source_url: str
+    """The API call the question was read from."""
+    observed_at: str
 
 
 # -- tripadvisor/reviews/list
@@ -13801,12 +16515,15 @@ YelpReviewsListOptionsSort = Literal[
 ]
 
 
+YelpReviewsListOptionsSection = Literal["recommended", "not_recommended", "removed"]
+
+
 class _YelpReviewsListOptionsRequired(TypedDict):
     business: str
     """The business: its page on Yelp, from any of its sites (yelp.com/biz/<name>, m.yelp.com,
     yelp.ca...), or Yelp's id for it (22 letters and digits, as in
-    yelp.com/writeareview/biz/<id>). A page is read once for the id; an id goes straight to the
-    reviews. Examples:
+    yelp.com/writeareview/biz/<id>). For a page, Yelp is asked its id first, once; an id goes
+    straight to the reviews. Examples:
     "https://www.yelp.com/biz/doubletree-by-hilton-hotel-san-diego-del-mar-san-diego",
     "0Q-AhbPLTo9z1rd-FJmpyQ".
     """
@@ -13837,6 +16554,14 @@ class YelpReviewsListOptions(_YelpReviewsListOptionsRequired, total=False):
     """A word or a few to search the reviews for, as the list's Search reviews box (pool).
     Examples: "pool".
     """
+    section: YelpReviewsListOptionsSection
+    """Which of Yelp's lists: `recommended`, the reviews its page lists and counts;
+    `not_recommended`, those Yelp's software does not recommend ("not currently recommended", at
+    the bottom of the page); `removed`, those Yelp removed for breaking its terms, without their
+    text. The other two are not sorted, filtered or searched: `sort`, `ratings`, `language`,
+    `translate_to` and `query` are refused with them. Default: "recommended". Examples:
+    "not_recommended".
+    """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the business, sort
     and filters it was given with (otherwise `invalid_cursor`).
@@ -13847,7 +16572,7 @@ class YelpReviewsListRecordBusiness(TypedDict, total=False):
     """The business reviewed."""
 
     id: Optional[str]
-    """Yelp's id for it: pass it as `business` to skip reading its page."""
+    """Yelp's id for it: pass it as `business` to skip asking Yelp for it."""
     alias: Optional[str]
     """Its name in its address (yelp.com/biz/<alias>)."""
     name: Optional[str]
@@ -13876,7 +16601,9 @@ class YelpReviewsListRecordVisit(TypedDict, total=False):
 
 
 class YelpReviewsListRecordReactions(TypedDict, total=False):
-    """Readers' reactions to it, as the buttons under it count them."""
+    """Readers' reactions to it, as the buttons under it count them. Null for the other lists: Yelp
+    does not say.
+    """
 
     helpful: int
     thanks: int
@@ -13909,7 +16636,9 @@ class YelpReviewsListRecordVideosItem(TypedDict, total=False):
 
 
 class YelpReviewsListRecordTags(TypedDict, total=False):
-    """What Yelp says of the review and its writer at the business."""
+    """What Yelp says of the review and its writer at the business. Null for the other lists: Yelp
+    does not say.
+    """
 
     first_to_review: bool
     """The first review of the business on Yelp."""
@@ -13942,7 +16671,9 @@ class YelpReviewsListRecordResponse(TypedDict, total=False):
 
 
 class YelpReviewsListRecordAppreciatedBy(TypedDict, total=False):
-    """Who at the business thanked the reviewer for it on Yelp; null when nobody did."""
+    """Who at the business thanked the reviewer for it on Yelp; null when nobody did, or Yelp does
+    not say (the other lists).
+    """
 
     id: Optional[str]
     name: Optional[str]
@@ -13953,7 +16684,7 @@ class YelpReviewsListRecordAppreciatedBy(TypedDict, total=False):
 class YelpReviewsListRecordReviewer(TypedDict, total=False):
     id: Optional[str]
     name: Optional[str]
-    """As Yelp shows it: a first name and an initial."""
+    """As Yelp shows it: a first name and an initial. Null when they left Yelp."""
     location: Optional[str]
     """Their city, as they gave it."""
     profile_url: Optional[str]
@@ -13974,10 +16705,10 @@ class YelpReviewsListRecordPreviousReviewsItem(TypedDict, total=False):
     translation: Optional[Dict[str, Any]]
     created_at: Optional[str]
     visit: Optional[Dict[str, Any]]
-    reactions: Dict[str, Any]
-    photos: List[Any]
-    videos: List[Any]
-    tags: Dict[str, Any]
+    reactions: Optional[Dict[str, Any]]
+    photos: Optional[List[Any]]
+    videos: Optional[List[Any]]
+    tags: Optional[Dict[str, Any]]
     response: Optional[Dict[str, Any]]
     appreciated_by: Optional[Dict[str, Any]]
 
@@ -13990,13 +16721,17 @@ class YelpReviewsListRecord(TypedDict):
     """The review's id on Yelp."""
     position: int
     """Its rank in the list, across pages."""
+    section: Literal["recommended", "not_recommended", "removed"]
+    """The list of Yelp's it was in when read: recommended, not recommended, or removed for
+    breaking Yelp's terms.
+    """
     business: YelpReviewsListRecordBusiness
     """The business reviewed."""
     rating: YelpReviewsListRecordRating
     text: Optional[str]
-    """As written, line breaks kept."""
+    """As written, line breaks kept. Null for a removed review: Yelp hides it."""
     language: Optional[str]
-    """The language it is written in: en, fr, es..."""
+    """The language it is written in: en, fr, es... Null when Yelp does not say (the other lists)."""
     translation: Optional[YelpReviewsListRecordTranslation]
     """Yelp's translation, when `translate_to` asked one and the review is in another language;
     else null.
@@ -14005,27 +16740,39 @@ class YelpReviewsListRecord(TypedDict):
     """When it was written, UTC."""
     visit: Optional[YelpReviewsListRecordVisit]
     """When the reviewer came, as they said it on Yelp: a month. Null when they did not say."""
-    reactions: YelpReviewsListRecordReactions
-    """Readers' reactions to it, as the buttons under it count them."""
-    photos: List[YelpReviewsListRecordPhotosItem]
-    """The photos the reviewer posted with it, at their full size."""
-    videos: List[YelpReviewsListRecordVideosItem]
-    """The videos the reviewer posted with it."""
-    tags: YelpReviewsListRecordTags
-    """What Yelp says of the review and its writer at the business."""
+    reactions: Optional[YelpReviewsListRecordReactions]
+    """Readers' reactions to it, as the buttons under it count them. Null for the other lists: Yelp
+    does not say.
+    """
+    photos: Optional[List[YelpReviewsListRecordPhotosItem]]
+    """The photos the reviewer posted with it, at their full size. Null for the other lists: Yelp
+    does not say.
+    """
+    videos: Optional[List[YelpReviewsListRecordVideosItem]]
+    """The videos the reviewer posted with it. Null for the other lists: Yelp does not say."""
+    tags: Optional[YelpReviewsListRecordTags]
+    """What Yelp says of the review and its writer at the business. Null for the other lists: Yelp
+    does not say.
+    """
     response: Optional[YelpReviewsListRecordResponse]
     """The business's public response; null when there is none."""
     appreciated_by: Optional[YelpReviewsListRecordAppreciatedBy]
-    """Who at the business thanked the reviewer for it on Yelp; null when nobody did."""
+    """Who at the business thanked the reviewer for it on Yelp; null when nobody did, or Yelp does
+    not say (the other lists).
+    """
     reviewer: Optional[YelpReviewsListRecordReviewer]
-    previous_reviews: List[YelpReviewsListRecordPreviousReviewsItem]
+    previous_reviews: Optional[List[YelpReviewsListRecordPreviousReviewsItem]]
     """The reviewer's earlier reviews of the business, which this one updates: newest first, each
-    as a review.
+    as a review. Null for the other lists: Yelp does not say.
     """
     url: Optional[str]
-    """The review on the business's page."""
+    """The review on the business's page. Null for the other lists: no link opens one of their
+    reviews (Yelp's takes it to the business's page).
+    """
     source_url: str
-    """The business's page on Yelp."""
+    """The page it is on: the business's page, or its page of reviews not currently recommended for
+    the other lists.
+    """
     observed_at: str
     """When it was read, UTC."""
 
@@ -14401,6 +17148,318 @@ class _AirbnbReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[AirbnbReviewsListRecord]", records)
+
+
+class _BieniciListingsGetOperation:
+    """``bienici/listings/get``: One Bien'Ici listing, whole, with its seller's contact (name,
+    phone, address, RCS).
+    """
+
+    operation = "bienici/listings/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        listing: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[BieniciListingsGetRecord]":
+        """One Bien'Ici listing, whole, with its seller's contact (name, phone, address, RCS).
+
+        Args:
+            listing: The listing's id (apimo-86794775, the `id` of a bienici/listings/search
+                record, or a programme's lot), or its address as the browser shows it
+                (https://www.bienici.com/annonce/vente/lyon-3e/appartement/3pieces/apimo-86794775).
+                Examples: "apimo-86794775",
+                "https://www.bienici.com/annonce/vente/lyon-3e/appartement/3pieces/apimo-86794775".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``BieniciListingsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/bienici/listings/get
+        """
+        run = self._client.run(
+            "bienici/listings/get",
+            _options({"listing": listing}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[BieniciListingsGetRecord]", run)
+
+
+class _BieniciListingsSearchOperation:
+    """``bienici/listings/search``: One page of a Bien'Ici search, up to 24 listings to buy or to
+    rent in France, with every field Bien'Ici gives.
+    """
+
+    operation = "bienici/listings/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        locations: List[str],
+        transaction: Optional[BieniciListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[BieniciListingsSearchOptionsPropertyTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        energy_classes: Optional[List[BieniciListingsSearchOptionsEnergyClassesItem]] = None,
+        condition: Optional[BieniciListingsSearchOptionsCondition] = None,
+        features: Optional[List[BieniciListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[BieniciListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[BieniciListingsSearchRecord]":
+        """One page of a Bien'Ici search, up to 24 listings to buy or to rent in France, with every
+        field Bien'Ici gives.
+
+        Args:
+            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+                district of Paris, Lyon or Marseille, a department, a region, a postal code), each
+                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                search's request names it (zone/-120965 is Lyon); or France, the whole country.
+                Several places are searched together. Name a department with its number, as the box
+                lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
+                Auvergne-Rhône-Alpes first. Each record's location.department_code says where it is.
+                Examples: ["Lyon"], ["Paris 11e", "Paris 12e"], ["Rhône (69)"].
+            transaction: To buy or to rent. Default: "buy".
+            property_types: The kinds of property, as the search form offers them: flats,
+                houses, parking spaces and garages, land, buildings, castles, lofts, offices,
+                commercial premises, shops, town houses (hôtels particuliers), annexes, others.
+                New-build programmes come with the flats and houses they offer. Default: ["flat",
+                "house"]. Examples: ["flat"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (the form's « surface du terrain »).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            condition: New builds only (neuf), old properties only (ancien), or both. Default:
+                "any".
+            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+                the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
+                garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
+                separate toilets, furnished, unfurnished, a building plot, no work or work to do,
+                fibre deployed, an electric vehicle charging point, access for disabled people, flat
+                sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                photos; life annuities only or excluded, bare ownership only or excluded; in a
+                student, senior, tourism or managed residence, or in none; eligible to the
+                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                listing can match while its own fields say nothing of it (02/12: 13 flats of 24
+                found with a balcony said it in their description alone). Default: []. Examples:
+                ["balcony", "elevator"].
+            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                price before agency fees when the seller gives one, not price_per_m2: to find the
+                cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
+                payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
+            page: The page to start at, 24 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``BieniciListingsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/bienici/listings/search
+        """
+        run = self._client.run(
+            "bienici/listings/search",
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "energy_classes": energy_classes,
+                    "condition": condition,
+                    "features": features,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[BieniciListingsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        locations: List[str],
+        transaction: Optional[BieniciListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[BieniciListingsSearchOptionsPropertyTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        energy_classes: Optional[List[BieniciListingsSearchOptionsEnergyClassesItem]] = None,
+        condition: Optional[BieniciListingsSearchOptionsCondition] = None,
+        features: Optional[List[BieniciListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[BieniciListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[BieniciListingsSearchRecord]":
+        """Every page's records of ``bienici/listings/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+                district of Paris, Lyon or Marseille, a department, a region, a postal code), each
+                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                search's request names it (zone/-120965 is Lyon); or France, the whole country.
+                Several places are searched together. Name a department with its number, as the box
+                lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
+                Auvergne-Rhône-Alpes first. Each record's location.department_code says where it is.
+                Examples: ["Lyon"], ["Paris 11e", "Paris 12e"], ["Rhône (69)"].
+            transaction: To buy or to rent. Default: "buy".
+            property_types: The kinds of property, as the search form offers them: flats,
+                houses, parking spaces and garages, land, buildings, castles, lofts, offices,
+                commercial premises, shops, town houses (hôtels particuliers), annexes, others.
+                New-build programmes come with the flats and houses they offer. Default: ["flat",
+                "house"]. Examples: ["flat"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (the form's « surface du terrain »).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            condition: New builds only (neuf), old properties only (ancien), or both. Default:
+                "any".
+            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+                the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
+                garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
+                separate toilets, furnished, unfurnished, a building plot, no work or work to do,
+                fibre deployed, an electric vehicle charging point, access for disabled people, flat
+                sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                photos; life annuities only or excluded, bare ownership only or excluded; in a
+                student, senior, tourism or managed residence, or in none; eligible to the
+                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                listing can match while its own fields say nothing of it (02/12: 13 flats of 24
+                found with a balcony said it in their description alone). Default: []. Examples:
+                ["balcony", "elevator"].
+            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                price before agency fees when the seller gives one, not price_per_m2: to find the
+                cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
+                payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
+            page: The page to start at, 24 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "bienici/listings/search",
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "energy_classes": energy_classes,
+                    "condition": condition,
+                    "features": features,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[BieniciListingsSearchRecord]", records)
 
 
 class _BookingHotelsGetOperation:
@@ -18190,6 +21249,324 @@ class _SelogerListingsSearchOperation:
         return cast("Iterator[SelogerListingsSearchRecord]", records)
 
 
+class _StackoverflowQuestionsGetOperation:
+    """``stackoverflow/questions/get``: One Stack Overflow question, whole: its text, every answer
+    and every comment, the votes, views, tags, authors, and why it is closed when it is.
+    """
+
+    operation = "stackoverflow/questions/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        question: Union[str, int],
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[StackoverflowQuestionsGetRecord]":
+        """One Stack Overflow question, whole: its text, every answer and every comment, the votes,
+        views, tags, authors, and why it is closed when it is.
+
+        Args:
+            question: The question: its id (11227809), its page
+                (https://stackoverflow.com/questions/11227809/...), its short link
+                (https://stackoverflow.com/q/11227809), or the link of one of its answers
+                (https://stackoverflow.com/a/11227902, whose question is found first). Examples:
+                "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+                11227809.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``StackoverflowQuestionsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/stackoverflow/questions/get
+        """
+        run = self._client.run(
+            "stackoverflow/questions/get",
+            _options({"question": question}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[StackoverflowQuestionsGetRecord]", run)
+
+
+class _StackoverflowQuestionsSearchOperation:
+    """``stackoverflow/questions/search``: One page of a Stack Overflow search, up to 100
+    questions, each whole: its text, every answer and every comment, the votes, views, tags,
+    authors, and why it is closed when it is.
+    """
+
+    operation = "stackoverflow/questions/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        tags: Optional[List[str]] = None,
+        excluded_tags: Optional[List[str]] = None,
+        title: Optional[str] = None,
+        body: Optional[str] = None,
+        user: Optional[Union[int, str]] = None,
+        mentions_url: Optional[str] = None,
+        has_accepted_answer: Optional[bool] = None,
+        is_closed: Optional[bool] = None,
+        is_migrated: Optional[bool] = None,
+        has_notice: Optional[bool] = None,
+        is_wiki: Optional[bool] = None,
+        answers_min: Optional[int] = None,
+        views_min: Optional[int] = None,
+        created_after: Optional[str] = None,
+        created_before: Optional[str] = None,
+        sort: Optional[StackoverflowQuestionsSearchOptionsSort] = None,
+        order: Optional[StackoverflowQuestionsSearchOptionsOrder] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[StackoverflowQuestionsSearchRecord]":
+        """One page of a Stack Overflow search, up to 100 questions, each whole: its text, every
+        answer and every comment, the votes, views, tags, authors, and why it is closed when it
+        is.
+
+        Args:
+            query: Words to search for, anywhere in a question (its title, its text, its tags),
+                as Stack Overflow's own search reads them. Examples: "httpx timeout".
+            tags: Tags the questions must have, all of them (python and asyncio: the questions
+                tagged both), as Stack Overflow writes them (python, c++, asp.net-core). A question
+                has at most five. Examples: ["python", "python-asyncio"].
+            excluded_tags: Tags the questions must not have, none of them. Needs another
+                criterion beside it (words, tags...). Examples: ["django"].
+            title: Words the question's title must hold, whole, side by side and in this order:
+                `connection pool` finds "Connection pool is full", not "Pool of connections";
+                `timeout` does not find "ReadTimeout". To find a subject, `query` reaches further.
+                Examples: "connection pool".
+            body: Words the question's text must hold, whole, side by side and in this order
+                (`read timeout`, not `timeout read`). To find a subject, `query` reaches further.
+                Examples: "read timeout".
+            user: The questions of one author: their user id on Stack Overflow (22656), or the
+                address of their profile (https://stackoverflow.com/users/22656/...). Examples:
+                22656.
+            mentions_url: A link that the question or one of its answers holds; `*` stands for
+                any part of it (https://github.com/encode/httpx*). Examples:
+                "https://github.com/encode/httpx*".
+            has_accepted_answer: True for the questions with an accepted answer only, false for
+                those without. Both when left out.
+            is_closed: True for the closed questions only (duplicates, off-topic...), false for
+                the open ones. Both when left out.
+            is_migrated: True for the questions moved from Stack Overflow to another Stack
+                Exchange site only, false for the others. Both when left out.
+            has_notice: True for the questions with a moderator's notice only (a lock, a call
+                for better answers...), false for the others. Both when left out.
+            is_wiki: True for the community wiki questions only, false for the others. Both when
+                left out.
+            answers_min: The questions with at least this many answers. Examples: 1.
+            views_min: The questions viewed at least this many times. Examples: 1000.
+            created_after: The questions asked from this date on (2024-01-31, from its midnight
+                UTC) or from this instant (2024-01-31T12:00:00Z). Examples: "2024-01-01".
+            created_before: The questions asked before this date (before its midnight UTC:
+                2025-02-01 keeps January 31 whole) or this instant. A month is its first day in
+                `created_after` and the next month's here: 2025-01-01 and 2025-02-01. Examples:
+                "2025-01-01".
+            sort: The order of the questions: relevance, Stack Overflow's own search order;
+                newest, the latest asked first; activity, the latest answered, commented or edited
+                first; votes, the highest scored first among every question that matches, however
+                loosely (with `query`, popular questions that only mention the words come first).
+                For the most voted on a subject, sort by relevance and compare their `score`.
+                Default: "relevance".
+            order: The sort's direction, desc as each sort says or asc to reverse it (the oldest
+                first, the lowest scored first). Default: "desc".
+            page: The page to start at, 100 questions a page; `next` goes on from there, to page
+                25. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``StackoverflowQuestionsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/stackoverflow/questions/search
+        """
+        run = self._client.run(
+            "stackoverflow/questions/search",
+            _options(
+                {
+                    "query": query,
+                    "tags": tags,
+                    "excluded_tags": excluded_tags,
+                    "title": title,
+                    "body": body,
+                    "user": user,
+                    "mentions_url": mentions_url,
+                    "has_accepted_answer": has_accepted_answer,
+                    "is_closed": is_closed,
+                    "is_migrated": is_migrated,
+                    "has_notice": has_notice,
+                    "is_wiki": is_wiki,
+                    "answers_min": answers_min,
+                    "views_min": views_min,
+                    "created_after": created_after,
+                    "created_before": created_before,
+                    "sort": sort,
+                    "order": order,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[StackoverflowQuestionsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        tags: Optional[List[str]] = None,
+        excluded_tags: Optional[List[str]] = None,
+        title: Optional[str] = None,
+        body: Optional[str] = None,
+        user: Optional[Union[int, str]] = None,
+        mentions_url: Optional[str] = None,
+        has_accepted_answer: Optional[bool] = None,
+        is_closed: Optional[bool] = None,
+        is_migrated: Optional[bool] = None,
+        has_notice: Optional[bool] = None,
+        is_wiki: Optional[bool] = None,
+        answers_min: Optional[int] = None,
+        views_min: Optional[int] = None,
+        created_after: Optional[str] = None,
+        created_before: Optional[str] = None,
+        sort: Optional[StackoverflowQuestionsSearchOptionsSort] = None,
+        order: Optional[StackoverflowQuestionsSearchOptionsOrder] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[StackoverflowQuestionsSearchRecord]":
+        """Every page's records of ``stackoverflow/questions/search``, following ``next`` until it
+        is null or a cap is hit.
+
+        Args:
+            query: Words to search for, anywhere in a question (its title, its text, its tags),
+                as Stack Overflow's own search reads them. Examples: "httpx timeout".
+            tags: Tags the questions must have, all of them (python and asyncio: the questions
+                tagged both), as Stack Overflow writes them (python, c++, asp.net-core). A question
+                has at most five. Examples: ["python", "python-asyncio"].
+            excluded_tags: Tags the questions must not have, none of them. Needs another
+                criterion beside it (words, tags...). Examples: ["django"].
+            title: Words the question's title must hold, whole, side by side and in this order:
+                `connection pool` finds "Connection pool is full", not "Pool of connections";
+                `timeout` does not find "ReadTimeout". To find a subject, `query` reaches further.
+                Examples: "connection pool".
+            body: Words the question's text must hold, whole, side by side and in this order
+                (`read timeout`, not `timeout read`). To find a subject, `query` reaches further.
+                Examples: "read timeout".
+            user: The questions of one author: their user id on Stack Overflow (22656), or the
+                address of their profile (https://stackoverflow.com/users/22656/...). Examples:
+                22656.
+            mentions_url: A link that the question or one of its answers holds; `*` stands for
+                any part of it (https://github.com/encode/httpx*). Examples:
+                "https://github.com/encode/httpx*".
+            has_accepted_answer: True for the questions with an accepted answer only, false for
+                those without. Both when left out.
+            is_closed: True for the closed questions only (duplicates, off-topic...), false for
+                the open ones. Both when left out.
+            is_migrated: True for the questions moved from Stack Overflow to another Stack
+                Exchange site only, false for the others. Both when left out.
+            has_notice: True for the questions with a moderator's notice only (a lock, a call
+                for better answers...), false for the others. Both when left out.
+            is_wiki: True for the community wiki questions only, false for the others. Both when
+                left out.
+            answers_min: The questions with at least this many answers. Examples: 1.
+            views_min: The questions viewed at least this many times. Examples: 1000.
+            created_after: The questions asked from this date on (2024-01-31, from its midnight
+                UTC) or from this instant (2024-01-31T12:00:00Z). Examples: "2024-01-01".
+            created_before: The questions asked before this date (before its midnight UTC:
+                2025-02-01 keeps January 31 whole) or this instant. A month is its first day in
+                `created_after` and the next month's here: 2025-01-01 and 2025-02-01. Examples:
+                "2025-01-01".
+            sort: The order of the questions: relevance, Stack Overflow's own search order;
+                newest, the latest asked first; activity, the latest answered, commented or edited
+                first; votes, the highest scored first among every question that matches, however
+                loosely (with `query`, popular questions that only mention the words come first).
+                For the most voted on a subject, sort by relevance and compare their `score`.
+                Default: "relevance".
+            order: The sort's direction, desc as each sort says or asc to reverse it (the oldest
+                first, the lowest scored first). Default: "desc".
+            page: The page to start at, 100 questions a page; `next` goes on from there, to page
+                25. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "stackoverflow/questions/search",
+            _options(
+                {
+                    "query": query,
+                    "tags": tags,
+                    "excluded_tags": excluded_tags,
+                    "title": title,
+                    "body": body,
+                    "user": user,
+                    "mentions_url": mentions_url,
+                    "has_accepted_answer": has_accepted_answer,
+                    "is_closed": is_closed,
+                    "is_migrated": is_migrated,
+                    "has_notice": has_notice,
+                    "is_wiki": is_wiki,
+                    "answers_min": answers_min,
+                    "views_min": views_min,
+                    "created_after": created_after,
+                    "created_before": created_before,
+                    "sort": sort,
+                    "order": order,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[StackoverflowQuestionsSearchRecord]", records)
+
+
 class _TripadvisorReviewsListOperation:
     """``tripadvisor/reviews/list``: One page of a TripAdvisor place's reviews (a hotel, a
     restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text,
@@ -19292,7 +22669,8 @@ class _XTweetsSearchOperation:
 class _YelpReviewsListOperation:
     """``yelp/reviews/list``: One page of a Yelp business's reviews (a hotel, a restaurant, a
     museum, a plumber...), 49 at most, each with its rating out of 5, text, photos and videos,
-    reactions, the reviewer and the business's response.
+    reactions, the reviewer and the business's response; or of those Yelp does not recommend, or
+    removed.
     """
 
     operation = "yelp/reviews/list"
@@ -19309,6 +22687,7 @@ class _YelpReviewsListOperation:
         language: Optional[str] = None,
         translate_to: Optional[str] = None,
         query: Optional[str] = None,
+        section: Optional[YelpReviewsListOptionsSection] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -19317,13 +22696,13 @@ class _YelpReviewsListOperation:
     ) -> "Run[YelpReviewsListRecord]":
         """One page of a Yelp business's reviews (a hotel, a restaurant, a museum, a plumber...),
         49 at most, each with its rating out of 5, text, photos and videos, reactions, the
-        reviewer and the business's response.
+        reviewer and the business's response; or of those Yelp does not recommend, or removed.
 
         Args:
             business: The business: its page on Yelp, from any of its sites
                 (yelp.com/biz/<name>, m.yelp.com, yelp.ca...), or Yelp's id for it (22 letters and
-                digits, as in yelp.com/writeareview/biz/<id>). A page is read once for the id; an id
-                goes straight to the reviews. Examples:
+                digits, as in yelp.com/writeareview/biz/<id>). For a page, Yelp is asked its id
+                first, once; an id goes straight to the reviews. Examples:
                 "https://www.yelp.com/biz/doubletree-by-hilton-hotel-san-diego-del-mar-san-diego",
                 "0Q-AhbPLTo9z1rd-FJmpyQ".
             sort: The order of the list: newest or oldest written first; highest or lowest rated
@@ -19339,6 +22718,12 @@ class _YelpReviewsListOperation:
                 Examples: "en".
             query: A word or a few to search the reviews for, as the list's Search reviews box
                 (pool). Examples: "pool".
+            section: Which of Yelp's lists: `recommended`, the reviews its page lists and
+                counts; `not_recommended`, those Yelp's software does not recommend ("not currently
+                recommended", at the bottom of the page); `removed`, those Yelp removed for breaking
+                its terms, without their text. The other two are not sorted, filtered or searched:
+                `sort`, `ratings`, `language`, `translate_to` and `query` are refused with them.
+                Default: "recommended". Examples: "not_recommended".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 business, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -19365,6 +22750,7 @@ class _YelpReviewsListOperation:
                     "language": language,
                     "translate_to": translate_to,
                     "query": query,
+                    "section": section,
                     "cursor": cursor,
                 }
             ),
@@ -19384,6 +22770,7 @@ class _YelpReviewsListOperation:
         language: Optional[str] = None,
         translate_to: Optional[str] = None,
         query: Optional[str] = None,
+        section: Optional[YelpReviewsListOptionsSection] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -19397,8 +22784,8 @@ class _YelpReviewsListOperation:
         Args:
             business: The business: its page on Yelp, from any of its sites
                 (yelp.com/biz/<name>, m.yelp.com, yelp.ca...), or Yelp's id for it (22 letters and
-                digits, as in yelp.com/writeareview/biz/<id>). A page is read once for the id; an id
-                goes straight to the reviews. Examples:
+                digits, as in yelp.com/writeareview/biz/<id>). For a page, Yelp is asked its id
+                first, once; an id goes straight to the reviews. Examples:
                 "https://www.yelp.com/biz/doubletree-by-hilton-hotel-san-diego-del-mar-san-diego",
                 "0Q-AhbPLTo9z1rd-FJmpyQ".
             sort: The order of the list: newest or oldest written first; highest or lowest rated
@@ -19414,6 +22801,12 @@ class _YelpReviewsListOperation:
                 Examples: "en".
             query: A word or a few to search the reviews for, as the list's Search reviews box
                 (pool). Examples: "pool".
+            section: Which of Yelp's lists: `recommended`, the reviews its page lists and
+                counts; `not_recommended`, those Yelp's software does not recommend ("not currently
+                recommended", at the bottom of the page); `removed`, those Yelp removed for breaking
+                its terms, without their text. The other two are not sorted, filtered or searched:
+                `sort`, `ratings`, `language`, `translate_to` and `query` are refused with them.
+                Default: "recommended". Examples: "not_recommended".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 business, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -19435,6 +22828,7 @@ class _YelpReviewsListOperation:
                     "language": language,
                     "translate_to": translate_to,
                     "query": query,
+                    "section": section,
                     "cursor": cursor,
                 }
             ),
@@ -19476,6 +22870,26 @@ class _AirbnbSource:
     def __init__(self, client: "Lobstr") -> None:
         self.homes = _AirbnbHomesResource(client)
         self.reviews = _AirbnbReviewsResource(client)
+
+
+class _BieniciListingsResource:
+    """``bienici/listings/...``"""
+
+    get: _BieniciListingsGetOperation
+    search: _BieniciListingsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _BieniciListingsGetOperation(client)
+        self.search = _BieniciListingsSearchOperation(client)
+
+
+class _BieniciSource:
+    """The operations on ``bienici``."""
+
+    listings: _BieniciListingsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.listings = _BieniciListingsResource(client)
 
 
 class _BookingHotelsResource:
@@ -19861,6 +23275,26 @@ class _SelogerSource:
         self.listings = _SelogerListingsResource(client)
 
 
+class _StackoverflowQuestionsResource:
+    """``stackoverflow/questions/...``"""
+
+    get: _StackoverflowQuestionsGetOperation
+    search: _StackoverflowQuestionsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _StackoverflowQuestionsGetOperation(client)
+        self.search = _StackoverflowQuestionsSearchOperation(client)
+
+
+class _StackoverflowSource:
+    """The operations on ``stackoverflow``."""
+
+    questions: _StackoverflowQuestionsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.questions = _StackoverflowQuestionsResource(client)
+
+
 class _TripadvisorReviewsResource:
     """``tripadvisor/reviews/...``"""
 
@@ -20007,6 +23441,7 @@ class SyncOperations:
     """The typed operations of ``Lobstr``, one attribute per source."""
 
     airbnb: _AirbnbSource
+    bienici: _BieniciSource
     booking: _BookingSource
     expedia: _ExpediaSource
     facebook_marketplace: _FacebookMarketplaceSource
@@ -20020,6 +23455,7 @@ class SyncOperations:
     realtor: _RealtorSource
     sales_navigator: _SalesNavigatorSource
     seloger: _SelogerSource
+    stackoverflow: _StackoverflowSource
     tripadvisor: _TripadvisorSource
     websites: _WebsitesSource
     x: _XSource
@@ -20028,6 +23464,7 @@ class SyncOperations:
     def _init_operations(self) -> None:
         client = cast("Lobstr", self)
         self.airbnb = _AirbnbSource(client)
+        self.bienici = _BieniciSource(client)
         self.booking = _BookingSource(client)
         self.expedia = _ExpediaSource(client)
         self.facebook_marketplace = _FacebookMarketplaceSource(client)
@@ -20041,6 +23478,7 @@ class SyncOperations:
         self.realtor = _RealtorSource(client)
         self.sales_navigator = _SalesNavigatorSource(client)
         self.seloger = _SelogerSource(client)
+        self.stackoverflow = _StackoverflowSource(client)
         self.tripadvisor = _TripadvisorSource(client)
         self.websites = _WebsitesSource(client)
         self.x = _XSource(client)
@@ -20418,6 +23856,318 @@ class _AsyncAirbnbReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[AirbnbReviewsListRecord]", records)
+
+
+class _AsyncBieniciListingsGetOperation:
+    """``bienici/listings/get``: One Bien'Ici listing, whole, with its seller's contact (name,
+    phone, address, RCS).
+    """
+
+    operation = "bienici/listings/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        listing: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[BieniciListingsGetRecord]":
+        """One Bien'Ici listing, whole, with its seller's contact (name, phone, address, RCS).
+
+        Args:
+            listing: The listing's id (apimo-86794775, the `id` of a bienici/listings/search
+                record, or a programme's lot), or its address as the browser shows it
+                (https://www.bienici.com/annonce/vente/lyon-3e/appartement/3pieces/apimo-86794775).
+                Examples: "apimo-86794775",
+                "https://www.bienici.com/annonce/vente/lyon-3e/appartement/3pieces/apimo-86794775".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``BieniciListingsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/bienici/listings/get
+        """
+        run = await self._client.run(
+            "bienici/listings/get",
+            _options({"listing": listing}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[BieniciListingsGetRecord]", run)
+
+
+class _AsyncBieniciListingsSearchOperation:
+    """``bienici/listings/search``: One page of a Bien'Ici search, up to 24 listings to buy or to
+    rent in France, with every field Bien'Ici gives.
+    """
+
+    operation = "bienici/listings/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        locations: List[str],
+        transaction: Optional[BieniciListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[BieniciListingsSearchOptionsPropertyTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        energy_classes: Optional[List[BieniciListingsSearchOptionsEnergyClassesItem]] = None,
+        condition: Optional[BieniciListingsSearchOptionsCondition] = None,
+        features: Optional[List[BieniciListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[BieniciListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[BieniciListingsSearchRecord]":
+        """One page of a Bien'Ici search, up to 24 listings to buy or to rent in France, with every
+        field Bien'Ici gives.
+
+        Args:
+            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+                district of Paris, Lyon or Marseille, a department, a region, a postal code), each
+                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                search's request names it (zone/-120965 is Lyon); or France, the whole country.
+                Several places are searched together. Name a department with its number, as the box
+                lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
+                Auvergne-Rhône-Alpes first. Each record's location.department_code says where it is.
+                Examples: ["Lyon"], ["Paris 11e", "Paris 12e"], ["Rhône (69)"].
+            transaction: To buy or to rent. Default: "buy".
+            property_types: The kinds of property, as the search form offers them: flats,
+                houses, parking spaces and garages, land, buildings, castles, lofts, offices,
+                commercial premises, shops, town houses (hôtels particuliers), annexes, others.
+                New-build programmes come with the flats and houses they offer. Default: ["flat",
+                "house"]. Examples: ["flat"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (the form's « surface du terrain »).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            condition: New builds only (neuf), old properties only (ancien), or both. Default:
+                "any".
+            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+                the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
+                garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
+                separate toilets, furnished, unfurnished, a building plot, no work or work to do,
+                fibre deployed, an electric vehicle charging point, access for disabled people, flat
+                sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                photos; life annuities only or excluded, bare ownership only or excluded; in a
+                student, senior, tourism or managed residence, or in none; eligible to the
+                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                listing can match while its own fields say nothing of it (02/12: 13 flats of 24
+                found with a balcony said it in their description alone). Default: []. Examples:
+                ["balcony", "elevator"].
+            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                price before agency fees when the seller gives one, not price_per_m2: to find the
+                cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
+                payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
+            page: The page to start at, 24 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``BieniciListingsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/bienici/listings/search
+        """
+        run = await self._client.run(
+            "bienici/listings/search",
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "energy_classes": energy_classes,
+                    "condition": condition,
+                    "features": features,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[BieniciListingsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        locations: List[str],
+        transaction: Optional[BieniciListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[BieniciListingsSearchOptionsPropertyTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        energy_classes: Optional[List[BieniciListingsSearchOptionsEnergyClassesItem]] = None,
+        condition: Optional[BieniciListingsSearchOptionsCondition] = None,
+        features: Optional[List[BieniciListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[BieniciListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[BieniciListingsSearchRecord]":
+        """Every page's records of ``bienici/listings/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+                district of Paris, Lyon or Marseille, a department, a region, a postal code), each
+                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                search's request names it (zone/-120965 is Lyon); or France, the whole country.
+                Several places are searched together. Name a department with its number, as the box
+                lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
+                Auvergne-Rhône-Alpes first. Each record's location.department_code says where it is.
+                Examples: ["Lyon"], ["Paris 11e", "Paris 12e"], ["Rhône (69)"].
+            transaction: To buy or to rent. Default: "buy".
+            property_types: The kinds of property, as the search form offers them: flats,
+                houses, parking spaces and garages, land, buildings, castles, lofts, offices,
+                commercial premises, shops, town houses (hôtels particuliers), annexes, others.
+                New-build programmes come with the flats and houses they offer. Default: ["flat",
+                "house"]. Examples: ["flat"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (the form's « surface du terrain »).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            condition: New builds only (neuf), old properties only (ancien), or both. Default:
+                "any".
+            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+                the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
+                garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
+                separate toilets, furnished, unfurnished, a building plot, no work or work to do,
+                fibre deployed, an electric vehicle charging point, access for disabled people, flat
+                sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                photos; life annuities only or excluded, bare ownership only or excluded; in a
+                student, senior, tourism or managed residence, or in none; eligible to the
+                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                listing can match while its own fields say nothing of it (02/12: 13 flats of 24
+                found with a balcony said it in their description alone). Default: []. Examples:
+                ["balcony", "elevator"].
+            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                price before agency fees when the seller gives one, not price_per_m2: to find the
+                cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
+                payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
+            page: The page to start at, 24 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "bienici/listings/search",
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "energy_classes": energy_classes,
+                    "condition": condition,
+                    "features": features,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[BieniciListingsSearchRecord]", records)
 
 
 class _AsyncBookingHotelsGetOperation:
@@ -24207,6 +27957,324 @@ class _AsyncSelogerListingsSearchOperation:
         return cast("AsyncIterator[SelogerListingsSearchRecord]", records)
 
 
+class _AsyncStackoverflowQuestionsGetOperation:
+    """``stackoverflow/questions/get``: One Stack Overflow question, whole: its text, every answer
+    and every comment, the votes, views, tags, authors, and why it is closed when it is.
+    """
+
+    operation = "stackoverflow/questions/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        question: Union[str, int],
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[StackoverflowQuestionsGetRecord]":
+        """One Stack Overflow question, whole: its text, every answer and every comment, the votes,
+        views, tags, authors, and why it is closed when it is.
+
+        Args:
+            question: The question: its id (11227809), its page
+                (https://stackoverflow.com/questions/11227809/...), its short link
+                (https://stackoverflow.com/q/11227809), or the link of one of its answers
+                (https://stackoverflow.com/a/11227902, whose question is found first). Examples:
+                "https://stackoverflow.com/questions/11227809/why-is-processing-a-sorted-array-faster-than-processing-an-unsorted-array",
+                11227809.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``StackoverflowQuestionsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/stackoverflow/questions/get
+        """
+        run = await self._client.run(
+            "stackoverflow/questions/get",
+            _options({"question": question}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[StackoverflowQuestionsGetRecord]", run)
+
+
+class _AsyncStackoverflowQuestionsSearchOperation:
+    """``stackoverflow/questions/search``: One page of a Stack Overflow search, up to 100
+    questions, each whole: its text, every answer and every comment, the votes, views, tags,
+    authors, and why it is closed when it is.
+    """
+
+    operation = "stackoverflow/questions/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        tags: Optional[List[str]] = None,
+        excluded_tags: Optional[List[str]] = None,
+        title: Optional[str] = None,
+        body: Optional[str] = None,
+        user: Optional[Union[int, str]] = None,
+        mentions_url: Optional[str] = None,
+        has_accepted_answer: Optional[bool] = None,
+        is_closed: Optional[bool] = None,
+        is_migrated: Optional[bool] = None,
+        has_notice: Optional[bool] = None,
+        is_wiki: Optional[bool] = None,
+        answers_min: Optional[int] = None,
+        views_min: Optional[int] = None,
+        created_after: Optional[str] = None,
+        created_before: Optional[str] = None,
+        sort: Optional[StackoverflowQuestionsSearchOptionsSort] = None,
+        order: Optional[StackoverflowQuestionsSearchOptionsOrder] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[StackoverflowQuestionsSearchRecord]":
+        """One page of a Stack Overflow search, up to 100 questions, each whole: its text, every
+        answer and every comment, the votes, views, tags, authors, and why it is closed when it
+        is.
+
+        Args:
+            query: Words to search for, anywhere in a question (its title, its text, its tags),
+                as Stack Overflow's own search reads them. Examples: "httpx timeout".
+            tags: Tags the questions must have, all of them (python and asyncio: the questions
+                tagged both), as Stack Overflow writes them (python, c++, asp.net-core). A question
+                has at most five. Examples: ["python", "python-asyncio"].
+            excluded_tags: Tags the questions must not have, none of them. Needs another
+                criterion beside it (words, tags...). Examples: ["django"].
+            title: Words the question's title must hold, whole, side by side and in this order:
+                `connection pool` finds "Connection pool is full", not "Pool of connections";
+                `timeout` does not find "ReadTimeout". To find a subject, `query` reaches further.
+                Examples: "connection pool".
+            body: Words the question's text must hold, whole, side by side and in this order
+                (`read timeout`, not `timeout read`). To find a subject, `query` reaches further.
+                Examples: "read timeout".
+            user: The questions of one author: their user id on Stack Overflow (22656), or the
+                address of their profile (https://stackoverflow.com/users/22656/...). Examples:
+                22656.
+            mentions_url: A link that the question or one of its answers holds; `*` stands for
+                any part of it (https://github.com/encode/httpx*). Examples:
+                "https://github.com/encode/httpx*".
+            has_accepted_answer: True for the questions with an accepted answer only, false for
+                those without. Both when left out.
+            is_closed: True for the closed questions only (duplicates, off-topic...), false for
+                the open ones. Both when left out.
+            is_migrated: True for the questions moved from Stack Overflow to another Stack
+                Exchange site only, false for the others. Both when left out.
+            has_notice: True for the questions with a moderator's notice only (a lock, a call
+                for better answers...), false for the others. Both when left out.
+            is_wiki: True for the community wiki questions only, false for the others. Both when
+                left out.
+            answers_min: The questions with at least this many answers. Examples: 1.
+            views_min: The questions viewed at least this many times. Examples: 1000.
+            created_after: The questions asked from this date on (2024-01-31, from its midnight
+                UTC) or from this instant (2024-01-31T12:00:00Z). Examples: "2024-01-01".
+            created_before: The questions asked before this date (before its midnight UTC:
+                2025-02-01 keeps January 31 whole) or this instant. A month is its first day in
+                `created_after` and the next month's here: 2025-01-01 and 2025-02-01. Examples:
+                "2025-01-01".
+            sort: The order of the questions: relevance, Stack Overflow's own search order;
+                newest, the latest asked first; activity, the latest answered, commented or edited
+                first; votes, the highest scored first among every question that matches, however
+                loosely (with `query`, popular questions that only mention the words come first).
+                For the most voted on a subject, sort by relevance and compare their `score`.
+                Default: "relevance".
+            order: The sort's direction, desc as each sort says or asc to reverse it (the oldest
+                first, the lowest scored first). Default: "desc".
+            page: The page to start at, 100 questions a page; `next` goes on from there, to page
+                25. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``StackoverflowQuestionsSearchRecord``) in ``results``.
+                ``await run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/stackoverflow/questions/search
+        """
+        run = await self._client.run(
+            "stackoverflow/questions/search",
+            _options(
+                {
+                    "query": query,
+                    "tags": tags,
+                    "excluded_tags": excluded_tags,
+                    "title": title,
+                    "body": body,
+                    "user": user,
+                    "mentions_url": mentions_url,
+                    "has_accepted_answer": has_accepted_answer,
+                    "is_closed": is_closed,
+                    "is_migrated": is_migrated,
+                    "has_notice": has_notice,
+                    "is_wiki": is_wiki,
+                    "answers_min": answers_min,
+                    "views_min": views_min,
+                    "created_after": created_after,
+                    "created_before": created_before,
+                    "sort": sort,
+                    "order": order,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[StackoverflowQuestionsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        tags: Optional[List[str]] = None,
+        excluded_tags: Optional[List[str]] = None,
+        title: Optional[str] = None,
+        body: Optional[str] = None,
+        user: Optional[Union[int, str]] = None,
+        mentions_url: Optional[str] = None,
+        has_accepted_answer: Optional[bool] = None,
+        is_closed: Optional[bool] = None,
+        is_migrated: Optional[bool] = None,
+        has_notice: Optional[bool] = None,
+        is_wiki: Optional[bool] = None,
+        answers_min: Optional[int] = None,
+        views_min: Optional[int] = None,
+        created_after: Optional[str] = None,
+        created_before: Optional[str] = None,
+        sort: Optional[StackoverflowQuestionsSearchOptionsSort] = None,
+        order: Optional[StackoverflowQuestionsSearchOptionsOrder] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[StackoverflowQuestionsSearchRecord]":
+        """Every page's records of ``stackoverflow/questions/search`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            query: Words to search for, anywhere in a question (its title, its text, its tags),
+                as Stack Overflow's own search reads them. Examples: "httpx timeout".
+            tags: Tags the questions must have, all of them (python and asyncio: the questions
+                tagged both), as Stack Overflow writes them (python, c++, asp.net-core). A question
+                has at most five. Examples: ["python", "python-asyncio"].
+            excluded_tags: Tags the questions must not have, none of them. Needs another
+                criterion beside it (words, tags...). Examples: ["django"].
+            title: Words the question's title must hold, whole, side by side and in this order:
+                `connection pool` finds "Connection pool is full", not "Pool of connections";
+                `timeout` does not find "ReadTimeout". To find a subject, `query` reaches further.
+                Examples: "connection pool".
+            body: Words the question's text must hold, whole, side by side and in this order
+                (`read timeout`, not `timeout read`). To find a subject, `query` reaches further.
+                Examples: "read timeout".
+            user: The questions of one author: their user id on Stack Overflow (22656), or the
+                address of their profile (https://stackoverflow.com/users/22656/...). Examples:
+                22656.
+            mentions_url: A link that the question or one of its answers holds; `*` stands for
+                any part of it (https://github.com/encode/httpx*). Examples:
+                "https://github.com/encode/httpx*".
+            has_accepted_answer: True for the questions with an accepted answer only, false for
+                those without. Both when left out.
+            is_closed: True for the closed questions only (duplicates, off-topic...), false for
+                the open ones. Both when left out.
+            is_migrated: True for the questions moved from Stack Overflow to another Stack
+                Exchange site only, false for the others. Both when left out.
+            has_notice: True for the questions with a moderator's notice only (a lock, a call
+                for better answers...), false for the others. Both when left out.
+            is_wiki: True for the community wiki questions only, false for the others. Both when
+                left out.
+            answers_min: The questions with at least this many answers. Examples: 1.
+            views_min: The questions viewed at least this many times. Examples: 1000.
+            created_after: The questions asked from this date on (2024-01-31, from its midnight
+                UTC) or from this instant (2024-01-31T12:00:00Z). Examples: "2024-01-01".
+            created_before: The questions asked before this date (before its midnight UTC:
+                2025-02-01 keeps January 31 whole) or this instant. A month is its first day in
+                `created_after` and the next month's here: 2025-01-01 and 2025-02-01. Examples:
+                "2025-01-01".
+            sort: The order of the questions: relevance, Stack Overflow's own search order;
+                newest, the latest asked first; activity, the latest answered, commented or edited
+                first; votes, the highest scored first among every question that matches, however
+                loosely (with `query`, popular questions that only mention the words come first).
+                For the most voted on a subject, sort by relevance and compare their `score`.
+                Default: "relevance".
+            order: The sort's direction, desc as each sort says or asc to reverse it (the oldest
+                first, the lowest scored first). Default: "desc".
+            page: The page to start at, 100 questions a page; `next` goes on from there, to page
+                25. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "stackoverflow/questions/search",
+            _options(
+                {
+                    "query": query,
+                    "tags": tags,
+                    "excluded_tags": excluded_tags,
+                    "title": title,
+                    "body": body,
+                    "user": user,
+                    "mentions_url": mentions_url,
+                    "has_accepted_answer": has_accepted_answer,
+                    "is_closed": is_closed,
+                    "is_migrated": is_migrated,
+                    "has_notice": has_notice,
+                    "is_wiki": is_wiki,
+                    "answers_min": answers_min,
+                    "views_min": views_min,
+                    "created_after": created_after,
+                    "created_before": created_before,
+                    "sort": sort,
+                    "order": order,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[StackoverflowQuestionsSearchRecord]", records)
+
+
 class _AsyncTripadvisorReviewsListOperation:
     """``tripadvisor/reviews/list``: One page of a TripAdvisor place's reviews (a hotel, a
     restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text,
@@ -25309,7 +29377,8 @@ class _AsyncXTweetsSearchOperation:
 class _AsyncYelpReviewsListOperation:
     """``yelp/reviews/list``: One page of a Yelp business's reviews (a hotel, a restaurant, a
     museum, a plumber...), 49 at most, each with its rating out of 5, text, photos and videos,
-    reactions, the reviewer and the business's response.
+    reactions, the reviewer and the business's response; or of those Yelp does not recommend, or
+    removed.
     """
 
     operation = "yelp/reviews/list"
@@ -25326,6 +29395,7 @@ class _AsyncYelpReviewsListOperation:
         language: Optional[str] = None,
         translate_to: Optional[str] = None,
         query: Optional[str] = None,
+        section: Optional[YelpReviewsListOptionsSection] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -25334,13 +29404,13 @@ class _AsyncYelpReviewsListOperation:
     ) -> "AsyncRun[YelpReviewsListRecord]":
         """One page of a Yelp business's reviews (a hotel, a restaurant, a museum, a plumber...),
         49 at most, each with its rating out of 5, text, photos and videos, reactions, the
-        reviewer and the business's response.
+        reviewer and the business's response; or of those Yelp does not recommend, or removed.
 
         Args:
             business: The business: its page on Yelp, from any of its sites
                 (yelp.com/biz/<name>, m.yelp.com, yelp.ca...), or Yelp's id for it (22 letters and
-                digits, as in yelp.com/writeareview/biz/<id>). A page is read once for the id; an id
-                goes straight to the reviews. Examples:
+                digits, as in yelp.com/writeareview/biz/<id>). For a page, Yelp is asked its id
+                first, once; an id goes straight to the reviews. Examples:
                 "https://www.yelp.com/biz/doubletree-by-hilton-hotel-san-diego-del-mar-san-diego",
                 "0Q-AhbPLTo9z1rd-FJmpyQ".
             sort: The order of the list: newest or oldest written first; highest or lowest rated
@@ -25356,6 +29426,12 @@ class _AsyncYelpReviewsListOperation:
                 Examples: "en".
             query: A word or a few to search the reviews for, as the list's Search reviews box
                 (pool). Examples: "pool".
+            section: Which of Yelp's lists: `recommended`, the reviews its page lists and
+                counts; `not_recommended`, those Yelp's software does not recommend ("not currently
+                recommended", at the bottom of the page); `removed`, those Yelp removed for breaking
+                its terms, without their text. The other two are not sorted, filtered or searched:
+                `sort`, `ratings`, `language`, `translate_to` and `query` are refused with them.
+                Default: "recommended". Examples: "not_recommended".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 business, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -25382,6 +29458,7 @@ class _AsyncYelpReviewsListOperation:
                     "language": language,
                     "translate_to": translate_to,
                     "query": query,
+                    "section": section,
                     "cursor": cursor,
                 }
             ),
@@ -25401,6 +29478,7 @@ class _AsyncYelpReviewsListOperation:
         language: Optional[str] = None,
         translate_to: Optional[str] = None,
         query: Optional[str] = None,
+        section: Optional[YelpReviewsListOptionsSection] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -25414,8 +29492,8 @@ class _AsyncYelpReviewsListOperation:
         Args:
             business: The business: its page on Yelp, from any of its sites
                 (yelp.com/biz/<name>, m.yelp.com, yelp.ca...), or Yelp's id for it (22 letters and
-                digits, as in yelp.com/writeareview/biz/<id>). A page is read once for the id; an id
-                goes straight to the reviews. Examples:
+                digits, as in yelp.com/writeareview/biz/<id>). For a page, Yelp is asked its id
+                first, once; an id goes straight to the reviews. Examples:
                 "https://www.yelp.com/biz/doubletree-by-hilton-hotel-san-diego-del-mar-san-diego",
                 "0Q-AhbPLTo9z1rd-FJmpyQ".
             sort: The order of the list: newest or oldest written first; highest or lowest rated
@@ -25431,6 +29509,12 @@ class _AsyncYelpReviewsListOperation:
                 Examples: "en".
             query: A word or a few to search the reviews for, as the list's Search reviews box
                 (pool). Examples: "pool".
+            section: Which of Yelp's lists: `recommended`, the reviews its page lists and
+                counts; `not_recommended`, those Yelp's software does not recommend ("not currently
+                recommended", at the bottom of the page); `removed`, those Yelp removed for breaking
+                its terms, without their text. The other two are not sorted, filtered or searched:
+                `sort`, `ratings`, `language`, `translate_to` and `query` are refused with them.
+                Default: "recommended". Examples: "not_recommended".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 business, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -25452,6 +29536,7 @@ class _AsyncYelpReviewsListOperation:
                     "language": language,
                     "translate_to": translate_to,
                     "query": query,
+                    "section": section,
                     "cursor": cursor,
                 }
             ),
@@ -25493,6 +29578,26 @@ class _AsyncAirbnbSource:
     def __init__(self, client: "AsyncLobstr") -> None:
         self.homes = _AsyncAirbnbHomesResource(client)
         self.reviews = _AsyncAirbnbReviewsResource(client)
+
+
+class _AsyncBieniciListingsResource:
+    """``bienici/listings/...``"""
+
+    get: _AsyncBieniciListingsGetOperation
+    search: _AsyncBieniciListingsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncBieniciListingsGetOperation(client)
+        self.search = _AsyncBieniciListingsSearchOperation(client)
+
+
+class _AsyncBieniciSource:
+    """The operations on ``bienici``."""
+
+    listings: _AsyncBieniciListingsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.listings = _AsyncBieniciListingsResource(client)
 
 
 class _AsyncBookingHotelsResource:
@@ -25878,6 +29983,26 @@ class _AsyncSelogerSource:
         self.listings = _AsyncSelogerListingsResource(client)
 
 
+class _AsyncStackoverflowQuestionsResource:
+    """``stackoverflow/questions/...``"""
+
+    get: _AsyncStackoverflowQuestionsGetOperation
+    search: _AsyncStackoverflowQuestionsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncStackoverflowQuestionsGetOperation(client)
+        self.search = _AsyncStackoverflowQuestionsSearchOperation(client)
+
+
+class _AsyncStackoverflowSource:
+    """The operations on ``stackoverflow``."""
+
+    questions: _AsyncStackoverflowQuestionsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.questions = _AsyncStackoverflowQuestionsResource(client)
+
+
 class _AsyncTripadvisorReviewsResource:
     """``tripadvisor/reviews/...``"""
 
@@ -26024,6 +30149,7 @@ class AsyncOperations:
     """The typed operations of ``AsyncLobstr``, one attribute per source."""
 
     airbnb: _AsyncAirbnbSource
+    bienici: _AsyncBieniciSource
     booking: _AsyncBookingSource
     expedia: _AsyncExpediaSource
     facebook_marketplace: _AsyncFacebookMarketplaceSource
@@ -26037,6 +30163,7 @@ class AsyncOperations:
     realtor: _AsyncRealtorSource
     sales_navigator: _AsyncSalesNavigatorSource
     seloger: _AsyncSelogerSource
+    stackoverflow: _AsyncStackoverflowSource
     tripadvisor: _AsyncTripadvisorSource
     websites: _AsyncWebsitesSource
     x: _AsyncXSource
@@ -26045,6 +30172,7 @@ class AsyncOperations:
     def _init_operations(self) -> None:
         client = cast("AsyncLobstr", self)
         self.airbnb = _AsyncAirbnbSource(client)
+        self.bienici = _AsyncBieniciSource(client)
         self.booking = _AsyncBookingSource(client)
         self.expedia = _AsyncExpediaSource(client)
         self.facebook_marketplace = _AsyncFacebookMarketplaceSource(client)
@@ -26058,6 +30186,7 @@ class AsyncOperations:
         self.realtor = _AsyncRealtorSource(client)
         self.sales_navigator = _AsyncSalesNavigatorSource(client)
         self.seloger = _AsyncSelogerSource(client)
+        self.stackoverflow = _AsyncStackoverflowSource(client)
         self.tripadvisor = _AsyncTripadvisorSource(client)
         self.websites = _AsyncWebsitesSource(client)
         self.x = _AsyncXSource(client)
