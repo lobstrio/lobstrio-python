@@ -1015,10 +1015,87 @@ __all__ = [
     "YelpReviewsListRecordTranslation",
     "YelpReviewsListRecordVideosItem",
     "YelpReviewsListRecordVisit",
+    "YoutubeChannelsGetOptions",
+    "YoutubeChannelsGetRecord",
+    "YoutubeChannelsGetRecordAvatarItem",
+    "YoutubeChannelsGetRecordBannerItem",
+    "YoutubeChannelsGetRecordFeaturedVideo",
+    "YoutubeChannelsGetRecordIds",
+    "YoutubeChannelsGetRecordLinksItem",
+    "YoutubeChannelsSearchOptions",
+    "YoutubeChannelsSearchRecord",
+    "YoutubeChannelsSearchRecordIds",
+    "YoutubeChannelsSearchRecordThumbnailsItem",
+    "YoutubeCommentsListOptions",
+    "YoutubeCommentsListOptionsSort",
+    "YoutubeCommentsListRecord",
+    "YoutubeCommentsListRecordAuthor",
+    "YoutubeCommentsListRecordAuthorThumbnailsItem",
+    "YoutubeCommentsListRecordIds",
+    "YoutubeCommentsListRecordLinksItem",
+    "YoutubeTranscriptsGetOptions",
+    "YoutubeTranscriptsGetRecord",
+    "YoutubeTranscriptsGetRecordChannel",
+    "YoutubeTranscriptsGetRecordChaptersItem",
+    "YoutubeTranscriptsGetRecordIds",
+    "YoutubeTranscriptsGetRecordSegmentsItem",
+    "YoutubeVideosGetOptions",
+    "YoutubeVideosGetRecord",
+    "YoutubeVideosGetRecordAudioTracksItem",
+    "YoutubeVideosGetRecordCaptionsItem",
+    "YoutubeVideosGetRecordCardsItem",
+    "YoutubeVideosGetRecordCardsItemThumbnailsItem",
+    "YoutubeVideosGetRecordChannel",
+    "YoutubeVideosGetRecordChannelThumbnailsItem",
+    "YoutubeVideosGetRecordChaptersItem",
+    "YoutubeVideosGetRecordChaptersItemThumbnailsItem",
+    "YoutubeVideosGetRecordCollaboratorsItem",
+    "YoutubeVideosGetRecordCollaboratorsItemThumbnailsItem",
+    "YoutubeVideosGetRecordDescriptionLinksItem",
+    "YoutubeVideosGetRecordEndscreenItem",
+    "YoutubeVideosGetRecordEndscreenItemThumbnailsItem",
+    "YoutubeVideosGetRecordFormatsItem",
+    "YoutubeVideosGetRecordFormatsItemColor",
+    "YoutubeVideosGetRecordHowThisWasMadeItem",
+    "YoutubeVideosGetRecordIds",
+    "YoutubeVideosGetRecordLive",
+    "YoutubeVideosGetRecordMostReplayedItem",
+    "YoutubeVideosGetRecordMostReplayedPeaksItem",
+    "YoutubeVideosGetRecordMusicItem",
+    "YoutubeVideosGetRecordMusicItemThumbnailsItem",
+    "YoutubeVideosGetRecordPlayability",
+    "YoutubeVideosGetRecordProductsItem",
+    "YoutubeVideosGetRecordProductsItemThumbnailsItem",
+    "YoutubeVideosGetRecordStoryboardsItem",
+    "YoutubeVideosGetRecordThumbnailsItem",
+    "YoutubeVideosListOptions",
+    "YoutubeVideosListOptionsSort",
+    "YoutubeVideosListOptionsTab",
+    "YoutubeVideosListRecord",
+    "YoutubeVideosListRecordAnimatedThumbnail",
+    "YoutubeVideosListRecordChannel",
+    "YoutubeVideosListRecordIds",
+    "YoutubeVideosListRecordThumbnailsItem",
+    "YoutubeVideosSearchOptions",
+    "YoutubeVideosSearchOptionsDuration",
+    "YoutubeVideosSearchOptionsFeaturesItem",
+    "YoutubeVideosSearchOptionsSort",
+    "YoutubeVideosSearchOptionsType",
+    "YoutubeVideosSearchOptionsUploadDate",
+    "YoutubeVideosSearchRecord",
+    "YoutubeVideosSearchRecordChannel",
+    "YoutubeVideosSearchRecordChannelThumbnailsItem",
+    "YoutubeVideosSearchRecordChaptersItem",
+    "YoutubeVideosSearchRecordChaptersItemThumbnailsItem",
+    "YoutubeVideosSearchRecordCollaboratorsItem",
+    "YoutubeVideosSearchRecordCollaboratorsItemThumbnailsItem",
+    "YoutubeVideosSearchRecordIds",
+    "YoutubeVideosSearchRecordMovingThumbnail",
+    "YoutubeVideosSearchRecordThumbnailsItem",
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (57), as ``source/resource/verb``.
+#: Every operation this module knows (64), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1077,6 +1154,13 @@ OPERATIONS: Tuple[str, ...] = (
     "x/tweets/list",
     "x/tweets/search",
     "yelp/reviews/list",
+    "youtube/channels/get",
+    "youtube/channels/search",
+    "youtube/comments/list",
+    "youtube/transcripts/get",
+    "youtube/videos/get",
+    "youtube/videos/list",
+    "youtube/videos/search",
 )
 
 _Fields = Union[str, Sequence[str], None]
@@ -2156,7 +2240,7 @@ class BieniciListingsGetRecordRent(TypedDict):
     inventory_fee: Optional[float]
     """The tenant's share of the inventory of fixtures (état des lieux)."""
     lease_term: Optional[float]
-    """The lease's term, as Bien'Ici gives it."""
+    """The lease's term, as Bien'ici gives it."""
 
 
 class BieniciListingsGetRecordCondominium(TypedDict):
@@ -2255,14 +2339,14 @@ class BieniciListingsGetRecordEnergy(_BieniciListingsGetRecordEnergyRequired):
 
 
 class BieniciListingsGetRecordLocationDistrict(TypedDict):
-    """Bien'Ici's neighbourhood or city the listing is in."""
+    """Bien'ici's neighbourhood or city the listing is in."""
 
     id: Optional[int]
     kind: Optional[str]
     """neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île);
     town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole
-    (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'Ici knows the postal code alone.
-    Another word or number is a kind Bien'Ici added since 02/12/2026.
+    (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'ici knows the postal code alone.
+    Another word or number is a kind Bien'ici added since 02/12/2026.
     """
     name: Optional[str]
     """Lyon 8e Arrondissement - Grand Trou - Moulin à vent - Petite Guille."""
@@ -2277,7 +2361,7 @@ class BieniciListingsGetRecordLocation(TypedDict):
     department_code: Optional[str]
     """69, 2A."""
     district: Optional[BieniciListingsGetRecordLocationDistrict]
-    """Bien'Ici's neighbourhood or city the listing is in."""
+    """Bien'ici's neighbourhood or city the listing is in."""
     is_district_shown: Optional[bool]
     """The page names the neighbourhood."""
     is_address_known: Optional[bool]
@@ -2287,7 +2371,7 @@ class BieniciListingsGetRecordLocation(TypedDict):
     precision: Optional[str]
     """exact: the coordinates are the property's; disk: the property is within radius_m of them, as
     the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the
-    centre of the city or postal code, all Bien'Ici knows; not-found: Bien'Ici could not place
+    centre of the city or postal code, all Bien'ici knows; not-found: Bien'ici could not place
     it (no coordinates).
     """
     radius_m: Optional[float]
@@ -2295,14 +2379,14 @@ class BieniciListingsGetRecordLocation(TypedDict):
     bbox: Optional[List[Optional[float]]]
     """The area the property is in: west, south, east, north."""
     precision_origin: Optional[str]
-    """Where the precision comes from, in Bien'Ici's words: accounts (the seller's account),
+    """Where the precision comes from, in Bien'ici's words: accounts (the seller's account),
     positionPrecision (the position the seller gave), standard.
     """
 
 
 class BieniciListingsGetRecordPhotosItem(TypedDict):
     url: str
-    """Bien'Ici's copy."""
+    """Bien'ici's copy."""
     original_url: Optional[str]
     """The seller's own file."""
     title: Optional[str]
@@ -2319,19 +2403,19 @@ class BieniciListingsGetRecordVirtualToursItem(TypedDict):
     """The tour, in French as written: photos 360, déplacements suivi."""
     preview_url: Optional[str]
     is_accepted: Optional[bool]
-    """Bien'Ici checked the tour and shows it."""
+    """Bien'ici checked the tour and shows it."""
     is_highlighted: Optional[bool]
     error: Optional[str]
-    """Why Bien'Ici could not read it: 403 Forbidden."""
+    """Why Bien'ici could not read it: 403 Forbidden."""
     requires_account: Optional[bool]
-    """The tour opens with a Bien'Ici account's id alone, which the page adds to url."""
+    """The tour opens with a Bien'ici account's id alone, which the page adds to url."""
 
 
 class BieniciListingsGetRecordDocumentsItem(TypedDict):
     type: Optional[str]
     """brochure."""
     url: Optional[str]
-    """Bien'Ici's copy."""
+    """Bien'ici's copy."""
     source_url: Optional[str]
     """The seller's own file."""
 
@@ -2392,19 +2476,19 @@ class BieniciListingsGetRecordStatus(TypedDict):
     is_closed_by_user: Optional[bool]
     """The seller closed the listing."""
     is_auto_imported: Optional[bool]
-    """Imported from the seller's software, not typed on Bien'Ici."""
+    """Imported from the seller's software, not typed on Bien'ici."""
     is_featured: Optional[bool]
     """Paid to be put forward (À la une)."""
     is_highlighted: Optional[bool]
     """Paid to stand out in the list."""
     is_highlighted_3d: Optional[bool]
-    """Paid to stand out on Bien'Ici's 3D map."""
+    """Paid to stand out on Bien'ici's 3D map."""
     is_boosted: Optional[bool]
-    """Put among a relevance page's listings by Bien'Ici's boost."""
+    """Put among a relevance page's listings by Bien'ici's boost."""
     is_exclusive_mandate: Optional[bool]
     """Sold by this agency alone."""
     is_bienici_exclusive: Optional[bool]
-    """Shown on Bien'Ici alone."""
+    """Shown on Bien'ici alone."""
 
 
 class BieniciListingsGetRecordSellerPhone(TypedDict):
@@ -2435,12 +2519,12 @@ class BieniciListingsGetRecordSeller(TypedDict):
     has_email: Optional[bool]
     """The seller takes messages (its address is never shown)."""
     email_type: Optional[str]
-    """How Bien'Ici forwards the messages: normal, or the developer's own system."""
+    """How Bien'ici forwards the messages: normal, or the developer's own system."""
     is_pro: Optional[bool]
     """A professional, not a private owner."""
     is_agency: Optional[bool]
     agency_id: Optional[str]
-    """Bien'Ici's id of the agency: netty-ag694470."""
+    """Bien'ici's id of the agency: netty-ag694470."""
     agency_page_url: Optional[str]
     """The agency's page on bienici.com."""
     address: Optional[BieniciListingsGetRecordSellerAddress]
@@ -2450,18 +2534,18 @@ class BieniciListingsGetRecordSeller(TypedDict):
     """The professional bodies it belongs to: fnaim."""
     website_url: Optional[str]
     has_call_tracking: Optional[bool]
-    """Calls go through a number of Bien'Ici's that counts them."""
+    """Calls go through a number of Bien'ici's that counts them."""
     logo_url: Optional[str]
     meeting_url: Optional[str]
     """Where to book a visit online."""
     customer_id: Optional[str]
     """The seller's id in its software's feed: pietrapolis-lyon-1."""
     account_ids: List[str]
-    """The seller's accounts at Bien'Ici."""
+    """The seller's accounts at Bien'ici."""
 
 
 class BieniciListingsGetRecordIds(TypedDict):
-    """Every id Bien'Ici gives with the listing."""
+    """Every id Bien'ici gives with the listing."""
 
     listing_id: str
     reference: Optional[str]
@@ -2475,30 +2559,30 @@ class BieniciListingsGetRecord(TypedDict):
     object: Literal["listing"]
     """The kind of record: a listing, whichever site it comes from."""
     id: str
-    """Bien'Ici's listing id (apimo-86794775); repeated in ids.listing_id."""
+    """Bien'ici's listing id (apimo-86794775); repeated in ids.listing_id."""
     url: str
     """The listing on bienici.com."""
     transaction: Optional[str]
     """buy or rent."""
     ad_type: Optional[str]
-    """Bien'Ici's kind of listing: buy, rent, prestige (a luxury property for sale),
+    """Bien'ici's kind of listing: buy, rent, prestige (a luxury property for sale),
     lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in
     life_annuity).
     """
     property_type: Optional[str]
-    """Bien'Ici's type: flat, house, programme (a new-build programme), parking, terrain, building,
+    """Bien'ici's type: flat, house, programme (a new-build programme), parking, terrain, building,
     office, premises, shop, castle, loft, townhouse, annexe, others.
     """
     property_subtype: Optional[str]
-    """Bien'Ici's subtype, when it gives one (unknown on most)."""
+    """Bien'ici's subtype, when it gives one (unknown on most)."""
     title: Optional[str]
     """The seller's title for the listing."""
     generated_title: Optional[str]
-    """Bien'Ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's
+    """Bien'ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's
     page alone gives it.
     """
     description: Optional[str]
-    """The seller's text, whole, as Bien'Ici holds it (its line breaks as <br>, a link as a
+    """The seller's text, whole, as Bien'ici holds it (its line breaks as <br>, a link as a
     <span>).
     """
     reference: Optional[str]
@@ -2510,9 +2594,9 @@ class BieniciListingsGetRecord(TypedDict):
     price_without_fees: Optional[float]
     """A sale's price without the agency's fees, in euros, as the seller gives it."""
     price_per_m2: Optional[float]
-    """Bien'Ici's price per m²: price over living_area, in euros; null for a life annuity sale."""
+    """Bien'ici's price per m²: price over living_area, in euros; null for a life annuity sale."""
     has_price_dropped: Optional[bool]
-    """Bien'Ici's mark of a price that went down."""
+    """Bien'ici's mark of a price that went down."""
     has_reduced_vat: Optional[bool]
     """A new build sold at a reduced VAT rate."""
     life_annuity: Optional[BieniciListingsGetRecordLifeAnnuity]
@@ -2563,7 +2647,7 @@ class BieniciListingsGetRecord(TypedDict):
     heating: Optional[str]
     """The heating, in French as written: gaz individuel, sol individuel."""
     fiber: Optional[str]
-    """The optical fibre at the address, Bien'Ici's words: deploye (deployed), en cours de
+    """The optical fibre at the address, Bien'ici's words: deploye (deployed), en cours de
     deploiement.
     """
     ev_charging_providers: List[str]
@@ -2591,7 +2675,7 @@ class BieniciListingsGetRecord(TypedDict):
     """The seller's offer: notary fees paid, a discount."""
     status: BieniciListingsGetRecordStatus
     published_at: Optional[str]
-    """When the listing was put online on Bien'Ici, UTC; null when Bien'Ici does not show it."""
+    """When the listing was put online on Bien'ici, UTC; null when Bien'ici does not show it."""
     updated_at: Optional[str]
     """Its last change, UTC."""
     available_date: Optional[str]
@@ -2599,7 +2683,7 @@ class BieniciListingsGetRecord(TypedDict):
     seller: BieniciListingsGetRecordSeller
     """The seller, with its contact (name, phone, address, RCS)."""
     ids: BieniciListingsGetRecordIds
-    """Every id Bien'Ici gives with the listing."""
+    """Every id Bien'ici gives with the listing."""
     source_url: str
     """The listing's page these values were read for."""
     observed_at: str
@@ -2694,9 +2778,9 @@ BieniciListingsSearchOptionsSort = Literal[
 
 class _BieniciListingsSearchOptionsRequired(TypedDict):
     locations: List[str]
-    """Where: places as a person types them in Bien'Ici's search box (a city, a district of Paris,
+    """Where: places as a person types them in Bien'ici's search box (a city, a district of Paris,
     Lyon or Marseille, a department, a region, a postal code), each the first place the box
-    suggests for it; or a place by Bien'Ici's zone, as a search's request names it (zone/-120965
+    suggests for it; or a place by Bien'ici's zone, as a search's request names it (zone/-120965
     is Lyon); or France, the whole country. Several places are searched together. Name a
     department with its number, as the box lists it (Rhône (69), Var (83)): the box suggests
     Rhône alone as the region Auvergne-Rhône-Alpes first. Each record's location.department_code
@@ -2742,22 +2826,22 @@ class BieniciListingsSearchOptions(_BieniciListingsSearchOptionsRequired, total=
     condition: BieniciListingsSearchOptionsCondition
     """New builds only (neuf), old properties only (ancien), or both. Default: "any"."""
     features: List[BieniciListingsSearchOptionsFeaturesItem]
-    """The boxes of Bien'Ici's advanced search, each one narrowing the search to the listings that
+    """The boxes of Bien'ici's advanced search, each one narrowing the search to the listings that
     say it: a balcony, a terrace, either, a cellar, a parking space, a garden; a door code, an
     intercom, a caretaker, an elevator, a fireplace, a pool, separate toilets, furnished,
     unfurnished, a building plot, no work or work to do, fibre deployed, an electric vehicle
     charging point, access for disabled people, flat sharing allowed; a duplex, the top floor,
     the ground floor, not the ground floor, a single-storey house; an exclusive mandate, a 3D
-    model, in preview on Bien'Ici, with photos; life annuities only or excluded, bare ownership
+    model, in preview on Bien'ici, with photos; life annuities only or excluded, bare ownership
     only or excluded; in a student, senior, tourism or managed residence, or in none; eligible
-    to the Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+    to the Denormandie law. Bien'ici matches them its own way, from the listing's text too: a
     listing can match while its own fields say nothing of it (02/12: 13 flats of 24 found with a
     balcony said it in their description alone). Default: []. Examples: ["balcony", "elevator"].
     """
     sort: BieniciListingsSearchOptionsSort
-    """The order, as the search page's sort menu offers it: Bien'Ici's relevance, the newest first,
+    """The order, as the search page's sort menu offers it: Bien'ici's relevance, the newest first,
     the lowest or highest price, the lowest or highest price per m², the smallest or largest
-    living area first. By price per m², Bien'Ici reads a sale's price before agency fees when
+    living area first. By price per m², Bien'ici reads a sale's price before agency fees when
     the seller gives one, not price_per_m2: to find the cheapest per m², compare price_per_m2
     yourself. A life annuity sale prices its down payment alone: the feature no_life_annuity
     leaves them out. Default: "relevance".
@@ -2828,7 +2912,7 @@ class BieniciListingsSearchRecordRent(TypedDict):
     inventory_fee: Optional[float]
     """The tenant's share of the inventory of fixtures (état des lieux)."""
     lease_term: Optional[float]
-    """The lease's term, as Bien'Ici gives it."""
+    """The lease's term, as Bien'ici gives it."""
 
 
 class BieniciListingsSearchRecordCondominium(TypedDict):
@@ -2927,14 +3011,14 @@ class BieniciListingsSearchRecordEnergy(_BieniciListingsSearchRecordEnergyRequir
 
 
 class BieniciListingsSearchRecordLocationDistrict(TypedDict):
-    """Bien'Ici's neighbourhood or city the listing is in."""
+    """Bien'ici's neighbourhood or city the listing is in."""
 
     id: Optional[int]
     kind: Optional[str]
     """neighbourhood: a part of a city (Lyon 1er Arrondissement - Bas des Pentes - Presqu'île);
     town: a town as a whole (Chazay-d'Azergues); city: a city or an arrondissement as a whole
-    (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'Ici knows the postal code alone.
-    Another word or number is a kind Bien'Ici added since 02/12/2026.
+    (Bordeaux, Paris 11e Arrondissement); postal_code: Bien'ici knows the postal code alone.
+    Another word or number is a kind Bien'ici added since 02/12/2026.
     """
     name: Optional[str]
     """Lyon 8e Arrondissement - Grand Trou - Moulin à vent - Petite Guille."""
@@ -2949,7 +3033,7 @@ class BieniciListingsSearchRecordLocation(TypedDict):
     department_code: Optional[str]
     """69, 2A."""
     district: Optional[BieniciListingsSearchRecordLocationDistrict]
-    """Bien'Ici's neighbourhood or city the listing is in."""
+    """Bien'ici's neighbourhood or city the listing is in."""
     is_district_shown: Optional[bool]
     """The page names the neighbourhood."""
     is_address_known: Optional[bool]
@@ -2959,7 +3043,7 @@ class BieniciListingsSearchRecordLocation(TypedDict):
     precision: Optional[str]
     """exact: the coordinates are the property's; disk: the property is within radius_m of them, as
     the seller chose to blur it; cityOrArrondissement or postalCode: the coordinates are the
-    centre of the city or postal code, all Bien'Ici knows; not-found: Bien'Ici could not place
+    centre of the city or postal code, all Bien'ici knows; not-found: Bien'ici could not place
     it (no coordinates).
     """
     radius_m: Optional[float]
@@ -2967,14 +3051,14 @@ class BieniciListingsSearchRecordLocation(TypedDict):
     bbox: Optional[List[Optional[float]]]
     """The area the property is in: west, south, east, north."""
     precision_origin: Optional[str]
-    """Where the precision comes from, in Bien'Ici's words: accounts (the seller's account),
+    """Where the precision comes from, in Bien'ici's words: accounts (the seller's account),
     positionPrecision (the position the seller gave), standard.
     """
 
 
 class BieniciListingsSearchRecordPhotosItem(TypedDict):
     url: str
-    """Bien'Ici's copy."""
+    """Bien'ici's copy."""
     original_url: Optional[str]
     """The seller's own file."""
     title: Optional[str]
@@ -2991,19 +3075,19 @@ class BieniciListingsSearchRecordVirtualToursItem(TypedDict):
     """The tour, in French as written: photos 360, déplacements suivi."""
     preview_url: Optional[str]
     is_accepted: Optional[bool]
-    """Bien'Ici checked the tour and shows it."""
+    """Bien'ici checked the tour and shows it."""
     is_highlighted: Optional[bool]
     error: Optional[str]
-    """Why Bien'Ici could not read it: 403 Forbidden."""
+    """Why Bien'ici could not read it: 403 Forbidden."""
     requires_account: Optional[bool]
-    """The tour opens with a Bien'Ici account's id alone, which the page adds to url."""
+    """The tour opens with a Bien'ici account's id alone, which the page adds to url."""
 
 
 class BieniciListingsSearchRecordDocumentsItem(TypedDict):
     type: Optional[str]
     """brochure."""
     url: Optional[str]
-    """Bien'Ici's copy."""
+    """Bien'ici's copy."""
     source_url: Optional[str]
     """The seller's own file."""
 
@@ -3064,19 +3148,19 @@ class BieniciListingsSearchRecordStatus(TypedDict):
     is_closed_by_user: Optional[bool]
     """The seller closed the listing."""
     is_auto_imported: Optional[bool]
-    """Imported from the seller's software, not typed on Bien'Ici."""
+    """Imported from the seller's software, not typed on Bien'ici."""
     is_featured: Optional[bool]
     """Paid to be put forward (À la une)."""
     is_highlighted: Optional[bool]
     """Paid to stand out in the list."""
     is_highlighted_3d: Optional[bool]
-    """Paid to stand out on Bien'Ici's 3D map."""
+    """Paid to stand out on Bien'ici's 3D map."""
     is_boosted: Optional[bool]
-    """Put among a relevance page's listings by Bien'Ici's boost."""
+    """Put among a relevance page's listings by Bien'ici's boost."""
     is_exclusive_mandate: Optional[bool]
     """Sold by this agency alone."""
     is_bienici_exclusive: Optional[bool]
-    """Shown on Bien'Ici alone."""
+    """Shown on Bien'ici alone."""
 
 
 class BieniciListingsSearchRecordSellerPhone(TypedDict):
@@ -3109,12 +3193,12 @@ class BieniciListingsSearchRecordSeller(TypedDict):
     has_email: Optional[bool]
     """The seller takes messages (its address is never shown)."""
     email_type: Optional[str]
-    """How Bien'Ici forwards the messages: normal, or the developer's own system."""
+    """How Bien'ici forwards the messages: normal, or the developer's own system."""
     is_pro: Optional[bool]
     """A professional, not a private owner."""
     is_agency: Optional[bool]
     agency_id: Optional[str]
-    """Bien'Ici's id of the agency: netty-ag694470."""
+    """Bien'ici's id of the agency: netty-ag694470."""
     agency_page_url: Optional[str]
     """The agency's page on bienici.com."""
     address: Optional[BieniciListingsSearchRecordSellerAddress]
@@ -3124,18 +3208,18 @@ class BieniciListingsSearchRecordSeller(TypedDict):
     """The professional bodies it belongs to: fnaim."""
     website_url: Optional[str]
     has_call_tracking: Optional[bool]
-    """Calls go through a number of Bien'Ici's that counts them."""
+    """Calls go through a number of Bien'ici's that counts them."""
     logo_url: Optional[str]
     meeting_url: Optional[str]
     """Where to book a visit online."""
     customer_id: Optional[str]
     """The seller's id in its software's feed: pietrapolis-lyon-1."""
     account_ids: List[str]
-    """The seller's accounts at Bien'Ici."""
+    """The seller's accounts at Bien'ici."""
 
 
 class BieniciListingsSearchRecordIds(TypedDict):
-    """Every id Bien'Ici gives with the listing."""
+    """Every id Bien'ici gives with the listing."""
 
     listing_id: str
     reference: Optional[str]
@@ -3148,35 +3232,35 @@ class BieniciListingsSearchRecord(TypedDict):
 
     position: int
     """Its place in the search, across pages of 24: page 2 starts at 25. A page sorted by relevance
-    can hold one or two listings more than 24 (Bien'Ici's boosted ones), numbered on.
+    can hold one or two listings more than 24 (Bien'ici's boosted ones), numbered on.
     """
     object: Literal["listing"]
     """The kind of record: a listing, whichever site it comes from."""
     id: str
-    """Bien'Ici's listing id (apimo-86794775); repeated in ids.listing_id."""
+    """Bien'ici's listing id (apimo-86794775); repeated in ids.listing_id."""
     url: str
     """The listing on bienici.com."""
     transaction: Optional[str]
     """buy or rent."""
     ad_type: Optional[str]
-    """Bien'Ici's kind of listing: buy, rent, prestige (a luxury property for sale),
+    """Bien'ici's kind of listing: buy, rent, prestige (a luxury property for sale),
     lifeAnnuitySale (a life annuity sale, viager: its price is the down payment, the annuity in
     life_annuity).
     """
     property_type: Optional[str]
-    """Bien'Ici's type: flat, house, programme (a new-build programme), parking, terrain, building,
+    """Bien'ici's type: flat, house, programme (a new-build programme), parking, terrain, building,
     office, premises, shop, castle, loft, townhouse, annexe, others.
     """
     property_subtype: Optional[str]
-    """Bien'Ici's subtype, when it gives one (unknown on most)."""
+    """Bien'ici's subtype, when it gives one (unknown on most)."""
     title: Optional[str]
     """The seller's title for the listing."""
     generated_title: Optional[str]
-    """Bien'Ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's
+    """Bien'ici's own title (Maison 8 pièces 226 m², La Tour-de-Salvagny - 780 000 €); a listing's
     page alone gives it.
     """
     description: Optional[str]
-    """The seller's text, whole, as Bien'Ici holds it (its line breaks as <br>, a link as a
+    """The seller's text, whole, as Bien'ici holds it (its line breaks as <br>, a link as a
     <span>).
     """
     reference: Optional[str]
@@ -3188,9 +3272,9 @@ class BieniciListingsSearchRecord(TypedDict):
     price_without_fees: Optional[float]
     """A sale's price without the agency's fees, in euros, as the seller gives it."""
     price_per_m2: Optional[float]
-    """Bien'Ici's price per m²: price over living_area, in euros; null for a life annuity sale."""
+    """Bien'ici's price per m²: price over living_area, in euros; null for a life annuity sale."""
     has_price_dropped: Optional[bool]
-    """Bien'Ici's mark of a price that went down."""
+    """Bien'ici's mark of a price that went down."""
     has_reduced_vat: Optional[bool]
     """A new build sold at a reduced VAT rate."""
     life_annuity: Optional[BieniciListingsSearchRecordLifeAnnuity]
@@ -3241,7 +3325,7 @@ class BieniciListingsSearchRecord(TypedDict):
     heating: Optional[str]
     """The heating, in French as written: gaz individuel, sol individuel."""
     fiber: Optional[str]
-    """The optical fibre at the address, Bien'Ici's words: deploye (deployed), en cours de
+    """The optical fibre at the address, Bien'ici's words: deploye (deployed), en cours de
     deploiement.
     """
     ev_charging_providers: List[str]
@@ -3269,7 +3353,7 @@ class BieniciListingsSearchRecord(TypedDict):
     """The seller's offer: notary fees paid, a discount."""
     status: BieniciListingsSearchRecordStatus
     published_at: Optional[str]
-    """When the listing was put online on Bien'Ici, UTC; null when Bien'Ici does not show it."""
+    """When the listing was put online on Bien'ici, UTC; null when Bien'ici does not show it."""
     updated_at: Optional[str]
     """Its last change, UTC."""
     available_date: Optional[str]
@@ -3279,9 +3363,9 @@ class BieniciListingsSearchRecord(TypedDict):
     (bienici/listings/get).
     """
     ids: BieniciListingsSearchRecordIds
-    """Every id Bien'Ici gives with the listing."""
+    """Every id Bien'ici gives with the listing."""
     source_url: str
-    """The call of Bien'Ici's API these values were read from."""
+    """The call of Bien'ici's API these values were read from."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -7674,7 +7758,7 @@ class LacentraleListingsCheckOptions(TypedDict):
     """The options of ``lacentrale/listings/check``."""
 
     listing: str
-    """A LaCentrale listing reference (E120356577), numeric URL id (69120356577), or public
+    """A La Centrale listing reference (E120356577), numeric URL id (69120356577), or public
     auto/moto/quad/scooter listing URL, as lacentrale/listings/get takes it. Required; no
     default. Tracking query parameters are ignored. Examples:
     "https://www.lacentrale.fr/auto-occasion-annonce-66104376140.html", "B104376140",
@@ -7687,32 +7771,32 @@ class LacentraleListingsCheckRecord(TypedDict):
 
     object: Literal["listing_status"]
     listing_id: str
-    """LaCentrale's reference of the listing (B104376140), the `id` of lacentrale/listings/search
+    """La Centrale's reference of the listing (B104376140), the `id` of lacentrale/listings/search
     and lacentrale/listings/get.
     """
     url: str
-    """The listing's address. For a listing given by its reference or numeric id that LaCentrale no
-    longer holds, the auto address, which serves every vehicle family.
+    """The listing's address. For a listing given by its reference or numeric id that La Centrale
+    no longer holds, the auto address, which serves every vehicle family.
     """
     status: str
-    """online: the listing is online. blocked: LaCentrale's own word for a listing it has taken
-    offline and still holds, whether sold, withdrawn by its seller or expired (LaCentrale does
-    not say which); its page says the listing is no longer available. gone: LaCentrale holds
+    """online: the listing is online. blocked: La Centrale's own word for a listing it has taken
+    offline and still holds, whether sold, withdrawn by its seller or expired (La Centrale does
+    not say which); its page says the listing is no longer available. gone: La Centrale holds
     nothing under this id, a listing offline for long (two weeks offline are still held, three
-    months are not) or an id that never was. Another word is LaCentrale's own for a state it
+    months are not) or an id that never was. Another word is La Centrale's own for a state it
     adds, given as it is, in lower case.
     """
     published_date: Optional[str]
-    """The day the listing first went online, as LaCentrale's search gives it. Null for a listing
+    """The day the listing first went online, as La Centrale's search gives it. Null for a listing
     no longer online, and for a listing online that the search does not show yet.
     """
     updated_at: Optional[str]
-    """When the listing was last updated, UTC, as LaCentrale's search gives it. Null as
+    """When the listing was last updated, UTC, as La Centrale's search gives it. Null as
     published_date.
     """
     publication_ended_at: Optional[str]
-    """For a blocked listing, the end of its publication as LaCentrale keeps it: the moment it went
-    offline, on the listings checked. Null otherwise.
+    """For a blocked listing, the end of its publication as La Centrale keeps it: the moment it
+    went offline, on the listings checked. Null otherwise.
     """
     source_url: str
     """The listing's page on lacentrale.fr."""
@@ -7727,7 +7811,7 @@ class LacentraleListingsGetOptions(TypedDict):
     """The options of ``lacentrale/listings/get``."""
 
     listing: str
-    """A LaCentrale listing reference (E120356577), numeric URL id (69120356577), or public
+    """A La Centrale listing reference (E120356577), numeric URL id (69120356577), or public
     auto/moto/quad/scooter listing URL. Required; no default. Bare references and numeric ids
     use the auto route, which also serves motorcycle ids; the returned URL uses the actual
     vehicle family. Tracking query parameters are ignored. Examples: "E120356577",
@@ -7741,7 +7825,7 @@ class LacentraleListingsGetRecordPrice(TypedDict):
 
 
 class LacentraleListingsGetRecordEstimatedValue(TypedDict):
-    """LaCentrale estimated market value, when supplied; not the asking price."""
+    """La Centrale estimated market value, when supplied; not the asking price."""
 
     amount: float
     currency: Literal["EUR"]
@@ -7861,6 +7945,11 @@ class LacentraleListingsGetRecordVehicleBattery(TypedDict):
     hybrid.
     """
     is_included_in_price: Optional[bool]
+    declared_health_percent: Optional[int]
+    """The battery's state of health in percent as the seller entered it; the page shows it as État
+    de santé (SoH), filled in by the seller. Declared, not measured or certified by La Centrale;
+    distinct from statistical_health, La Centrale's estimate.
+    """
     statistical_health: Optional[LacentraleListingsGetRecordVehicleBatteryStatisticalHealth]
     """Statistical state-of-health estimate, explicitly NOT a measured battery certificate. Bounds
     are percentages.
@@ -7914,7 +8003,7 @@ class LacentraleListingsGetRecordVehicle(TypedDict):
     mileage_km: Optional[int]
     is_first_hand: Optional[bool]
     average_mileage_km: Optional[int]
-    """LaCentrale expected mileage for a comparable vehicle of this age."""
+    """La Centrale expected mileage for a comparable vehicle of this age."""
     mileage_rating: Optional[str]
     equipment_level: Optional[int]
     """Native equipment level code. The page also supplies equipment highlights."""
@@ -7986,7 +8075,7 @@ class LacentraleListingsGetRecordWarranty(TypedDict):
 
 
 class LacentraleListingsGetRecordHistory(TypedDict):
-    """Findings shown in LaCentrale’s Autoviza preview; the linked full report is not fetched."""
+    """Findings shown in La Centrale’s Autoviza preview; the linked full report is not fetched."""
 
     has_report: Optional[bool]
     has_claims: Optional[bool]
@@ -8102,7 +8191,7 @@ class LacentraleListingsGetRecordMaintenanceAfterItem(TypedDict):
 
 
 class LacentraleListingsGetRecordMaintenance(TypedDict):
-    """Manufacturer maintenance estimates shown by LaCentrale, not a service book or proof of
+    """Manufacturer maintenance estimates shown by La Centrale, not a service book or proof of
     completed work.
     """
 
@@ -8209,7 +8298,7 @@ class LacentraleListingsGetRecordSellerOpeningHoursItem(TypedDict):
 
 
 class LacentraleListingsGetRecordSellerRating(TypedDict):
-    """Seller rating shown on LaCentrale, out of 5, with the total review count."""
+    """Seller rating shown on La Centrale, out of 5, with the total review count."""
 
     value: Optional[float]
     scale: Optional[int]
@@ -8268,7 +8357,7 @@ class LacentraleListingsGetRecordSeller(TypedDict):
     English.
     """
     rating: Optional[LacentraleListingsGetRecordSellerRating]
-    """Seller rating shown on LaCentrale, out of 5, with the total review count."""
+    """Seller rating shown on La Centrale, out of 5, with the total review count."""
     reviews_url: Optional[str]
     reviews: List[LacentraleListingsGetRecordSellerReviewsItem]
     """The review preview included in the listing page, not all seller reviews."""
@@ -8301,7 +8390,7 @@ class LacentraleListingsGetRecord(TypedDict):
 
     object: Literal["listing"]
     id: str
-    """LaCentrale reference, such as E120356577; the same id returned by listings/search."""
+    """La Centrale reference, such as E120356577; the same id returned by listings/search."""
     url: str
     """Canonical listing URL. A motorcycle id also works through the auto route; this URL uses its
     actual family.
@@ -8311,11 +8400,15 @@ class LacentraleListingsGetRecord(TypedDict):
     """Complete seller comment, with line breaks preserved. Null when the seller supplied none."""
     status: Optional[str]
     """Source publication status in lower case, normally online."""
+    is_reservable_online: Optional[bool]
+    """Whether the listing's page offers La Centrale's button to reserve the vehicle online
+    (showVehicleReservationButton).
+    """
     price: Optional[LacentraleListingsGetRecordPrice]
     is_vat_recoverable: Optional[bool]
     deal_rating: Optional[str]
     estimated_value: Optional[LacentraleListingsGetRecordEstimatedValue]
-    """LaCentrale estimated market value, when supplied; not the asking price."""
+    """La Centrale estimated market value, when supplied; not the asking price."""
     valuation_confidence: Optional[int]
     """Native reliabilityIndex of the valuation. Not a seller rating."""
     price_history: LacentraleListingsGetRecordPriceHistory
@@ -8327,9 +8420,9 @@ class LacentraleListingsGetRecord(TypedDict):
     publication date.
     """
     is_age_capped: Optional[bool]
-    """Whether LaCentrale caps the displayed age."""
+    """Whether La Centrale caps the displayed age."""
     publication_ends_at: Optional[str]
-    """Publication end supplied by LaCentrale. Its 2999 date denotes an open-ended publication."""
+    """Publication end supplied by La Centrale. Its 2999 date denotes an open-ended publication."""
     vehicle: LacentraleListingsGetRecordVehicle
     equipment: List[LacentraleListingsGetRecordEquipmentItem]
     """Complete equipment list in source order, including repeated categories with the site’s own
@@ -8342,16 +8435,16 @@ class LacentraleListingsGetRecord(TypedDict):
     equipment_highlights: List[Optional[str]]
     """Short equipment selection shown prominently on the page."""
     equipment_by_ai: List[Optional[str]]
-    """Equipment labels selected by LaCentrale’s AI. Kept separate from the full seller/reference
+    """Equipment labels selected by La Centrale’s AI. Kept separate from the full seller/reference
     equipment list.
     """
     highlights: List[LacentraleListingsGetRecordHighlightsItem]
     """The page’s labelled strengths, such as warranty duration or low mileage."""
     warranty: LacentraleListingsGetRecordWarranty
     history: LacentraleListingsGetRecordHistory
-    """Findings shown in LaCentrale’s Autoviza preview; the linked full report is not fetched."""
+    """Findings shown in La Centrale’s Autoviza preview; the linked full report is not fetched."""
     maintenance: LacentraleListingsGetRecordMaintenance
-    """Manufacturer maintenance estimates shown by LaCentrale, not a service book or proof of
+    """Manufacturer maintenance estimates shown by La Centrale, not a service book or proof of
     completed work.
     """
     declared_repairs: List[Optional[str]]
@@ -8638,7 +8731,7 @@ class LacentraleListingsSearchRecord(TypedDict):
 
     object: Literal["listing"]
     id: str
-    """LaCentrale reference, such as W103592947."""
+    """La Centrale reference, such as W103592947."""
     position: int
     """One-based position across pages: 24 is the first result of page 2."""
     url: str
@@ -8700,17 +8793,17 @@ class LeboncoinConversationsListOptions(TypedDict, total=False):
     """The options of ``leboncoin/conversations/list``."""
 
     role: LeboncoinConversationsListOptionsRole
-    """Which conversations: `buyer`, those about listings the account wrote to (Leboncoin's Achats
+    """Which conversations: `buyer`, those about listings the account wrote to (leboncoin's Achats
     tab); `seller`, those about the account's own listings (Ventes); `all`, both. Default:
     "all".
     """
     unread: bool
-    """Only the conversations with messages the account has not seen (Leboncoin's Non lus tab).
+    """Only the conversations with messages the account has not seen (leboncoin's Non lus tab).
     Default: false.
     """
     account: str
-    """The connected Leboncoin account whose inbox to read (GET /v2/accounts). Left out, the
-    platform takes the first of your Leboncoin accounts with a free slot. Examples:
+    """The connected leboncoin account whose inbox to read (GET /v2/accounts). Left out, the
+    platform takes the first of your leboncoin accounts with a free slot. Examples:
     "acc_7Hq2Kd9mX4pL".
     """
     cursor: str
@@ -8726,9 +8819,9 @@ class LeboncoinConversationsListRecordListing(TypedDict, total=False):
     """leboncoin/listings/get reads it whole."""
     title: Optional[str]
     status: Optional[str]
-    """As Leboncoin says it: active, deleted (no longer online)."""
+    """As leboncoin says it: active, deleted (no longer online)."""
     category_id: Optional[str]
-    """Leboncoin's category number: 2 for cars, 9 for flats and houses for sale."""
+    """leboncoin's category number: 2 for cars, 9 for flats and houses for sale."""
     photo_url: Optional[str]
     owner_id: Optional[str]
     """Its seller's id: the account's own when `role` is seller."""
@@ -8741,7 +8834,7 @@ class LeboncoinConversationsListRecordOther(TypedDict, total=False):
 
     id: Optional[str]
     name: Optional[str]
-    """As Leboncoin shows it: a pseudonym, or a pro store name (RENAULT ETAMPES)."""
+    """As leboncoin shows it: a pseudonym, or a pro store name (RENAULT ETAMPES)."""
 
 
 class LeboncoinConversationsListRecordLastMessage(TypedDict, total=False):
@@ -8757,7 +8850,7 @@ class LeboncoinConversationsListRecord(TypedDict):
 
     object: Literal["conversation"]
     id: str
-    """The conversation's id on Leboncoin: leboncoin/messages/list reads its messages."""
+    """The conversation's id on leboncoin: leboncoin/messages/list reads its messages."""
     position: int
     """Its rank in the inbox, across pages (51 is the first of page 2); a filter leaves gaps."""
     role: Literal["buyer", "seller"]
@@ -8795,26 +8888,26 @@ class LeboncoinListingsCheckRecord(TypedDict):
 
     object: Literal["listing_status"]
     listing_id: str
-    """Leboncoin's listing id."""
+    """leboncoin's listing id."""
     url: Optional[str]
     """The listing's address. Null for a listing gone that was given by its id alone: the id does
-    not say its category, and Leboncoin no longer does.
+    not say its category, and leboncoin no longer does.
     """
     status: str
     """active: online, shown in searches. paused: its seller paused it; its page still shows it,
     searches no longer do. gone: no longer online, whether it expired, was deleted by its seller
-    or by Leboncoin, was sold, or never existed: Leboncoin answers all of these the same way, so
-    no one can tell them apart. Another word is Leboncoin's own for a state it adds, given as it
+    or by leboncoin, was sold, or never existed: leboncoin answers all of these the same way, so
+    no one can tell them apart. Another word is leboncoin's own for a state it adds, given as it
     is.
     """
     status_code: int
-    """Leboncoin's HTTP status for the listing, 200 when it is online, 410 when it is gone."""
+    """leboncoin's HTTP status for the listing, 200 when it is online, 410 when it is gone."""
     published_at: Optional[str]
     """When the listing was first published, UTC. Null when it is gone."""
     republished_at: Optional[str]
     """When it last went back to the top of the searches (a renewal, an edit, a paid option), UTC."""
     expires_at: Optional[str]
-    """When Leboncoin will take it offline unless renewed, UTC, when Leboncoin says so (some
+    """When leboncoin will take it offline unless renewed, UTC, when leboncoin says so (some
     listings only).
     """
     source_url: str
@@ -8837,9 +8930,9 @@ class LeboncoinListingsGetOptions(TypedDict):
 
 class LeboncoinListingsGetRecordCategory(TypedDict):
     id: str
-    """Leboncoin's category id: 2 cars, 9 property sales, 10 rentals..."""
+    """leboncoin's category id: 2 cars, 9 property sales, 10 rentals..."""
     name: str
-    """As Leboncoin names it, in French."""
+    """As leboncoin names it, in French."""
 
 
 class LeboncoinListingsGetRecordPrice(TypedDict):
@@ -8851,7 +8944,7 @@ class LeboncoinListingsGetRecordPrice(TypedDict):
 
 
 class LeboncoinListingsGetRecordBuyerFee(TypedDict):
-    """What Leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
+    """What leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
     does not apply.
     """
 
@@ -8869,7 +8962,7 @@ class LeboncoinListingsGetRecordShippingItemPrice(TypedDict):
 
 
 class LeboncoinListingsGetRecordShippingItemBasePrice(TypedDict):
-    """The price before Leboncoin's discount, when it shows one."""
+    """The price before leboncoin's discount, when it shows one."""
 
     amount: float
     currency: Literal["EUR"]
@@ -8878,17 +8971,17 @@ class LeboncoinListingsGetRecordShippingItemBasePrice(TypedDict):
 
 class LeboncoinListingsGetRecordShippingItem(TypedDict):
     type: Optional[str]
-    """Leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo,
+    """leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo,
     custom_shipping...
     """
     price: Optional[LeboncoinListingsGetRecordShippingItemPrice]
     """The price the listing shows; null when it shows none (jobs, gifts)."""
     base_price: Optional[LeboncoinListingsGetRecordShippingItemBasePrice]
-    """The price before Leboncoin's discount, when it shows one."""
+    """The price before leboncoin's discount, when it shows one."""
 
 
 class LeboncoinListingsGetRecordPaidOptions(TypedDict):
-    """The options the seller paid for, under Leboncoin's own names: urgent (the Urgent badge),
+    """The options the seller paid for, under leboncoin's own names: urgent (the Urgent badge),
     photosup (more photos), booster and continuous_top_ads (put back on top), gallery,
     sub_toplist, highlight; has_option when any is on.
     """
@@ -8906,7 +8999,7 @@ class LeboncoinListingsGetRecordPaidOptions(TypedDict):
 class LeboncoinListingsGetRecordPhotosItem(TypedDict):
     url: str
     is_floor_plan: bool
-    """Leboncoin's own reading of the photo as a floor plan (property listings)."""
+    """leboncoin's own reading of the photo as a floor plan (property listings)."""
 
 
 class LeboncoinListingsGetRecordVideosItem(TypedDict):
@@ -8919,15 +9012,15 @@ class LeboncoinListingsGetRecordVideosItem(TypedDict):
 
 class LeboncoinListingsGetRecordLocationDepartment(TypedDict):
     id: str
-    """Leboncoin's id: the department's number (13, 2A), or its own for a region."""
+    """leboncoin's id: the department's number (13, 2A), or its own for a region."""
     name: Optional[str]
 
 
 class LeboncoinListingsGetRecordLocationRegion(TypedDict):
-    """The region as Leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
+    """The region as leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
 
     id: str
-    """Leboncoin's id: the department's number (13, 2A), or its own for a region."""
+    """leboncoin's id: the department's number (13, 2A), or its own for a region."""
     name: Optional[str]
 
 
@@ -8938,13 +9031,13 @@ class LeboncoinListingsGetRecordLocation(TypedDict):
     """The part of the city, when the seller gave an address: Golfe Juan in Vallauris."""
     department: Optional[LeboncoinListingsGetRecordLocationDepartment]
     region: Optional[LeboncoinListingsGetRecordLocationRegion]
-    """The region as Leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
+    """The region as leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
     country_code: Optional[str]
     """ISO 3166-1 alpha-2."""
     latitude: Optional[float]
     longitude: Optional[float]
     precision: Optional[Literal["street_number", "street", "district", "city"]]
-    """What the point stands for, as Leboncoin says; null when it does not say."""
+    """What the point stands for, as leboncoin says; null when it does not say."""
     from_address: bool
     """The seller gave an address; otherwise only a city, and the point stands for the city."""
 
@@ -8952,15 +9045,15 @@ class LeboncoinListingsGetRecordLocation(TypedDict):
 class LeboncoinListingsGetRecordSeller(TypedDict):
     type: Literal["private", "pro"]
     id: Optional[str]
-    """Leboncoin's user id."""
+    """leboncoin's user id."""
     name: Optional[str]
     """The seller's name as the listing shows it: a pseudonym, or the shop's name."""
     store_id: Optional[str]
-    """The seller's store on Leboncoin (private sellers have one too)."""
+    """The seller's store on leboncoin (private sellers have one too)."""
     siren: Optional[str]
     """French company number, professional sellers who gave it."""
     activity_sector: Optional[str]
-    """Leboncoin's id of a professional seller's sector."""
+    """leboncoin's id of a professional seller's sector."""
     no_salesmen: bool
     """The seller refuses canvassing."""
     fees_url: Optional[str]
@@ -9014,7 +9107,7 @@ class LeboncoinListingsGetRecordCalendar(TypedDict):
 
 
 class LeboncoinListingsGetRecordIds(TypedDict):
-    """Every id Leboncoin gives with the listing."""
+    """Every id leboncoin gives with the listing."""
 
     listing_id: str
     user_id: Optional[str]
@@ -9027,9 +9120,9 @@ class LeboncoinListingsGetRecord(TypedDict):
     object: Literal["listing"]
     """The kind of record: a listing, whichever site it comes from."""
     id: str
-    """Leboncoin's listing id; repeated in ids.listing_id."""
+    """leboncoin's listing id; repeated in ids.listing_id."""
     featured: bool
-    """The listing has Leboncoin's "À la une" option (paid): searches show it with that badge, and
+    """The listing has leboncoin's "À la une" option (paid): searches show it with that badge, and
     at their top when sorted by date.
     """
     url: str
@@ -9041,11 +9134,11 @@ class LeboncoinListingsGetRecord(TypedDict):
     ad_type: Literal["offer", "demand"]
     """An offer (selling, renting, hiring) or a demand (looking for)."""
     status: str
-    """Leboncoin's status of the listing: active on a search page."""
+    """leboncoin's status of the listing: active on a search page."""
     price: Optional[LeboncoinListingsGetRecordPrice]
     """The price the listing shows; null when it shows none (jobs, gifts)."""
     buyer_fee: Optional[LeboncoinListingsGetRecordBuyerFee]
-    """What Leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
+    """What leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
     does not apply.
     """
     shipping: List[LeboncoinListingsGetRecordShippingItem]
@@ -9057,24 +9150,24 @@ class LeboncoinListingsGetRecord(TypedDict):
     last time it was put back on top (an option, an edit).
     """
     expires_at: Optional[str]
-    """When the listing goes offline unless renewed, UTC; null when Leboncoin does not say."""
+    """When the listing goes offline unless renewed, UTC; null when leboncoin does not say."""
     has_phone: bool
     """The listing shows a "Voir le numéro" button: leboncoin/phones/get reads its number."""
     is_boosted: bool
-    """Leboncoin's own flag for a listing pushed by an option."""
+    """leboncoin's own flag for a listing pushed by an option."""
     paid_options: LeboncoinListingsGetRecordPaidOptions
-    """The options the seller paid for, under Leboncoin's own names: urgent (the Urgent badge),
+    """The options the seller paid for, under leboncoin's own names: urgent (the Urgent badge),
     photosup (more photos), booster and continuous_top_ads (put back on top), gallery,
     sub_toplist, highlight; has_option when any is on.
     """
     photos: List[LeboncoinListingsGetRecordPhotosItem]
-    """Every photo, in the listing's order, at the largest size Leboncoin serves."""
+    """Every photo, in the listing's order, at the largest size leboncoin serves."""
     photo_count: int
     videos: List[LeboncoinListingsGetRecordVideosItem]
     location: LeboncoinListingsGetRecordLocation
     seller: LeboncoinListingsGetRecordSeller
     attributes: List[LeboncoinListingsGetRecordAttributesItem]
-    """Every attribute Leboncoin gives the listing, in its order and under its own key: the ones
+    """Every attribute leboncoin gives the listing, in its order and under its own key: the ones
     the page shows (brand, mileage, rooms, energy rating...), with their French labels, and the
     others (the seller's rating_score and rating_count, the car's price positioning...). Nothing
     a category adds is lost.
@@ -9084,9 +9177,9 @@ class LeboncoinListingsGetRecord(TypedDict):
     its price.
     """
     ids: LeboncoinListingsGetRecordIds
-    """Every id Leboncoin gives with the listing."""
+    """Every id leboncoin gives with the listing."""
     favorites: Optional[int]
-    """How many people saved the listing to their favorites, as Leboncoin counts them; given by a
+    """How many people saved the listing to their favorites, as leboncoin counts them; given by a
     listing read alone, never by a search.
     """
     source_url: str
@@ -9103,7 +9196,7 @@ class _LeboncoinListingsSearchOptionsRequired(TypedDict):
     """A leboncoin.fr search, exactly as the browser shows it once the search is set up (category,
     place, filters, keywords, sort), its `page` the page to start at (page=2 is the second
     page). Sort by date, newest first, with sort=time&order=desc ("Plus récentes"). Every filter
-    of the site is read; a parameter Leboncoin does not filter on is refused, never ignored.
+    of the site is read; a parameter leboncoin does not filter on is refused, never ignored.
     Examples:
     "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
     "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
@@ -9117,17 +9210,17 @@ class LeboncoinListingsSearchOptions(_LeboncoinListingsSearchOptionsRequired, to
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
     given with (otherwise `invalid_cursor`). Leave it out to start at the URL's page. It goes on
-    where the previous page ended, as Leboncoin's own next page does: a page reached by its URL
-    alone is read as a link to it shows it, and Leboncoin may skip the listings that the
+    where the previous page ended, as leboncoin's own next page does: a page reached by its URL
+    alone is read as a link to it shows it, and leboncoin may skip the listings that the
     featured copies of the page before pushed down.
     """
 
 
 class LeboncoinListingsSearchRecordCategory(TypedDict):
     id: str
-    """Leboncoin's category id: 2 cars, 9 property sales, 10 rentals..."""
+    """leboncoin's category id: 2 cars, 9 property sales, 10 rentals..."""
     name: str
-    """As Leboncoin names it, in French."""
+    """As leboncoin names it, in French."""
 
 
 class LeboncoinListingsSearchRecordPrice(TypedDict):
@@ -9139,7 +9232,7 @@ class LeboncoinListingsSearchRecordPrice(TypedDict):
 
 
 class LeboncoinListingsSearchRecordBuyerFee(TypedDict):
-    """What Leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
+    """What leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
     does not apply.
     """
 
@@ -9157,7 +9250,7 @@ class LeboncoinListingsSearchRecordShippingItemPrice(TypedDict):
 
 
 class LeboncoinListingsSearchRecordShippingItemBasePrice(TypedDict):
-    """The price before Leboncoin's discount, when it shows one."""
+    """The price before leboncoin's discount, when it shows one."""
 
     amount: float
     currency: Literal["EUR"]
@@ -9166,17 +9259,17 @@ class LeboncoinListingsSearchRecordShippingItemBasePrice(TypedDict):
 
 class LeboncoinListingsSearchRecordShippingItem(TypedDict):
     type: Optional[str]
-    """Leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo,
+    """leboncoin's name of the carrier or service: mondial_relay, shop2shop, colissimo,
     custom_shipping...
     """
     price: Optional[LeboncoinListingsSearchRecordShippingItemPrice]
     """The price the listing shows; null when it shows none (jobs, gifts)."""
     base_price: Optional[LeboncoinListingsSearchRecordShippingItemBasePrice]
-    """The price before Leboncoin's discount, when it shows one."""
+    """The price before leboncoin's discount, when it shows one."""
 
 
 class LeboncoinListingsSearchRecordPaidOptions(TypedDict):
-    """The options the seller paid for, under Leboncoin's own names: urgent (the Urgent badge),
+    """The options the seller paid for, under leboncoin's own names: urgent (the Urgent badge),
     photosup (more photos), booster and continuous_top_ads (put back on top), gallery,
     sub_toplist, highlight; has_option when any is on.
     """
@@ -9194,7 +9287,7 @@ class LeboncoinListingsSearchRecordPaidOptions(TypedDict):
 class LeboncoinListingsSearchRecordPhotosItem(TypedDict):
     url: str
     is_floor_plan: bool
-    """Leboncoin's own reading of the photo as a floor plan (property listings)."""
+    """leboncoin's own reading of the photo as a floor plan (property listings)."""
 
 
 class LeboncoinListingsSearchRecordVideosItem(TypedDict):
@@ -9207,15 +9300,15 @@ class LeboncoinListingsSearchRecordVideosItem(TypedDict):
 
 class LeboncoinListingsSearchRecordLocationDepartment(TypedDict):
     id: str
-    """Leboncoin's id: the department's number (13, 2A), or its own for a region."""
+    """leboncoin's id: the department's number (13, 2A), or its own for a region."""
     name: Optional[str]
 
 
 class LeboncoinListingsSearchRecordLocationRegion(TypedDict):
-    """The region as Leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
+    """The region as leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
 
     id: str
-    """Leboncoin's id: the department's number (13, 2A), or its own for a region."""
+    """leboncoin's id: the department's number (13, 2A), or its own for a region."""
     name: Optional[str]
 
 
@@ -9226,13 +9319,13 @@ class LeboncoinListingsSearchRecordLocation(TypedDict):
     """The part of the city, when the seller gave an address: Golfe Juan in Vallauris."""
     department: Optional[LeboncoinListingsSearchRecordLocationDepartment]
     region: Optional[LeboncoinListingsSearchRecordLocationRegion]
-    """The region as Leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
+    """The region as leboncoin files it (its former regions: Aquitaine, Rhône-Alpes)."""
     country_code: Optional[str]
     """ISO 3166-1 alpha-2."""
     latitude: Optional[float]
     longitude: Optional[float]
     precision: Optional[Literal["street_number", "street", "district", "city"]]
-    """What the point stands for, as Leboncoin says; null when it does not say."""
+    """What the point stands for, as leboncoin says; null when it does not say."""
     from_address: bool
     """The seller gave an address; otherwise only a city, and the point stands for the city."""
 
@@ -9240,15 +9333,15 @@ class LeboncoinListingsSearchRecordLocation(TypedDict):
 class LeboncoinListingsSearchRecordSeller(TypedDict):
     type: Literal["private", "pro"]
     id: Optional[str]
-    """Leboncoin's user id."""
+    """leboncoin's user id."""
     name: Optional[str]
     """The seller's name as the listing shows it: a pseudonym, or the shop's name."""
     store_id: Optional[str]
-    """The seller's store on Leboncoin (private sellers have one too)."""
+    """The seller's store on leboncoin (private sellers have one too)."""
     siren: Optional[str]
     """French company number, professional sellers who gave it."""
     activity_sector: Optional[str]
-    """Leboncoin's id of a professional seller's sector."""
+    """leboncoin's id of a professional seller's sector."""
     no_salesmen: bool
     """The seller refuses canvassing."""
     fees_url: Optional[str]
@@ -9302,7 +9395,7 @@ class LeboncoinListingsSearchRecordCalendar(TypedDict):
 
 
 class LeboncoinListingsSearchRecordIds(TypedDict):
-    """Every id Leboncoin gives with the listing."""
+    """Every id leboncoin gives with the listing."""
 
     listing_id: str
     user_id: Optional[str]
@@ -9315,14 +9408,14 @@ class LeboncoinListingsSearchRecord(TypedDict):
     object: Literal["listing"]
     """The kind of record: a listing, whichever site it comes from."""
     id: str
-    """Leboncoin's listing id; repeated in ids.listing_id."""
+    """leboncoin's listing id; repeated in ids.listing_id."""
     position: int
     """Its place among the cards the search shows, across pages (35 a page): 36 is the first of
     page 2. A featured copy has a place of its own, as on the page.
     """
     featured: bool
-    """Shown with Leboncoin's "À la une" badge at this place (a paid option). Sorted by date,
-    Leboncoin also puts such listings at the top of the page: the same listing then comes twice,
+    """Shown with leboncoin's "À la une" badge at this place (a paid option). Sorted by date,
+    leboncoin also puts such listings at the top of the page: the same listing then comes twice,
     featured at the top and in its own place by date, as the page shows it.
     """
     url: str
@@ -9334,11 +9427,11 @@ class LeboncoinListingsSearchRecord(TypedDict):
     ad_type: Literal["offer", "demand"]
     """An offer (selling, renting, hiring) or a demand (looking for)."""
     status: str
-    """Leboncoin's status of the listing: active on a search page."""
+    """leboncoin's status of the listing: active on a search page."""
     price: Optional[LeboncoinListingsSearchRecordPrice]
     """The price the listing shows; null when it shows none (jobs, gifts)."""
     buyer_fee: Optional[LeboncoinListingsSearchRecordBuyerFee]
-    """What Leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
+    """What leboncoin adds for a buyer who pays on the site (its buyer protection); null when it
     does not apply.
     """
     shipping: List[LeboncoinListingsSearchRecordShippingItem]
@@ -9350,24 +9443,24 @@ class LeboncoinListingsSearchRecord(TypedDict):
     last time it was put back on top (an option, an edit).
     """
     expires_at: Optional[str]
-    """When the listing goes offline unless renewed, UTC; null when Leboncoin does not say."""
+    """When the listing goes offline unless renewed, UTC; null when leboncoin does not say."""
     has_phone: bool
     """The listing shows a "Voir le numéro" button: leboncoin/phones/get reads its number."""
     is_boosted: bool
-    """Leboncoin's own flag for a listing pushed by an option."""
+    """leboncoin's own flag for a listing pushed by an option."""
     paid_options: LeboncoinListingsSearchRecordPaidOptions
-    """The options the seller paid for, under Leboncoin's own names: urgent (the Urgent badge),
+    """The options the seller paid for, under leboncoin's own names: urgent (the Urgent badge),
     photosup (more photos), booster and continuous_top_ads (put back on top), gallery,
     sub_toplist, highlight; has_option when any is on.
     """
     photos: List[LeboncoinListingsSearchRecordPhotosItem]
-    """Every photo, in the listing's order, at the largest size Leboncoin serves."""
+    """Every photo, in the listing's order, at the largest size leboncoin serves."""
     photo_count: int
     videos: List[LeboncoinListingsSearchRecordVideosItem]
     location: LeboncoinListingsSearchRecordLocation
     seller: LeboncoinListingsSearchRecordSeller
     attributes: List[LeboncoinListingsSearchRecordAttributesItem]
-    """Every attribute Leboncoin gives the listing, in its order and under its own key: the ones
+    """Every attribute leboncoin gives the listing, in its order and under its own key: the ones
     the page shows (brand, mileage, rooms, energy rating...), with their French labels, and the
     others (the seller's rating_score and rating_count, the car's price positioning...). Nothing
     a category adds is lost.
@@ -9377,7 +9470,7 @@ class LeboncoinListingsSearchRecord(TypedDict):
     its price.
     """
     ids: LeboncoinListingsSearchRecordIds
-    """Every id Leboncoin gives with the listing."""
+    """Every id leboncoin gives with the listing."""
     source_url: str
     """The search page these values were read from, its page included."""
     observed_at: str
@@ -9400,8 +9493,8 @@ class LeboncoinMessagesListOptions(_LeboncoinMessagesListOptionsRequired, total=
     """The options of ``leboncoin/messages/list``."""
 
     account: str
-    """The connected Leboncoin account the conversation is in (GET /v2/accounts). Left out, the
-    platform takes the first of your Leboncoin accounts with a free slot. Examples:
+    """The connected leboncoin account the conversation is in (GET /v2/accounts). Left out, the
+    platform takes the first of your leboncoin accounts with a free slot. Examples:
     "acc_7Hq2Kd9mX4pL".
     """
     cursor: str
@@ -9414,7 +9507,7 @@ class LeboncoinMessagesListRecordTemplate(TypedDict, total=False):
     """A ready-made message: which one, and whether its writer changed its words."""
 
     id: Optional[str]
-    """Leboncoin's name for it: vehicles_availability (is the car still available?),
+    """leboncoin's name for it: vehicles_availability (is the car still available?),
     consumergoods_availability, seller_availability_1 (a seller's answer).
     """
     modified: Optional[bool]
@@ -9426,7 +9519,7 @@ class LeboncoinMessagesListRecord(TypedDict):
 
     object: Literal["message"]
     id: str
-    """The message's id on Leboncoin."""
+    """The message's id on leboncoin."""
     position: int
     """Its rank from the first message written: 1 opened the conversation."""
     conversation_id: str
@@ -9434,7 +9527,7 @@ class LeboncoinMessagesListRecord(TypedDict):
     text: Optional[str]
     """As written, a ready-made message as its writer left it."""
     kind: Optional[str]
-    """text, or template: one of the ready-made messages Leboncoin offers."""
+    """text, or template: one of the ready-made messages leboncoin offers."""
     template: Optional[LeboncoinMessagesListRecordTemplate]
     """A ready-made message: which one, and whether its writer changed its words."""
     sent_at: Optional[str]
@@ -9445,7 +9538,7 @@ class LeboncoinMessagesListRecord(TypedDict):
     read_by_other: Optional[bool]
     """Whether the person on the other side has read the account's messages up to this one."""
     attachments: List[Dict[str, Any]]
-    """Its photos and files, as Leboncoin gives them."""
+    """Its photos and files, as leboncoin gives them."""
     source_url: str
     """The conversation on leboncoin.fr."""
     observed_at: str
@@ -9471,8 +9564,8 @@ class LeboncoinMessagesSendOptions(_LeboncoinMessagesSendOptionsRequired, total=
     """The options of ``leboncoin/messages/send``."""
 
     account: str
-    """The connected Leboncoin account that writes, the conversation's own (GET /v2/accounts). Left
-    out, the platform takes the first of your Leboncoin accounts with a message left today and a
+    """The connected leboncoin account that writes, the conversation's own (GET /v2/accounts). Left
+    out, the platform takes the first of your leboncoin accounts with a message left today and a
     free slot. Examples: "acc_7Hq2Kd9mX4pL".
     """
 
@@ -9481,7 +9574,7 @@ class LeboncoinMessagesSendRecordTemplate(TypedDict, total=False):
     """A ready-made message: which one, and whether its writer changed its words."""
 
     id: Optional[str]
-    """Leboncoin's name for it: vehicles_availability (is the car still available?),
+    """leboncoin's name for it: vehicles_availability (is the car still available?),
     consumergoods_availability, seller_availability_1 (a seller's answer).
     """
     modified: Optional[bool]
@@ -9493,15 +9586,15 @@ class LeboncoinMessagesSendRecord(TypedDict):
 
     object: Literal["message"]
     id: str
-    """The message's id on Leboncoin."""
+    """The message's id on leboncoin."""
     position: int
     """1: the message just sent."""
     conversation_id: str
     """The conversation's id, as conversations/list's `id`."""
     text: Optional[str]
-    """As Leboncoin keeps it."""
+    """As leboncoin keeps it."""
     kind: Optional[str]
-    """text, or template: one of the ready-made messages Leboncoin offers."""
+    """text, or template: one of the ready-made messages leboncoin offers."""
     template: Optional[LeboncoinMessagesSendRecordTemplate]
     """A ready-made message: which one, and whether its writer changed its words."""
     sent_at: Optional[str]
@@ -9512,7 +9605,7 @@ class LeboncoinMessagesSendRecord(TypedDict):
     read_by_other: Optional[bool]
     """Whether the person on the other side has read the account's messages up to this one."""
     attachments: List[Dict[str, Any]]
-    """Its photos and files, as Leboncoin gives them."""
+    """Its photos and files, as leboncoin gives them."""
     source_url: str
     """The conversation on leboncoin.fr."""
     observed_at: str
@@ -9532,22 +9625,22 @@ class LeboncoinPhonesGetOptions(_LeboncoinPhonesGetOptionsRequired, total=False)
     """The options of ``leboncoin/phones/get``."""
 
     account: str
-    """The connected Leboncoin account to read with (GET /v2/accounts). Left out, the platform
-    takes the first of your Leboncoin accounts with a free slot.
+    """The connected leboncoin account to read with (GET /v2/accounts). Left out, the platform
+    takes the first of your leboncoin accounts with a free slot.
     """
 
 
 class LeboncoinPhonesGetRecordPhone(TypedDict):
     status: Literal["found", "none"]
-    """found; none when Leboncoin gave no number: the listing has no "Voir le numéro" button (a
+    """found; none when leboncoin gave no number: the listing has no "Voir le numéro" button (a
     seller who does not want calls shows none, `has_phone` false), or it is no longer online.
-    Leboncoin answers both the same way; whether a listing is still online is
+    leboncoin answers both the same way; whether a listing is still online is
     leboncoin/listings/check's question.
     """
     number: Optional[str]
     """The seller's own number, E.164 (+33...)."""
     tracking_number: Optional[str]
-    """The relay number Leboncoin shows instead when the seller has call tracking (a call to it
+    """The relay number leboncoin shows instead when the seller has call tracking (a call to it
     reaches the seller and is counted for them), E.164; null when the listing shows the seller's
     own number.
     """
@@ -9559,7 +9652,7 @@ class LeboncoinPhonesGetRecord(TypedDict):
 
     object: Literal["phone"]
     listing_id: str
-    """Leboncoin's listing id."""
+    """leboncoin's listing id."""
     listing_url: Optional[str]
     """The listing's address when it was given as a URL; null for an id alone (it does not say the
     category).
@@ -13625,7 +13718,7 @@ TripadvisorReviewsListOptionsTravelerTypesItem = Literal[
 
 class _TripadvisorReviewsListOptionsRequired(TypedDict):
     place: str
-    """The place: its page on TripAdvisor, from any of its sites (a hotel's, a restaurant's, an
+    """The place: its page on Tripadvisor, from any of its sites (a hotel's, a restaurant's, an
     attraction's, a tour's, or one of its reviews' pages: the address holds -d<number>-), or
     that number alone (119768). A city's page has none and is refused. Examples:
     "https://www.tripadvisor.com/Hotel_Review-g60750-d119768-Reviews-Doubletree_By_Hilton_Hotel_San_Diego_Del_Mar-San_Diego_California.html".
@@ -13636,9 +13729,9 @@ class TripadvisorReviewsListOptions(_TripadvisorReviewsListOptionsRequired, tota
     """The options of ``tripadvisor/reviews/list``."""
 
     sort: TripadvisorReviewsListOptionsSort
-    """The order the list offers: newest written first; detailed (TripAdvisor's mix of recency and
+    """The order the list offers: newest written first; detailed (Tripadvisor's mix of recency and
     how much a review says); most_insightful, offered on tours and tickets (elsewhere
-    TripAdvisor answers in the newest order). Default: "newest".
+    Tripadvisor answers in the newest order). Default: "newest".
     """
     ratings: List[int]
     """The reviews of these ratings only (any of them), as the list's Traveler rating filter. All
@@ -13655,8 +13748,8 @@ class TripadvisorReviewsListOptions(_TripadvisorReviewsListOptionsRequired, tota
     """
     language: str
     """The reviews in one language only, as the list's Read reviews in: those written in it and
-    TripAdvisor's machine translations into it (`translation` says which). Its code: en, fr, es,
-    he, zh-CN... All when not set; then a review comes in English when TripAdvisor has a
+    Tripadvisor's machine translations into it (`translation` says which). Its code: en, fr, es,
+    he, zh-CN... All when not set; then a review comes in English when Tripadvisor has a
     translation of it, else as written. Examples: "es".
     """
     query: str
@@ -13664,9 +13757,9 @@ class TripadvisorReviewsListOptions(_TripadvisorReviewsListOptionsRequired, tota
     "pool".
     """
     safety_alerts_only: bool
-    """Only the reviews TripAdvisor marks with a traveler safety alert. Default: false."""
+    """Only the reviews Tripadvisor marks with a traveler safety alert. Default: false."""
     locale: str
-    """TripAdvisor's locale for the visit (en-US, fr-FR...); the reviews' language is `language`'s.
+    """Tripadvisor's locale for the visit (en-US, fr-FR...); the reviews' language is `language`'s.
     Default: "en-US". Examples: "en-US".
     """
     cursor: str
@@ -13699,11 +13792,11 @@ class TripadvisorReviewsListRecordTranslation(TypedDict, total=False):
     """machine or human."""
     original_language: Optional[str]
     provider: Optional[str]
-    """The machine translation's provider, as TripAdvisor names it: PHRASE..."""
+    """The machine translation's provider, as Tripadvisor names it: PHRASE..."""
 
 
 class TripadvisorReviewsListRecordVisit(TypedDict, total=False):
-    """When they stayed or visited, as TripAdvisor gives it: a month."""
+    """When they stayed or visited, as Tripadvisor gives it: a month."""
 
     year: Optional[int]
     month: Optional[int]
@@ -13732,9 +13825,9 @@ class TripadvisorReviewsListRecordPartner(TypedDict, total=False):
 
 class TripadvisorReviewsListRecordReviewerHometown(TypedDict, total=False):
     name: Optional[str]
-    """As TripAdvisor names it, or as the reviewer wrote it."""
+    """As Tripadvisor names it, or as the reviewer wrote it."""
     location_id: Optional[str]
-    """TripAdvisor's id for it, when it knows the place."""
+    """Tripadvisor's id for it, when it knows the place."""
 
 
 class TripadvisorReviewsListRecordReviewer(TypedDict, total=False):
@@ -13745,7 +13838,7 @@ class TripadvisorReviewsListRecordReviewer(TypedDict, total=False):
     photo_url: Optional[str]
     verified: bool
     contributions: Optional[int]
-    """Their contributions on TripAdvisor, reviews and photos."""
+    """Their contributions on Tripadvisor, reviews and photos."""
     helpful_votes: Optional[int]
     """The helpful votes they received."""
     hometown: Optional[TripadvisorReviewsListRecordReviewerHometown]
@@ -13775,7 +13868,7 @@ class TripadvisorReviewsListRecord(TypedDict):
 
     object: Literal["review"]
     id: str
-    """The review's id on TripAdvisor."""
+    """The review's id on Tripadvisor."""
     position: int
     """Its rank in the list, across pages."""
     place: TripadvisorReviewsListRecordPlace
@@ -13793,13 +13886,13 @@ class TripadvisorReviewsListRecord(TypedDict):
     created_at: Optional[str]
     """When it was written, UTC."""
     visit: Optional[TripadvisorReviewsListRecordVisit]
-    """When they stayed or visited, as TripAdvisor gives it: a month."""
+    """When they stayed or visited, as Tripadvisor gives it: a month."""
     traveler_type: Optional[str]
     """families, couples, solo_travelers, business_travelers or groups_of_friends."""
     aspects: List[TripadvisorReviewsListRecordAspectsItem]
     """The sub-ratings out of 5, by their label in English: Rooms, Service, Food, Value..."""
     tips: List[str]
-    """The reviewer's tips, as given (TripAdvisor sometimes gives one twice)."""
+    """The reviewer's tips, as given (Tripadvisor sometimes gives one twice)."""
     photos: List[TripadvisorReviewsListRecordPhotosItem]
     """Every photo of the review, at its full size."""
     photo_count: int
@@ -13808,7 +13901,7 @@ class TripadvisorReviewsListRecord(TypedDict):
     pinned: bool
     """The review the owner pinned: second on page 1 of a list without filters."""
     safety_alert: bool
-    """Whether TripAdvisor marks it with a traveler safety alert."""
+    """Whether Tripadvisor marks it with a traveler safety alert."""
     partner: Optional[TripadvisorReviewsListRecordPartner]
     """When it was collected with a business (DoubleTree by Hilton...)."""
     reviewer: Optional[TripadvisorReviewsListRecordReviewer]
@@ -13817,7 +13910,7 @@ class TripadvisorReviewsListRecord(TypedDict):
     url: Optional[str]
     """The review's own page."""
     source_url: str
-    """The place's page on TripAdvisor."""
+    """The place's page on Tripadvisor."""
     observed_at: str
     """When it was read, UTC."""
 
@@ -16777,6 +16870,1178 @@ class YelpReviewsListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- youtube/channels/get
+
+
+class YoutubeChannelsGetOptions(TypedDict):
+    """The options of ``youtube/channels/get``."""
+
+    channel: str
+    """The channel: its id (UC followed by 22 letters, digits, - or _), its handle (@name) or the
+    address of any of its pages (https://www.youtube.com/@name, /channel/UC..., /c/name,
+    /user/name, or a tab's address). A handle or an address is first resolved to the channel's
+    id, as YouTube's app follows a link: no extra credit. Examples: "@MrBeast",
+    "UCX6OQ3DkcsbYNE6H8uQQuVA", "https://www.youtube.com/@NASA".
+    """
+
+
+class YoutubeChannelsGetRecordLinksItem(TypedDict):
+    title: Optional[str]
+    """The name the channel gave the link."""
+    url: Optional[str]
+    """Where it leads, without YouTube's redirect."""
+    display_url: Optional[str]
+    """The link as the About writes it (instagram.com/mrbeast)."""
+    favicon_url: Optional[str]
+    """The site's icon, as the About draws it."""
+
+
+class YoutubeChannelsGetRecordAvatarItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeChannelsGetRecordBannerItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeChannelsGetRecordFeaturedVideo(TypedDict):
+    """The video the channel plays at the top of its Home for a visitor (its trailer or a video it
+    chose), when it has one.
+    """
+
+    id: str
+    """The video's id: youtube/videos/get takes it."""
+    url: str
+    title: Optional[str]
+    views: Optional[int]
+    """Its views, exact."""
+    views_text: Optional[str]
+    published_text: Optional[str]
+    """When it was published, as YouTube writes it ("4 days ago")."""
+
+
+class YoutubeChannelsGetRecordIds(TypedDict):
+    channel_id: str
+
+
+class YoutubeChannelsGetRecord(TypedDict):
+    """A record of ``youtube/channels/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["channel"]
+    id: str
+    """The channel's id on YouTube (UC...), which never changes: youtube/videos/list takes it."""
+    url: str
+    """The channel's page, by its id."""
+    handle: Optional[str]
+    """The channel's handle (@name), which its owner can change."""
+    handle_url: Optional[str]
+    """The channel's page, by its handle."""
+    title: Optional[str]
+    """The channel's name."""
+    description: Optional[str]
+    """The description, whole, as the channel wrote it."""
+    is_verified: bool
+    """Whether YouTube shows its verified badge after the name."""
+    subscribers: Optional[int]
+    """The subscribers, rounded as YouTube shows them to everyone ("4.73K subscribers" is 4730,
+    "529M subscribers" 529000000). Null when the channel hides them.
+    """
+    subscribers_text: Optional[str]
+    """The subscribers as YouTube writes them ("4.73K subscribers")."""
+    views: Optional[int]
+    """The views of all the channel's videos, exact. Null when the About says none."""
+    videos: Optional[int]
+    """How many videos the channel has published, exact."""
+    joined_on: Optional[str]
+    """The day the channel joined YouTube, as its About says it to a visitor of the US ("Joined Sep
+    9, 2013").
+    """
+    country: Optional[str]
+    """The country the channel says it is from, its name in English. Null when it says none."""
+    links: List[YoutubeChannelsGetRecordLinksItem]
+    """The links the About lists, in its order: the channel's website, its socials."""
+    has_business_email: bool
+    """Whether the channel gives a business email in its About. YouTube shows the email signed in
+    only, behind a reCAPTCHA: the email itself is not given.
+    """
+    keywords: List[str]
+    """The keywords the channel set, one by one."""
+    avatar: List[YoutubeChannelsGetRecordAvatarItem]
+    """The channel's picture in every size YouTube gives, smallest first (900x900 last)."""
+    banner: List[YoutubeChannelsGetRecordBannerItem]
+    """The channel's banner in every size YouTube gives, smallest first. Empty when it has none."""
+    featured_video: Optional[YoutubeChannelsGetRecordFeaturedVideo]
+    """The video the channel plays at the top of its Home for a visitor (its trailer or a video it
+    chose), when it has one.
+    """
+    tabs: List[str]
+    """The channel's tabs, in their order, by the name of their address: home, videos, shorts,
+    live, playlists, posts, podcasts, courses, store... (youtube/videos/list lists videos,
+    shorts and live).
+    """
+    is_family_safe: Optional[bool]
+    """Whether YouTube rates the channel family safe."""
+    available_countries: List[str]
+    """The countries where the channel can be watched, as ISO codes (US, FR...), in the order
+    YouTube gives them.
+    """
+    rss_url: Optional[str]
+    """The channel's feed of its latest videos (Atom)."""
+    ids: YoutubeChannelsGetRecordIds
+    source_url: str
+    """The channel's About on youtube.com, as the channel was named."""
+    observed_at: str
+
+
+# -- youtube/channels/search
+
+
+class _YoutubeChannelsSearchOptionsRequired(TypedDict):
+    query: str
+    """Words to search for, as typed in YouTube's search box (a name, a subject, a brand).
+    Examples: "n8n".
+    """
+
+
+class YoutubeChannelsSearchOptions(_YoutubeChannelsSearchOptionsRequired, total=False):
+    """The options of ``youtube/channels/search``."""
+
+    language: str
+    """The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+    `subscribers_text` is written in it ("254K subscribers", "1,6 M d’abonnés"), and
+    `subscribers` read in it. Default: "en".
+    """
+    country: str
+    """The visitor's country, two letters (US, GB, FR, IN...), whose people YouTube searches for.
+    Default: "US".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class YoutubeChannelsSearchRecordIds(TypedDict):
+    channel_id: str
+
+
+class YoutubeChannelsSearchRecordThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeChannelsSearchRecord(TypedDict):
+    """A record of ``youtube/channels/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["channel"]
+    position: int
+    """The channel's rank in the search, across pages."""
+    id: str
+    """The channel's id on YouTube (UC...)."""
+    ids: YoutubeChannelsSearchRecordIds
+    url: str
+    """Its page, at its @handle (or its id when it has none)."""
+    title: Optional[str]
+    """The channel's name."""
+    handle: Optional[str]
+    """Its @handle."""
+    description_snippet: Optional[str]
+    """The start of its description as the result shows it, cut by YouTube with "..."; null when it
+    has none.
+    """
+    subscribers: Optional[int]
+    """Its subscribers, rounded as YouTube shows them (254K is 254000, "1,6 M" 1600000); null when
+    the channel hides them.
+    """
+    subscribers_text: Optional[str]
+    """As shown, in `language` (254K subscribers)."""
+    is_verified: bool
+    """YouTube's verified badge."""
+    is_artist: bool
+    """An official artist channel's badge."""
+    thumbnails: List[YoutubeChannelsSearchRecordThumbnailsItem]
+    """Its avatar in its sizes, the largest last."""
+    source_url: str
+    """The results page of youtube.com for this search, filtered by "Channels"."""
+    observed_at: str
+
+
+# -- youtube/comments/list
+
+
+YoutubeCommentsListOptionsSort = Literal["top", "newest"]
+
+
+class _YoutubeCommentsListOptionsRequired(TypedDict):
+    video: str
+    """The video: its id (11 letters, digits, - or _) or any of its links (youtube.com/watch?v=...,
+    youtu.be/..., /shorts/..., /live/..., /embed/...). Examples: "e3OV3LnrS7o",
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+    """
+
+
+class YoutubeCommentsListOptions(_YoutubeCommentsListOptionsRequired, total=False):
+    """The options of ``youtube/comments/list``."""
+
+    comment: str
+    """A comment of the video, to list its replies (10 a page, oldest first) instead of the video's
+    comments: its id (`id` of a record, Ug...) or its link (watch?v=...&lc=Ug...). A reply's id
+    lists its thread's replies. Examples: "UgxAql95_2yQOWVUsad4AaABAg".
+    """
+    sort: YoutubeCommentsListOptionsSort
+    """The order of the video's comments, as its sort menu: top, YouTube's own order of the most
+    relevant (the creator's pinned comment first); newest, the latest first (a pinned comment
+    stays first). Replies come oldest first. Default: "top".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the video, sort and
+    comment it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class YoutubeCommentsListRecordIds(TypedDict):
+    comment_id: str
+    video_id: str
+    parent_id: Optional[str]
+    """A reply's thread: the comment it answers; null for a comment."""
+    author_channel_id: Optional[str]
+
+
+class YoutubeCommentsListRecordLinksItem(TypedDict):
+    type: Literal["link", "timestamp", "video", "playlist", "hashtag", "channel"]
+    text: Optional[str]
+    url: Optional[str]
+    seconds: Optional[int]
+
+
+class YoutubeCommentsListRecordAuthorThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeCommentsListRecordAuthor(TypedDict):
+    channel_id: Optional[str]
+    """The author's channel (UC...)."""
+    name: Optional[str]
+    """As the comment shows it: its @handle, or its name."""
+    handle: Optional[str]
+    url: Optional[str]
+    """Its channel's page."""
+    thumbnails: List[YoutubeCommentsListRecordAuthorThumbnailsItem]
+    """Its avatar."""
+    is_verified: bool
+    is_artist: bool
+    """An official artist channel's badge."""
+    is_creator: bool
+    """The video's own creator."""
+
+
+class YoutubeCommentsListRecord(TypedDict):
+    """A record of ``youtube/comments/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["comment"]
+    id: str
+    """The comment's id on YouTube (a reply's is its thread's, a dot, its own)."""
+    ids: YoutubeCommentsListRecordIds
+    url: str
+    """The comment on its video's page (its link, `lc`)."""
+    position: int
+    """Its place in the list, across pages."""
+    is_reply: bool
+    text: Optional[str]
+    """The comment, as written, its lines apart (emojis as characters)."""
+    links: List[YoutubeCommentsListRecordLinksItem]
+    """The links of the comment, in order: a web page (`link`, its address itself, not YouTube's
+    redirect), a moment of the video (`timestamp`, with its `seconds`), another video, a
+    playlist, a hashtag or a channel (an @mention).
+    """
+    published_text: Optional[str]
+    """When it was written, as YouTube tells a visitor (4 months ago)."""
+    is_edited: bool
+    """Edited by its author."""
+    likes: int
+    """Its likes, as YouTube shows them: exact below a thousand, rounded above (1.2K is 1200)."""
+    reply_count: int
+    """Its replies, as YouTube counts them (a reply has none)."""
+    is_pinned: bool
+    """Pinned by the video's creator, first of the top comments."""
+    is_hearted: bool
+    """Hearted by the video's creator."""
+    has_creator_reply: bool
+    """The video's creator is among its replies."""
+    author: YoutubeCommentsListRecordAuthor
+    source_url: str
+    """The video's page on youtube.com (with the comment, for its replies)."""
+    observed_at: str
+
+
+# -- youtube/transcripts/get
+
+
+class YoutubeTranscriptsGetOptions(TypedDict):
+    """The options of ``youtube/transcripts/get``."""
+
+    video: str
+    """The video: its id (11 letters, digits, - or _) or any of its links (youtube.com/watch?v=...,
+    youtu.be/..., /shorts/..., /live/..., /embed/...). Examples: "qsrVPdo6svc",
+    "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+    """
+
+
+class YoutubeTranscriptsGetRecordIds(TypedDict):
+    video_id: str
+    channel_id: Optional[str]
+    """Its channel's id (UC...)."""
+
+
+class YoutubeTranscriptsGetRecordChannel(TypedDict):
+    """The channel that published the video."""
+
+    id: Optional[str]
+    title: Optional[str]
+    handle: Optional[str]
+    """Its @handle."""
+    url: Optional[str]
+    """Its page."""
+
+
+class YoutubeTranscriptsGetRecordChaptersItem(TypedDict):
+    title: Optional[str]
+    """As its author wrote it (Intro)."""
+    start_ms: Optional[int]
+
+
+class YoutubeTranscriptsGetRecordSegmentsItem(TypedDict):
+    start_ms: Optional[int]
+    """When it is said, from the start of the video (to the second, as the panel starts it)."""
+    end_ms: Optional[int]
+    """When it ends, to the millisecond (an automatic line may overlap the next)."""
+    timestamp: Optional[str]
+    """As shown (1:02:33)."""
+    text: str
+    """The line, as the transcript writes it ([Music], ♪...)."""
+    chapter: Optional[str]
+    """The title of its chapter; null without chapters."""
+
+
+class YoutubeTranscriptsGetRecord(TypedDict):
+    """A record of ``youtube/transcripts/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["transcript"]
+    id: str
+    """The video's id on YouTube, 11 characters."""
+    ids: YoutubeTranscriptsGetRecordIds
+    url: str
+    """The video's page."""
+    title: Optional[str]
+    """The video's title."""
+    channel: Optional[YoutubeTranscriptsGetRecordChannel]
+    """The channel that published the video."""
+    language: Optional[str]
+    """The transcript's language code (en, de...), the one the page shows."""
+    is_auto_generated: Optional[bool]
+    """Made by YouTube from the video's speech, not written by its author."""
+    chapters: List[YoutubeTranscriptsGetRecordChaptersItem]
+    """The video's chapters, as the transcript groups its lines; empty for a video without."""
+    segments: List[YoutubeTranscriptsGetRecordSegmentsItem]
+    """The lines of the transcript, in order."""
+    text: str
+    """The whole transcript, its lines apart."""
+    source_url: str
+    """The video's page on youtube.com."""
+    observed_at: str
+
+
+# -- youtube/videos/get
+
+
+class YoutubeVideosGetOptions(TypedDict):
+    """The options of ``youtube/videos/get``."""
+
+    video: str
+    """The video: its id (11 letters, digits, - or _) or any of its links (youtube.com/watch?v=...,
+    youtu.be/..., /shorts/..., /live/..., /embed/..., m.youtube.com, music.youtube.com).
+    Examples: "dQw4w9WgXcQ", "https://youtu.be/dQw4w9WgXcQ",
+    "https://www.youtube.com/shorts/gEElEzKazYA".
+    """
+
+
+class YoutubeVideosGetRecordIds(TypedDict):
+    video_id: str
+    channel_id: Optional[str]
+    """Its channel's id (UC...)."""
+
+
+class YoutubeVideosGetRecordDescriptionLinksItem(TypedDict):
+    type: Literal["link", "timestamp", "video", "playlist", "hashtag", "channel"]
+    text: Optional[str]
+    """The words linked, as written."""
+    url: Optional[str]
+    seconds: Optional[int]
+    """Where a timestamp starts the video."""
+
+
+class YoutubeVideosGetRecordLive(TypedDict):
+    """A live stream: when it started and ended; null for a video."""
+
+    is_live_now: bool
+    started_at: Optional[str]
+    ended_at: Optional[str]
+
+
+class YoutubeVideosGetRecordPlayability(TypedDict):
+    """Whether YouTube plays it to a visitor in the US: OK, or why not (UNPLAYABLE "This live
+    stream recording is not available.", LOGIN_REQUIRED for a video for adults...).
+    """
+
+    status: Optional[str]
+    reason: Optional[str]
+
+
+class YoutubeVideosGetRecordChannelThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class _YoutubeVideosGetRecordChannelRequired(TypedDict):
+    id: Optional[str]
+    """The channel's id (UC...)."""
+    title: Optional[str]
+    handle: Optional[str]
+    """Its @handle."""
+    url: Optional[str]
+    """Its page."""
+    subscribers: Optional[int]
+    """Its subscribers, rounded as YouTube shows them (776K is 776000)."""
+    subscribers_text: Optional[str]
+    """As shown (776K subscribers)."""
+    is_verified: bool
+    """YouTube's verified badge."""
+    thumbnails: List[YoutubeVideosGetRecordChannelThumbnailsItem]
+    """Its avatar."""
+
+
+class YoutubeVideosGetRecordChannel(_YoutubeVideosGetRecordChannelRequired, total=False):
+    is_artist: bool
+    """An official artist channel's badge."""
+
+
+class YoutubeVideosGetRecordCollaboratorsItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class _YoutubeVideosGetRecordCollaboratorsItemRequired(TypedDict):
+    id: Optional[str]
+    """The channel's id (UC...)."""
+    title: Optional[str]
+    handle: Optional[str]
+    """Its @handle."""
+    url: Optional[str]
+    """Its page."""
+    subscribers: Optional[int]
+    """Its subscribers, rounded as YouTube shows them (776K is 776000)."""
+    subscribers_text: Optional[str]
+    """As shown (776K subscribers)."""
+    is_verified: bool
+    """YouTube's verified badge."""
+    thumbnails: List[YoutubeVideosGetRecordCollaboratorsItemThumbnailsItem]
+    """Its avatar."""
+
+
+class YoutubeVideosGetRecordCollaboratorsItem(
+    _YoutubeVideosGetRecordCollaboratorsItemRequired, total=False
+):
+    is_artist: bool
+    """An official artist channel's badge."""
+
+
+class YoutubeVideosGetRecordThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosGetRecordChaptersItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosGetRecordChaptersItem(TypedDict):
+    title: Optional[str]
+    start_seconds: Optional[float]
+    """Where it starts, in seconds."""
+    time_text: Optional[str]
+    """As shown (4:50)."""
+    thumbnails: List[YoutubeVideosGetRecordChaptersItemThumbnailsItem]
+
+
+class YoutubeVideosGetRecordHowThisWasMadeItem(TypedDict):
+    label: Optional[str]
+    """Auto-dubbed, Altered or synthetic content..."""
+    text: Optional[str]
+    url: Optional[str]
+    """YouTube's page about it."""
+
+
+class YoutubeVideosGetRecordMusicItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosGetRecordMusicItem(TypedDict):
+    title: Optional[str]
+    artist: Optional[str]
+    album: Optional[str]
+    thumbnails: List[YoutubeVideosGetRecordMusicItemThumbnailsItem]
+
+
+class YoutubeVideosGetRecordProductsItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosGetRecordProductsItem(TypedDict):
+    title: Optional[str]
+    price: Optional[str]
+    """As shown, in the currency of the visitor's country ($39.99)."""
+    availability: Optional[str]
+    """In stock, Unavailable..."""
+    merchant: Optional[str]
+    url: Optional[str]
+    """The product's page, at its store."""
+    thumbnails: List[YoutubeVideosGetRecordProductsItemThumbnailsItem]
+
+
+class YoutubeVideosGetRecordCardsItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosGetRecordCardsItem(TypedDict):
+    type: Literal["link", "video"]
+    title: Optional[str]
+    subtitle: Optional[str]
+    """A link's call to action; a video's channel, views and date."""
+    url: Optional[str]
+    video_id: Optional[str]
+    duration_text: Optional[str]
+    thumbnails: List[YoutubeVideosGetRecordCardsItemThumbnailsItem]
+
+
+class YoutubeVideosGetRecordEndscreenItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosGetRecordEndscreenItem(TypedDict):
+    type: Literal["video", "playlist", "channel", "link"]
+    title: Optional[str]
+    subtitle: Optional[str]
+    url: Optional[str]
+    video_id: Optional[str]
+    playlist_id: Optional[str]
+    channel_id: Optional[str]
+    is_subscribe: bool
+    """The channel's own subscribe element."""
+    start_ms: Optional[int]
+    """When it shows, from the start of the video."""
+    end_ms: Optional[int]
+    thumbnails: List[YoutubeVideosGetRecordEndscreenItemThumbnailsItem]
+
+
+class YoutubeVideosGetRecordMostReplayedItem(TypedDict):
+    start_ms: int
+    duration_ms: int
+    intensity: float
+
+
+class YoutubeVideosGetRecordMostReplayedPeaksItem(TypedDict):
+    at_ms: int
+    start_ms: Optional[int]
+    end_ms: Optional[int]
+    label: Optional[str]
+
+
+class YoutubeVideosGetRecordStoryboardsItem(TypedDict):
+    level: int
+    width: int
+    height: int
+    frame_count: int
+    columns: int
+    rows: int
+    interval_ms: int
+    sheets: List[str]
+    """The addresses of its sheets, in order."""
+
+
+class YoutubeVideosGetRecordCaptionsItem(TypedDict):
+    language: Optional[str]
+    """Its language code (en, de...)."""
+    name: Optional[str]
+    """As the player names it: English (auto-generated)."""
+    is_auto_generated: bool
+    is_translatable: bool
+    """YouTube translates it into other languages."""
+
+
+class YoutubeVideosGetRecordAudioTracksItem(TypedDict):
+    id: Optional[str]
+    language: Optional[str]
+    name: Optional[str]
+    """German (DE), English (US) original..."""
+    is_default: bool
+    """The video's own audio."""
+    is_auto_dubbed: bool
+    """Dubbed by YouTube's AI."""
+
+
+class YoutubeVideosGetRecordFormatsItemColor(TypedDict):
+    """Its colors (BT709, BT2020 for HDR), when the player says them."""
+
+    primaries: Optional[str]
+    transfer: Optional[str]
+    matrix: Optional[str]
+
+
+class YoutubeVideosGetRecordFormatsItem(TypedDict):
+    itag: int
+    """YouTube's number for the rendition."""
+    mime_type: Optional[str]
+    """video/mp4, audio/webm..."""
+    codecs: Optional[str]
+    """avc1.640028, vp9, av01..., opus, mp4a.40.2."""
+    has_video: bool
+    has_audio: bool
+    width: Optional[int]
+    height: Optional[int]
+    fps: Optional[int]
+    quality: Optional[str]
+    """hd1080, medium, tiny (audio)..."""
+    quality_label: Optional[str]
+    """1080p, 720p60, 2160p HDR..."""
+    bitrate: Optional[int]
+    """Its highest, in bits a second."""
+    average_bitrate: Optional[int]
+    size_bytes: Optional[int]
+    duration_ms: Optional[int]
+    projection: Optional[str]
+    """RECTANGULAR, or a 360° video."""
+    color: Optional[YoutubeVideosGetRecordFormatsItemColor]
+    """Its colors (BT709, BT2020 for HDR), when the player says them."""
+    audio_quality: Optional[str]
+    audio_sample_rate: Optional[int]
+    audio_channels: Optional[int]
+    loudness_db: Optional[float]
+    """The audio's loudness, against YouTube's target."""
+    audio_track_id: Optional[str]
+    """The audio track it carries (audio_tracks[].id)."""
+    is_drc: bool
+    """Audio with its dynamic range compressed (stable volume)."""
+
+
+class YoutubeVideosGetRecord(TypedDict):
+    """A record of ``youtube/videos/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["video"]
+    id: str
+    """The video's id on YouTube, 11 characters, as in its address."""
+    ids: YoutubeVideosGetRecordIds
+    url: str
+    """The video's page, as YouTube names it."""
+    title: Optional[str]
+    description: Optional[str]
+    """The whole description, as its author wrote it, its lines apart."""
+    description_links: List[YoutubeVideosGetRecordDescriptionLinksItem]
+    """The links of the description, in order: a web page (`link`, its address itself, not
+    YouTube's redirect), a moment of the video (`timestamp`, with its `seconds`), another video,
+    a playlist, a hashtag or a channel (an @mention).
+    """
+    hashtags: List[str]
+    """The hashtags YouTube shows above the title (#n8n)."""
+    keywords: List[str]
+    """The video's tags, as its author set them (hidden on its page)."""
+    category: Optional[str]
+    """YouTube's category (Science & Technology, Music...)."""
+    duration_seconds: Optional[int]
+    """Its length; 0 for a live in progress."""
+    views: Optional[int]
+    """Its views, exact."""
+    likes: Optional[int]
+    """Its likes, exact; null when its author hides them."""
+    comments_count: Optional[int]
+    """Its comments, as the page counts them: exact below 1,000, rounded above (2.4M is 2400000);
+    null when the page says none (comments turned off, a live recording).
+    """
+    comments_turned_off: bool
+    """Its author turned its comments off (videos made for kids)."""
+    published_at: Optional[str]
+    """When it was published, UTC."""
+    uploaded_at: Optional[str]
+    """When it was uploaded, UTC (before it was published, for a premiere)."""
+    date_text: Optional[str]
+    """Its date as the page shows it (Aug 31, 2025; Streamed live on...)."""
+    is_short: bool
+    """A YouTube Short."""
+    is_live_content: bool
+    """A live stream, live now or recorded."""
+    live: Optional[YoutubeVideosGetRecordLive]
+    """A live stream: when it started and ended; null for a video."""
+    is_unlisted: bool
+    """Unlisted: only those with its link find it."""
+    is_family_safe: bool
+    is_private: bool
+    is_embeddable: bool
+    """Other sites may embed it."""
+    allow_ratings: bool
+    """Viewers may like it."""
+    is_crawlable: bool
+    """Search engines may index it."""
+    has_paid_promotion: bool
+    """Its author says it includes paid promotion."""
+    playability: YoutubeVideosGetRecordPlayability
+    """Whether YouTube plays it to a visitor in the US: OK, or why not (UNPLAYABLE "This live
+    stream recording is not available.", LOGIN_REQUIRED for a video for adults...).
+    """
+    available_countries: List[str]
+    """The countries where it plays, two letters each (249 when everywhere)."""
+    channel: Optional[YoutubeVideosGetRecordChannel]
+    """The channel that published it, with its subscribers."""
+    collaborators: List[YoutubeVideosGetRecordCollaboratorsItem]
+    """Every channel of a collaboration (the publisher among them), when YouTube says there are
+    several; empty otherwise.
+    """
+    thumbnails: List[YoutubeVideosGetRecordThumbnailsItem]
+    """Its thumbnail in its sizes, the largest last."""
+    chapters: List[YoutubeVideosGetRecordChaptersItem]
+    """Its chapters, from its description or made by YouTube's AI (`chapters_auto_generated`);
+    empty without.
+    """
+    chapters_auto_generated: Optional[bool]
+    """Chapters made by YouTube's AI, not by the author; null without chapters."""
+    ai_summary: Optional[str]
+    """YouTube's own AI-generated summary of the video, as its description panel shows it (YouTube
+    says its AI can be wrong); null when it shows none.
+    """
+    how_this_was_made: List[YoutubeVideosGetRecordHowThisWasMadeItem]
+    """What the page says of how the video was made: altered or synthetic content, auto-dubbed
+    audio, the camera that took it.
+    """
+    music: List[YoutubeVideosGetRecordMusicItem]
+    """The songs the video uses, as its description lists them."""
+    products: List[YoutubeVideosGetRecordProductsItem]
+    """The products the video shows ("View products", YouTube Shopping), as its page lists them."""
+    cards: List[YoutubeVideosGetRecordCardsItem]
+    """The cards the description lists (the "i" of the player): a web page or another video."""
+    endscreen: List[YoutubeVideosGetRecordEndscreenItem]
+    """What the last seconds of the video show to click: videos, playlists, the channel (to
+    subscribe), a web page.
+    """
+    most_replayed: List[YoutubeVideosGetRecordMostReplayedItem]
+    """YouTube's "Most replayed" heat map, the curve above the player's timeline: the video cut in
+    a hundred slices, each with how much its viewers replay it, from 0 to 1 (1, the most
+    replayed); empty when YouTube shows none (a video with few views).
+    """
+    most_replayed_peaks: List[YoutubeVideosGetRecordMostReplayedPeaksItem]
+    """The moments the timeline labels "Most replayed", each with the stretch around it."""
+    storyboards: List[YoutubeVideosGetRecordStoryboardsItem]
+    """The video's storyboards, the frames the player shows when the timeline is hovered, by level
+    of size: each sheet is an image of `columns` x `rows` frames of `width` x `height`, the
+    frames in order, one every `interval_ms` (0: spread evenly over the video). Public images,
+    as the player loads them.
+    """
+    has_transcript: bool
+    """The page offers its transcript (youtube/transcripts/get)."""
+    captions: List[YoutubeVideosGetRecordCaptionsItem]
+    """The captions it has, by language: its own, or made by YouTube from its speech."""
+    audio_tracks: List[YoutubeVideosGetRecordAudioTracksItem]
+    """Its audio tracks when it has several: its own language and the dubbed ones; empty with one."""
+    formats: List[YoutubeVideosGetRecordFormatsItem]
+    """The renditions YouTube encoded, as the player lists them: video alone, audio alone, or both;
+    their resolution, codec, bitrate and size. Never their stream: no address to download is
+    given.
+    """
+    loudness_db: Optional[float]
+    """How much louder than YouTube's target the video is, in dB (YouTube lowers it as much)."""
+    perceptual_loudness_db: Optional[float]
+    """Its loudness as heard, in dB."""
+    source_url: str
+    """The video's page on youtube.com."""
+    observed_at: str
+
+
+# -- youtube/videos/list
+
+
+YoutubeVideosListOptionsTab = Literal["videos", "shorts", "live"]
+
+
+YoutubeVideosListOptionsSort = Literal["latest", "popular", "oldest"]
+
+
+class _YoutubeVideosListOptionsRequired(TypedDict):
+    channel: str
+    """The channel: its id (UC followed by 22 letters, digits, - or _), its handle (@name) or the
+    address of any of its pages (https://www.youtube.com/@name, /channel/UC..., /c/name,
+    /user/name, or a tab's address). A handle or an address is first resolved to the channel's
+    id, as YouTube's app follows a link: no extra credit. Examples: "@ynteractiveAI",
+    "UCr9pRlsueSAVJIFmMntRv0A", "https://www.youtube.com/@NASA/streams".
+    """
+
+
+class YoutubeVideosListOptions(_YoutubeVideosListOptionsRequired, total=False):
+    """The options of ``youtube/videos/list``."""
+
+    tab: YoutubeVideosListOptionsTab
+    """The channel's tab to list: its videos, its shorts, or its live streams (those past, live now
+    and scheduled). A channel without the tab (no shorts, never live) gives an empty page.
+    Default: "videos".
+    """
+    sort: YoutubeVideosListOptionsSort
+    """The tab's order, as its chips above the list say it: the newest first, the most viewed
+    first, or the oldest first. Another order than latest is the chip's click, a second call to
+    YouTube for the same credit. Default: "latest".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the list it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class YoutubeVideosListRecordThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosListRecordAnimatedThumbnail(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosListRecordChannel(TypedDict):
+    """The channel the list is of."""
+
+    id: str
+    """The channel's id (UC...): youtube/channels/get takes it."""
+    title: Optional[str]
+    """The channel's name."""
+    handle: Optional[str]
+    """Its handle (@name)."""
+    url: str
+    """The channel's page, by its id."""
+
+
+class YoutubeVideosListRecordIds(TypedDict):
+    video_id: str
+
+
+class YoutubeVideosListRecord(TypedDict):
+    """A record of ``youtube/videos/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["video"]
+    id: str
+    """The video's id on YouTube, the same in all its addresses: youtube/videos/get takes it."""
+    position: int
+    """The video's rank in the list, from 1, going on from page to page."""
+    url: str
+    """The video's page: its watch page, or a short's own page (/shorts/...)."""
+    title: Optional[str]
+    """The title, as the channel wrote it."""
+    is_short: bool
+    """Whether it is a short (the Shorts tab)."""
+    live_status: Optional[Literal["live", "upcoming", "ended"]]
+    """For a live stream: live now, upcoming (scheduled, or a premiere to come), or ended
+    (streamed). Null for a video that was never live.
+    """
+    views: Optional[int]
+    """The views, as the list writes them: exact up to 999, rounded above ("73K views" is 73000,
+    "1.2M views" is 1200000). youtube/videos/get gives them exact.
+    """
+    views_text: Optional[str]
+    """The views as YouTube writes them ("73K views", "1 view")."""
+    watching: Optional[int]
+    """For a live stream on now: how many are watching it ("245 watching")."""
+    waiting: Optional[int]
+    """For a scheduled live stream or premiere: how many are waiting for it ("6 waiting")."""
+    published_text: Optional[str]
+    """When it was published, as the list writes it for an American visitor, relative to the day it
+    is read: "7 days ago", "Streamed 2 days ago". Null for shorts, whose cards say none;
+    youtube/videos/get gives the date.
+    """
+    scheduled_text: Optional[str]
+    """For a scheduled live stream or premiere: when it starts, as the list writes it ("Scheduled
+    for 12/7/26, 12:30 PM").
+    """
+    duration_seconds: Optional[int]
+    """The length in seconds. Null for shorts and for streams live or to come."""
+    duration_text: Optional[str]
+    """The length as the card writes it ("9:17", "1:51:18")."""
+    labels: List[str]
+    """Any other words the card writes on the video or under it (Members only, New...), as written."""
+    thumbnails: List[YoutubeVideosListRecordThumbnailsItem]
+    """The video's image in every size the list gives, smallest first; for a short, its first frame
+    at full size last (1080x1920).
+    """
+    animated_thumbnail: Optional[YoutubeVideosListRecordAnimatedThumbnail]
+    """The few seconds the card plays under the pointer, as an animated image (webp)."""
+    channel: YoutubeVideosListRecordChannel
+    """The channel the list is of."""
+    ids: YoutubeVideosListRecordIds
+    source_url: str
+    """The tab's page on youtube.com, as the channel was named."""
+    observed_at: str
+
+
+# -- youtube/videos/search
+
+
+YoutubeVideosSearchOptionsType = Literal["all", "videos", "shorts"]
+
+
+YoutubeVideosSearchOptionsUploadDate = Literal[
+    "any", "today", "this_week", "this_month", "this_year"
+]
+
+
+YoutubeVideosSearchOptionsDuration = Literal[
+    "any", "under_3_minutes", "3_to_20_minutes", "over_20_minutes"
+]
+
+
+YoutubeVideosSearchOptionsFeaturesItem = Literal[
+    "live",
+    "4k",
+    "hd",
+    "subtitles",
+    "creative_commons",
+    "360",
+    "vr180",
+    "3d",
+    "hdr",
+    "location",
+    "purchased",
+]
+
+
+YoutubeVideosSearchOptionsSort = Literal["relevance", "popularity"]
+
+
+class _YoutubeVideosSearchOptionsRequired(TypedDict):
+    query: str
+    """Words to search for, as typed in YouTube's search box. Examples: "n8n tutorial"."""
+
+
+class YoutubeVideosSearchOptions(_YoutubeVideosSearchOptionsRequired, total=False):
+    """The options of ``youtube/videos/search``."""
+
+    type: YoutubeVideosSearchOptionsType
+    """What the search finds: all, the search's own mix of videos and shorts (the shorts among the
+    results say `is_short`); videos, videos only; shorts, shorts only. Channels are searched
+    with youtube/channels/search. Default: "all".
+    """
+    upload_date: YoutubeVideosSearchOptionsUploadDate
+    """How recently the videos were uploaded, as the panel's "Upload date" filter. Default: "any"."""
+    duration: YoutubeVideosSearchOptionsDuration
+    """The videos' length, as the panel's "Duration" filter. Default: "any"."""
+    features: List[YoutubeVideosSearchOptionsFeaturesItem]
+    """What the videos must have, all of them, as the panel's "Features": live (live now), 4k, hd,
+    subtitles (subtitles or closed captions), creative_commons (under a Creative Commons
+    licence), 360 (360°), vr180, 3d, hdr, location (with a place), purchased (bought by the
+    visitor: signed out, none). Examples: ["subtitles", "4k"].
+    """
+    sort: YoutubeVideosSearchOptionsSort
+    """The order of the videos: relevance, YouTube's own search order; popularity, YouTube's
+    ranking of the most popular, not views alone. The panel's old order by upload date is gone,
+    and the API answers it in relevance's order (03/12): for the latest videos, filter by
+    `upload_date`. Default: "relevance".
+    """
+    language: str
+    """The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...): the texts of the
+    records, dates, counts and badges, are written in it ("11 months ago", "il y a 11 mois");
+    the counts are read in it. Default: "en".
+    """
+    country: str
+    """The visitor's country, two letters (US, GB, FR, IN...), whose people YouTube searches for.
+    Default: "US".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class YoutubeVideosSearchRecordIds(TypedDict):
+    video_id: str
+    channel_id: Optional[str]
+    """Its channel's id (UC...)."""
+
+
+class YoutubeVideosSearchRecordChannelThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosSearchRecordChannel(TypedDict):
+    """The channel that published it; for a video made by several, the first of them (all in
+    `collaborators`). Null for a short of a shorts search answered as a grid, whose tile does
+    not name it (youtube/videos/get does).
+    """
+
+    id: Optional[str]
+    """The channel's id (UC...)."""
+    title: Optional[str]
+    handle: Optional[str]
+    """Its @handle."""
+    url: Optional[str]
+    """Its page."""
+    is_verified: bool
+    """YouTube's verified badge."""
+    is_artist: bool
+    """An official artist channel's badge."""
+    thumbnails: List[YoutubeVideosSearchRecordChannelThumbnailsItem]
+    """Its avatar."""
+
+
+class YoutubeVideosSearchRecordCollaboratorsItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosSearchRecordCollaboratorsItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    handle: Optional[str]
+    url: Optional[str]
+    subscribers: Optional[int]
+    """Its subscribers, rounded as YouTube shows them (774K is 774000)."""
+    subscribers_text: Optional[str]
+    """As shown (774K subscribers)."""
+    is_verified: bool
+    thumbnails: List[YoutubeVideosSearchRecordCollaboratorsItemThumbnailsItem]
+
+
+class YoutubeVideosSearchRecordChaptersItemThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosSearchRecordChaptersItem(TypedDict):
+    title: Optional[str]
+    start_seconds: Optional[int]
+    time_text: Optional[str]
+    """Where it starts, as shown (4:50)."""
+    is_match: bool
+    """A chapter that matches the words searched, as YouTube marks them (several can: 9 of a
+    video's chapters on 03/12); the result's "Matching chapter" is the first, where a click on
+    the result starts the video.
+    """
+    thumbnails: List[YoutubeVideosSearchRecordChaptersItemThumbnailsItem]
+
+
+class YoutubeVideosSearchRecordThumbnailsItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosSearchRecordMovingThumbnail(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class YoutubeVideosSearchRecord(TypedDict):
+    """A record of ``youtube/videos/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["video"]
+    position: int
+    """The video's rank in the search, across pages."""
+    id: str
+    """The video's id on YouTube, 11 characters, as in its address."""
+    ids: YoutubeVideosSearchRecordIds
+    url: str
+    """The video's page; a short's is its /shorts/ address."""
+    title: Optional[str]
+    description_snippet: Optional[str]
+    """The lines of its description the result shows (its start, or the part holding the words
+    searched), cut by YouTube with "..."; null when the result shows none. The whole description
+    is youtube/videos/get's.
+    """
+    duration_seconds: Optional[int]
+    """Its length; null for a live in progress, and for a short of a shorts search answered as a
+    grid.
+    """
+    duration_text: Optional[str]
+    """Its length as shown (3:35:08)."""
+    views: Optional[int]
+    """Its views, as the result writes them in full ("1,352,247 views"); null for a live in
+    progress, whose viewers are `watching`. A short of a shorts search answered as a grid has
+    them rounded ("52K views" is 52000).
+    """
+    watching: Optional[int]
+    """The viewers of a live in progress, now; null otherwise."""
+    published_text: Optional[str]
+    """When it was put online, as YouTube tells a visitor, in `language` ("11 months ago",
+    "Streamed 2 days ago"); null for a live in progress. A short of a shorts search answered as
+    a grid says it shorter ("19h ago").
+    """
+    is_live: bool
+    """A live in progress."""
+    is_upcoming: bool
+    """A live or a premiere to come."""
+    scheduled_at: Optional[str]
+    """When an upcoming one starts."""
+    is_short: bool
+    """A YouTube Short."""
+    badges: List[str]
+    """The labels under the result (4K, CC, New, LIVE...), in `language`: two at most (03/12), so a
+    video filtered by subtitles can show "New" and "4K" without "CC".
+    """
+    channel: Optional[YoutubeVideosSearchRecordChannel]
+    """The channel that published it; for a video made by several, the first of them (all in
+    `collaborators`). Null for a short of a shorts search answered as a grid, whose tile does
+    not name it (youtube/videos/get does).
+    """
+    collaborators: List[YoutubeVideosSearchRecordCollaboratorsItem]
+    """The channels that made the video together, when YouTube says there are several (a
+    collaboration), each with its subscribers; empty otherwise.
+    """
+    chapters: List[YoutubeVideosSearchRecordChaptersItem]
+    """The chapters the result shows, for the videos YouTube shows them for; empty otherwise.
+    YouTube shows either the chapters or `ai_summary`, not both.
+    """
+    ai_summary: Optional[str]
+    """YouTube's own AI-generated summary of the video, as the result shows it in place of the
+    chapters ("AI-generated video summary", which YouTube says to check: its AI can be wrong),
+    its paragraphs apart; null when it shows none (5 videos of 34 on two pages, 03/12).
+    """
+    thumbnails: List[YoutubeVideosSearchRecordThumbnailsItem]
+    """The video's thumbnail in its sizes, the largest last."""
+    moving_thumbnail: Optional[YoutubeVideosSearchRecordMovingThumbnail]
+    """The few seconds of the video the result plays on hover (an animated WebP), when it has them."""
+    source_url: str
+    """The results page of youtube.com for this search."""
+    observed_at: str
+
+
 # -- Lobstr's typed operations
 
 
@@ -17151,7 +18416,7 @@ class _AirbnbReviewsListOperation:
 
 
 class _BieniciListingsGetOperation:
-    """``bienici/listings/get``: One Bien'Ici listing, whole, with its seller's contact (name,
+    """``bienici/listings/get``: One Bien'ici listing, whole, with its seller's contact (name,
     phone, address, RCS).
     """
 
@@ -17168,7 +18433,7 @@ class _BieniciListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[BieniciListingsGetRecord]":
-        """One Bien'Ici listing, whole, with its seller's contact (name, phone, address, RCS).
+        """One Bien'ici listing, whole, with its seller's contact (name, phone, address, RCS).
 
         Args:
             listing: The listing's id (apimo-86794775, the `id` of a bienici/listings/search
@@ -17199,8 +18464,8 @@ class _BieniciListingsGetOperation:
 
 
 class _BieniciListingsSearchOperation:
-    """``bienici/listings/search``: One page of a Bien'Ici search, up to 24 listings to buy or to
-    rent in France, with every field Bien'Ici gives.
+    """``bienici/listings/search``: One page of a Bien'ici search, up to 24 listings to buy or to
+    rent in France, with every field Bien'ici gives.
     """
 
     operation = "bienici/listings/search"
@@ -17235,13 +18500,13 @@ class _BieniciListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[BieniciListingsSearchRecord]":
-        """One page of a Bien'Ici search, up to 24 listings to buy or to rent in France, with every
-        field Bien'Ici gives.
+        """One page of a Bien'ici search, up to 24 listings to buy or to rent in France, with every
+        field Bien'ici gives.
 
         Args:
-            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+            locations: Where: places as a person types them in Bien'ici's search box (a city, a
                 district of Paris, Lyon or Marseille, a department, a region, a postal code), each
-                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                the first place the box suggests for it; or a place by Bien'ici's zone, as a
                 search's request names it (zone/-120965 is Lyon); or France, the whole country.
                 Several places are searched together. Name a department with its number, as the box
                 lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
@@ -17267,22 +18532,22 @@ class _BieniciListingsSearchOperation:
                 Default: []. Examples: ["A", "B", "C"].
             condition: New builds only (neuf), old properties only (ancien), or both. Default:
                 "any".
-            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+            features: The boxes of Bien'ici's advanced search, each one narrowing the search to
                 the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
                 garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
                 separate toilets, furnished, unfurnished, a building plot, no work or work to do,
                 fibre deployed, an electric vehicle charging point, access for disabled people, flat
                 sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
-                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'ici, with
                 photos; life annuities only or excluded, bare ownership only or excluded; in a
                 student, senior, tourism or managed residence, or in none; eligible to the
-                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                Denormandie law. Bien'ici matches them its own way, from the listing's text too: a
                 listing can match while its own fields say nothing of it (02/12: 13 flats of 24
                 found with a balcony said it in their description alone). Default: []. Examples:
                 ["balcony", "elevator"].
-            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+            sort: The order, as the search page's sort menu offers it: Bien'ici's relevance, the
                 newest first, the lowest or highest price, the lowest or highest price per m², the
-                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                smallest or largest living area first. By price per m², Bien'ici reads a sale's
                 price before agency fees when the seller gives one, not price_per_m2: to find the
                 cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
                 payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
@@ -17368,9 +18633,9 @@ class _BieniciListingsSearchOperation:
         or a cap is hit.
 
         Args:
-            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+            locations: Where: places as a person types them in Bien'ici's search box (a city, a
                 district of Paris, Lyon or Marseille, a department, a region, a postal code), each
-                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                the first place the box suggests for it; or a place by Bien'ici's zone, as a
                 search's request names it (zone/-120965 is Lyon); or France, the whole country.
                 Several places are searched together. Name a department with its number, as the box
                 lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
@@ -17396,22 +18661,22 @@ class _BieniciListingsSearchOperation:
                 Default: []. Examples: ["A", "B", "C"].
             condition: New builds only (neuf), old properties only (ancien), or both. Default:
                 "any".
-            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+            features: The boxes of Bien'ici's advanced search, each one narrowing the search to
                 the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
                 garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
                 separate toilets, furnished, unfurnished, a building plot, no work or work to do,
                 fibre deployed, an electric vehicle charging point, access for disabled people, flat
                 sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
-                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'ici, with
                 photos; life annuities only or excluded, bare ownership only or excluded; in a
                 student, senior, tourism or managed residence, or in none; eligible to the
-                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                Denormandie law. Bien'ici matches them its own way, from the listing's text too: a
                 listing can match while its own fields say nothing of it (02/12: 13 flats of 24
                 found with a balcony said it in their description alone). Default: []. Examples:
                 ["balcony", "elevator"].
-            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+            sort: The order, as the search page's sort menu offers it: Bien'ici's relevance, the
                 newest first, the lowest or highest price, the lowest or highest price per m², the
-                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                smallest or largest living area first. By price per m², Bien'ici reads a sale's
                 price before agency fees when the seller gives one, not price_per_m2: to find the
                 cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
                 payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
@@ -19670,7 +20935,7 @@ class _GoogleShoppingProductsSearchOperation:
 
 
 class _LacentraleListingsCheckOperation:
-    """``lacentrale/listings/check``: Whether a LaCentrale vehicle listing is still online, with
+    """``lacentrale/listings/check``: Whether a La Centrale vehicle listing is still online, with
     its dates.
     """
 
@@ -19687,10 +20952,10 @@ class _LacentraleListingsCheckOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LacentraleListingsCheckRecord]":
-        """Whether a LaCentrale vehicle listing is still online, with its dates.
+        """Whether a La Centrale vehicle listing is still online, with its dates.
 
         Args:
-            listing: A LaCentrale listing reference (E120356577), numeric URL id (69120356577),
+            listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
                 or public auto/moto/quad/scooter listing URL, as lacentrale/listings/get takes it.
                 Required; no default. Tracking query parameters are ignored. Examples:
                 "https://www.lacentrale.fr/auto-occasion-annonce-66104376140.html", "B104376140",
@@ -19718,7 +20983,7 @@ class _LacentraleListingsCheckOperation:
 
 
 class _LacentraleListingsGetOperation:
-    """``lacentrale/listings/get``: One complete LaCentrale vehicle listing: description,
+    """``lacentrale/listings/get``: One complete La Centrale vehicle listing: description,
     specifications, equipment, photos, history preview, warranties and public seller details.
     """
 
@@ -19735,11 +21000,11 @@ class _LacentraleListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LacentraleListingsGetRecord]":
-        """One complete LaCentrale vehicle listing: description, specifications, equipment, photos,
-        history preview, warranties and public seller details.
+        """One complete La Centrale vehicle listing: description, specifications, equipment,
+        photos, history preview, warranties and public seller details.
 
         Args:
-            listing: A LaCentrale listing reference (E120356577), numeric URL id (69120356577),
+            listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
                 or public auto/moto/quad/scooter listing URL. Required; no default. Bare references
                 and numeric ids use the auto route, which also serves motorcycle ids; the returned
                 URL uses the actual vehicle family. Tracking query parameters are ignored. Examples:
@@ -19768,7 +21033,7 @@ class _LacentraleListingsGetOperation:
 
 
 class _LacentraleListingsSearchOperation:
-    """``lacentrale/listings/search``: One LaCentrale page: up to 23 vehicles with specifications
+    """``lacentrale/listings/search``: One La Centrale page: up to 23 vehicles with specifications
     and public seller phones, for 23 credits per nonempty call even when limit returns fewer
     records.
     """
@@ -19788,8 +21053,8 @@ class _LacentraleListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LacentraleListingsSearchRecord]":
-        """One LaCentrale page: up to 23 vehicles with specifications and public seller phones, for
-        23 credits per nonempty call even when limit returns fewer records.
+        """One La Centrale page: up to 23 vehicles with specifications and public seller phones,
+        for 23 credits per nonempty call even when limit returns fewer records.
 
         Args:
             url: A https://www.lacentrale.fr/listing search URL. Defaults: page 1, cars and
@@ -19887,7 +21152,7 @@ class _LacentraleListingsSearchOperation:
 
 
 class _LeboncoinConversationsListOperation:
-    """``leboncoin/conversations/list``: A connected Leboncoin account's inbox, page after page:
+    """``leboncoin/conversations/list``: A connected leboncoin account's inbox, page after page:
     each conversation with its listing, the person on the other side, the last message and its
     date, and its count of unseen messages.
     """
@@ -19909,18 +21174,18 @@ class _LeboncoinConversationsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LeboncoinConversationsListRecord]":
-        """A connected Leboncoin account's inbox, page after page: each conversation with its
+        """A connected leboncoin account's inbox, page after page: each conversation with its
         listing, the person on the other side, the last message and its date, and its count of
         unseen messages.
 
         Args:
             role: Which conversations: `buyer`, those about listings the account wrote to
-                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                (leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
                 `all`, both. Default: "all".
-            unread: Only the conversations with messages the account has not seen (Leboncoin's
+            unread: Only the conversations with messages the account has not seen (leboncoin's
                 Non lus tab). Default: false.
-            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the inbox and filters it was given with (otherwise `invalid_cursor`).
@@ -19966,12 +21231,12 @@ class _LeboncoinConversationsListOperation:
 
         Args:
             role: Which conversations: `buyer`, those about listings the account wrote to
-                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                (leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
                 `all`, both. Default: "all".
-            unread: Only the conversations with messages the account has not seen (Leboncoin's
+            unread: Only the conversations with messages the account has not seen (leboncoin's
                 Non lus tab). Default: false.
-            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the inbox and filters it was given with (otherwise `invalid_cursor`).
@@ -20115,16 +21380,16 @@ class _LeboncoinListingsSearchOperation:
             url: A leboncoin.fr search, exactly as the browser shows it once the search is set
                 up (category, place, filters, keywords, sort), its `page` the page to start at
                 (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter Leboncoin does not
+                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
                 filter on is refused, never ignored. Examples:
                 "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
                 "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
                 "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as Leboncoin's own next page
+                URL's page. It goes on where the previous page ended, as leboncoin's own next page
                 does: a page reached by its URL alone is read as a link to it shows it, and
-                Leboncoin may skip the listings that the featured copies of the page before pushed
+                leboncoin may skip the listings that the featured copies of the page before pushed
                 down.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -20168,16 +21433,16 @@ class _LeboncoinListingsSearchOperation:
             url: A leboncoin.fr search, exactly as the browser shows it once the search is set
                 up (category, place, filters, keywords, sort), its `page` the page to start at
                 (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter Leboncoin does not
+                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
                 filter on is refused, never ignored. Examples:
                 "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
                 "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
                 "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as Leboncoin's own next page
+                URL's page. It goes on where the previous page ended, as leboncoin's own next page
                 does: a page reached by its URL alone is read as a link to it shows it, and
-                Leboncoin may skip the listings that the featured copies of the page before pushed
+                leboncoin may skip the listings that the featured copies of the page before pushed
                 down.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -20201,9 +21466,9 @@ class _LeboncoinListingsSearchOperation:
 
 
 class _LeboncoinMessagesListOperation:
-    """``leboncoin/messages/list``: The messages of one of a connected Leboncoin account's
+    """``leboncoin/messages/list``: The messages of one of a connected leboncoin account's
     conversations, oldest first, page after page: who wrote, what, when, whether each side has
-    read it, and Leboncoin's ready-made messages told apart.
+    read it, and leboncoin's ready-made messages told apart.
     """
 
     operation = "leboncoin/messages/list"
@@ -20222,8 +21487,8 @@ class _LeboncoinMessagesListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LeboncoinMessagesListRecord]":
-        """The messages of one of a connected Leboncoin account's conversations, oldest first, page
-        after page: who wrote, what, when, whether each side has read it, and Leboncoin's
+        """The messages of one of a connected leboncoin account's conversations, oldest first, page
+        after page: who wrote, what, when, whether each side has read it, and leboncoin's
         ready-made messages told apart.
 
         Args:
@@ -20231,8 +21496,8 @@ class _LeboncoinMessagesListOperation:
                 (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
                 them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
                 "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
-            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the conversation it was given with (otherwise `invalid_cursor`).
@@ -20280,8 +21545,8 @@ class _LeboncoinMessagesListOperation:
                 (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
                 them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
                 "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
-            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the conversation it was given with (otherwise `invalid_cursor`).
@@ -20307,8 +21572,8 @@ class _LeboncoinMessagesListOperation:
 
 
 class _LeboncoinMessagesSendOperation:
-    """``leboncoin/messages/send``: Sends a reply with a connected Leboncoin account in one of its
-    conversations, as its messages page does, and answers the message as Leboncoin keeps it.
+    """``leboncoin/messages/send``: Sends a reply with a connected leboncoin account in one of its
+    conversations, as its messages page does, and answers the message as leboncoin keeps it.
     """
 
     operation = "leboncoin/messages/send"
@@ -20326,8 +21591,8 @@ class _LeboncoinMessagesSendOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LeboncoinMessagesSendRecord]":
-        """Sends a reply with a connected Leboncoin account in one of its conversations, as its
-        messages page does, and answers the message as Leboncoin keeps it.
+        """Sends a reply with a connected leboncoin account in one of its conversations, as its
+        messages page does, and answers the message as leboncoin keeps it.
 
         Args:
             conversation: The conversation to reply in: its id, or its link
@@ -20337,8 +21602,8 @@ class _LeboncoinMessagesSendOperation:
             text: The message, as the person reading it will see it: plain text, line breaks
                 kept, 2,000 characters at most. Examples: "Merci pour votre retour, je reviens vers
                 vous rapidement.".
-            account: The connected Leboncoin account that writes, the conversation's own (GET
-                /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts
+            account: The connected leboncoin account that writes, the conversation's own (GET
+                /v2/accounts). Left out, the platform takes the first of your leboncoin accounts
                 with a message left today and a free slot. Examples: "acc_7Hq2Kd9mX4pL".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -20364,7 +21629,7 @@ class _LeboncoinMessagesSendOperation:
 
 class _LeboncoinPhonesGetOperation:
     """``leboncoin/phones/get``: The phone number a seller shows on one leboncoin.fr listing, read
-    with a connected Leboncoin account.
+    with a connected leboncoin account.
     """
 
     operation = "leboncoin/phones/get"
@@ -20382,13 +21647,13 @@ class _LeboncoinPhonesGetOperation:
         idempotency_key: Optional[str] = None,
     ) -> "Run[LeboncoinPhonesGetRecord]":
         """The phone number a seller shows on one leboncoin.fr listing, read with a connected
-        Leboncoin account.
+        leboncoin account.
 
         Args:
             listing: The listing's id, or its URL as it appears in the browser. Examples:
                 "3000000001", "https://www.leboncoin.fr/ad/locations/3000000001".
-            account: The connected Leboncoin account to read with (GET /v2/accounts). Left out,
-                the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your leboncoin accounts with a free slot.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -21568,7 +22833,7 @@ class _StackoverflowQuestionsSearchOperation:
 
 
 class _TripadvisorReviewsListOperation:
-    """``tripadvisor/reviews/list``: One page of a TripAdvisor place's reviews (a hotel, a
+    """``tripadvisor/reviews/list``: One page of a Tripadvisor place's reviews (a hotel, a
     restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text,
     the visit, the kind of traveler, sub-ratings, tips, photos, the reviewer and the owner's
     response.
@@ -21597,19 +22862,19 @@ class _TripadvisorReviewsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[TripadvisorReviewsListRecord]":
-        """One page of a TripAdvisor place's reviews (a hotel, a restaurant, an attraction, a
+        """One page of a Tripadvisor place's reviews (a hotel, a restaurant, an attraction, a
         tour), 20 at most, each with its rating out of 5, title, text, the visit, the kind of
         traveler, sub-ratings, tips, photos, the reviewer and the owner's response.
 
         Args:
-            place: The place: its page on TripAdvisor, from any of its sites (a hotel's, a
+            place: The place: its page on Tripadvisor, from any of its sites (a hotel's, a
                 restaurant's, an attraction's, a tour's, or one of its reviews' pages: the address
                 holds -d<number>-), or that number alone (119768). A city's page has none and is
                 refused. Examples:
                 "https://www.tripadvisor.com/Hotel_Review-g60750-d119768-Reviews-Doubletree_By_Hilton_Hotel_San_Diego_Del_Mar-San_Diego_California.html".
-            sort: The order the list offers: newest written first; detailed (TripAdvisor's mix
+            sort: The order the list offers: newest written first; detailed (Tripadvisor's mix
                 of recency and how much a review says); most_insightful, offered on tours and
-                tickets (elsewhere TripAdvisor answers in the newest order). Default: "newest".
+                tickets (elsewhere Tripadvisor answers in the newest order). Default: "newest".
             ratings: The reviews of these ratings only (any of them), as the list's Traveler
                 rating filter. All when not set. Examples: [1, 2].
             traveler_types: The reviews of these kinds of traveler only (any of them), as the
@@ -21618,14 +22883,14 @@ class _TripadvisorReviewsListOperation:
                 Time of year filter: the month the review was written, not the visit's (checked on
                 26/11). All when not set. Examples: [6, 7, 8].
             language: The reviews in one language only, as the list's Read reviews in: those
-                written in it and TripAdvisor's machine translations into it (`translation` says
+                written in it and Tripadvisor's machine translations into it (`translation` says
                 which). Its code: en, fr, es, he, zh-CN... All when not set; then a review comes in
-                English when TripAdvisor has a translation of it, else as written. Examples: "es".
+                English when Tripadvisor has a translation of it, else as written. Examples: "es".
             query: A word or a few to search the reviews for, as the list's search box (pool).
                 Examples: "pool".
-            safety_alerts_only: Only the reviews TripAdvisor marks with a traveler safety alert.
+            safety_alerts_only: Only the reviews Tripadvisor marks with a traveler safety alert.
                 Default: false.
-            locale: TripAdvisor's locale for the visit (en-US, fr-FR...); the reviews' language
+            locale: Tripadvisor's locale for the visit (en-US, fr-FR...); the reviews' language
                 is `language`'s. Default: "en-US". Examples: "en-US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
@@ -21689,14 +22954,14 @@ class _TripadvisorReviewsListOperation:
         null or a cap is hit.
 
         Args:
-            place: The place: its page on TripAdvisor, from any of its sites (a hotel's, a
+            place: The place: its page on Tripadvisor, from any of its sites (a hotel's, a
                 restaurant's, an attraction's, a tour's, or one of its reviews' pages: the address
                 holds -d<number>-), or that number alone (119768). A city's page has none and is
                 refused. Examples:
                 "https://www.tripadvisor.com/Hotel_Review-g60750-d119768-Reviews-Doubletree_By_Hilton_Hotel_San_Diego_Del_Mar-San_Diego_California.html".
-            sort: The order the list offers: newest written first; detailed (TripAdvisor's mix
+            sort: The order the list offers: newest written first; detailed (Tripadvisor's mix
                 of recency and how much a review says); most_insightful, offered on tours and
-                tickets (elsewhere TripAdvisor answers in the newest order). Default: "newest".
+                tickets (elsewhere Tripadvisor answers in the newest order). Default: "newest".
             ratings: The reviews of these ratings only (any of them), as the list's Traveler
                 rating filter. All when not set. Examples: [1, 2].
             traveler_types: The reviews of these kinds of traveler only (any of them), as the
@@ -21705,14 +22970,14 @@ class _TripadvisorReviewsListOperation:
                 Time of year filter: the month the review was written, not the visit's (checked on
                 26/11). All when not set. Examples: [6, 7, 8].
             language: The reviews in one language only, as the list's Read reviews in: those
-                written in it and TripAdvisor's machine translations into it (`translation` says
+                written in it and Tripadvisor's machine translations into it (`translation` says
                 which). Its code: en, fr, es, he, zh-CN... All when not set; then a review comes in
-                English when TripAdvisor has a translation of it, else as written. Examples: "es".
+                English when Tripadvisor has a translation of it, else as written. Examples: "es".
             query: A word or a few to search the reviews for, as the list's search box (pool).
                 Examples: "pool".
-            safety_alerts_only: Only the reviews TripAdvisor marks with a traveler safety alert.
+            safety_alerts_only: Only the reviews Tripadvisor marks with a traveler safety alert.
                 Default: false.
-            locale: TripAdvisor's locale for the visit (en-US, fr-FR...); the reviews' language
+            locale: Tripadvisor's locale for the visit (en-US, fr-FR...); the reviews' language
                 is `language`'s. Default: "en-US". Examples: "en-US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
@@ -22841,6 +24106,658 @@ class _YelpReviewsListOperation:
         return cast("Iterator[YelpReviewsListRecord]", records)
 
 
+class _YoutubeChannelsGetOperation:
+    """``youtube/channels/get``: A YouTube channel and its About: subscribers, views, videos, the
+    day it joined, its country, its links, its description, avatar and banner.
+    """
+
+    operation = "youtube/channels/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        channel: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeChannelsGetRecord]":
+        """A YouTube channel and its About: subscribers, views, videos, the day it joined, its
+        country, its links, its description, avatar and banner.
+
+        Args:
+            channel: The channel: its id (UC followed by 22 letters, digits, - or _), its handle
+                (@name) or the address of any of its pages (https://www.youtube.com/@name,
+                /channel/UC..., /c/name, /user/name, or a tab's address). A handle or an address is
+                first resolved to the channel's id, as YouTube's app follows a link: no extra
+                credit. Examples: "@MrBeast", "UCX6OQ3DkcsbYNE6H8uQQuVA",
+                "https://www.youtube.com/@NASA".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YoutubeChannelsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/channels/get
+        """
+        run = self._client.run(
+            "youtube/channels/get",
+            _options({"channel": channel}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeChannelsGetRecord]", run)
+
+
+class _YoutubeChannelsSearchOperation:
+    """``youtube/channels/search``: One page of YouTube's search for channels, 20 channels in the
+    order youtube.com shows them, each with its handle, subscribers, description and avatar.
+    """
+
+    operation = "youtube/channels/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeChannelsSearchRecord]":
+        """One page of YouTube's search for channels, 20 channels in the order youtube.com shows
+        them, each with its handle, subscribers, description and avatar.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box (a name, a subject, a
+                brand). Examples: "n8n".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                `subscribers_text` is written in it ("254K subscribers", "1,6 M d’abonnés"), and
+                `subscribers` read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeChannelsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/channels/search
+        """
+        run = self._client.run(
+            "youtube/channels/search",
+            _options({"query": query, "language": language, "country": country, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeChannelsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YoutubeChannelsSearchRecord]":
+        """Every page's records of ``youtube/channels/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box (a name, a subject, a
+                brand). Examples: "n8n".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                `subscribers_text` is written in it ("254K subscribers", "1,6 M d’abonnés"), and
+                `subscribers` read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/channels/search",
+            _options({"query": query, "language": language, "country": country, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YoutubeChannelsSearchRecord]", records)
+
+
+class _YoutubeCommentsListOperation:
+    """``youtube/comments/list``: One page of a YouTube video's comments, 20 at a time, top or
+    newest first, each with its author, likes, replies and date; or the replies to one comment.
+    """
+
+    operation = "youtube/comments/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        sort: Optional[YoutubeCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeCommentsListRecord]":
+        """One page of a YouTube video's comments, 20 at a time, top or newest first, each with its
+        author, likes, replies and date; or the replies to one comment.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...).
+                Examples: "e3OV3LnrS7o", "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+            comment: A comment of the video, to list its replies (10 a page, oldest first)
+                instead of the video's comments: its id (`id` of a record, Ug...) or its link
+                (watch?v=...&lc=Ug...). A reply's id lists its thread's replies. Examples:
+                "UgxAql95_2yQOWVUsad4AaABAg".
+            sort: The order of the video's comments, as its sort menu: top, YouTube's own order
+                of the most relevant (the creator's pinned comment first); newest, the latest first
+                (a pinned comment stays first). Replies come oldest first. Default: "top".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video, sort and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeCommentsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/comments/list
+        """
+        run = self._client.run(
+            "youtube/comments/list",
+            _options({"video": video, "comment": comment, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        sort: Optional[YoutubeCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YoutubeCommentsListRecord]":
+        """Every page's records of ``youtube/comments/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...).
+                Examples: "e3OV3LnrS7o", "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+            comment: A comment of the video, to list its replies (10 a page, oldest first)
+                instead of the video's comments: its id (`id` of a record, Ug...) or its link
+                (watch?v=...&lc=Ug...). A reply's id lists its thread's replies. Examples:
+                "UgxAql95_2yQOWVUsad4AaABAg".
+            sort: The order of the video's comments, as its sort menu: top, YouTube's own order
+                of the most relevant (the creator's pinned comment first); newest, the latest first
+                (a pinned comment stays first). Replies come oldest first. Default: "top".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video, sort and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/comments/list",
+            _options({"video": video, "comment": comment, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YoutubeCommentsListRecord]", records)
+
+
+class _YoutubeTranscriptsGetOperation:
+    """``youtube/transcripts/get``: The transcript of a YouTube video, line by line with when each
+    is said, by chapter, and its whole text: as the video's "Show transcript" panel gives it.
+    """
+
+    operation = "youtube/transcripts/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeTranscriptsGetRecord]":
+        """The transcript of a YouTube video, line by line with when each is said, by chapter, and
+        its whole text: as the video's "Show transcript" panel gives it.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...).
+                Examples: "qsrVPdo6svc", "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YoutubeTranscriptsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/transcripts/get
+        """
+        run = self._client.run(
+            "youtube/transcripts/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeTranscriptsGetRecord]", run)
+
+
+class _YoutubeVideosGetOperation:
+    """``youtube/videos/get``: One YouTube video whole: its title, description and links, views,
+    likes, comments count, dates, channel, chapters, the moments viewers replay most, its
+    storyboards, captions, audio tracks and renditions.
+    """
+
+    operation = "youtube/videos/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeVideosGetRecord]":
+        """One YouTube video whole: its title, description and links, views, likes, comments count,
+        dates, channel, chapters, the moments viewers replay most, its storyboards, captions,
+        audio tracks and renditions.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...,
+                m.youtube.com, music.youtube.com). Examples: "dQw4w9WgXcQ",
+                "https://youtu.be/dQw4w9WgXcQ", "https://www.youtube.com/shorts/gEElEzKazYA".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YoutubeVideosGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/videos/get
+        """
+        run = self._client.run(
+            "youtube/videos/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeVideosGetRecord]", run)
+
+
+class _YoutubeVideosListOperation:
+    """``youtube/videos/list``: A YouTube channel's videos, shorts or live streams, page after
+    page, newest first, most viewed or oldest, as its tab lists them.
+    """
+
+    operation = "youtube/videos/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        channel: str,
+        tab: Optional[YoutubeVideosListOptionsTab] = None,
+        sort: Optional[YoutubeVideosListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeVideosListRecord]":
+        """A YouTube channel's videos, shorts or live streams, page after page, newest first, most
+        viewed or oldest, as its tab lists them.
+
+        Args:
+            channel: The channel: its id (UC followed by 22 letters, digits, - or _), its handle
+                (@name) or the address of any of its pages (https://www.youtube.com/@name,
+                /channel/UC..., /c/name, /user/name, or a tab's address). A handle or an address is
+                first resolved to the channel's id, as YouTube's app follows a link: no extra
+                credit. Examples: "@ynteractiveAI", "UCr9pRlsueSAVJIFmMntRv0A",
+                "https://www.youtube.com/@NASA/streams".
+            tab: The channel's tab to list: its videos, its shorts, or its live streams (those
+                past, live now and scheduled). A channel without the tab (no shorts, never live)
+                gives an empty page. Default: "videos".
+            sort: The tab's order, as its chips above the list say it: the newest first, the
+                most viewed first, or the oldest first. Another order than latest is the chip's
+                click, a second call to YouTube for the same credit. Default: "latest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeVideosListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/videos/list
+        """
+        run = self._client.run(
+            "youtube/videos/list",
+            _options({"channel": channel, "tab": tab, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeVideosListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        channel: str,
+        tab: Optional[YoutubeVideosListOptionsTab] = None,
+        sort: Optional[YoutubeVideosListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YoutubeVideosListRecord]":
+        """Every page's records of ``youtube/videos/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            channel: The channel: its id (UC followed by 22 letters, digits, - or _), its handle
+                (@name) or the address of any of its pages (https://www.youtube.com/@name,
+                /channel/UC..., /c/name, /user/name, or a tab's address). A handle or an address is
+                first resolved to the channel's id, as YouTube's app follows a link: no extra
+                credit. Examples: "@ynteractiveAI", "UCr9pRlsueSAVJIFmMntRv0A",
+                "https://www.youtube.com/@NASA/streams".
+            tab: The channel's tab to list: its videos, its shorts, or its live streams (those
+                past, live now and scheduled). A channel without the tab (no shorts, never live)
+                gives an empty page. Default: "videos".
+            sort: The tab's order, as its chips above the list say it: the newest first, the
+                most viewed first, or the oldest first. Another order than latest is the chip's
+                click, a second call to YouTube for the same credit. Default: "latest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/videos/list",
+            _options({"channel": channel, "tab": tab, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YoutubeVideosListRecord]", records)
+
+
+class _YoutubeVideosSearchOperation:
+    """``youtube/videos/search``: One page of a YouTube search, about 20 videos in the order
+    youtube.com shows them, each with its channel, views, duration, date, badges, chapters and
+    thumbnails.
+    """
+
+    operation = "youtube/videos/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        type: Optional[YoutubeVideosSearchOptionsType] = None,
+        upload_date: Optional[YoutubeVideosSearchOptionsUploadDate] = None,
+        duration: Optional[YoutubeVideosSearchOptionsDuration] = None,
+        features: Optional[List[YoutubeVideosSearchOptionsFeaturesItem]] = None,
+        sort: Optional[YoutubeVideosSearchOptionsSort] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YoutubeVideosSearchRecord]":
+        """One page of a YouTube search, about 20 videos in the order youtube.com shows them, each
+        with its channel, views, duration, date, badges, chapters and thumbnails.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box. Examples: "n8n
+                tutorial".
+            type: What the search finds: all, the search's own mix of videos and shorts (the
+                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
+                Channels are searched with youtube/channels/search. Default: "all".
+            upload_date: How recently the videos were uploaded, as the panel's "Upload date"
+                filter. Default: "any".
+            duration: The videos' length, as the panel's "Duration" filter. Default: "any".
+            features: What the videos must have, all of them, as the panel's "Features": live
+                (live now), 4k, hd, subtitles (subtitles or closed captions), creative_commons
+                (under a Creative Commons licence), 360 (360°), vr180, 3d, hdr, location (with a
+                place), purchased (bought by the visitor: signed out, none). Examples: ["subtitles",
+                "4k"].
+            sort: The order of the videos: relevance, YouTube's own search order; popularity,
+                YouTube's ranking of the most popular, not views alone. The panel's old order by
+                upload date is gone, and the API answers it in relevance's order (03/12): for the
+                latest videos, filter by `upload_date`. Default: "relevance".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                the texts of the records, dates, counts and badges, are written in it ("11 months
+                ago", "il y a 11 mois"); the counts are read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeVideosSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/videos/search
+        """
+        run = self._client.run(
+            "youtube/videos/search",
+            _options(
+                {
+                    "query": query,
+                    "type": type,
+                    "upload_date": upload_date,
+                    "duration": duration,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "country": country,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YoutubeVideosSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        type: Optional[YoutubeVideosSearchOptionsType] = None,
+        upload_date: Optional[YoutubeVideosSearchOptionsUploadDate] = None,
+        duration: Optional[YoutubeVideosSearchOptionsDuration] = None,
+        features: Optional[List[YoutubeVideosSearchOptionsFeaturesItem]] = None,
+        sort: Optional[YoutubeVideosSearchOptionsSort] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YoutubeVideosSearchRecord]":
+        """Every page's records of ``youtube/videos/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box. Examples: "n8n
+                tutorial".
+            type: What the search finds: all, the search's own mix of videos and shorts (the
+                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
+                Channels are searched with youtube/channels/search. Default: "all".
+            upload_date: How recently the videos were uploaded, as the panel's "Upload date"
+                filter. Default: "any".
+            duration: The videos' length, as the panel's "Duration" filter. Default: "any".
+            features: What the videos must have, all of them, as the panel's "Features": live
+                (live now), 4k, hd, subtitles (subtitles or closed captions), creative_commons
+                (under a Creative Commons licence), 360 (360°), vr180, 3d, hdr, location (with a
+                place), purchased (bought by the visitor: signed out, none). Examples: ["subtitles",
+                "4k"].
+            sort: The order of the videos: relevance, YouTube's own search order; popularity,
+                YouTube's ranking of the most popular, not views alone. The panel's old order by
+                upload date is gone, and the API answers it in relevance's order (03/12): for the
+                latest videos, filter by `upload_date`. Default: "relevance".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                the texts of the records, dates, counts and badges, are written in it ("11 months
+                ago", "il y a 11 mois"); the counts are read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/videos/search",
+            _options(
+                {
+                    "query": query,
+                    "type": type,
+                    "upload_date": upload_date,
+                    "duration": duration,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "country": country,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YoutubeVideosSearchRecord]", records)
+
+
 class _AirbnbHomesResource:
     """``airbnb/homes/...``"""
 
@@ -23437,6 +25354,63 @@ class _YelpSource:
         self.reviews = _YelpReviewsResource(client)
 
 
+class _YoutubeChannelsResource:
+    """``youtube/channels/...``"""
+
+    get: _YoutubeChannelsGetOperation
+    search: _YoutubeChannelsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _YoutubeChannelsGetOperation(client)
+        self.search = _YoutubeChannelsSearchOperation(client)
+
+
+class _YoutubeCommentsResource:
+    """``youtube/comments/...``"""
+
+    list: _YoutubeCommentsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _YoutubeCommentsListOperation(client)
+
+
+class _YoutubeTranscriptsResource:
+    """``youtube/transcripts/...``"""
+
+    get: _YoutubeTranscriptsGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _YoutubeTranscriptsGetOperation(client)
+
+
+class _YoutubeVideosResource:
+    """``youtube/videos/...``"""
+
+    get: _YoutubeVideosGetOperation
+    list: _YoutubeVideosListOperation
+    search: _YoutubeVideosSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _YoutubeVideosGetOperation(client)
+        self.list = _YoutubeVideosListOperation(client)
+        self.search = _YoutubeVideosSearchOperation(client)
+
+
+class _YoutubeSource:
+    """The operations on ``youtube``."""
+
+    channels: _YoutubeChannelsResource
+    comments: _YoutubeCommentsResource
+    transcripts: _YoutubeTranscriptsResource
+    videos: _YoutubeVideosResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.channels = _YoutubeChannelsResource(client)
+        self.comments = _YoutubeCommentsResource(client)
+        self.transcripts = _YoutubeTranscriptsResource(client)
+        self.videos = _YoutubeVideosResource(client)
+
+
 class SyncOperations:
     """The typed operations of ``Lobstr``, one attribute per source."""
 
@@ -23460,6 +25434,7 @@ class SyncOperations:
     websites: _WebsitesSource
     x: _XSource
     yelp: _YelpSource
+    youtube: _YoutubeSource
 
     def _init_operations(self) -> None:
         client = cast("Lobstr", self)
@@ -23483,6 +25458,7 @@ class SyncOperations:
         self.websites = _WebsitesSource(client)
         self.x = _XSource(client)
         self.yelp = _YelpSource(client)
+        self.youtube = _YoutubeSource(client)
 
 
 # -- AsyncLobstr's typed operations
@@ -23859,7 +25835,7 @@ class _AsyncAirbnbReviewsListOperation:
 
 
 class _AsyncBieniciListingsGetOperation:
-    """``bienici/listings/get``: One Bien'Ici listing, whole, with its seller's contact (name,
+    """``bienici/listings/get``: One Bien'ici listing, whole, with its seller's contact (name,
     phone, address, RCS).
     """
 
@@ -23876,7 +25852,7 @@ class _AsyncBieniciListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[BieniciListingsGetRecord]":
-        """One Bien'Ici listing, whole, with its seller's contact (name, phone, address, RCS).
+        """One Bien'ici listing, whole, with its seller's contact (name, phone, address, RCS).
 
         Args:
             listing: The listing's id (apimo-86794775, the `id` of a bienici/listings/search
@@ -23907,8 +25883,8 @@ class _AsyncBieniciListingsGetOperation:
 
 
 class _AsyncBieniciListingsSearchOperation:
-    """``bienici/listings/search``: One page of a Bien'Ici search, up to 24 listings to buy or to
-    rent in France, with every field Bien'Ici gives.
+    """``bienici/listings/search``: One page of a Bien'ici search, up to 24 listings to buy or to
+    rent in France, with every field Bien'ici gives.
     """
 
     operation = "bienici/listings/search"
@@ -23943,13 +25919,13 @@ class _AsyncBieniciListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[BieniciListingsSearchRecord]":
-        """One page of a Bien'Ici search, up to 24 listings to buy or to rent in France, with every
-        field Bien'Ici gives.
+        """One page of a Bien'ici search, up to 24 listings to buy or to rent in France, with every
+        field Bien'ici gives.
 
         Args:
-            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+            locations: Where: places as a person types them in Bien'ici's search box (a city, a
                 district of Paris, Lyon or Marseille, a department, a region, a postal code), each
-                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                the first place the box suggests for it; or a place by Bien'ici's zone, as a
                 search's request names it (zone/-120965 is Lyon); or France, the whole country.
                 Several places are searched together. Name a department with its number, as the box
                 lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
@@ -23975,22 +25951,22 @@ class _AsyncBieniciListingsSearchOperation:
                 Default: []. Examples: ["A", "B", "C"].
             condition: New builds only (neuf), old properties only (ancien), or both. Default:
                 "any".
-            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+            features: The boxes of Bien'ici's advanced search, each one narrowing the search to
                 the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
                 garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
                 separate toilets, furnished, unfurnished, a building plot, no work or work to do,
                 fibre deployed, an electric vehicle charging point, access for disabled people, flat
                 sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
-                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'ici, with
                 photos; life annuities only or excluded, bare ownership only or excluded; in a
                 student, senior, tourism or managed residence, or in none; eligible to the
-                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                Denormandie law. Bien'ici matches them its own way, from the listing's text too: a
                 listing can match while its own fields say nothing of it (02/12: 13 flats of 24
                 found with a balcony said it in their description alone). Default: []. Examples:
                 ["balcony", "elevator"].
-            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+            sort: The order, as the search page's sort menu offers it: Bien'ici's relevance, the
                 newest first, the lowest or highest price, the lowest or highest price per m², the
-                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                smallest or largest living area first. By price per m², Bien'ici reads a sale's
                 price before agency fees when the seller gives one, not price_per_m2: to find the
                 cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
                 payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
@@ -24076,9 +26052,9 @@ class _AsyncBieniciListingsSearchOperation:
         until it is null or a cap is hit.
 
         Args:
-            locations: Where: places as a person types them in Bien'Ici's search box (a city, a
+            locations: Where: places as a person types them in Bien'ici's search box (a city, a
                 district of Paris, Lyon or Marseille, a department, a region, a postal code), each
-                the first place the box suggests for it; or a place by Bien'Ici's zone, as a
+                the first place the box suggests for it; or a place by Bien'ici's zone, as a
                 search's request names it (zone/-120965 is Lyon); or France, the whole country.
                 Several places are searched together. Name a department with its number, as the box
                 lists it (Rhône (69), Var (83)): the box suggests Rhône alone as the region
@@ -24104,22 +26080,22 @@ class _AsyncBieniciListingsSearchOperation:
                 Default: []. Examples: ["A", "B", "C"].
             condition: New builds only (neuf), old properties only (ancien), or both. Default:
                 "any".
-            features: The boxes of Bien'Ici's advanced search, each one narrowing the search to
+            features: The boxes of Bien'ici's advanced search, each one narrowing the search to
                 the listings that say it: a balcony, a terrace, either, a cellar, a parking space, a
                 garden; a door code, an intercom, a caretaker, an elevator, a fireplace, a pool,
                 separate toilets, furnished, unfurnished, a building plot, no work or work to do,
                 fibre deployed, an electric vehicle charging point, access for disabled people, flat
                 sharing allowed; a duplex, the top floor, the ground floor, not the ground floor, a
-                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'Ici, with
+                single-storey house; an exclusive mandate, a 3D model, in preview on Bien'ici, with
                 photos; life annuities only or excluded, bare ownership only or excluded; in a
                 student, senior, tourism or managed residence, or in none; eligible to the
-                Denormandie law. Bien'Ici matches them its own way, from the listing's text too: a
+                Denormandie law. Bien'ici matches them its own way, from the listing's text too: a
                 listing can match while its own fields say nothing of it (02/12: 13 flats of 24
                 found with a balcony said it in their description alone). Default: []. Examples:
                 ["balcony", "elevator"].
-            sort: The order, as the search page's sort menu offers it: Bien'Ici's relevance, the
+            sort: The order, as the search page's sort menu offers it: Bien'ici's relevance, the
                 newest first, the lowest or highest price, the lowest or highest price per m², the
-                smallest or largest living area first. By price per m², Bien'Ici reads a sale's
+                smallest or largest living area first. By price per m², Bien'ici reads a sale's
                 price before agency fees when the seller gives one, not price_per_m2: to find the
                 cheapest per m², compare price_per_m2 yourself. A life annuity sale prices its down
                 payment alone: the feature no_life_annuity leaves them out. Default: "relevance".
@@ -26378,7 +28354,7 @@ class _AsyncGoogleShoppingProductsSearchOperation:
 
 
 class _AsyncLacentraleListingsCheckOperation:
-    """``lacentrale/listings/check``: Whether a LaCentrale vehicle listing is still online, with
+    """``lacentrale/listings/check``: Whether a La Centrale vehicle listing is still online, with
     its dates.
     """
 
@@ -26395,10 +28371,10 @@ class _AsyncLacentraleListingsCheckOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LacentraleListingsCheckRecord]":
-        """Whether a LaCentrale vehicle listing is still online, with its dates.
+        """Whether a La Centrale vehicle listing is still online, with its dates.
 
         Args:
-            listing: A LaCentrale listing reference (E120356577), numeric URL id (69120356577),
+            listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
                 or public auto/moto/quad/scooter listing URL, as lacentrale/listings/get takes it.
                 Required; no default. Tracking query parameters are ignored. Examples:
                 "https://www.lacentrale.fr/auto-occasion-annonce-66104376140.html", "B104376140",
@@ -26426,7 +28402,7 @@ class _AsyncLacentraleListingsCheckOperation:
 
 
 class _AsyncLacentraleListingsGetOperation:
-    """``lacentrale/listings/get``: One complete LaCentrale vehicle listing: description,
+    """``lacentrale/listings/get``: One complete La Centrale vehicle listing: description,
     specifications, equipment, photos, history preview, warranties and public seller details.
     """
 
@@ -26443,11 +28419,11 @@ class _AsyncLacentraleListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LacentraleListingsGetRecord]":
-        """One complete LaCentrale vehicle listing: description, specifications, equipment, photos,
-        history preview, warranties and public seller details.
+        """One complete La Centrale vehicle listing: description, specifications, equipment,
+        photos, history preview, warranties and public seller details.
 
         Args:
-            listing: A LaCentrale listing reference (E120356577), numeric URL id (69120356577),
+            listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
                 or public auto/moto/quad/scooter listing URL. Required; no default. Bare references
                 and numeric ids use the auto route, which also serves motorcycle ids; the returned
                 URL uses the actual vehicle family. Tracking query parameters are ignored. Examples:
@@ -26476,7 +28452,7 @@ class _AsyncLacentraleListingsGetOperation:
 
 
 class _AsyncLacentraleListingsSearchOperation:
-    """``lacentrale/listings/search``: One LaCentrale page: up to 23 vehicles with specifications
+    """``lacentrale/listings/search``: One La Centrale page: up to 23 vehicles with specifications
     and public seller phones, for 23 credits per nonempty call even when limit returns fewer
     records.
     """
@@ -26496,8 +28472,8 @@ class _AsyncLacentraleListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LacentraleListingsSearchRecord]":
-        """One LaCentrale page: up to 23 vehicles with specifications and public seller phones, for
-        23 credits per nonempty call even when limit returns fewer records.
+        """One La Centrale page: up to 23 vehicles with specifications and public seller phones,
+        for 23 credits per nonempty call even when limit returns fewer records.
 
         Args:
             url: A https://www.lacentrale.fr/listing search URL. Defaults: page 1, cars and
@@ -26595,7 +28571,7 @@ class _AsyncLacentraleListingsSearchOperation:
 
 
 class _AsyncLeboncoinConversationsListOperation:
-    """``leboncoin/conversations/list``: A connected Leboncoin account's inbox, page after page:
+    """``leboncoin/conversations/list``: A connected leboncoin account's inbox, page after page:
     each conversation with its listing, the person on the other side, the last message and its
     date, and its count of unseen messages.
     """
@@ -26617,18 +28593,18 @@ class _AsyncLeboncoinConversationsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LeboncoinConversationsListRecord]":
-        """A connected Leboncoin account's inbox, page after page: each conversation with its
+        """A connected leboncoin account's inbox, page after page: each conversation with its
         listing, the person on the other side, the last message and its date, and its count of
         unseen messages.
 
         Args:
             role: Which conversations: `buyer`, those about listings the account wrote to
-                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                (leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
                 `all`, both. Default: "all".
-            unread: Only the conversations with messages the account has not seen (Leboncoin's
+            unread: Only the conversations with messages the account has not seen (leboncoin's
                 Non lus tab). Default: false.
-            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the inbox and filters it was given with (otherwise `invalid_cursor`).
@@ -26674,12 +28650,12 @@ class _AsyncLeboncoinConversationsListOperation:
 
         Args:
             role: Which conversations: `buyer`, those about listings the account wrote to
-                (Leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
+                (leboncoin's Achats tab); `seller`, those about the account's own listings (Ventes);
                 `all`, both. Default: "all".
-            unread: Only the conversations with messages the account has not seen (Leboncoin's
+            unread: Only the conversations with messages the account has not seen (leboncoin's
                 Non lus tab). Default: false.
-            account: The connected Leboncoin account whose inbox to read (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account whose inbox to read (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the inbox and filters it was given with (otherwise `invalid_cursor`).
@@ -26823,16 +28799,16 @@ class _AsyncLeboncoinListingsSearchOperation:
             url: A leboncoin.fr search, exactly as the browser shows it once the search is set
                 up (category, place, filters, keywords, sort), its `page` the page to start at
                 (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter Leboncoin does not
+                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
                 filter on is refused, never ignored. Examples:
                 "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
                 "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
                 "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as Leboncoin's own next page
+                URL's page. It goes on where the previous page ended, as leboncoin's own next page
                 does: a page reached by its URL alone is read as a link to it shows it, and
-                Leboncoin may skip the listings that the featured copies of the page before pushed
+                leboncoin may skip the listings that the featured copies of the page before pushed
                 down.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -26876,16 +28852,16 @@ class _AsyncLeboncoinListingsSearchOperation:
             url: A leboncoin.fr search, exactly as the browser shows it once the search is set
                 up (category, place, filters, keywords, sort), its `page` the page to start at
                 (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter Leboncoin does not
+                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
                 filter on is refused, never ignored. Examples:
                 "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
                 "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
                 "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as Leboncoin's own next page
+                URL's page. It goes on where the previous page ended, as leboncoin's own next page
                 does: a page reached by its URL alone is read as a link to it shows it, and
-                Leboncoin may skip the listings that the featured copies of the page before pushed
+                leboncoin may skip the listings that the featured copies of the page before pushed
                 down.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -26909,9 +28885,9 @@ class _AsyncLeboncoinListingsSearchOperation:
 
 
 class _AsyncLeboncoinMessagesListOperation:
-    """``leboncoin/messages/list``: The messages of one of a connected Leboncoin account's
+    """``leboncoin/messages/list``: The messages of one of a connected leboncoin account's
     conversations, oldest first, page after page: who wrote, what, when, whether each side has
-    read it, and Leboncoin's ready-made messages told apart.
+    read it, and leboncoin's ready-made messages told apart.
     """
 
     operation = "leboncoin/messages/list"
@@ -26930,8 +28906,8 @@ class _AsyncLeboncoinMessagesListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LeboncoinMessagesListRecord]":
-        """The messages of one of a connected Leboncoin account's conversations, oldest first, page
-        after page: who wrote, what, when, whether each side has read it, and Leboncoin's
+        """The messages of one of a connected leboncoin account's conversations, oldest first, page
+        after page: who wrote, what, when, whether each side has read it, and leboncoin's
         ready-made messages told apart.
 
         Args:
@@ -26939,8 +28915,8 @@ class _AsyncLeboncoinMessagesListOperation:
                 (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
                 them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
                 "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
-            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the conversation it was given with (otherwise `invalid_cursor`).
@@ -26988,8 +28964,8 @@ class _AsyncLeboncoinMessagesListOperation:
                 (https://www.leboncoin.fr/messages/id/<id>), as leboncoin/conversations/list gives
                 them (`id`, `url`). Examples: "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
                 "https://www.leboncoin.fr/messages/id/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d".
-            account: The connected Leboncoin account the conversation is in (GET /v2/accounts).
-                Left out, the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your leboncoin accounts with a free slot.
                 Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
                 the conversation it was given with (otherwise `invalid_cursor`).
@@ -27015,8 +28991,8 @@ class _AsyncLeboncoinMessagesListOperation:
 
 
 class _AsyncLeboncoinMessagesSendOperation:
-    """``leboncoin/messages/send``: Sends a reply with a connected Leboncoin account in one of its
-    conversations, as its messages page does, and answers the message as Leboncoin keeps it.
+    """``leboncoin/messages/send``: Sends a reply with a connected leboncoin account in one of its
+    conversations, as its messages page does, and answers the message as leboncoin keeps it.
     """
 
     operation = "leboncoin/messages/send"
@@ -27034,8 +29010,8 @@ class _AsyncLeboncoinMessagesSendOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LeboncoinMessagesSendRecord]":
-        """Sends a reply with a connected Leboncoin account in one of its conversations, as its
-        messages page does, and answers the message as Leboncoin keeps it.
+        """Sends a reply with a connected leboncoin account in one of its conversations, as its
+        messages page does, and answers the message as leboncoin keeps it.
 
         Args:
             conversation: The conversation to reply in: its id, or its link
@@ -27045,8 +29021,8 @@ class _AsyncLeboncoinMessagesSendOperation:
             text: The message, as the person reading it will see it: plain text, line breaks
                 kept, 2,000 characters at most. Examples: "Merci pour votre retour, je reviens vers
                 vous rapidement.".
-            account: The connected Leboncoin account that writes, the conversation's own (GET
-                /v2/accounts). Left out, the platform takes the first of your Leboncoin accounts
+            account: The connected leboncoin account that writes, the conversation's own (GET
+                /v2/accounts). Left out, the platform takes the first of your leboncoin accounts
                 with a message left today and a free slot. Examples: "acc_7Hq2Kd9mX4pL".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -27072,7 +29048,7 @@ class _AsyncLeboncoinMessagesSendOperation:
 
 class _AsyncLeboncoinPhonesGetOperation:
     """``leboncoin/phones/get``: The phone number a seller shows on one leboncoin.fr listing, read
-    with a connected Leboncoin account.
+    with a connected leboncoin account.
     """
 
     operation = "leboncoin/phones/get"
@@ -27090,13 +29066,13 @@ class _AsyncLeboncoinPhonesGetOperation:
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LeboncoinPhonesGetRecord]":
         """The phone number a seller shows on one leboncoin.fr listing, read with a connected
-        Leboncoin account.
+        leboncoin account.
 
         Args:
             listing: The listing's id, or its URL as it appears in the browser. Examples:
                 "3000000001", "https://www.leboncoin.fr/ad/locations/3000000001".
-            account: The connected Leboncoin account to read with (GET /v2/accounts). Left out,
-                the platform takes the first of your Leboncoin accounts with a free slot.
+            account: The connected leboncoin account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your leboncoin accounts with a free slot.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -28276,7 +30252,7 @@ class _AsyncStackoverflowQuestionsSearchOperation:
 
 
 class _AsyncTripadvisorReviewsListOperation:
-    """``tripadvisor/reviews/list``: One page of a TripAdvisor place's reviews (a hotel, a
+    """``tripadvisor/reviews/list``: One page of a Tripadvisor place's reviews (a hotel, a
     restaurant, an attraction, a tour), 20 at most, each with its rating out of 5, title, text,
     the visit, the kind of traveler, sub-ratings, tips, photos, the reviewer and the owner's
     response.
@@ -28305,19 +30281,19 @@ class _AsyncTripadvisorReviewsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[TripadvisorReviewsListRecord]":
-        """One page of a TripAdvisor place's reviews (a hotel, a restaurant, an attraction, a
+        """One page of a Tripadvisor place's reviews (a hotel, a restaurant, an attraction, a
         tour), 20 at most, each with its rating out of 5, title, text, the visit, the kind of
         traveler, sub-ratings, tips, photos, the reviewer and the owner's response.
 
         Args:
-            place: The place: its page on TripAdvisor, from any of its sites (a hotel's, a
+            place: The place: its page on Tripadvisor, from any of its sites (a hotel's, a
                 restaurant's, an attraction's, a tour's, or one of its reviews' pages: the address
                 holds -d<number>-), or that number alone (119768). A city's page has none and is
                 refused. Examples:
                 "https://www.tripadvisor.com/Hotel_Review-g60750-d119768-Reviews-Doubletree_By_Hilton_Hotel_San_Diego_Del_Mar-San_Diego_California.html".
-            sort: The order the list offers: newest written first; detailed (TripAdvisor's mix
+            sort: The order the list offers: newest written first; detailed (Tripadvisor's mix
                 of recency and how much a review says); most_insightful, offered on tours and
-                tickets (elsewhere TripAdvisor answers in the newest order). Default: "newest".
+                tickets (elsewhere Tripadvisor answers in the newest order). Default: "newest".
             ratings: The reviews of these ratings only (any of them), as the list's Traveler
                 rating filter. All when not set. Examples: [1, 2].
             traveler_types: The reviews of these kinds of traveler only (any of them), as the
@@ -28326,14 +30302,14 @@ class _AsyncTripadvisorReviewsListOperation:
                 Time of year filter: the month the review was written, not the visit's (checked on
                 26/11). All when not set. Examples: [6, 7, 8].
             language: The reviews in one language only, as the list's Read reviews in: those
-                written in it and TripAdvisor's machine translations into it (`translation` says
+                written in it and Tripadvisor's machine translations into it (`translation` says
                 which). Its code: en, fr, es, he, zh-CN... All when not set; then a review comes in
-                English when TripAdvisor has a translation of it, else as written. Examples: "es".
+                English when Tripadvisor has a translation of it, else as written. Examples: "es".
             query: A word or a few to search the reviews for, as the list's search box (pool).
                 Examples: "pool".
-            safety_alerts_only: Only the reviews TripAdvisor marks with a traveler safety alert.
+            safety_alerts_only: Only the reviews Tripadvisor marks with a traveler safety alert.
                 Default: false.
-            locale: TripAdvisor's locale for the visit (en-US, fr-FR...); the reviews' language
+            locale: Tripadvisor's locale for the visit (en-US, fr-FR...); the reviews' language
                 is `language`'s. Default: "en-US". Examples: "en-US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
@@ -28397,14 +30373,14 @@ class _AsyncTripadvisorReviewsListOperation:
         until it is null or a cap is hit.
 
         Args:
-            place: The place: its page on TripAdvisor, from any of its sites (a hotel's, a
+            place: The place: its page on Tripadvisor, from any of its sites (a hotel's, a
                 restaurant's, an attraction's, a tour's, or one of its reviews' pages: the address
                 holds -d<number>-), or that number alone (119768). A city's page has none and is
                 refused. Examples:
                 "https://www.tripadvisor.com/Hotel_Review-g60750-d119768-Reviews-Doubletree_By_Hilton_Hotel_San_Diego_Del_Mar-San_Diego_California.html".
-            sort: The order the list offers: newest written first; detailed (TripAdvisor's mix
+            sort: The order the list offers: newest written first; detailed (Tripadvisor's mix
                 of recency and how much a review says); most_insightful, offered on tours and
-                tickets (elsewhere TripAdvisor answers in the newest order). Default: "newest".
+                tickets (elsewhere Tripadvisor answers in the newest order). Default: "newest".
             ratings: The reviews of these ratings only (any of them), as the list's Traveler
                 rating filter. All when not set. Examples: [1, 2].
             traveler_types: The reviews of these kinds of traveler only (any of them), as the
@@ -28413,14 +30389,14 @@ class _AsyncTripadvisorReviewsListOperation:
                 Time of year filter: the month the review was written, not the visit's (checked on
                 26/11). All when not set. Examples: [6, 7, 8].
             language: The reviews in one language only, as the list's Read reviews in: those
-                written in it and TripAdvisor's machine translations into it (`translation` says
+                written in it and Tripadvisor's machine translations into it (`translation` says
                 which). Its code: en, fr, es, he, zh-CN... All when not set; then a review comes in
-                English when TripAdvisor has a translation of it, else as written. Examples: "es".
+                English when Tripadvisor has a translation of it, else as written. Examples: "es".
             query: A word or a few to search the reviews for, as the list's search box (pool).
                 Examples: "pool".
-            safety_alerts_only: Only the reviews TripAdvisor marks with a traveler safety alert.
+            safety_alerts_only: Only the reviews Tripadvisor marks with a traveler safety alert.
                 Default: false.
-            locale: TripAdvisor's locale for the visit (en-US, fr-FR...); the reviews' language
+            locale: Tripadvisor's locale for the visit (en-US, fr-FR...); the reviews' language
                 is `language`'s. Default: "en-US". Examples: "en-US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
@@ -29549,6 +31525,658 @@ class _AsyncYelpReviewsListOperation:
         return cast("AsyncIterator[YelpReviewsListRecord]", records)
 
 
+class _AsyncYoutubeChannelsGetOperation:
+    """``youtube/channels/get``: A YouTube channel and its About: subscribers, views, videos, the
+    day it joined, its country, its links, its description, avatar and banner.
+    """
+
+    operation = "youtube/channels/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        channel: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeChannelsGetRecord]":
+        """A YouTube channel and its About: subscribers, views, videos, the day it joined, its
+        country, its links, its description, avatar and banner.
+
+        Args:
+            channel: The channel: its id (UC followed by 22 letters, digits, - or _), its handle
+                (@name) or the address of any of its pages (https://www.youtube.com/@name,
+                /channel/UC..., /c/name, /user/name, or a tab's address). A handle or an address is
+                first resolved to the channel's id, as YouTube's app follows a link: no extra
+                credit. Examples: "@MrBeast", "UCX6OQ3DkcsbYNE6H8uQQuVA",
+                "https://www.youtube.com/@NASA".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YoutubeChannelsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/channels/get
+        """
+        run = await self._client.run(
+            "youtube/channels/get",
+            _options({"channel": channel}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeChannelsGetRecord]", run)
+
+
+class _AsyncYoutubeChannelsSearchOperation:
+    """``youtube/channels/search``: One page of YouTube's search for channels, 20 channels in the
+    order youtube.com shows them, each with its handle, subscribers, description and avatar.
+    """
+
+    operation = "youtube/channels/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeChannelsSearchRecord]":
+        """One page of YouTube's search for channels, 20 channels in the order youtube.com shows
+        them, each with its handle, subscribers, description and avatar.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box (a name, a subject, a
+                brand). Examples: "n8n".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                `subscribers_text` is written in it ("254K subscribers", "1,6 M d’abonnés"), and
+                `subscribers` read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeChannelsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/channels/search
+        """
+        run = await self._client.run(
+            "youtube/channels/search",
+            _options({"query": query, "language": language, "country": country, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeChannelsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YoutubeChannelsSearchRecord]":
+        """Every page's records of ``youtube/channels/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box (a name, a subject, a
+                brand). Examples: "n8n".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                `subscribers_text` is written in it ("254K subscribers", "1,6 M d’abonnés"), and
+                `subscribers` read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/channels/search",
+            _options({"query": query, "language": language, "country": country, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YoutubeChannelsSearchRecord]", records)
+
+
+class _AsyncYoutubeCommentsListOperation:
+    """``youtube/comments/list``: One page of a YouTube video's comments, 20 at a time, top or
+    newest first, each with its author, likes, replies and date; or the replies to one comment.
+    """
+
+    operation = "youtube/comments/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        sort: Optional[YoutubeCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeCommentsListRecord]":
+        """One page of a YouTube video's comments, 20 at a time, top or newest first, each with its
+        author, likes, replies and date; or the replies to one comment.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...).
+                Examples: "e3OV3LnrS7o", "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+            comment: A comment of the video, to list its replies (10 a page, oldest first)
+                instead of the video's comments: its id (`id` of a record, Ug...) or its link
+                (watch?v=...&lc=Ug...). A reply's id lists its thread's replies. Examples:
+                "UgxAql95_2yQOWVUsad4AaABAg".
+            sort: The order of the video's comments, as its sort menu: top, YouTube's own order
+                of the most relevant (the creator's pinned comment first); newest, the latest first
+                (a pinned comment stays first). Replies come oldest first. Default: "top".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video, sort and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeCommentsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/comments/list
+        """
+        run = await self._client.run(
+            "youtube/comments/list",
+            _options({"video": video, "comment": comment, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        sort: Optional[YoutubeCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YoutubeCommentsListRecord]":
+        """Every page's records of ``youtube/comments/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...).
+                Examples: "e3OV3LnrS7o", "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+            comment: A comment of the video, to list its replies (10 a page, oldest first)
+                instead of the video's comments: its id (`id` of a record, Ug...) or its link
+                (watch?v=...&lc=Ug...). A reply's id lists its thread's replies. Examples:
+                "UgxAql95_2yQOWVUsad4AaABAg".
+            sort: The order of the video's comments, as its sort menu: top, YouTube's own order
+                of the most relevant (the creator's pinned comment first); newest, the latest first
+                (a pinned comment stays first). Replies come oldest first. Default: "top".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video, sort and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/comments/list",
+            _options({"video": video, "comment": comment, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YoutubeCommentsListRecord]", records)
+
+
+class _AsyncYoutubeTranscriptsGetOperation:
+    """``youtube/transcripts/get``: The transcript of a YouTube video, line by line with when each
+    is said, by chapter, and its whole text: as the video's "Show transcript" panel gives it.
+    """
+
+    operation = "youtube/transcripts/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeTranscriptsGetRecord]":
+        """The transcript of a YouTube video, line by line with when each is said, by chapter, and
+        its whole text: as the video's "Show transcript" panel gives it.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...).
+                Examples: "qsrVPdo6svc", "https://www.youtube.com/watch?v=dQw4w9WgXcQ".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YoutubeTranscriptsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/transcripts/get
+        """
+        run = await self._client.run(
+            "youtube/transcripts/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeTranscriptsGetRecord]", run)
+
+
+class _AsyncYoutubeVideosGetOperation:
+    """``youtube/videos/get``: One YouTube video whole: its title, description and links, views,
+    likes, comments count, dates, channel, chapters, the moments viewers replay most, its
+    storyboards, captions, audio tracks and renditions.
+    """
+
+    operation = "youtube/videos/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeVideosGetRecord]":
+        """One YouTube video whole: its title, description and links, views, likes, comments count,
+        dates, channel, chapters, the moments viewers replay most, its storyboards, captions,
+        audio tracks and renditions.
+
+        Args:
+            video: The video: its id (11 letters, digits, - or _) or any of its links
+                (youtube.com/watch?v=..., youtu.be/..., /shorts/..., /live/..., /embed/...,
+                m.youtube.com, music.youtube.com). Examples: "dQw4w9WgXcQ",
+                "https://youtu.be/dQw4w9WgXcQ", "https://www.youtube.com/shorts/gEElEzKazYA".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YoutubeVideosGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/videos/get
+        """
+        run = await self._client.run(
+            "youtube/videos/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeVideosGetRecord]", run)
+
+
+class _AsyncYoutubeVideosListOperation:
+    """``youtube/videos/list``: A YouTube channel's videos, shorts or live streams, page after
+    page, newest first, most viewed or oldest, as its tab lists them.
+    """
+
+    operation = "youtube/videos/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        channel: str,
+        tab: Optional[YoutubeVideosListOptionsTab] = None,
+        sort: Optional[YoutubeVideosListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeVideosListRecord]":
+        """A YouTube channel's videos, shorts or live streams, page after page, newest first, most
+        viewed or oldest, as its tab lists them.
+
+        Args:
+            channel: The channel: its id (UC followed by 22 letters, digits, - or _), its handle
+                (@name) or the address of any of its pages (https://www.youtube.com/@name,
+                /channel/UC..., /c/name, /user/name, or a tab's address). A handle or an address is
+                first resolved to the channel's id, as YouTube's app follows a link: no extra
+                credit. Examples: "@ynteractiveAI", "UCr9pRlsueSAVJIFmMntRv0A",
+                "https://www.youtube.com/@NASA/streams".
+            tab: The channel's tab to list: its videos, its shorts, or its live streams (those
+                past, live now and scheduled). A channel without the tab (no shorts, never live)
+                gives an empty page. Default: "videos".
+            sort: The tab's order, as its chips above the list say it: the newest first, the
+                most viewed first, or the oldest first. Another order than latest is the chip's
+                click, a second call to YouTube for the same credit. Default: "latest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeVideosListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/videos/list
+        """
+        run = await self._client.run(
+            "youtube/videos/list",
+            _options({"channel": channel, "tab": tab, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeVideosListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        channel: str,
+        tab: Optional[YoutubeVideosListOptionsTab] = None,
+        sort: Optional[YoutubeVideosListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YoutubeVideosListRecord]":
+        """Every page's records of ``youtube/videos/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            channel: The channel: its id (UC followed by 22 letters, digits, - or _), its handle
+                (@name) or the address of any of its pages (https://www.youtube.com/@name,
+                /channel/UC..., /c/name, /user/name, or a tab's address). A handle or an address is
+                first resolved to the channel's id, as YouTube's app follows a link: no extra
+                credit. Examples: "@ynteractiveAI", "UCr9pRlsueSAVJIFmMntRv0A",
+                "https://www.youtube.com/@NASA/streams".
+            tab: The channel's tab to list: its videos, its shorts, or its live streams (those
+                past, live now and scheduled). A channel without the tab (no shorts, never live)
+                gives an empty page. Default: "videos".
+            sort: The tab's order, as its chips above the list say it: the newest first, the
+                most viewed first, or the oldest first. Another order than latest is the chip's
+                click, a second call to YouTube for the same credit. Default: "latest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/videos/list",
+            _options({"channel": channel, "tab": tab, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YoutubeVideosListRecord]", records)
+
+
+class _AsyncYoutubeVideosSearchOperation:
+    """``youtube/videos/search``: One page of a YouTube search, about 20 videos in the order
+    youtube.com shows them, each with its channel, views, duration, date, badges, chapters and
+    thumbnails.
+    """
+
+    operation = "youtube/videos/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        type: Optional[YoutubeVideosSearchOptionsType] = None,
+        upload_date: Optional[YoutubeVideosSearchOptionsUploadDate] = None,
+        duration: Optional[YoutubeVideosSearchOptionsDuration] = None,
+        features: Optional[List[YoutubeVideosSearchOptionsFeaturesItem]] = None,
+        sort: Optional[YoutubeVideosSearchOptionsSort] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YoutubeVideosSearchRecord]":
+        """One page of a YouTube search, about 20 videos in the order youtube.com shows them, each
+        with its channel, views, duration, date, badges, chapters and thumbnails.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box. Examples: "n8n
+                tutorial".
+            type: What the search finds: all, the search's own mix of videos and shorts (the
+                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
+                Channels are searched with youtube/channels/search. Default: "all".
+            upload_date: How recently the videos were uploaded, as the panel's "Upload date"
+                filter. Default: "any".
+            duration: The videos' length, as the panel's "Duration" filter. Default: "any".
+            features: What the videos must have, all of them, as the panel's "Features": live
+                (live now), 4k, hd, subtitles (subtitles or closed captions), creative_commons
+                (under a Creative Commons licence), 360 (360°), vr180, 3d, hdr, location (with a
+                place), purchased (bought by the visitor: signed out, none). Examples: ["subtitles",
+                "4k"].
+            sort: The order of the videos: relevance, YouTube's own search order; popularity,
+                YouTube's ranking of the most popular, not views alone. The panel's old order by
+                upload date is gone, and the API answers it in relevance's order (03/12): for the
+                latest videos, filter by `upload_date`. Default: "relevance".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                the texts of the records, dates, counts and badges, are written in it ("11 months
+                ago", "il y a 11 mois"); the counts are read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YoutubeVideosSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/youtube/videos/search
+        """
+        run = await self._client.run(
+            "youtube/videos/search",
+            _options(
+                {
+                    "query": query,
+                    "type": type,
+                    "upload_date": upload_date,
+                    "duration": duration,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "country": country,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YoutubeVideosSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        type: Optional[YoutubeVideosSearchOptionsType] = None,
+        upload_date: Optional[YoutubeVideosSearchOptionsUploadDate] = None,
+        duration: Optional[YoutubeVideosSearchOptionsDuration] = None,
+        features: Optional[List[YoutubeVideosSearchOptionsFeaturesItem]] = None,
+        sort: Optional[YoutubeVideosSearchOptionsSort] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YoutubeVideosSearchRecord]":
+        """Every page's records of ``youtube/videos/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: Words to search for, as typed in YouTube's search box. Examples: "n8n
+                tutorial".
+            type: What the search finds: all, the search's own mix of videos and shorts (the
+                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
+                Channels are searched with youtube/channels/search. Default: "all".
+            upload_date: How recently the videos were uploaded, as the panel's "Upload date"
+                filter. Default: "any".
+            duration: The videos' length, as the panel's "Duration" filter. Default: "any".
+            features: What the videos must have, all of them, as the panel's "Features": live
+                (live now), 4k, hd, subtitles (subtitles or closed captions), creative_commons
+                (under a Creative Commons licence), 360 (360°), vr180, 3d, hdr, location (with a
+                place), purchased (bought by the visitor: signed out, none). Examples: ["subtitles",
+                "4k"].
+            sort: The order of the videos: relevance, YouTube's own search order; popularity,
+                YouTube's ranking of the most popular, not views alone. The panel's old order by
+                upload date is gone, and the API answers it in relevance's order (03/12): for the
+                latest videos, filter by `upload_date`. Default: "relevance".
+            language: The language YouTube speaks to the visitor (en, fr, de, es, pt-BR, ja...):
+                the texts of the records, dates, counts and badges, are written in it ("11 months
+                ago", "il y a 11 mois"); the counts are read in it. Default: "en".
+            country: The visitor's country, two letters (US, GB, FR, IN...), whose people
+                YouTube searches for. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "youtube/videos/search",
+            _options(
+                {
+                    "query": query,
+                    "type": type,
+                    "upload_date": upload_date,
+                    "duration": duration,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "country": country,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YoutubeVideosSearchRecord]", records)
+
+
 class _AsyncAirbnbHomesResource:
     """``airbnb/homes/...``"""
 
@@ -30145,6 +32773,63 @@ class _AsyncYelpSource:
         self.reviews = _AsyncYelpReviewsResource(client)
 
 
+class _AsyncYoutubeChannelsResource:
+    """``youtube/channels/...``"""
+
+    get: _AsyncYoutubeChannelsGetOperation
+    search: _AsyncYoutubeChannelsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncYoutubeChannelsGetOperation(client)
+        self.search = _AsyncYoutubeChannelsSearchOperation(client)
+
+
+class _AsyncYoutubeCommentsResource:
+    """``youtube/comments/...``"""
+
+    list: _AsyncYoutubeCommentsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncYoutubeCommentsListOperation(client)
+
+
+class _AsyncYoutubeTranscriptsResource:
+    """``youtube/transcripts/...``"""
+
+    get: _AsyncYoutubeTranscriptsGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncYoutubeTranscriptsGetOperation(client)
+
+
+class _AsyncYoutubeVideosResource:
+    """``youtube/videos/...``"""
+
+    get: _AsyncYoutubeVideosGetOperation
+    list: _AsyncYoutubeVideosListOperation
+    search: _AsyncYoutubeVideosSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncYoutubeVideosGetOperation(client)
+        self.list = _AsyncYoutubeVideosListOperation(client)
+        self.search = _AsyncYoutubeVideosSearchOperation(client)
+
+
+class _AsyncYoutubeSource:
+    """The operations on ``youtube``."""
+
+    channels: _AsyncYoutubeChannelsResource
+    comments: _AsyncYoutubeCommentsResource
+    transcripts: _AsyncYoutubeTranscriptsResource
+    videos: _AsyncYoutubeVideosResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.channels = _AsyncYoutubeChannelsResource(client)
+        self.comments = _AsyncYoutubeCommentsResource(client)
+        self.transcripts = _AsyncYoutubeTranscriptsResource(client)
+        self.videos = _AsyncYoutubeVideosResource(client)
+
+
 class AsyncOperations:
     """The typed operations of ``AsyncLobstr``, one attribute per source."""
 
@@ -30168,6 +32853,7 @@ class AsyncOperations:
     websites: _AsyncWebsitesSource
     x: _AsyncXSource
     yelp: _AsyncYelpSource
+    youtube: _AsyncYoutubeSource
 
     def _init_operations(self) -> None:
         client = cast("AsyncLobstr", self)
@@ -30191,3 +32877,4 @@ class AsyncOperations:
         self.websites = _AsyncWebsitesSource(client)
         self.x = _AsyncXSource(client)
         self.yelp = _AsyncYelpSource(client)
+        self.youtube = _AsyncYoutubeSource(client)
