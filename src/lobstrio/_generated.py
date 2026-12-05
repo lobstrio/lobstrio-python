@@ -189,6 +189,7 @@ __all__ = [
     "BookingHotelsSearchRecord",
     "BookingHotelsSearchRecordAd",
     "BookingHotelsSearchRecordExternalRating",
+    "BookingHotelsSearchRecordHighlightedFacilitiesItem",
     "BookingHotelsSearchRecordLocation",
     "BookingHotelsSearchRecordLocationBeach",
     "BookingHotelsSearchRecordOffer",
@@ -432,6 +433,72 @@ __all__ = [
     "GoogleShoppingProductsSearchRecordRating",
     "GoogleShoppingProductsSearchRecordReviewHighlight",
     "GoogleShoppingProductsSearchRecordTypicalPrice",
+    "IdealistaListingsGetOptions",
+    "IdealistaListingsGetOptionsCountry",
+    "IdealistaListingsGetOptionsLanguage",
+    "IdealistaListingsGetRecord",
+    "IdealistaListingsGetRecordDescriptionsItem",
+    "IdealistaListingsGetRecordDetails",
+    "IdealistaListingsGetRecordDevelopment",
+    "IdealistaListingsGetRecordDevelopmentUnitsItem",
+    "IdealistaListingsGetRecordEnergy",
+    "IdealistaListingsGetRecordEnergyConsumption",
+    "IdealistaListingsGetRecordEnergyEmissions",
+    "IdealistaListingsGetRecordFeatureSectionsItem",
+    "IdealistaListingsGetRecordFeatureSectionsItemFeaturesItem",
+    "IdealistaListingsGetRecordFeatures",
+    "IdealistaListingsGetRecordFlatShare",
+    "IdealistaListingsGetRecordIds",
+    "IdealistaListingsGetRecordLabelsItem",
+    "IdealistaListingsGetRecordLocation",
+    "IdealistaListingsGetRecordMedia",
+    "IdealistaListingsGetRecordMediaHomeStagingItem",
+    "IdealistaListingsGetRecordMediaHomeStagingItemOriginal",
+    "IdealistaListingsGetRecordMediaHomeStagingItemStaged",
+    "IdealistaListingsGetRecordMediaPhotosItem",
+    "IdealistaListingsGetRecordMediaVideosItem",
+    "IdealistaListingsGetRecordMediaVirtualToursItem",
+    "IdealistaListingsGetRecordPrice",
+    "IdealistaListingsGetRecordPriceDrop",
+    "IdealistaListingsGetRecordSeller",
+    "IdealistaListingsGetRecordSellerAddress",
+    "IdealistaListingsGetRecordSellerCorporateVideo",
+    "IdealistaListingsGetRecordSellerPhone",
+    "IdealistaListingsGetRecordSellerResponseTime",
+    "IdealistaListingsGetRecordTransferPrice",
+    "IdealistaListingsSearchOptions",
+    "IdealistaListingsSearchOptionsBathroomsItem",
+    "IdealistaListingsSearchOptionsBedroomsItem",
+    "IdealistaListingsSearchOptionsConditionItem",
+    "IdealistaListingsSearchOptionsCountry",
+    "IdealistaListingsSearchOptionsFeaturesItem",
+    "IdealistaListingsSearchOptionsLanguage",
+    "IdealistaListingsSearchOptionsOperation",
+    "IdealistaListingsSearchOptionsPropertyType",
+    "IdealistaListingsSearchOptionsPublishedWithin",
+    "IdealistaListingsSearchOptionsSort",
+    "IdealistaListingsSearchRecord",
+    "IdealistaListingsSearchRecordFeatures",
+    "IdealistaListingsSearchRecordFlatShare",
+    "IdealistaListingsSearchRecordIds",
+    "IdealistaListingsSearchRecordLabelsItem",
+    "IdealistaListingsSearchRecordLocation",
+    "IdealistaListingsSearchRecordMedia",
+    "IdealistaListingsSearchRecordMediaHomeStagingItem",
+    "IdealistaListingsSearchRecordMediaHomeStagingItemOriginal",
+    "IdealistaListingsSearchRecordMediaHomeStagingItemStaged",
+    "IdealistaListingsSearchRecordMediaPhotosItem",
+    "IdealistaListingsSearchRecordMediaVideosItem",
+    "IdealistaListingsSearchRecordMediaVirtualToursItem",
+    "IdealistaListingsSearchRecordParking",
+    "IdealistaListingsSearchRecordPrice",
+    "IdealistaListingsSearchRecordPriceDrop",
+    "IdealistaListingsSearchRecordPromotion",
+    "IdealistaListingsSearchRecordRibbonsItem",
+    "IdealistaListingsSearchRecordSeller",
+    "IdealistaListingsSearchRecordSellerPhone",
+    "IdealistaListingsSearchRecordSituation",
+    "IdealistaListingsSearchRecordTransferPrice",
     "LacentraleListingsCheckOptions",
     "LacentraleListingsCheckRecord",
     "LacentraleListingsGetOptions",
@@ -733,6 +800,7 @@ __all__ = [
     "SelogerListingsGetRecordPriceDetailsItem",
     "SelogerListingsGetRecordSeller",
     "SelogerListingsGetRecordSellerPhonesItem",
+    "SelogerListingsGetRecordSellerRating",
     "SelogerListingsGetRecordVideosItem",
     "SelogerListingsGetRecordVirtualToursItem",
     "SelogerListingsSearchOptions",
@@ -749,6 +817,7 @@ __all__ = [
     "SelogerListingsSearchRecordPrice",
     "SelogerListingsSearchRecordSeller",
     "SelogerListingsSearchRecordSellerPhonesItem",
+    "SelogerListingsSearchRecordSellerRating",
     "StackoverflowQuestionsGetOptions",
     "StackoverflowQuestionsGetRecord",
     "StackoverflowQuestionsGetRecordAnswersItem",
@@ -1095,7 +1164,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (64), as ``source/resource/verb``.
+#: Every operation this module knows (66), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1120,6 +1189,8 @@ OPERATIONS: Tuple[str, ...] = (
     "google_maps/reviews/list",
     "google_news/articles/search",
     "google_shopping/products/search",
+    "idealista/listings/get",
+    "idealista/listings/search",
     "lacentrale/listings/check",
     "lacentrale/listings/get",
     "lacentrale/listings/search",
@@ -1426,6 +1497,12 @@ class AirbnbHomesGetRecordLocation(TypedDict, total=False):
     """Whether Airbnb verified the location."""
     address: Optional[str]
     """The street address, when the page gives it (a hotel's)."""
+    name: Optional[str]
+    """The area as the page names it above its map: East Village, New York City (since 04/12 also
+    the title of the first of `details`).
+    """
+    summary: Optional[str]
+    """Airbnb's few words on the area, under its name (since 04/12, not on every page)."""
     details: List[AirbnbHomesGetRecordLocationDetailsItem]
     """What the host says of the area: Neighborhood highlights, Getting around."""
 
@@ -4351,6 +4428,15 @@ class BookingHotelsSearchRecordAd(TypedDict, total=False):
     """What its click costs, as Booking's answer says it (`cpc`); the currency is not said."""
 
 
+class BookingHotelsSearchRecordHighlightedFacilitiesItem(TypedDict, total=False):
+    id: Optional[int]
+    """Booking's id for the facility, the same as on the hotel's page."""
+    code: Optional[str]
+    """Booking's code for it, in any language: HFC_PARKING_FEE_REQUIRED."""
+    name: Optional[str]
+    """Its name as the card shows it: Parking."""
+
+
 class BookingHotelsSearchRecord(TypedDict):
     """A record of ``booking/hotels/search``. With ``fields``, only the fields asked come."""
 
@@ -4408,6 +4494,8 @@ class BookingHotelsSearchRecord(TypedDict):
     """professional, or private for a host who is a person."""
     sustainability: List[str]
     """Its sustainability certifications, when Booking says it is a sustainable stay."""
+    highlighted_facilities: List[BookingHotelsSearchRecordHighlightedFacilitiesItem]
+    """The facilities its card puts forward, up to four (since 04/12)."""
     source_url: str
     """The search on Booking.com, where a person sees it."""
     observed_at: str
@@ -7749,6 +7837,1121 @@ class GoogleShoppingProductsSearchRecord(TypedDict):
     """The search these values were read from."""
     observed_at: str
     """When they were read, UTC."""
+
+
+# -- idealista/listings/get
+
+
+IdealistaListingsGetOptionsCountry = Literal["es", "it", "pt"]
+
+
+IdealistaListingsGetOptionsLanguage = Literal["en", "es", "ca", "it", "pt", "fr", "de"]
+
+
+class _IdealistaListingsGetOptionsRequired(TypedDict):
+    listing: str
+    """The listing: its page on idealista.com, idealista.it or idealista.pt
+    (https://www.idealista.com/inmueble/113116490/), or its id (113116490), a record's id of
+    idealista/listings/search, with `country` when it is not of Spain. Examples:
+    "https://www.idealista.com/inmueble/113116490/", "113116490",
+    "https://www.idealista.it/immobile/37705538/".
+    """
+
+
+class IdealistaListingsGetOptions(_IdealistaListingsGetOptionsRequired, total=False):
+    """The options of ``idealista/listings/get``."""
+
+    country: IdealistaListingsGetOptionsCountry
+    """The listing's country, with an id: es (Spain, when not given), it (Italy) or pt (Portugal).
+    A page names its own.
+    """
+    language: IdealistaListingsGetOptionsLanguage
+    """The language of what Idealista writes itself (the title, the characteristics, the energy
+    certificate, the labels) and of the description, when Idealista has it in that language;
+    descriptions holds every language it has. Default: "en".
+    """
+
+
+class IdealistaListingsGetRecordDescriptionsItem(TypedDict):
+    language: Optional[str]
+    """ISO 639-1: en, es, it, pt, fr, ru, zh, uk..."""
+    text: Optional[str]
+    is_original: Optional[bool]
+    """The seller's own text."""
+    is_auto_translated: Optional[bool]
+    """Idealista's automatic translation (false for a translation the seller wrote)."""
+
+
+class IdealistaListingsGetRecordPrice(TypedDict):
+    """The price: a sale's, or a rent's for its period (a month); a business transfer's rent."""
+
+    amount: float
+    """The amount, in its currency."""
+    currency: Optional[str]
+    """ISO 4217: EUR."""
+    period: Optional[str]
+    """A rent's period: month; null for a sale."""
+
+
+class IdealistaListingsGetRecordTransferPrice(TypedDict):
+    """A business transfer's fee (traspaso), paid once beside its rent; null for any other listing."""
+
+    amount: float
+    """The amount, in its currency."""
+    currency: Optional[str]
+    """ISO 4217: EUR."""
+    period: Optional[str]
+    """A rent's period: month; null for a sale."""
+
+
+class IdealistaListingsGetRecordPriceDrop(TypedDict):
+    """The price's last drop, when it dropped."""
+
+    amount: Optional[float]
+    """How much it went down, in euros."""
+    percentage: Optional[float]
+    """How much, in percent of the former price."""
+    dropped_at: Optional[str]
+    """When (UTC)."""
+
+
+class IdealistaListingsGetRecordFeatures(TypedDict):
+    """What the property is and has, as the listing says it (true or false, null when it says
+    nothing).
+    """
+
+    is_studio: Optional[bool]
+    is_penthouse: Optional[bool]
+    is_duplex: Optional[bool]
+    is_top_floor: Optional[bool]
+    has_swimming_pool: Optional[bool]
+    has_garden: Optional[bool]
+    has_box_room: Optional[bool]
+    """A storage room."""
+    has_alarm: Optional[bool]
+    has_archive: Optional[bool]
+    """A storeroom of premises."""
+    has_security_camera: Optional[bool]
+    has_smoke_extractor: Optional[bool]
+    """A smoke outlet (a restaurant's premises)."""
+    has_steel_door: Optional[bool]
+    has_equipped_kitchen: Optional[bool]
+    has_accessible_toilets: Optional[bool]
+    are_pets_allowed: Optional[bool]
+
+
+class IdealistaListingsGetRecordDetails(TypedDict):
+    """A property's kind and layout, by type."""
+
+    building_type: Optional[str]
+    """premises..."""
+    chalet_type: Optional[str]
+    """A house's kind: semidetachedHouse, independantHouse, terracedHouse..."""
+    garage_type: Optional[str]
+    """A garage's size: compactCar, sedanCar, carAndMotorcycle..."""
+    premises_location: Optional[str]
+    """Where premises are: street, shoppingCenter, mezzanine..."""
+    room_layout: Optional[str]
+    """How premises are laid out, as the seller says it."""
+    layout_rooms: Optional[int]
+    """The rooms of premises or an office."""
+    premises_floors: Optional[int]
+    """The floors premises take."""
+    shop_windows: Optional[int]
+    """The shop windows of premises."""
+
+
+class IdealistaListingsGetRecordFlatShare(TypedDict):
+    """A room's flat share; null for any other listing."""
+
+    tenants: Optional[int]
+    """How many people the room takes."""
+    tenant_gender: Optional[str]
+    """Who the room is for: male, female, mixed."""
+
+
+_IdealistaListingsGetRecordEnergyConsumptionRequired = TypedDict(
+    "_IdealistaListingsGetRecordEnergyConsumptionRequired",
+    {
+        "class": Optional[str],  # Its class, a (best) to g, as Idealista writes it.
+        "value": Optional[
+            float
+        ],  # kWh per m² a year (consumption), kg of CO2 per m² a year (emissions).
+        "label": Optional[str],  # In words, in the asked language (Consumption: 118 kwh/m² year).
+    },
+)
+
+
+class IdealistaListingsGetRecordEnergyConsumption(
+    _IdealistaListingsGetRecordEnergyConsumptionRequired
+):
+    pass
+
+
+_IdealistaListingsGetRecordEnergyEmissionsRequired = TypedDict(
+    "_IdealistaListingsGetRecordEnergyEmissionsRequired",
+    {
+        "class": Optional[str],  # Its class, a (best) to g, as Idealista writes it.
+        "value": Optional[
+            float
+        ],  # kWh per m² a year (consumption), kg of CO2 per m² a year (emissions).
+        "label": Optional[str],  # In words, in the asked language (Consumption: 118 kwh/m² year).
+    },
+)
+
+
+class IdealistaListingsGetRecordEnergyEmissions(_IdealistaListingsGetRecordEnergyEmissionsRequired):
+    pass
+
+
+class IdealistaListingsGetRecordEnergy(TypedDict):
+    """The energy certificate, as the listing gives it."""
+
+    title: Optional[str]
+    """Its title, in the asked language."""
+    note: Optional[str]
+    """What the certificate says beside its classes: Exempt property, In process, a law (Law 192
+    from 2005).
+    """
+    consumption: IdealistaListingsGetRecordEnergyConsumption
+    emissions: IdealistaListingsGetRecordEnergyEmissions
+
+
+class IdealistaListingsGetRecordFeatureSectionsItemFeaturesItem(TypedDict):
+    key: Optional[str]
+    """Idealista's name of a rule or a field, when it gives one (isSmokingAllowed, arePetsAllowed)."""
+    text: Optional[str]
+    """Built in 1968, Central heating, 1 month deposit..."""
+    url: Optional[str]
+    """A page Idealista links it to (how auctions work)."""
+
+
+class IdealistaListingsGetRecordFeatureSectionsItem(TypedDict):
+    key: Optional[str]
+    """The section: features, layout, equipment, costs, auction, roomHouseRules, roommates,
+    urban...
+    """
+    title: Optional[str]
+    """Its title, in the asked language."""
+    features: List[IdealistaListingsGetRecordFeatureSectionsItemFeaturesItem]
+
+
+class IdealistaListingsGetRecordLocation(TypedDict):
+    """Where the property is, as precisely as the seller lets Idealista show it."""
+
+    address: Optional[str]
+    """The street, as the seller shows it (Calle de Néstor, 6)."""
+    is_address_hidden: Optional[bool]
+    """Whether the seller hides the exact address: the position is then near, not exact."""
+    name: Optional[str]
+    """The place in words (District Barrio de Salamanca, Madrid)."""
+    areas: List[str]
+    """The places it is in, from the largest (Madrid capital, Madrid; Madrid; District Barrio de
+    Salamanca; Subdistrict Castellana).
+    """
+    region_id: Optional[str]
+    """Idealista's id of the province (0-EU-ES-28)."""
+    country: str
+    location_id: Optional[str]
+    """Idealista's id of the place, a search's location."""
+    latitude: Optional[float]
+    longitude: Optional[float]
+
+
+class IdealistaListingsGetRecordMediaPhotosItem(TypedDict):
+    url: Optional[str]
+    tag: Optional[str]
+    """What it shows: hall, livingRoom, bedroom, kitchen, plan, facade..."""
+    id: Optional[int]
+    label: Optional[str]
+    """What it shows, in the asked language (Living room)."""
+    width: Optional[int]
+    height: Optional[int]
+    page_url: Optional[str]
+    """The photo's page on the site."""
+    is_ai_generated: Optional[bool]
+    """A picture made by an AI."""
+    is_made_by_idealista: Optional[bool]
+
+
+class IdealistaListingsGetRecordMediaVideosItem(TypedDict):
+    id: Optional[int]
+    url: str
+    thumbnail_url: Optional[str]
+    page_url: Optional[str]
+    is_professional: Optional[bool]
+    is_made_by_idealista: Optional[bool]
+
+
+class IdealistaListingsGetRecordMediaVirtualToursItem(TypedDict):
+    url: str
+    thumbnail_url: Optional[str]
+    category: Optional[str]
+    """360 or 3d."""
+    type: Optional[str]
+    page_url: Optional[str]
+    created_at: Optional[str]
+    is_made_by_idealista: Optional[bool]
+
+
+class IdealistaListingsGetRecordMediaHomeStagingItemOriginal(TypedDict):
+    url: Optional[str]
+    tag: Optional[str]
+    """What it shows: hall, livingRoom, bedroom, kitchen, plan, facade..."""
+    id: Optional[int]
+    label: Optional[str]
+    """What it shows, in the asked language (Living room)."""
+    width: Optional[int]
+    height: Optional[int]
+    page_url: Optional[str]
+    """The photo's page on the site."""
+    is_ai_generated: Optional[bool]
+    """A picture made by an AI."""
+    is_made_by_idealista: Optional[bool]
+
+
+class IdealistaListingsGetRecordMediaHomeStagingItemStaged(TypedDict):
+    url: Optional[str]
+    tag: Optional[str]
+    """What it shows: hall, livingRoom, bedroom, kitchen, plan, facade..."""
+    id: Optional[int]
+    label: Optional[str]
+    """What it shows, in the asked language (Living room)."""
+    width: Optional[int]
+    height: Optional[int]
+    page_url: Optional[str]
+    """The photo's page on the site."""
+    is_ai_generated: Optional[bool]
+    """A picture made by an AI."""
+    is_made_by_idealista: Optional[bool]
+
+
+class IdealistaListingsGetRecordMediaHomeStagingItem(TypedDict):
+    original: IdealistaListingsGetRecordMediaHomeStagingItemOriginal
+    staged: IdealistaListingsGetRecordMediaHomeStagingItemStaged
+
+
+class IdealistaListingsGetRecordMedia(TypedDict):
+    """The listing's photos, videos, virtual tours and staged photos."""
+
+    photos: List[IdealistaListingsGetRecordMediaPhotosItem]
+    """The photos, in the seller's order."""
+    videos: List[IdealistaListingsGetRecordMediaVideosItem]
+    virtual_tours: List[IdealistaListingsGetRecordMediaVirtualToursItem]
+    home_staging: List[IdealistaListingsGetRecordMediaHomeStagingItem]
+    """Rooms as they are and as Idealista furnished them in a picture."""
+    has_made_by_idealista: Optional[bool]
+    """Photos or videos Idealista made itself."""
+
+
+class IdealistaListingsGetRecordDevelopmentUnitsItem(TypedDict):
+    id: Optional[str]
+    """The unit's listing id, for this operation."""
+    typology: Optional[str]
+    operation: Optional[str]
+    price: Optional[float]
+    """In euros."""
+    size: Optional[float]
+    """In m²."""
+    rooms: Optional[int]
+    floor: Optional[str]
+    has_terrace: Optional[bool]
+    has_garden: Optional[bool]
+    is_parking_included: Optional[bool]
+
+
+class IdealistaListingsGetRecordDevelopment(TypedDict):
+    """A new development's units for sale; null for any other listing."""
+
+    id: Optional[str]
+    unit_count: Optional[int]
+    category: Optional[str]
+    property_type: Optional[str]
+    operation: Optional[str]
+    units: List[IdealistaListingsGetRecordDevelopmentUnitsItem]
+
+
+class IdealistaListingsGetRecordSellerPhone(TypedDict):
+    """The seller's phone, when the listing shows it."""
+
+    number: Optional[str]
+    """E.164 (+34919381566)."""
+    as_written: Optional[str]
+    """919 38 15 66."""
+    country_code: Optional[str]
+    """34."""
+    is_national: Optional[bool]
+    """A number of the listing's country."""
+
+
+class IdealistaListingsGetRecordSellerAddress(TypedDict):
+    """The agency's address."""
+
+    street: Optional[str]
+    number: Optional[str]
+    postal_code: Optional[str]
+    city: Optional[str]
+
+
+class IdealistaListingsGetRecordSellerResponseTime(TypedDict):
+    """How fast the seller answers, as Idealista measures it."""
+
+    value: Optional[float]
+    unit: Optional[str]
+    """H (hours), D (days)."""
+
+
+class IdealistaListingsGetRecordSellerCorporateVideo(TypedDict):
+    """The agency's own video."""
+
+    url: Optional[str]
+    thumbnail_url: Optional[str]
+
+
+class IdealistaListingsGetRecordSeller(TypedDict):
+    """Who sells or lets."""
+
+    type: Optional[str]
+    """professional (an agency, a developer, a bank) or private."""
+    name: Optional[str]
+    """The contact's name, as the listing shows it."""
+    commercial_name: Optional[str]
+    """An agency's trade name."""
+    phone: Optional[IdealistaListingsGetRecordSellerPhone]
+    """The seller's phone, when the listing shows it."""
+    contact_method: Optional[str]
+    """How the seller takes contact: all, phone, email."""
+    needs_login_to_contact: Optional[bool]
+    """The seller answers people signed in to Idealista only."""
+    needs_login_for_phone: Optional[bool]
+    """The site shows the phone to people signed in only (the app's answer gives it all the same)."""
+    logo_url: Optional[str]
+    """An agency's logo."""
+    microsite: Optional[str]
+    """An agency's short name in Idealista's addresses (traditio)."""
+    is_professional: Optional[bool]
+    has_chat: Optional[bool]
+    """The seller takes messages in Idealista's chat."""
+    only_messages_with_profile: Optional[bool]
+    """The seller answers people whose Idealista profile is filled only."""
+    agent_name: Optional[str]
+    """The agent or the agency's branch (Affiliato Tecnocasa: ...)."""
+    is_pro_agent: Optional[bool]
+    licence: Optional[str]
+    """The agency's licence number, where a region asks one (AMI 11469 in Catalonia)."""
+    address: Optional[IdealistaListingsGetRecordSellerAddress]
+    """The agency's address."""
+    response_time: Optional[IdealistaListingsGetRecordSellerResponseTime]
+    """How fast the seller answers, as Idealista measures it."""
+    corporate_phrase: Optional[str]
+    """The agency's words about itself."""
+    is_corporate_phrase_translated: Optional[bool]
+    corporate_video: Optional[IdealistaListingsGetRecordSellerCorporateVideo]
+    """The agency's own video."""
+
+
+class IdealistaListingsGetRecordLabelsItem(TypedDict):
+    code: str
+    label: Optional[str]
+
+
+class IdealistaListingsGetRecordIds(TypedDict):
+    listing_id: str
+    location_id: Optional[str]
+    reference: Optional[str]
+    """The seller's reference."""
+    microsite: Optional[str]
+    """The agency's short name at Idealista."""
+
+
+class IdealistaListingsGetRecord(TypedDict):
+    """A record of ``idealista/listings/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["listing"]
+    """The kind of record: a listing, whichever site it comes from."""
+    id: str
+    """Idealista's listing id (113116490); repeated in ids.listing_id."""
+    url: str
+    """The listing on the site (https://www.idealista.com/inmueble/113116490/)."""
+    country: Literal["es", "it", "pt"]
+    """Where the listing is: es (Spain), it (Italy), pt (Portugal)."""
+    operation: Optional[str]
+    """sale or rent."""
+    category: Optional[str]
+    """The search's type it belongs to: homes, newDevelopments, offices, premises, garages, lands,
+    storageRooms, buildings, bedrooms (a room in a shared flat).
+    """
+    property_type: Optional[str]
+    """Idealista's kind of property: flat, chalet, countryHouse, newDevelopment, office, premise,
+    garage, land, storageRoom, building, room.
+    """
+    home_type: Optional[str]
+    """A home's kind: flat, chalet, countryHouse; null for any other property."""
+    typology: Optional[str]
+    """Idealista's family of the property, as a search's record says it."""
+    subtypology: Optional[str]
+    """Idealista's finer kind, when it gives one: semidetachedHouse, privateOffice,
+    commercialProperty, compactCar, urban, casalicascine...
+    """
+    is_transfer: Optional[bool]
+    """A business transfer (traspaso): premises let with their business, for a transfer fee
+    (transfer_price) and a rent (price).
+    """
+    status: Optional[str]
+    """active: the listing is online."""
+    title: Optional[str]
+    """Idealista's title of the listing, in the asked language (Flat / apartment for sale in
+    Castellana).
+    """
+    description: Optional[str]
+    """The description in the asked language when Idealista has it, else the seller's own."""
+    description_language: Optional[str]
+    """The language of description (ISO 639-1)."""
+    is_description_translated: Optional[bool]
+    """Whether description is Idealista's automatic translation of the seller's text."""
+    original_description: Optional[str]
+    """The seller's text, in the seller's language."""
+    original_language: Optional[str]
+    """The language the seller wrote in (es, it, pt...)."""
+    descriptions: List[IdealistaListingsGetRecordDescriptionsItem]
+    """The description in every language Idealista has it in, the seller's own and its
+    translations.
+    """
+    reference: Optional[str]
+    """The seller's own reference for the property."""
+    price: Optional[IdealistaListingsGetRecordPrice]
+    """The price: a sale's, or a rent's for its period (a month); a business transfer's rent."""
+    transfer_price: Optional[IdealistaListingsGetRecordTransferPrice]
+    """A business transfer's fee (traspaso), paid once beside its rent; null for any other listing."""
+    price_label: Optional[str]
+    """Idealista's words for a business transfer's rent (Rental of premises **1,200 €/month**), in
+    the asked language.
+    """
+    price_drop: Optional[IdealistaListingsGetRecordPriceDrop]
+    """The price's last drop, when it dropped."""
+    community_costs: Optional[float]
+    """The community's costs (the building's charges), in euros a month."""
+    size: Optional[float]
+    """The built area, in m² (a land's area)."""
+    usable_area: Optional[float]
+    """The usable area, in m²."""
+    rooms: Optional[int]
+    """The rooms as Idealista counts them in the listing's country: bedrooms in Spain and Portugal
+    (a T2 of Lisbon has 2), every room in Italy (locali). feature_sections says it in words (4
+    bedrooms, 5 rooms, T2).
+    """
+    bathrooms: Optional[int]
+    """The bathrooms (toilets of premises)."""
+    floor: Optional[str]
+    """The floor, as Idealista writes it: a number (6, -1), bj (the ground floor), en (a
+    mezzanine), ss (a semi-basement), st (a basement).
+    """
+    floor_label: Optional[str]
+    """The floor in words, in the asked language (6th floor)."""
+    layout_label: Optional[str]
+    """The floor, the outlook and the lift in words (6th floor exterior with lift)."""
+    is_exterior: Optional[bool]
+    """An exterior home (its windows on the street)."""
+    flat_location: Optional[str]
+    """external (on the street) or internal (on a courtyard)."""
+    has_lift: Optional[bool]
+    """A lift in the building; null where Idealista does not say (land, garages, storage rooms,
+    most premises, some houses).
+    """
+    condition: Optional[str]
+    """good (good condition), renew (to renovate), newdevelopment (new)."""
+    furnishing: Optional[str]
+    """Whether a home is furnished, as the seller says it: furnished, unfurnished, unknown..."""
+    is_bank_owned: Optional[bool]
+    """Sold by a bank."""
+    available_from: Optional[str]
+    """The day a property is free (an office's)."""
+    is_auction: Optional[bool]
+    """A sale at auction (Italy: a court's sale; feature_sections says the court and the bids)."""
+    auction_date: Optional[str]
+    """The auction's day."""
+    features: IdealistaListingsGetRecordFeatures
+    """What the property is and has, as the listing says it (true or false, null when it says
+    nothing).
+    """
+    details: IdealistaListingsGetRecordDetails
+    """A property's kind and layout, by type."""
+    flat_share: Optional[IdealistaListingsGetRecordFlatShare]
+    """A room's flat share; null for any other listing."""
+    energy: Optional[IdealistaListingsGetRecordEnergy]
+    """The energy certificate, as the listing gives it."""
+    feature_sections: List[IdealistaListingsGetRecordFeatureSectionsItem]
+    """The characteristics as the listing's page lists them, by section, in the asked language:
+    features (the areas, the rooms, the orientation), the building (the year it was built, its
+    floors), the equipment (heating, air conditioning), the price (the deposit, the community
+    costs), an auction's information, a room's house rules and flatmates, a land's type.
+    """
+    location: IdealistaListingsGetRecordLocation
+    """Where the property is, as precisely as the seller lets Idealista show it."""
+    media: IdealistaListingsGetRecordMedia
+    """The listing's photos, videos, virtual tours and staged photos."""
+    development: Optional[IdealistaListingsGetRecordDevelopment]
+    """A new development's units for sale; null for any other listing."""
+    seller: IdealistaListingsGetRecordSeller
+    """Who sells or lets."""
+    labels: List[IdealistaListingsGetRecordLabelsItem]
+    """Idealista's labels: luxuryType (Luxury), seasonalRental, suppliesIncluded,
+    occupation.tenanted..., with their words in the asked language.
+    """
+    external_url: Optional[str]
+    """The listing on the seller's own site, when the seller links it."""
+    offers_video_visit: Optional[bool]
+    """The seller offers a visit by video call."""
+    updated_at: Optional[str]
+    """When the listing was last updated (UTC)."""
+    ids: IdealistaListingsGetRecordIds
+    source_url: str
+    """The app's API address the listing was asked of."""
+    observed_at: str
+    """When lobstr.io read it (UTC)."""
+
+
+# -- idealista/listings/search
+
+
+IdealistaListingsSearchOptionsCountry = Literal["es", "it", "pt"]
+
+
+IdealistaListingsSearchOptionsOperation = Literal["sale", "rent"]
+
+
+IdealistaListingsSearchOptionsPropertyType = Literal[
+    "homes",
+    "new_developments",
+    "offices",
+    "premises",
+    "business_transfers",
+    "garages",
+    "land",
+    "storage_rooms",
+    "buildings",
+    "rooms",
+]
+
+
+IdealistaListingsSearchOptionsBedroomsItem = Literal[0, 1, 2, 3, 4]
+
+
+IdealistaListingsSearchOptionsBathroomsItem = Literal[1, 2, 3]
+
+
+IdealistaListingsSearchOptionsConditionItem = Literal["good", "to_renovate", "new_development"]
+
+
+IdealistaListingsSearchOptionsPublishedWithin = Literal[
+    "last_24_hours", "last_48_hours", "last_week", "last_month"
+]
+
+
+IdealistaListingsSearchOptionsFeaturesItem = Literal[
+    "lift",
+    "terrace",
+    "swimming_pool",
+    "air_conditioning",
+    "parking",
+    "garden",
+    "exterior",
+    "storage_room",
+    "built_in_wardrobes",
+    "balcony",
+    "accessible",
+    "floor_plan",
+    "virtual_tour",
+    "luxury",
+    "sea_views",
+    "pets_allowed",
+    "bank_owned",
+]
+
+
+IdealistaListingsSearchOptionsSort = Literal[
+    "relevance",
+    "newest",
+    "oldest",
+    "lowest_price",
+    "highest_price",
+    "biggest_price_drop",
+    "lowest_price_per_m2",
+    "highest_price_per_m2",
+    "largest",
+    "smallest",
+    "highest_floor",
+    "lowest_floor",
+]
+
+
+IdealistaListingsSearchOptionsLanguage = Literal["en", "es", "ca", "it", "pt", "fr", "de"]
+
+
+class IdealistaListingsSearchOptions(TypedDict, total=False):
+    """The options of ``idealista/listings/search``."""
+
+    url: str
+    """A search's page on idealista.com, idealista.it or idealista.pt, as the browser shows it: its
+    place (a city, a district, several zones, a zone drawn on the map, the map's view), its
+    filters and its order (?ordenado-por=...), which Idealista reads itself. Give url or
+    location, not both: the other options of the search are refused with url. Examples:
+    "https://www.idealista.com/venta-viviendas/madrid-madrid/",
+    "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
+    "https://www.idealista.it/vendita-case/roma-roma/".
+    """
+    location: str
+    """Where, when url is not given: a place's name (a city, a district, a neighbourhood, a
+    province), the first place Idealista's place box suggests for it in `country`; or
+    Idealista's id of a place, as a record's location.location_id says it (0-EU-ES-28-07-001-079
+    is Madrid), which names its country. Examples: "Madrid", "Barcelona",
+    "0-EU-ES-28-07-001-079".
+    """
+    country: IdealistaListingsSearchOptionsCountry
+    """The country a place's name is looked for in, with location: es (Spain, when not given), it
+    (Italy) or pt (Portugal).
+    """
+    operation: IdealistaListingsSearchOptionsOperation
+    """For sale (when not given) or to rent, with location."""
+    property_type: IdealistaListingsSearchOptionsPropertyType
+    """The type of property, with location, as the site's menu offers it: homes when not given
+    (every kind: flats, studios, penthouses, duplexes, houses; a record's typology and
+    subtypology say which), new developments, offices, commercial premises, business transfers
+    (premises let with the business, for a transfer fee), garages, land, storage rooms, whole
+    buildings, or rooms in a shared flat (to rent only).
+    """
+    price_min: float
+    """The lowest price, in euros, included: a sale's, or a month's rent."""
+    price_max: float
+    """The highest price, in euros, included: a sale's, or a month's rent."""
+    size_min: float
+    """The smallest size, in m²."""
+    size_max: float
+    """The largest size, in m²."""
+    bedrooms: List[IdealistaListingsSearchOptionsBedroomsItem]
+    """The numbers of bedrooms wanted, as the site's boxes: 0 is a studio, 4 is 4 or more. All when
+    empty. Default: []. Examples: [2, 3].
+    """
+    bathrooms: List[IdealistaListingsSearchOptionsBathroomsItem]
+    """The numbers of bathrooms wanted, 3 is 3 or more. All when empty. Default: []."""
+    condition: List[IdealistaListingsSearchOptionsConditionItem]
+    """The properties in good condition, to renovate, or new developments. All when empty. Default:
+    [].
+    """
+    published_within: IdealistaListingsSearchOptionsPublishedWithin
+    """The listings published in the last 24 or 48 hours, week or month. Idealista takes
+    last_24_hours for a rent alone: a sale is refused it (invalid_input, with the values it
+    takes).
+    """
+    features: List[IdealistaListingsSearchOptionsFeaturesItem]
+    """The site's filters, each narrowing the search to the listings that have it: a lift, a
+    terrace, a swimming pool, air conditioning, a parking space, a garden, an exterior home, a
+    storage room, built-in wardrobes, a balcony, access for people with reduced mobility, a
+    floor plan, a virtual tour, a luxury home, sea views, pets allowed (a rent), a home a bank
+    sells. The site's other filters (floors, energy, occupation, a house's kind) are reached
+    with url. Default: []. Examples: ["lift", "terrace"].
+    """
+    sort: IdealistaListingsSearchOptionsSort
+    """The order, with location, as the site's menu offers it: Idealista's relevance (when not
+    given), the newest or oldest first (by the day the listing was published, which a record
+    says in first_published_at for a rent or a room), the lowest or highest price, the biggest
+    price drops, the lowest or highest price per m², the largest or smallest, the highest or
+    lowest floor first. With url, the page's own order.
+    """
+    language: IdealistaListingsSearchOptionsLanguage
+    """The language of what Idealista writes itself (a listing's title, its labels, the price's
+    words) and of its translation of a seller's description when it has one; a description it
+    has not translated stays in the seller's language. Default: "en".
+    """
+    page: int
+    """The page to start at, 30 listings a page; `next` goes on from there. Default: 1."""
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class IdealistaListingsSearchRecordPrice(TypedDict):
+    """The price: a sale's, or a rent's for its period (a month); a business transfer's rent. Null
+    when Idealista gives none.
+    """
+
+    amount: float
+    """The amount, in its currency."""
+    currency: Optional[str]
+    """ISO 4217: EUR."""
+    period: Optional[str]
+    """A rent's period: month; null for a sale."""
+    former_amount: Optional[float]
+    """The price before its last drop, when it dropped."""
+
+
+class IdealistaListingsSearchRecordTransferPrice(TypedDict):
+    """A business transfer's fee (traspaso), paid once beside its rent; null for any other listing."""
+
+    amount: float
+    """The amount, in its currency."""
+    currency: Optional[str]
+    """ISO 4217: EUR."""
+    period: Optional[str]
+    """A rent's period: month; null for a sale."""
+    former_amount: Optional[float]
+    """The price before its last drop, when it dropped."""
+
+
+class IdealistaListingsSearchRecordPriceDrop(TypedDict):
+    """The main price's last drop, when it dropped."""
+
+    amount: Optional[float]
+    """How much it went down, in euros."""
+    percentage: Optional[float]
+    """How much, in percent of the former price."""
+    dropped_at: Optional[str]
+    """When (UTC)."""
+
+
+class IdealistaListingsSearchRecordFeatures(TypedDict):
+    """What the property has, as the search's list says it (true, or null when it says nothing)."""
+
+    has_air_conditioning: Optional[bool]
+    has_box_room: Optional[bool]
+    """A storage room."""
+    has_garden: Optional[bool]
+    has_swimming_pool: Optional[bool]
+    has_terrace: Optional[bool]
+
+
+class IdealistaListingsSearchRecordParking(TypedDict):
+    """A parking space with the property, when the listing says so."""
+
+    has_parking_space: Optional[bool]
+    is_included_in_price: Optional[bool]
+    price: Optional[float]
+    """Its price, in euros, when it is sold apart."""
+
+
+class IdealistaListingsSearchRecordSituation(TypedDict):
+    """Where premises or a garage are: onTheStreet (At street level), mezzanine, onTopFloor,
+    shoppingCenter; the label in the asked language.
+    """
+
+    code: str
+    label: Optional[str]
+
+
+class IdealistaListingsSearchRecordFlatShare(TypedDict):
+    """A room's flat share, or how many tenants a rent takes; null when the listing says nothing of
+    it.
+    """
+
+    flatmates: Optional[int]
+    """The flatmates living there."""
+    tenants: Optional[int]
+    """How many people the room takes."""
+    tenant_gender: Optional[str]
+    """Who the room is for: male, female, mixed."""
+    max_tenants: Optional[int]
+    """The most tenants a rent takes, as the seller says it."""
+    is_smoking_allowed: Optional[bool]
+
+
+class IdealistaListingsSearchRecordLocation(TypedDict):
+    """Where the property is, as precisely as the seller lets Idealista show it."""
+
+    is_address_shown: Optional[bool]
+    """Whether the seller shows the street: when not, the position is near, not exact."""
+    neighborhood: Optional[str]
+    district: Optional[str]
+    municipality: Optional[str]
+    province: Optional[str]
+    country: str
+    location_id: Optional[str]
+    """Idealista's id of the place (0-EU-ES-28-07-001-079-08-004), a search's location."""
+    latitude: Optional[float]
+    longitude: Optional[float]
+
+
+class IdealistaListingsSearchRecordMediaPhotosItem(TypedDict):
+    url: str
+    tag: Optional[str]
+    """What it shows: livingRoom, bedroom, kitchen, bathroom, views, facade, plan, unknown..."""
+
+
+class IdealistaListingsSearchRecordMediaVideosItem(TypedDict):
+    id: Optional[int]
+    url: str
+    thumbnail_url: Optional[str]
+
+
+class IdealistaListingsSearchRecordMediaVirtualToursItem(TypedDict):
+    url: str
+    thumbnail_url: Optional[str]
+    category: Optional[str]
+    """360 or 3d."""
+
+
+class _IdealistaListingsSearchRecordMediaHomeStagingItemOriginalRequired(TypedDict):
+    url: Optional[str]
+    tag: Optional[str]
+
+
+class IdealistaListingsSearchRecordMediaHomeStagingItemOriginal(
+    _IdealistaListingsSearchRecordMediaHomeStagingItemOriginalRequired, total=False
+):
+    id: Optional[int]
+    label: Optional[str]
+    """The room in the asked language."""
+
+
+class _IdealistaListingsSearchRecordMediaHomeStagingItemStagedRequired(TypedDict):
+    url: Optional[str]
+    tag: Optional[str]
+
+
+class IdealistaListingsSearchRecordMediaHomeStagingItemStaged(
+    _IdealistaListingsSearchRecordMediaHomeStagingItemStagedRequired, total=False
+):
+    id: Optional[int]
+    label: Optional[str]
+    """The room in the asked language."""
+
+
+class IdealistaListingsSearchRecordMediaHomeStagingItem(TypedDict):
+    original: IdealistaListingsSearchRecordMediaHomeStagingItemOriginal
+    staged: IdealistaListingsSearchRecordMediaHomeStagingItemStaged
+
+
+class IdealistaListingsSearchRecordMedia(TypedDict):
+    """The listing's photos, videos, virtual tours and staged photos."""
+
+    photos: List[IdealistaListingsSearchRecordMediaPhotosItem]
+    """The photos, in the seller's order."""
+    videos: List[IdealistaListingsSearchRecordMediaVideosItem]
+    virtual_tours: List[IdealistaListingsSearchRecordMediaVirtualToursItem]
+    home_staging: List[IdealistaListingsSearchRecordMediaHomeStagingItem]
+    """Rooms as they are and as Idealista furnished them in a picture."""
+    photo_count: Optional[int]
+    thumbnail_url: Optional[str]
+    """The photo the list shows first."""
+    has_reference_images: Optional[bool]
+    """Photos given as a reference (a new development's show flat, say), not of this very property."""
+    has_plan: Optional[bool]
+    """A floor plan among the photos."""
+    has_video: Optional[bool]
+    has_3d_tour: Optional[bool]
+    has_360: Optional[bool]
+    has_home_staging: Optional[bool]
+
+
+class IdealistaListingsSearchRecordSellerPhone(TypedDict):
+    """The seller's phone, when the listing shows it."""
+
+    number: Optional[str]
+    """E.164 (+34919387496)."""
+    as_written: Optional[str]
+    """919 38 74 96."""
+    country_code: Optional[str]
+    """34."""
+    is_national: Optional[bool]
+    """A number of the listing's country."""
+
+
+class IdealistaListingsSearchRecordSeller(TypedDict):
+    """Who sells or lets."""
+
+    type: Optional[str]
+    """professional (an agency, a developer, a bank) or private."""
+    name: Optional[str]
+    """The contact's name, as the listing shows it."""
+    commercial_name: Optional[str]
+    """An agency's trade name."""
+    phone: Optional[IdealistaListingsSearchRecordSellerPhone]
+    """The seller's phone, when the listing shows it."""
+    contact_method: Optional[str]
+    """How the seller takes contact: all, phone, email."""
+    needs_login_to_contact: Optional[bool]
+    """The seller answers people signed in to Idealista only."""
+    needs_login_for_phone: Optional[bool]
+    """The site shows the phone to people signed in only (the app's answer gives it all the same)."""
+    logo_url: Optional[str]
+    """An agency's logo."""
+    microsite: Optional[str]
+    """An agency's short name in Idealista's addresses (adesa-33)."""
+
+
+class IdealistaListingsSearchRecordLabelsItem(TypedDict):
+    code: str
+    label: Optional[str]
+
+
+class IdealistaListingsSearchRecordRibbonsItem(TypedDict):
+    code: str
+    label: Optional[str]
+
+
+class IdealistaListingsSearchRecordPromotion(TypedDict):
+    """How the seller pays Idealista to put the listing forward."""
+
+    group: Optional[str]
+    """The listing's highlight, in the asked language: Top, Featured."""
+    is_top_new_development: Optional[bool]
+    is_new_development_highlight: Optional[bool]
+    is_preference_highlight: Optional[bool]
+    is_top_highlight: Optional[bool]
+    is_top_plus: Optional[bool]
+    is_urgent_visual_highlight: Optional[bool]
+    is_visual_highlight: Optional[bool]
+
+
+class IdealistaListingsSearchRecordIds(TypedDict):
+    listing_id: str
+    location_id: Optional[str]
+    reference: Optional[str]
+    """The seller's reference."""
+    microsite: Optional[str]
+    """The agency's short name at Idealista."""
+
+
+class IdealistaListingsSearchRecord(TypedDict):
+    """A record of ``idealista/listings/search``. With ``fields``, only the fields asked come."""
+
+    position: int
+    """Its place in the search, across pages of 30; page 2 starts at 31."""
+    object: Literal["listing"]
+    """The kind of record: a listing, whichever site it comes from."""
+    id: str
+    """Idealista's listing id (113247666), the number in its page's address; repeated in
+    ids.listing_id.
+    """
+    url: str
+    """The listing on the site (https://www.idealista.com/inmueble/113247666/)."""
+    country: Literal["es", "it", "pt"]
+    """Where the listing is: es (Spain), it (Italy), pt (Portugal)."""
+    operation: Optional[str]
+    """sale or rent."""
+    property_type: Optional[str]
+    """Idealista's kind of property: flat, studio, penthouse, duplex, chalet, countryHouse,
+    newDevelopment, office, premise, garage, land, storageRoom, building, room.
+    """
+    typology: Optional[str]
+    """Idealista's family of the property: flat (a flat, a studio, a penthouse, a duplex), chalet,
+    countryHouse, newDevelopment, office, premise, garage, land, storageRoom, building, room.
+    """
+    subtypology: Optional[str]
+    """Idealista's finer kind, when it gives one: studio, penthouse, duplex, independantHouse,
+    semidetachedHouse, terracedHouse, villa, privateOffice, sharedOffice, commercialProperty,
+    industrialPremise, compactCar, sedanCar, carAndMotorcycle, urban, buildingLand,
+    nonBuildingLand...
+    """
+    is_transfer: Optional[bool]
+    """A business transfer (traspaso): premises let with their business, for a transfer fee
+    (transfer_price) and a rent (price).
+    """
+    title: Optional[str]
+    """Idealista's title of the listing, in the asked language (Studio in Plaza de Verín, Pilar,
+    Madrid).
+    """
+    subtitle: Optional[str]
+    """A new development's units in words (Flats of 2 and 3 bedrooms)."""
+    description: Optional[str]
+    """The seller's text, in the asked language when Idealista translated it, else in the seller's."""
+    reference: Optional[str]
+    """The seller's own reference for the property."""
+    price: Optional[IdealistaListingsSearchRecordPrice]
+    """The price: a sale's, or a rent's for its period (a month); a business transfer's rent. Null
+    when Idealista gives none.
+    """
+    transfer_price: Optional[IdealistaListingsSearchRecordTransferPrice]
+    """A business transfer's fee (traspaso), paid once beside its rent; null for any other listing."""
+    main_price: Literal["price", "transfer_price"]
+    """The price the site shows first: transfer_price for a business transfer, else price."""
+    price_label: Optional[str]
+    """Idealista's words for a business transfer's rent (Rent €1,200 /month), in the asked
+    language.
+    """
+    price_drop: Optional[IdealistaListingsSearchRecordPriceDrop]
+    """The main price's last drop, when it dropped."""
+    price_per_m2: Optional[float]
+    """Idealista's price per m², in euros: price over size, rounded to the euro."""
+    size: Optional[float]
+    """The size, in m² (a home's built area, a land's area)."""
+    rooms: Optional[int]
+    """The rooms as Idealista counts them in the listing's country: bedrooms in Spain and Portugal
+    (0 is a studio; a T2 of Lisbon has 2), every room in Italy (locali: 5 for a flat of three
+    bedrooms, a living room and a study).
+    """
+    bathrooms: Optional[int]
+    """The bathrooms."""
+    floor: Optional[str]
+    """The floor, as Idealista writes it: a number (1, 6, -1), bj (the ground floor), en (a
+    mezzanine, entresuelo), ss (a semi-basement), st (a basement).
+    """
+    plot_area: Optional[float]
+    """The land around a house, in m², when given (Italy)."""
+    is_exterior: Optional[bool]
+    """An exterior home (its windows on the street), as opposed to one on an inner courtyard."""
+    has_lift: Optional[bool]
+    """A lift in the building; null where Idealista does not say (land, garages, storage rooms,
+    most premises, some houses).
+    """
+    condition: Optional[str]
+    """good (good condition), renew (to renovate), newdevelopment (new)."""
+    features: IdealistaListingsSearchRecordFeatures
+    """What the property has, as the search's list says it (true, or null when it says nothing)."""
+    parking: Optional[IdealistaListingsSearchRecordParking]
+    """A parking space with the property, when the listing says so."""
+    situation: Optional[IdealistaListingsSearchRecordSituation]
+    """Where premises or a garage are: onTheStreet (At street level), mezzanine, onTopFloor,
+    shoppingCenter; the label in the asked language.
+    """
+    is_new_development: Optional[bool]
+    """A new development (obra nueva), or a unit of one."""
+    is_new_development_finished: Optional[bool]
+    """A new development whose building is finished."""
+    development_name: Optional[str]
+    """A new development's name (AMBES VALDEBEBAS)."""
+    flat_share: Optional[IdealistaListingsSearchRecordFlatShare]
+    """A room's flat share, or how many tenants a rent takes; null when the listing says nothing of
+    it.
+    """
+    has_tenants: Optional[bool]
+    """A building sold with its tenants."""
+    is_rent_to_own: Optional[bool]
+    """A rent with an option to buy."""
+    has_24h_access: Optional[bool]
+    """An office open at all hours."""
+    availability: Optional[str]
+    """When an office is free, in Idealista's words (Available 29 November 2027)."""
+    is_auction: Optional[bool]
+    """A sale at auction (Italy: a court's sale)."""
+    auction_date: Optional[str]
+    """The auction's day."""
+    location: IdealistaListingsSearchRecordLocation
+    """Where the property is, as precisely as the seller lets Idealista show it."""
+    media: IdealistaListingsSearchRecordMedia
+    """The listing's photos, videos, virtual tours and staged photos."""
+    seller: IdealistaListingsSearchRecordSeller
+    """Who sells or lets."""
+    labels: List[IdealistaListingsSearchRecordLabelsItem]
+    """Idealista's labels: luxuryType (Luxury), seasonalRental, suppliesIncluded,
+    rentWithTransferCost, occupation.tenanted, occupation.bareOwnership, exclusive..., with
+    their words in the asked language.
+    """
+    ribbons: List[IdealistaListingsSearchRecordRibbonsItem]
+    """The list's ribbons on the photo: newDevelopment, newDevelopmentFinished, onlineBooking."""
+    promotion: IdealistaListingsSearchRecordPromotion
+    """How the seller pays Idealista to put the listing forward."""
+    is_online_booking_active: Optional[bool]
+    """A rent or a room that can be booked online."""
+    luxury_visibility: Optional[str]
+    """A luxury listing's visibility on Idealista: PUBLIC."""
+    first_published_at: Optional[str]
+    """When the listing was first published (UTC); Idealista gives it for rents and rooms."""
+    ids: IdealistaListingsSearchRecordIds
+    source_url: str
+    """The app's API address the page was asked of."""
+    observed_at: str
+    """When lobstr.io read it (UTC)."""
 
 
 # -- lacentrale/listings/check
@@ -11966,6 +13169,15 @@ class SelogerListingsGetRecordSellerPhonesItem(TypedDict):
     as_written: str
 
 
+class SelogerListingsGetRecordSellerRating(TypedDict):
+    """The agency's rating out of 5 from its clients' reviews on SeLoger, and their number; null
+    when it has none (since 04/12).
+    """
+
+    value: Optional[float]
+    count: Optional[int]
+
+
 class SelogerListingsGetRecordSeller(TypedDict):
     type: Literal["private", "pro"]
     kind: Optional[str]
@@ -11980,6 +13192,10 @@ class SelogerListingsGetRecordSeller(TypedDict):
     profile_url: Optional[str]
     logo_url: Optional[str]
     fees_url: Optional[str]
+    rating: Optional[SelogerListingsGetRecordSellerRating]
+    """The agency's rating out of 5 from its clients' reviews on SeLoger, and their number; null
+    when it has none (since 04/12).
+    """
     siren: Optional[str]
     siret: Optional[str]
     legal: List[str]
@@ -12211,6 +13427,15 @@ class SelogerListingsSearchRecordSellerPhonesItem(TypedDict):
     as_written: str
 
 
+class SelogerListingsSearchRecordSellerRating(TypedDict):
+    """The agency's rating out of 5 from its clients' reviews on SeLoger, and their number; null
+    when it has none (since 04/12).
+    """
+
+    value: Optional[float]
+    count: Optional[int]
+
+
 class SelogerListingsSearchRecordSeller(TypedDict):
     type: Literal["private", "pro"]
     kind: Optional[str]
@@ -12235,6 +13460,10 @@ class SelogerListingsSearchRecordSeller(TypedDict):
     logo_url: Optional[str]
     fees_url: Optional[str]
     """An agency's scale of fees."""
+    rating: Optional[SelogerListingsSearchRecordSellerRating]
+    """The agency's rating out of 5 from its clients' reviews on SeLoger, and their number; null
+    when it has none (since 04/12).
+    """
     siren: Optional[str]
     """The RCS number the seller gives: its SIREN."""
     siret: Optional[str]
@@ -14013,7 +15242,9 @@ class WebsitesContactsGetRecord(TypedDict):
     """Every address the pages show: their mailto links (those a site builder keeps in the page's
     scripts too), the addresses Cloudflare hides from bots (decoded), their schema.org data and
     their text (name [at] acme.com read too); any other address inside a page's scripts, only on
-    the site's own domain; never a theme's sample (info@yourcompany.com).
+    the site's own domain; never a theme's sample (info@yourcompany.com), nor, in a page's text,
+    a made-up company's in a product's demo (sales@acme.com, a .test domain) unless the site is
+    that company's.
     """
     phones: List[WebsitesContactsGetRecordPhonesItem]
     """The numbers the pages give to call: their tel: links (those a site builder keeps in the
@@ -20934,6 +22165,333 @@ class _GoogleShoppingProductsSearchOperation:
         return cast("Iterator[GoogleShoppingProductsSearchRecord]", records)
 
 
+class _IdealistaListingsGetOperation:
+    """``idealista/listings/get``: One Idealista listing whole, every detail of it, by its id or
+    its page's url, in Spain, Italy or Portugal.
+    """
+
+    operation = "idealista/listings/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        listing: str,
+        country: Optional[IdealistaListingsGetOptionsCountry] = None,
+        language: Optional[IdealistaListingsGetOptionsLanguage] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IdealistaListingsGetRecord]":
+        """One Idealista listing whole, every detail of it, by its id or its page's url, in Spain,
+        Italy or Portugal.
+
+        Args:
+            listing: The listing: its page on idealista.com, idealista.it or idealista.pt
+                (https://www.idealista.com/inmueble/113116490/), or its id (113116490), a record's
+                id of idealista/listings/search, with `country` when it is not of Spain. Examples:
+                "https://www.idealista.com/inmueble/113116490/", "113116490",
+                "https://www.idealista.it/immobile/37705538/".
+            country: The listing's country, with an id: es (Spain, when not given), it (Italy)
+                or pt (Portugal). A page names its own.
+            language: The language of what Idealista writes itself (the title, the
+                characteristics, the energy certificate, the labels) and of the description, when
+                Idealista has it in that language; descriptions holds every language it has.
+                Default: "en".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IdealistaListingsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/idealista/listings/get
+        """
+        run = self._client.run(
+            "idealista/listings/get",
+            _options({"listing": listing, "country": country, "language": language}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IdealistaListingsGetRecord]", run)
+
+
+class _IdealistaListingsSearchOperation:
+    """``idealista/listings/search``: One page of an Idealista search in a place (a city, a
+    district, a zone of the map), up to 30 listings for sale or rentals in Spain, Italy or
+    Portugal, with every field Idealista gives.
+    """
+
+    operation = "idealista/listings/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        url: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IdealistaListingsSearchOptionsCountry] = None,
+        operation: Optional[IdealistaListingsSearchOptionsOperation] = None,
+        property_type: Optional[IdealistaListingsSearchOptionsPropertyType] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        size_min: Optional[float] = None,
+        size_max: Optional[float] = None,
+        bedrooms: Optional[List[IdealistaListingsSearchOptionsBedroomsItem]] = None,
+        bathrooms: Optional[List[IdealistaListingsSearchOptionsBathroomsItem]] = None,
+        condition: Optional[List[IdealistaListingsSearchOptionsConditionItem]] = None,
+        published_within: Optional[IdealistaListingsSearchOptionsPublishedWithin] = None,
+        features: Optional[List[IdealistaListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[IdealistaListingsSearchOptionsSort] = None,
+        language: Optional[IdealistaListingsSearchOptionsLanguage] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IdealistaListingsSearchRecord]":
+        """One page of an Idealista search in a place (a city, a district, a zone of the map), up
+        to 30 listings for sale or rentals in Spain, Italy or Portugal, with every field
+        Idealista gives.
+
+        Args:
+            url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
+                shows it: its place (a city, a district, several zones, a zone drawn on the map, the
+                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                itself. Give url or location, not both: the other options of the search are refused
+                with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
+                "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
+                "https://www.idealista.it/vendita-case/roma-roma/".
+            location: Where, when url is not given: a place's name (a city, a district, a
+                neighbourhood, a province), the first place Idealista's place box suggests for it in
+                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
+                "Barcelona", "0-EU-ES-28-07-001-079".
+            country: The country a place's name is looked for in, with location: es (Spain, when
+                not given), it (Italy) or pt (Portugal).
+            operation: For sale (when not given) or to rent, with location.
+            property_type: The type of property, with location, as the site's menu offers it:
+                homes when not given (every kind: flats, studios, penthouses, duplexes, houses; a
+                record's typology and subtypology say which), new developments, offices, commercial
+                premises, business transfers (premises let with the business, for a transfer fee),
+                garages, land, storage rooms, whole buildings, or rooms in a shared flat (to rent
+                only).
+            price_min: The lowest price, in euros, included: a sale's, or a month's rent.
+            price_max: The highest price, in euros, included: a sale's, or a month's rent.
+            size_min: The smallest size, in m².
+            size_max: The largest size, in m².
+            bedrooms: The numbers of bedrooms wanted, as the site's boxes: 0 is a studio, 4 is 4
+                or more. All when empty. Default: []. Examples: [2, 3].
+            bathrooms: The numbers of bathrooms wanted, 3 is 3 or more. All when empty. Default:
+                [].
+            condition: The properties in good condition, to renovate, or new developments. All
+                when empty. Default: [].
+            published_within: The listings published in the last 24 or 48 hours, week or month.
+                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                with the values it takes).
+            features: The site's filters, each narrowing the search to the listings that have
+                it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
+                an exterior home, a storage room, built-in wardrobes, a balcony, access for people
+                with reduced mobility, a floor plan, a virtual tour, a luxury home, sea views, pets
+                allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
+                occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
+                "terrace"].
+            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+                (when not given), the newest or oldest first (by the day the listing was published,
+                which a record says in first_published_at for a rent or a room), the lowest or
+                highest price, the biggest price drops, the lowest or highest price per m², the
+                largest or smallest, the highest or lowest floor first. With url, the page's own
+                order.
+            language: The language of what Idealista writes itself (a listing's title, its
+                labels, the price's words) and of its translation of a seller's description when it
+                has one; a description it has not translated stays in the seller's language.
+                Default: "en".
+            page: The page to start at, 30 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IdealistaListingsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/idealista/listings/search
+        """
+        run = self._client.run(
+            "idealista/listings/search",
+            _options(
+                {
+                    "url": url,
+                    "location": location,
+                    "country": country,
+                    "operation": operation,
+                    "property_type": property_type,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "size_min": size_min,
+                    "size_max": size_max,
+                    "bedrooms": bedrooms,
+                    "bathrooms": bathrooms,
+                    "condition": condition,
+                    "published_within": published_within,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IdealistaListingsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        url: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IdealistaListingsSearchOptionsCountry] = None,
+        operation: Optional[IdealistaListingsSearchOptionsOperation] = None,
+        property_type: Optional[IdealistaListingsSearchOptionsPropertyType] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        size_min: Optional[float] = None,
+        size_max: Optional[float] = None,
+        bedrooms: Optional[List[IdealistaListingsSearchOptionsBedroomsItem]] = None,
+        bathrooms: Optional[List[IdealistaListingsSearchOptionsBathroomsItem]] = None,
+        condition: Optional[List[IdealistaListingsSearchOptionsConditionItem]] = None,
+        published_within: Optional[IdealistaListingsSearchOptionsPublishedWithin] = None,
+        features: Optional[List[IdealistaListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[IdealistaListingsSearchOptionsSort] = None,
+        language: Optional[IdealistaListingsSearchOptionsLanguage] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[IdealistaListingsSearchRecord]":
+        """Every page's records of ``idealista/listings/search``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
+                shows it: its place (a city, a district, several zones, a zone drawn on the map, the
+                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                itself. Give url or location, not both: the other options of the search are refused
+                with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
+                "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
+                "https://www.idealista.it/vendita-case/roma-roma/".
+            location: Where, when url is not given: a place's name (a city, a district, a
+                neighbourhood, a province), the first place Idealista's place box suggests for it in
+                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
+                "Barcelona", "0-EU-ES-28-07-001-079".
+            country: The country a place's name is looked for in, with location: es (Spain, when
+                not given), it (Italy) or pt (Portugal).
+            operation: For sale (when not given) or to rent, with location.
+            property_type: The type of property, with location, as the site's menu offers it:
+                homes when not given (every kind: flats, studios, penthouses, duplexes, houses; a
+                record's typology and subtypology say which), new developments, offices, commercial
+                premises, business transfers (premises let with the business, for a transfer fee),
+                garages, land, storage rooms, whole buildings, or rooms in a shared flat (to rent
+                only).
+            price_min: The lowest price, in euros, included: a sale's, or a month's rent.
+            price_max: The highest price, in euros, included: a sale's, or a month's rent.
+            size_min: The smallest size, in m².
+            size_max: The largest size, in m².
+            bedrooms: The numbers of bedrooms wanted, as the site's boxes: 0 is a studio, 4 is 4
+                or more. All when empty. Default: []. Examples: [2, 3].
+            bathrooms: The numbers of bathrooms wanted, 3 is 3 or more. All when empty. Default:
+                [].
+            condition: The properties in good condition, to renovate, or new developments. All
+                when empty. Default: [].
+            published_within: The listings published in the last 24 or 48 hours, week or month.
+                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                with the values it takes).
+            features: The site's filters, each narrowing the search to the listings that have
+                it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
+                an exterior home, a storage room, built-in wardrobes, a balcony, access for people
+                with reduced mobility, a floor plan, a virtual tour, a luxury home, sea views, pets
+                allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
+                occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
+                "terrace"].
+            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+                (when not given), the newest or oldest first (by the day the listing was published,
+                which a record says in first_published_at for a rent or a room), the lowest or
+                highest price, the biggest price drops, the lowest or highest price per m², the
+                largest or smallest, the highest or lowest floor first. With url, the page's own
+                order.
+            language: The language of what Idealista writes itself (a listing's title, its
+                labels, the price's words) and of its translation of a seller's description when it
+                has one; a description it has not translated stays in the seller's language.
+                Default: "en".
+            page: The page to start at, 30 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "idealista/listings/search",
+            _options(
+                {
+                    "url": url,
+                    "location": location,
+                    "country": country,
+                    "operation": operation,
+                    "property_type": property_type,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "size_min": size_min,
+                    "size_max": size_max,
+                    "bedrooms": bedrooms,
+                    "bathrooms": bathrooms,
+                    "condition": condition,
+                    "published_within": published_within,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[IdealistaListingsSearchRecord]", records)
+
+
 class _LacentraleListingsCheckOperation:
     """``lacentrale/listings/check``: Whether a La Centrale vehicle listing is still online, with
     its dates.
@@ -25020,6 +26578,26 @@ class _GoogleShoppingSource:
         self.products = _GoogleShoppingProductsResource(client)
 
 
+class _IdealistaListingsResource:
+    """``idealista/listings/...``"""
+
+    get: _IdealistaListingsGetOperation
+    search: _IdealistaListingsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _IdealistaListingsGetOperation(client)
+        self.search = _IdealistaListingsSearchOperation(client)
+
+
+class _IdealistaSource:
+    """The operations on ``idealista``."""
+
+    listings: _IdealistaListingsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.listings = _IdealistaListingsResource(client)
+
+
 class _LacentraleListingsResource:
     """``lacentrale/listings/...``"""
 
@@ -25423,6 +27001,7 @@ class SyncOperations:
     google_maps: _GoogleMapsSource
     google_news: _GoogleNewsSource
     google_shopping: _GoogleShoppingSource
+    idealista: _IdealistaSource
     lacentrale: _LacentraleSource
     leboncoin: _LeboncoinSource
     pinterest: _PinterestSource
@@ -25447,6 +27026,7 @@ class SyncOperations:
         self.google_maps = _GoogleMapsSource(client)
         self.google_news = _GoogleNewsSource(client)
         self.google_shopping = _GoogleShoppingSource(client)
+        self.idealista = _IdealistaSource(client)
         self.lacentrale = _LacentraleSource(client)
         self.leboncoin = _LeboncoinSource(client)
         self.pinterest = _PinterestSource(client)
@@ -28351,6 +29931,333 @@ class _AsyncGoogleShoppingProductsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[GoogleShoppingProductsSearchRecord]", records)
+
+
+class _AsyncIdealistaListingsGetOperation:
+    """``idealista/listings/get``: One Idealista listing whole, every detail of it, by its id or
+    its page's url, in Spain, Italy or Portugal.
+    """
+
+    operation = "idealista/listings/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        listing: str,
+        country: Optional[IdealistaListingsGetOptionsCountry] = None,
+        language: Optional[IdealistaListingsGetOptionsLanguage] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IdealistaListingsGetRecord]":
+        """One Idealista listing whole, every detail of it, by its id or its page's url, in Spain,
+        Italy or Portugal.
+
+        Args:
+            listing: The listing: its page on idealista.com, idealista.it or idealista.pt
+                (https://www.idealista.com/inmueble/113116490/), or its id (113116490), a record's
+                id of idealista/listings/search, with `country` when it is not of Spain. Examples:
+                "https://www.idealista.com/inmueble/113116490/", "113116490",
+                "https://www.idealista.it/immobile/37705538/".
+            country: The listing's country, with an id: es (Spain, when not given), it (Italy)
+                or pt (Portugal). A page names its own.
+            language: The language of what Idealista writes itself (the title, the
+                characteristics, the energy certificate, the labels) and of the description, when
+                Idealista has it in that language; descriptions holds every language it has.
+                Default: "en".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IdealistaListingsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/idealista/listings/get
+        """
+        run = await self._client.run(
+            "idealista/listings/get",
+            _options({"listing": listing, "country": country, "language": language}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IdealistaListingsGetRecord]", run)
+
+
+class _AsyncIdealistaListingsSearchOperation:
+    """``idealista/listings/search``: One page of an Idealista search in a place (a city, a
+    district, a zone of the map), up to 30 listings for sale or rentals in Spain, Italy or
+    Portugal, with every field Idealista gives.
+    """
+
+    operation = "idealista/listings/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        url: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IdealistaListingsSearchOptionsCountry] = None,
+        operation: Optional[IdealistaListingsSearchOptionsOperation] = None,
+        property_type: Optional[IdealistaListingsSearchOptionsPropertyType] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        size_min: Optional[float] = None,
+        size_max: Optional[float] = None,
+        bedrooms: Optional[List[IdealistaListingsSearchOptionsBedroomsItem]] = None,
+        bathrooms: Optional[List[IdealistaListingsSearchOptionsBathroomsItem]] = None,
+        condition: Optional[List[IdealistaListingsSearchOptionsConditionItem]] = None,
+        published_within: Optional[IdealistaListingsSearchOptionsPublishedWithin] = None,
+        features: Optional[List[IdealistaListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[IdealistaListingsSearchOptionsSort] = None,
+        language: Optional[IdealistaListingsSearchOptionsLanguage] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IdealistaListingsSearchRecord]":
+        """One page of an Idealista search in a place (a city, a district, a zone of the map), up
+        to 30 listings for sale or rentals in Spain, Italy or Portugal, with every field
+        Idealista gives.
+
+        Args:
+            url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
+                shows it: its place (a city, a district, several zones, a zone drawn on the map, the
+                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                itself. Give url or location, not both: the other options of the search are refused
+                with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
+                "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
+                "https://www.idealista.it/vendita-case/roma-roma/".
+            location: Where, when url is not given: a place's name (a city, a district, a
+                neighbourhood, a province), the first place Idealista's place box suggests for it in
+                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
+                "Barcelona", "0-EU-ES-28-07-001-079".
+            country: The country a place's name is looked for in, with location: es (Spain, when
+                not given), it (Italy) or pt (Portugal).
+            operation: For sale (when not given) or to rent, with location.
+            property_type: The type of property, with location, as the site's menu offers it:
+                homes when not given (every kind: flats, studios, penthouses, duplexes, houses; a
+                record's typology and subtypology say which), new developments, offices, commercial
+                premises, business transfers (premises let with the business, for a transfer fee),
+                garages, land, storage rooms, whole buildings, or rooms in a shared flat (to rent
+                only).
+            price_min: The lowest price, in euros, included: a sale's, or a month's rent.
+            price_max: The highest price, in euros, included: a sale's, or a month's rent.
+            size_min: The smallest size, in m².
+            size_max: The largest size, in m².
+            bedrooms: The numbers of bedrooms wanted, as the site's boxes: 0 is a studio, 4 is 4
+                or more. All when empty. Default: []. Examples: [2, 3].
+            bathrooms: The numbers of bathrooms wanted, 3 is 3 or more. All when empty. Default:
+                [].
+            condition: The properties in good condition, to renovate, or new developments. All
+                when empty. Default: [].
+            published_within: The listings published in the last 24 or 48 hours, week or month.
+                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                with the values it takes).
+            features: The site's filters, each narrowing the search to the listings that have
+                it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
+                an exterior home, a storage room, built-in wardrobes, a balcony, access for people
+                with reduced mobility, a floor plan, a virtual tour, a luxury home, sea views, pets
+                allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
+                occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
+                "terrace"].
+            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+                (when not given), the newest or oldest first (by the day the listing was published,
+                which a record says in first_published_at for a rent or a room), the lowest or
+                highest price, the biggest price drops, the lowest or highest price per m², the
+                largest or smallest, the highest or lowest floor first. With url, the page's own
+                order.
+            language: The language of what Idealista writes itself (a listing's title, its
+                labels, the price's words) and of its translation of a seller's description when it
+                has one; a description it has not translated stays in the seller's language.
+                Default: "en".
+            page: The page to start at, 30 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IdealistaListingsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/idealista/listings/search
+        """
+        run = await self._client.run(
+            "idealista/listings/search",
+            _options(
+                {
+                    "url": url,
+                    "location": location,
+                    "country": country,
+                    "operation": operation,
+                    "property_type": property_type,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "size_min": size_min,
+                    "size_max": size_max,
+                    "bedrooms": bedrooms,
+                    "bathrooms": bathrooms,
+                    "condition": condition,
+                    "published_within": published_within,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IdealistaListingsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        url: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IdealistaListingsSearchOptionsCountry] = None,
+        operation: Optional[IdealistaListingsSearchOptionsOperation] = None,
+        property_type: Optional[IdealistaListingsSearchOptionsPropertyType] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        size_min: Optional[float] = None,
+        size_max: Optional[float] = None,
+        bedrooms: Optional[List[IdealistaListingsSearchOptionsBedroomsItem]] = None,
+        bathrooms: Optional[List[IdealistaListingsSearchOptionsBathroomsItem]] = None,
+        condition: Optional[List[IdealistaListingsSearchOptionsConditionItem]] = None,
+        published_within: Optional[IdealistaListingsSearchOptionsPublishedWithin] = None,
+        features: Optional[List[IdealistaListingsSearchOptionsFeaturesItem]] = None,
+        sort: Optional[IdealistaListingsSearchOptionsSort] = None,
+        language: Optional[IdealistaListingsSearchOptionsLanguage] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[IdealistaListingsSearchRecord]":
+        """Every page's records of ``idealista/listings/search`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
+                shows it: its place (a city, a district, several zones, a zone drawn on the map, the
+                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                itself. Give url or location, not both: the other options of the search are refused
+                with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
+                "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
+                "https://www.idealista.it/vendita-case/roma-roma/".
+            location: Where, when url is not given: a place's name (a city, a district, a
+                neighbourhood, a province), the first place Idealista's place box suggests for it in
+                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
+                "Barcelona", "0-EU-ES-28-07-001-079".
+            country: The country a place's name is looked for in, with location: es (Spain, when
+                not given), it (Italy) or pt (Portugal).
+            operation: For sale (when not given) or to rent, with location.
+            property_type: The type of property, with location, as the site's menu offers it:
+                homes when not given (every kind: flats, studios, penthouses, duplexes, houses; a
+                record's typology and subtypology say which), new developments, offices, commercial
+                premises, business transfers (premises let with the business, for a transfer fee),
+                garages, land, storage rooms, whole buildings, or rooms in a shared flat (to rent
+                only).
+            price_min: The lowest price, in euros, included: a sale's, or a month's rent.
+            price_max: The highest price, in euros, included: a sale's, or a month's rent.
+            size_min: The smallest size, in m².
+            size_max: The largest size, in m².
+            bedrooms: The numbers of bedrooms wanted, as the site's boxes: 0 is a studio, 4 is 4
+                or more. All when empty. Default: []. Examples: [2, 3].
+            bathrooms: The numbers of bathrooms wanted, 3 is 3 or more. All when empty. Default:
+                [].
+            condition: The properties in good condition, to renovate, or new developments. All
+                when empty. Default: [].
+            published_within: The listings published in the last 24 or 48 hours, week or month.
+                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                with the values it takes).
+            features: The site's filters, each narrowing the search to the listings that have
+                it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
+                an exterior home, a storage room, built-in wardrobes, a balcony, access for people
+                with reduced mobility, a floor plan, a virtual tour, a luxury home, sea views, pets
+                allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
+                occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
+                "terrace"].
+            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+                (when not given), the newest or oldest first (by the day the listing was published,
+                which a record says in first_published_at for a rent or a room), the lowest or
+                highest price, the biggest price drops, the lowest or highest price per m², the
+                largest or smallest, the highest or lowest floor first. With url, the page's own
+                order.
+            language: The language of what Idealista writes itself (a listing's title, its
+                labels, the price's words) and of its translation of a seller's description when it
+                has one; a description it has not translated stays in the seller's language.
+                Default: "en".
+            page: The page to start at, 30 listings a page; `next` goes on from there. Default:
+                1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "idealista/listings/search",
+            _options(
+                {
+                    "url": url,
+                    "location": location,
+                    "country": country,
+                    "operation": operation,
+                    "property_type": property_type,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "size_min": size_min,
+                    "size_max": size_max,
+                    "bedrooms": bedrooms,
+                    "bathrooms": bathrooms,
+                    "condition": condition,
+                    "published_within": published_within,
+                    "features": features,
+                    "sort": sort,
+                    "language": language,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[IdealistaListingsSearchRecord]", records)
 
 
 class _AsyncLacentraleListingsCheckOperation:
@@ -32439,6 +34346,26 @@ class _AsyncGoogleShoppingSource:
         self.products = _AsyncGoogleShoppingProductsResource(client)
 
 
+class _AsyncIdealistaListingsResource:
+    """``idealista/listings/...``"""
+
+    get: _AsyncIdealistaListingsGetOperation
+    search: _AsyncIdealistaListingsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncIdealistaListingsGetOperation(client)
+        self.search = _AsyncIdealistaListingsSearchOperation(client)
+
+
+class _AsyncIdealistaSource:
+    """The operations on ``idealista``."""
+
+    listings: _AsyncIdealistaListingsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.listings = _AsyncIdealistaListingsResource(client)
+
+
 class _AsyncLacentraleListingsResource:
     """``lacentrale/listings/...``"""
 
@@ -32842,6 +34769,7 @@ class AsyncOperations:
     google_maps: _AsyncGoogleMapsSource
     google_news: _AsyncGoogleNewsSource
     google_shopping: _AsyncGoogleShoppingSource
+    idealista: _AsyncIdealistaSource
     lacentrale: _AsyncLacentraleSource
     leboncoin: _AsyncLeboncoinSource
     pinterest: _AsyncPinterestSource
@@ -32866,6 +34794,7 @@ class AsyncOperations:
         self.google_maps = _AsyncGoogleMapsSource(client)
         self.google_news = _AsyncGoogleNewsSource(client)
         self.google_shopping = _AsyncGoogleShoppingSource(client)
+        self.idealista = _AsyncIdealistaSource(client)
         self.lacentrale = _AsyncLacentraleSource(client)
         self.leboncoin = _AsyncLeboncoinSource(client)
         self.pinterest = _AsyncPinterestSource(client)
