@@ -636,6 +636,20 @@ __all__ = [
     "LeboncoinPhonesGetOptions",
     "LeboncoinPhonesGetRecord",
     "LeboncoinPhonesGetRecordPhone",
+    "LinkedinJobsGetOptions",
+    "LinkedinJobsGetRecord",
+    "LinkedinJobsGetRecordApplicants",
+    "LinkedinJobsGetRecordBenefits",
+    "LinkedinJobsGetRecordCompany",
+    "LinkedinJobsGetRecordCriteria",
+    "LinkedinJobsGetRecordIds",
+    "LinkedinJobsGetRecordPay",
+    "LinkedinJobsSearchOptions",
+    "LinkedinJobsSearchOptionsDistanceMiles",
+    "LinkedinJobsSearchRecord",
+    "LinkedinJobsSearchRecordCompany",
+    "LinkedinJobsSearchRecordHighlight",
+    "LinkedinJobsSearchRecordIds",
     "PinterestPinsGetOptions",
     "PinterestPinsGetRecord",
     "PinterestPinsGetRecordAd",
@@ -1067,6 +1081,84 @@ __all__ = [
     "XTweetsSearchRecordSmartTagsItem",
     "XTweetsSearchRecordTimestampsItem",
     "XTweetsSearchRecordUrlsItem",
+    "YelpBusinessesGetOptions",
+    "YelpBusinessesGetRecord",
+    "YelpBusinessesGetRecordAbout",
+    "YelpBusinessesGetRecordAboutOwner",
+    "YelpBusinessesGetRecordAddress",
+    "YelpBusinessesGetRecordAmenitiesItem",
+    "YelpBusinessesGetRecordCallToAction",
+    "YelpBusinessesGetRecordCategoriesItem",
+    "YelpBusinessesGetRecordContainerBusiness",
+    "YelpBusinessesGetRecordHealthInspectionsItem",
+    "YelpBusinessesGetRecordHours",
+    "YelpBusinessesGetRecordHoursFridayItem",
+    "YelpBusinessesGetRecordHoursMondayItem",
+    "YelpBusinessesGetRecordHoursSaturdayItem",
+    "YelpBusinessesGetRecordHoursSundayItem",
+    "YelpBusinessesGetRecordHoursThursdayItem",
+    "YelpBusinessesGetRecordHoursTuesdayItem",
+    "YelpBusinessesGetRecordHoursWednesdayItem",
+    "YelpBusinessesGetRecordIds",
+    "YelpBusinessesGetRecordLocation",
+    "YelpBusinessesGetRecordMessaging",
+    "YelpBusinessesGetRecordMessagingResponsiveness",
+    "YelpBusinessesGetRecordPopularDishesItem",
+    "YelpBusinessesGetRecordPrice",
+    "YelpBusinessesGetRecordRating",
+    "YelpBusinessesGetRecordRegularHours",
+    "YelpBusinessesGetRecordRegularHoursFridayItem",
+    "YelpBusinessesGetRecordRegularHoursMondayItem",
+    "YelpBusinessesGetRecordRegularHoursSaturdayItem",
+    "YelpBusinessesGetRecordRegularHoursSundayItem",
+    "YelpBusinessesGetRecordRegularHoursThursdayItem",
+    "YelpBusinessesGetRecordRegularHoursTuesdayItem",
+    "YelpBusinessesGetRecordRegularHoursWednesdayItem",
+    "YelpBusinessesGetRecordVerifiedLicensesItem",
+    "YelpBusinessesSearchOptions",
+    "YelpBusinessesSearchOptionsMapArea",
+    "YelpBusinessesSearchOptionsSort",
+    "YelpBusinessesSearchRecord",
+    "YelpBusinessesSearchRecordActionsItem",
+    "YelpBusinessesSearchRecordAd",
+    "YelpBusinessesSearchRecordAdOffer",
+    "YelpBusinessesSearchRecordAddress",
+    "YelpBusinessesSearchRecordCategoriesItem",
+    "YelpBusinessesSearchRecordContainerBusiness",
+    "YelpBusinessesSearchRecordHighlightsItem",
+    "YelpBusinessesSearchRecordHours",
+    "YelpBusinessesSearchRecordHoursFridayItem",
+    "YelpBusinessesSearchRecordHoursMondayItem",
+    "YelpBusinessesSearchRecordHoursSaturdayItem",
+    "YelpBusinessesSearchRecordHoursSundayItem",
+    "YelpBusinessesSearchRecordHoursThursdayItem",
+    "YelpBusinessesSearchRecordHoursTuesdayItem",
+    "YelpBusinessesSearchRecordHoursWednesdayItem",
+    "YelpBusinessesSearchRecordIds",
+    "YelpBusinessesSearchRecordLocation",
+    "YelpBusinessesSearchRecordPhoto",
+    "YelpBusinessesSearchRecordPortfolioProjectsItem",
+    "YelpBusinessesSearchRecordPrice",
+    "YelpBusinessesSearchRecordRating",
+    "YelpBusinessesSearchRecordSnippet",
+    "YelpBusinessesSearchRecordVerifiedLicensesItem",
+    "YelpPhotosListOptions",
+    "YelpPhotosListRecord",
+    "YelpPhotosListRecordAuthor",
+    "YelpPhotosListRecordBusiness",
+    "YelpPhotosListRecordReview",
+    "YelpPhotosListRecordReviewAuthor",
+    "YelpPhotosListRecordVideo",
+    "YelpPhotosListRecordVideoFilesItem",
+    "YelpQuestionsListOptions",
+    "YelpQuestionsListOptionsSort",
+    "YelpQuestionsListRecord",
+    "YelpQuestionsListRecordAssistantAnswer",
+    "YelpQuestionsListRecordAssistantAnswerSourcesItem",
+    "YelpQuestionsListRecordAuthor",
+    "YelpQuestionsListRecordBusiness",
+    "YelpQuestionsListRecordTopAnswer",
+    "YelpQuestionsListRecordTopAnswerAuthor",
     "YelpReviewsListOptions",
     "YelpReviewsListOptionsSection",
     "YelpReviewsListOptionsSort",
@@ -1164,7 +1256,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (66), as ``source/resource/verb``.
+#: Every operation this module knows (72), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1201,6 +1293,8 @@ OPERATIONS: Tuple[str, ...] = (
     "leboncoin/messages/list",
     "leboncoin/messages/send",
     "leboncoin/phones/get",
+    "linkedin/jobs/get",
+    "linkedin/jobs/search",
     "pinterest/pins/get",
     "pinterest/pins/search",
     "realtor/listings/get",
@@ -1224,6 +1318,10 @@ OPERATIONS: Tuple[str, ...] = (
     "x/tweets/get",
     "x/tweets/list",
     "x/tweets/search",
+    "yelp/businesses/get",
+    "yelp/businesses/search",
+    "yelp/photos/list",
+    "yelp/questions/list",
     "yelp/reviews/list",
     "youtube/channels/get",
     "youtube/channels/search",
@@ -7866,8 +7964,8 @@ class IdealistaListingsGetOptions(_IdealistaListingsGetOptionsRequired, total=Fa
     A page names its own.
     """
     language: IdealistaListingsGetOptionsLanguage
-    """The language of what Idealista writes itself (the title, the characteristics, the energy
-    certificate, the labels) and of the description, when Idealista has it in that language;
+    """The language of what idealista writes itself (the title, the characteristics, the energy
+    certificate, the labels) and of the description, when idealista has it in that language;
     descriptions holds every language it has. Default: "en".
     """
 
@@ -7879,7 +7977,7 @@ class IdealistaListingsGetRecordDescriptionsItem(TypedDict):
     is_original: Optional[bool]
     """The seller's own text."""
     is_auto_translated: Optional[bool]
-    """Idealista's automatic translation (false for a translation the seller wrote)."""
+    """idealista's automatic translation (false for a translation the seller wrote)."""
 
 
 class IdealistaListingsGetRecordPrice(TypedDict):
@@ -7973,7 +8071,7 @@ class IdealistaListingsGetRecordFlatShare(TypedDict):
 _IdealistaListingsGetRecordEnergyConsumptionRequired = TypedDict(
     "_IdealistaListingsGetRecordEnergyConsumptionRequired",
     {
-        "class": Optional[str],  # Its class, a (best) to g, as Idealista writes it.
+        "class": Optional[str],  # Its class, a (best) to g, as idealista writes it.
         "value": Optional[
             float
         ],  # kWh per m² a year (consumption), kg of CO2 per m² a year (emissions).
@@ -7991,7 +8089,7 @@ class IdealistaListingsGetRecordEnergyConsumption(
 _IdealistaListingsGetRecordEnergyEmissionsRequired = TypedDict(
     "_IdealistaListingsGetRecordEnergyEmissionsRequired",
     {
-        "class": Optional[str],  # Its class, a (best) to g, as Idealista writes it.
+        "class": Optional[str],  # Its class, a (best) to g, as idealista writes it.
         "value": Optional[
             float
         ],  # kWh per m² a year (consumption), kg of CO2 per m² a year (emissions).
@@ -8019,11 +8117,11 @@ class IdealistaListingsGetRecordEnergy(TypedDict):
 
 class IdealistaListingsGetRecordFeatureSectionsItemFeaturesItem(TypedDict):
     key: Optional[str]
-    """Idealista's name of a rule or a field, when it gives one (isSmokingAllowed, arePetsAllowed)."""
+    """idealista's name of a rule or a field, when it gives one (isSmokingAllowed, arePetsAllowed)."""
     text: Optional[str]
     """Built in 1968, Central heating, 1 month deposit..."""
     url: Optional[str]
-    """A page Idealista links it to (how auctions work)."""
+    """A page idealista links it to (how auctions work)."""
 
 
 class IdealistaListingsGetRecordFeatureSectionsItem(TypedDict):
@@ -8037,7 +8135,7 @@ class IdealistaListingsGetRecordFeatureSectionsItem(TypedDict):
 
 
 class IdealistaListingsGetRecordLocation(TypedDict):
-    """Where the property is, as precisely as the seller lets Idealista show it."""
+    """Where the property is, as precisely as the seller lets idealista show it."""
 
     address: Optional[str]
     """The street, as the seller shows it (Calle de Néstor, 6)."""
@@ -8050,10 +8148,10 @@ class IdealistaListingsGetRecordLocation(TypedDict):
     Salamanca; Subdistrict Castellana).
     """
     region_id: Optional[str]
-    """Idealista's id of the province (0-EU-ES-28)."""
+    """idealista's id of the province (0-EU-ES-28)."""
     country: str
     location_id: Optional[str]
-    """Idealista's id of the place, a search's location."""
+    """idealista's id of the place, a search's location."""
     latitude: Optional[float]
     longitude: Optional[float]
 
@@ -8139,9 +8237,9 @@ class IdealistaListingsGetRecordMedia(TypedDict):
     videos: List[IdealistaListingsGetRecordMediaVideosItem]
     virtual_tours: List[IdealistaListingsGetRecordMediaVirtualToursItem]
     home_staging: List[IdealistaListingsGetRecordMediaHomeStagingItem]
-    """Rooms as they are and as Idealista furnished them in a picture."""
+    """Rooms as they are and as idealista furnished them in a picture."""
     has_made_by_idealista: Optional[bool]
-    """Photos or videos Idealista made itself."""
+    """Photos or videos idealista made itself."""
 
 
 class IdealistaListingsGetRecordDevelopmentUnitsItem(TypedDict):
@@ -8194,7 +8292,7 @@ class IdealistaListingsGetRecordSellerAddress(TypedDict):
 
 
 class IdealistaListingsGetRecordSellerResponseTime(TypedDict):
-    """How fast the seller answers, as Idealista measures it."""
+    """How fast the seller answers, as idealista measures it."""
 
     value: Optional[float]
     unit: Optional[str]
@@ -8222,18 +8320,18 @@ class IdealistaListingsGetRecordSeller(TypedDict):
     contact_method: Optional[str]
     """How the seller takes contact: all, phone, email."""
     needs_login_to_contact: Optional[bool]
-    """The seller answers people signed in to Idealista only."""
+    """The seller answers people signed in to idealista only."""
     needs_login_for_phone: Optional[bool]
     """The site shows the phone to people signed in only (the app's answer gives it all the same)."""
     logo_url: Optional[str]
     """An agency's logo."""
     microsite: Optional[str]
-    """An agency's short name in Idealista's addresses (traditio)."""
+    """An agency's short name in idealista's addresses (traditio)."""
     is_professional: Optional[bool]
     has_chat: Optional[bool]
-    """The seller takes messages in Idealista's chat."""
+    """The seller takes messages in idealista's chat."""
     only_messages_with_profile: Optional[bool]
-    """The seller answers people whose Idealista profile is filled only."""
+    """The seller answers people whose idealista profile is filled only."""
     agent_name: Optional[str]
     """The agent or the agency's branch (Affiliato Tecnocasa: ...)."""
     is_pro_agent: Optional[bool]
@@ -8242,7 +8340,7 @@ class IdealistaListingsGetRecordSeller(TypedDict):
     address: Optional[IdealistaListingsGetRecordSellerAddress]
     """The agency's address."""
     response_time: Optional[IdealistaListingsGetRecordSellerResponseTime]
-    """How fast the seller answers, as Idealista measures it."""
+    """How fast the seller answers, as idealista measures it."""
     corporate_phrase: Optional[str]
     """The agency's words about itself."""
     is_corporate_phrase_translated: Optional[bool]
@@ -8261,7 +8359,7 @@ class IdealistaListingsGetRecordIds(TypedDict):
     reference: Optional[str]
     """The seller's reference."""
     microsite: Optional[str]
-    """The agency's short name at Idealista."""
+    """The agency's short name at idealista."""
 
 
 class IdealistaListingsGetRecord(TypedDict):
@@ -8270,7 +8368,7 @@ class IdealistaListingsGetRecord(TypedDict):
     object: Literal["listing"]
     """The kind of record: a listing, whichever site it comes from."""
     id: str
-    """Idealista's listing id (113116490); repeated in ids.listing_id."""
+    """idealista's listing id (113116490); repeated in ids.listing_id."""
     url: str
     """The listing on the site (https://www.idealista.com/inmueble/113116490/)."""
     country: Literal["es", "it", "pt"]
@@ -8282,15 +8380,15 @@ class IdealistaListingsGetRecord(TypedDict):
     storageRooms, buildings, bedrooms (a room in a shared flat).
     """
     property_type: Optional[str]
-    """Idealista's kind of property: flat, chalet, countryHouse, newDevelopment, office, premise,
+    """idealista's kind of property: flat, chalet, countryHouse, newDevelopment, office, premise,
     garage, land, storageRoom, building, room.
     """
     home_type: Optional[str]
     """A home's kind: flat, chalet, countryHouse; null for any other property."""
     typology: Optional[str]
-    """Idealista's family of the property, as a search's record says it."""
+    """idealista's family of the property, as a search's record says it."""
     subtypology: Optional[str]
-    """Idealista's finer kind, when it gives one: semidetachedHouse, privateOffice,
+    """idealista's finer kind, when it gives one: semidetachedHouse, privateOffice,
     commercialProperty, compactCar, urban, casalicascine...
     """
     is_transfer: Optional[bool]
@@ -8300,21 +8398,21 @@ class IdealistaListingsGetRecord(TypedDict):
     status: Optional[str]
     """active: the listing is online."""
     title: Optional[str]
-    """Idealista's title of the listing, in the asked language (Flat / apartment for sale in
+    """idealista's title of the listing, in the asked language (Flat / apartment for sale in
     Castellana).
     """
     description: Optional[str]
-    """The description in the asked language when Idealista has it, else the seller's own."""
+    """The description in the asked language when idealista has it, else the seller's own."""
     description_language: Optional[str]
     """The language of description (ISO 639-1)."""
     is_description_translated: Optional[bool]
-    """Whether description is Idealista's automatic translation of the seller's text."""
+    """Whether description is idealista's automatic translation of the seller's text."""
     original_description: Optional[str]
     """The seller's text, in the seller's language."""
     original_language: Optional[str]
     """The language the seller wrote in (es, it, pt...)."""
     descriptions: List[IdealistaListingsGetRecordDescriptionsItem]
-    """The description in every language Idealista has it in, the seller's own and its
+    """The description in every language idealista has it in, the seller's own and its
     translations.
     """
     reference: Optional[str]
@@ -8324,7 +8422,7 @@ class IdealistaListingsGetRecord(TypedDict):
     transfer_price: Optional[IdealistaListingsGetRecordTransferPrice]
     """A business transfer's fee (traspaso), paid once beside its rent; null for any other listing."""
     price_label: Optional[str]
-    """Idealista's words for a business transfer's rent (Rental of premises **1,200 €/month**), in
+    """idealista's words for a business transfer's rent (Rental of premises **1,200 €/month**), in
     the asked language.
     """
     price_drop: Optional[IdealistaListingsGetRecordPriceDrop]
@@ -8336,14 +8434,14 @@ class IdealistaListingsGetRecord(TypedDict):
     usable_area: Optional[float]
     """The usable area, in m²."""
     rooms: Optional[int]
-    """The rooms as Idealista counts them in the listing's country: bedrooms in Spain and Portugal
+    """The rooms as idealista counts them in the listing's country: bedrooms in Spain and Portugal
     (a T2 of Lisbon has 2), every room in Italy (locali). feature_sections says it in words (4
     bedrooms, 5 rooms, T2).
     """
     bathrooms: Optional[int]
     """The bathrooms (toilets of premises)."""
     floor: Optional[str]
-    """The floor, as Idealista writes it: a number (6, -1), bj (the ground floor), en (a
+    """The floor, as idealista writes it: a number (6, -1), bj (the ground floor), en (a
     mezzanine), ss (a semi-basement), st (a basement).
     """
     floor_label: Optional[str]
@@ -8355,7 +8453,7 @@ class IdealistaListingsGetRecord(TypedDict):
     flat_location: Optional[str]
     """external (on the street) or internal (on a courtyard)."""
     has_lift: Optional[bool]
-    """A lift in the building; null where Idealista does not say (land, garages, storage rooms,
+    """A lift in the building; null where idealista does not say (land, garages, storage rooms,
     most premises, some houses).
     """
     condition: Optional[str]
@@ -8387,7 +8485,7 @@ class IdealistaListingsGetRecord(TypedDict):
     costs), an auction's information, a room's house rules and flatmates, a land's type.
     """
     location: IdealistaListingsGetRecordLocation
-    """Where the property is, as precisely as the seller lets Idealista show it."""
+    """Where the property is, as precisely as the seller lets idealista show it."""
     media: IdealistaListingsGetRecordMedia
     """The listing's photos, videos, virtual tours and staged photos."""
     development: Optional[IdealistaListingsGetRecordDevelopment]
@@ -8395,7 +8493,7 @@ class IdealistaListingsGetRecord(TypedDict):
     seller: IdealistaListingsGetRecordSeller
     """Who sells or lets."""
     labels: List[IdealistaListingsGetRecordLabelsItem]
-    """Idealista's labels: luxuryType (Luxury), seasonalRental, suppliesIncluded,
+    """idealista's labels: luxuryType (Luxury), seasonalRental, suppliesIncluded,
     occupation.tenanted..., with their words in the asked language.
     """
     external_url: Optional[str]
@@ -8494,7 +8592,7 @@ class IdealistaListingsSearchOptions(TypedDict, total=False):
     url: str
     """A search's page on idealista.com, idealista.it or idealista.pt, as the browser shows it: its
     place (a city, a district, several zones, a zone drawn on the map, the map's view), its
-    filters and its order (?ordenado-por=...), which Idealista reads itself. Give url or
+    filters and its order (?ordenado-por=...), which idealista reads itself. Give url or
     location, not both: the other options of the search are refused with url. Examples:
     "https://www.idealista.com/venta-viviendas/madrid-madrid/",
     "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
@@ -8502,8 +8600,8 @@ class IdealistaListingsSearchOptions(TypedDict, total=False):
     """
     location: str
     """Where, when url is not given: a place's name (a city, a district, a neighbourhood, a
-    province), the first place Idealista's place box suggests for it in `country`; or
-    Idealista's id of a place, as a record's location.location_id says it (0-EU-ES-28-07-001-079
+    province), the first place idealista's place box suggests for it in `country`; or
+    idealista's id of a place, as a record's location.location_id says it (0-EU-ES-28-07-001-079
     is Madrid), which names its country. Examples: "Madrid", "Barcelona",
     "0-EU-ES-28-07-001-079".
     """
@@ -8539,7 +8637,7 @@ class IdealistaListingsSearchOptions(TypedDict, total=False):
     [].
     """
     published_within: IdealistaListingsSearchOptionsPublishedWithin
-    """The listings published in the last 24 or 48 hours, week or month. Idealista takes
+    """The listings published in the last 24 or 48 hours, week or month. idealista takes
     last_24_hours for a rent alone: a sale is refused it (invalid_input, with the values it
     takes).
     """
@@ -8552,14 +8650,14 @@ class IdealistaListingsSearchOptions(TypedDict, total=False):
     with url. Default: []. Examples: ["lift", "terrace"].
     """
     sort: IdealistaListingsSearchOptionsSort
-    """The order, with location, as the site's menu offers it: Idealista's relevance (when not
+    """The order, with location, as the site's menu offers it: idealista's relevance (when not
     given), the newest or oldest first (by the day the listing was published, which a record
     says in first_published_at for a rent or a room), the lowest or highest price, the biggest
     price drops, the lowest or highest price per m², the largest or smallest, the highest or
     lowest floor first. With url, the page's own order.
     """
     language: IdealistaListingsSearchOptionsLanguage
-    """The language of what Idealista writes itself (a listing's title, its labels, the price's
+    """The language of what idealista writes itself (a listing's title, its labels, the price's
     words) and of its translation of a seller's description when it has one; a description it
     has not translated stays in the seller's language. Default: "en".
     """
@@ -8573,7 +8671,7 @@ class IdealistaListingsSearchOptions(TypedDict, total=False):
 
 class IdealistaListingsSearchRecordPrice(TypedDict):
     """The price: a sale's, or a rent's for its period (a month); a business transfer's rent. Null
-    when Idealista gives none.
+    when idealista gives none.
     """
 
     amount: float
@@ -8656,7 +8754,7 @@ class IdealistaListingsSearchRecordFlatShare(TypedDict):
 
 
 class IdealistaListingsSearchRecordLocation(TypedDict):
-    """Where the property is, as precisely as the seller lets Idealista show it."""
+    """Where the property is, as precisely as the seller lets idealista show it."""
 
     is_address_shown: Optional[bool]
     """Whether the seller shows the street: when not, the position is near, not exact."""
@@ -8666,7 +8764,7 @@ class IdealistaListingsSearchRecordLocation(TypedDict):
     province: Optional[str]
     country: str
     location_id: Optional[str]
-    """Idealista's id of the place (0-EU-ES-28-07-001-079-08-004), a search's location."""
+    """idealista's id of the place (0-EU-ES-28-07-001-079-08-004), a search's location."""
     latitude: Optional[float]
     longitude: Optional[float]
 
@@ -8729,7 +8827,7 @@ class IdealistaListingsSearchRecordMedia(TypedDict):
     videos: List[IdealistaListingsSearchRecordMediaVideosItem]
     virtual_tours: List[IdealistaListingsSearchRecordMediaVirtualToursItem]
     home_staging: List[IdealistaListingsSearchRecordMediaHomeStagingItem]
-    """Rooms as they are and as Idealista furnished them in a picture."""
+    """Rooms as they are and as idealista furnished them in a picture."""
     photo_count: Optional[int]
     thumbnail_url: Optional[str]
     """The photo the list shows first."""
@@ -8770,13 +8868,13 @@ class IdealistaListingsSearchRecordSeller(TypedDict):
     contact_method: Optional[str]
     """How the seller takes contact: all, phone, email."""
     needs_login_to_contact: Optional[bool]
-    """The seller answers people signed in to Idealista only."""
+    """The seller answers people signed in to idealista only."""
     needs_login_for_phone: Optional[bool]
     """The site shows the phone to people signed in only (the app's answer gives it all the same)."""
     logo_url: Optional[str]
     """An agency's logo."""
     microsite: Optional[str]
-    """An agency's short name in Idealista's addresses (adesa-33)."""
+    """An agency's short name in idealista's addresses (adesa-33)."""
 
 
 class IdealistaListingsSearchRecordLabelsItem(TypedDict):
@@ -8790,7 +8888,7 @@ class IdealistaListingsSearchRecordRibbonsItem(TypedDict):
 
 
 class IdealistaListingsSearchRecordPromotion(TypedDict):
-    """How the seller pays Idealista to put the listing forward."""
+    """How the seller pays idealista to put the listing forward."""
 
     group: Optional[str]
     """The listing's highlight, in the asked language: Top, Featured."""
@@ -8809,7 +8907,7 @@ class IdealistaListingsSearchRecordIds(TypedDict):
     reference: Optional[str]
     """The seller's reference."""
     microsite: Optional[str]
-    """The agency's short name at Idealista."""
+    """The agency's short name at idealista."""
 
 
 class IdealistaListingsSearchRecord(TypedDict):
@@ -8820,7 +8918,7 @@ class IdealistaListingsSearchRecord(TypedDict):
     object: Literal["listing"]
     """The kind of record: a listing, whichever site it comes from."""
     id: str
-    """Idealista's listing id (113247666), the number in its page's address; repeated in
+    """idealista's listing id (113247666), the number in its page's address; repeated in
     ids.listing_id.
     """
     url: str
@@ -8830,15 +8928,15 @@ class IdealistaListingsSearchRecord(TypedDict):
     operation: Optional[str]
     """sale or rent."""
     property_type: Optional[str]
-    """Idealista's kind of property: flat, studio, penthouse, duplex, chalet, countryHouse,
+    """idealista's kind of property: flat, studio, penthouse, duplex, chalet, countryHouse,
     newDevelopment, office, premise, garage, land, storageRoom, building, room.
     """
     typology: Optional[str]
-    """Idealista's family of the property: flat (a flat, a studio, a penthouse, a duplex), chalet,
+    """idealista's family of the property: flat (a flat, a studio, a penthouse, a duplex), chalet,
     countryHouse, newDevelopment, office, premise, garage, land, storageRoom, building, room.
     """
     subtypology: Optional[str]
-    """Idealista's finer kind, when it gives one: studio, penthouse, duplex, independantHouse,
+    """idealista's finer kind, when it gives one: studio, penthouse, duplex, independantHouse,
     semidetachedHouse, terracedHouse, villa, privateOffice, sharedOffice, commercialProperty,
     industrialPremise, compactCar, sedanCar, carAndMotorcycle, urban, buildingLand,
     nonBuildingLand...
@@ -8848,42 +8946,42 @@ class IdealistaListingsSearchRecord(TypedDict):
     (transfer_price) and a rent (price).
     """
     title: Optional[str]
-    """Idealista's title of the listing, in the asked language (Studio in Plaza de Verín, Pilar,
+    """idealista's title of the listing, in the asked language (Studio in Plaza de Verín, Pilar,
     Madrid).
     """
     subtitle: Optional[str]
     """A new development's units in words (Flats of 2 and 3 bedrooms)."""
     description: Optional[str]
-    """The seller's text, in the asked language when Idealista translated it, else in the seller's."""
+    """The seller's text, in the asked language when idealista translated it, else in the seller's."""
     reference: Optional[str]
     """The seller's own reference for the property."""
     price: Optional[IdealistaListingsSearchRecordPrice]
     """The price: a sale's, or a rent's for its period (a month); a business transfer's rent. Null
-    when Idealista gives none.
+    when idealista gives none.
     """
     transfer_price: Optional[IdealistaListingsSearchRecordTransferPrice]
     """A business transfer's fee (traspaso), paid once beside its rent; null for any other listing."""
     main_price: Literal["price", "transfer_price"]
     """The price the site shows first: transfer_price for a business transfer, else price."""
     price_label: Optional[str]
-    """Idealista's words for a business transfer's rent (Rent €1,200 /month), in the asked
+    """idealista's words for a business transfer's rent (Rent €1,200 /month), in the asked
     language.
     """
     price_drop: Optional[IdealistaListingsSearchRecordPriceDrop]
     """The main price's last drop, when it dropped."""
     price_per_m2: Optional[float]
-    """Idealista's price per m², in euros: price over size, rounded to the euro."""
+    """idealista's price per m², in euros: price over size, rounded to the euro."""
     size: Optional[float]
     """The size, in m² (a home's built area, a land's area)."""
     rooms: Optional[int]
-    """The rooms as Idealista counts them in the listing's country: bedrooms in Spain and Portugal
+    """The rooms as idealista counts them in the listing's country: bedrooms in Spain and Portugal
     (0 is a studio; a T2 of Lisbon has 2), every room in Italy (locali: 5 for a flat of three
     bedrooms, a living room and a study).
     """
     bathrooms: Optional[int]
     """The bathrooms."""
     floor: Optional[str]
-    """The floor, as Idealista writes it: a number (1, 6, -1), bj (the ground floor), en (a
+    """The floor, as idealista writes it: a number (1, 6, -1), bj (the ground floor), en (a
     mezzanine, entresuelo), ss (a semi-basement), st (a basement).
     """
     plot_area: Optional[float]
@@ -8891,7 +8989,7 @@ class IdealistaListingsSearchRecord(TypedDict):
     is_exterior: Optional[bool]
     """An exterior home (its windows on the street), as opposed to one on an inner courtyard."""
     has_lift: Optional[bool]
-    """A lift in the building; null where Idealista does not say (land, garages, storage rooms,
+    """A lift in the building; null where idealista does not say (land, garages, storage rooms,
     most premises, some houses).
     """
     condition: Optional[str]
@@ -8921,32 +9019,32 @@ class IdealistaListingsSearchRecord(TypedDict):
     has_24h_access: Optional[bool]
     """An office open at all hours."""
     availability: Optional[str]
-    """When an office is free, in Idealista's words (Available 29 November 2027)."""
+    """When an office is free, in idealista's words (Available 29 November 2027)."""
     is_auction: Optional[bool]
     """A sale at auction (Italy: a court's sale)."""
     auction_date: Optional[str]
     """The auction's day."""
     location: IdealistaListingsSearchRecordLocation
-    """Where the property is, as precisely as the seller lets Idealista show it."""
+    """Where the property is, as precisely as the seller lets idealista show it."""
     media: IdealistaListingsSearchRecordMedia
     """The listing's photos, videos, virtual tours and staged photos."""
     seller: IdealistaListingsSearchRecordSeller
     """Who sells or lets."""
     labels: List[IdealistaListingsSearchRecordLabelsItem]
-    """Idealista's labels: luxuryType (Luxury), seasonalRental, suppliesIncluded,
+    """idealista's labels: luxuryType (Luxury), seasonalRental, suppliesIncluded,
     rentWithTransferCost, occupation.tenanted, occupation.bareOwnership, exclusive..., with
     their words in the asked language.
     """
     ribbons: List[IdealistaListingsSearchRecordRibbonsItem]
     """The list's ribbons on the photo: newDevelopment, newDevelopmentFinished, onlineBooking."""
     promotion: IdealistaListingsSearchRecordPromotion
-    """How the seller pays Idealista to put the listing forward."""
+    """How the seller pays idealista to put the listing forward."""
     is_online_booking_active: Optional[bool]
     """A rent or a room that can be booked online."""
     luxury_visibility: Optional[str]
-    """A luxury listing's visibility on Idealista: PUBLIC."""
+    """A luxury listing's visibility on idealista: PUBLIC."""
     first_published_at: Optional[str]
-    """When the listing was first published (UTC); Idealista gives it for rents and rooms."""
+    """When the listing was first published (UTC); idealista gives it for rents and rooms."""
     ids: IdealistaListingsSearchRecordIds
     source_url: str
     """The app's API address the page was asked of."""
@@ -10869,6 +10967,240 @@ class LeboncoinPhonesGetRecord(TypedDict):
     """When they were read, UTC."""
 
 
+# -- linkedin/jobs/get
+
+
+class LinkedinJobsGetOptions(TypedDict):
+    """The options of ``linkedin/jobs/get``."""
+
+    job: Union[str, int]
+    """The job: its id on LinkedIn, a number (the `id` of linkedin/jobs/search), or its link
+    (https://www.linkedin.com/jobs/view/data-engineer-at-amazon-4493232607, or a search's link
+    that shows it, with `currentJobId`). Examples: "4493232607".
+    """
+
+
+class LinkedinJobsGetRecordIds(TypedDict):
+    job_id: str
+
+
+class LinkedinJobsGetRecordCompany(TypedDict):
+    id: Optional[str]
+    """The company's id on LinkedIn, a number (2382910): linkedin/jobs/search's `company_ids` takes
+    it. Null when LinkedIn does not say it.
+    """
+    name: Optional[str]
+    """The hiring company, as the job names it."""
+    url: Optional[str]
+    """Its page on LinkedIn; null for a company that has none."""
+    slug: Optional[str]
+    """Its name in its page's address (amazon-web-services)."""
+    logo_url: Optional[str]
+    """Its logo, 100 pixels square; null when it has none."""
+
+
+class LinkedinJobsGetRecordApplicants(TypedDict):
+    """How many people applied, as LinkedIn says it; null when it does not."""
+
+    text: Optional[str]
+    """61 applicants; Over 200 applicants; Be among the first 25 applicants."""
+    count: Optional[int]
+    """The number LinkedIn says (61, 200, 25)."""
+    bound: Optional[Literal["exact", "at_least", "fewer_than"]]
+    """What the number is: exact (61 applicants), at_least (Over 200 applicants), or fewer_than (Be
+    among the first 25 applicants: fewer than 25 applied).
+    """
+
+
+class LinkedinJobsGetRecordPay(TypedDict):
+    """The pay range the company gave LinkedIn (its "Base pay range"); null when it gave none. A
+    range written only in the description is in `description_text`.
+    """
+
+    text: Optional[str]
+    """As LinkedIn shows it ($125,000.00/yr - $135,000.00/yr)."""
+    min: Optional[float]
+    max: Optional[float]
+    """The same as `min` for a single amount."""
+    currency_symbol: Optional[str]
+    """The currency as LinkedIn writes it ($, €, £)."""
+    period: Optional[str]
+    """What the amounts are for: year, month, week, hour or day."""
+    heading: Optional[str]
+    """Base pay range."""
+    title: Optional[str]
+    """Who provided it, in LinkedIn's words (<Company> provided pay range)."""
+    note: Optional[str]
+    """LinkedIn's note under it."""
+
+
+class LinkedinJobsGetRecordCriteria(TypedDict):
+    """The criteria LinkedIn lists under the description, as it words them in English."""
+
+    seniority_level: Optional[str]
+    """Internship, Entry level, Associate, Mid-Senior level, Director, Executive or Not Applicable."""
+    employment_type: Optional[str]
+    """Full-time, Part-time, Contract, Temporary, Internship, Volunteer or Other."""
+    industries: Optional[str]
+    """The company's industries, as one text (IT Services and IT Consulting)."""
+
+
+class LinkedinJobsGetRecordBenefits(TypedDict):
+    """The benefits LinkedIn lists for the job ("Featured Benefits"); null when it lists none."""
+
+    items: List[str]
+    """Medical insurance, 401(k), Paid maternity leave..."""
+    note: Optional[str]
+    """Where LinkedIn took them from (Inferred from the description for this job)."""
+
+
+class LinkedinJobsGetRecord(TypedDict):
+    """A record of ``linkedin/jobs/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["job"]
+    id: str
+    """The job's id on LinkedIn, a number, as in its address."""
+    ids: LinkedinJobsGetRecordIds
+    url: str
+    """The job's page on LinkedIn."""
+    title: Optional[str]
+    """As the company wrote it."""
+    company: LinkedinJobsGetRecordCompany
+    location: Optional[str]
+    """Where the job is, as LinkedIn says it (Herndon, VA; United States)."""
+    posted_ago: Optional[str]
+    """How long ago LinkedIn lists the job from, in its English words (2 weeks ago, 19 hours ago)."""
+    is_new: bool
+    """Whether LinkedIn marks the job as new: posted in the last 24 hours."""
+    applicants: Optional[LinkedinJobsGetRecordApplicants]
+    """How many people applied, as LinkedIn says it; null when it does not."""
+    easy_apply: bool
+    """Whether you apply on LinkedIn itself (Easy Apply); false when the job sends you to the
+    company's site.
+    """
+    pay: Optional[LinkedinJobsGetRecordPay]
+    """The pay range the company gave LinkedIn (its "Base pay range"); null when it gave none. A
+    range written only in the description is in `description_text`.
+    """
+    description_html: Optional[str]
+    """The description as the company wrote it, in HTML."""
+    description_text: Optional[str]
+    """The same, as text, a line for each paragraph or item."""
+    criteria: LinkedinJobsGetRecordCriteria
+    """The criteria LinkedIn lists under the description, as it words them in English."""
+    benefits: Optional[LinkedinJobsGetRecordBenefits]
+    """The benefits LinkedIn lists for the job ("Featured Benefits"); null when it lists none."""
+    source_url: str
+    """The call the job was read from."""
+    observed_at: str
+
+
+# -- linkedin/jobs/search
+
+
+LinkedinJobsSearchOptionsDistanceMiles = Literal[5, 10, 25, 50, 100]
+
+
+class LinkedinJobsSearchOptions(TypedDict, total=False):
+    """The options of ``linkedin/jobs/search``."""
+
+    keywords: str
+    """The words of the search, as typed in LinkedIn's search box: a title, a skill, a company's
+    name. LinkedIn's search reads in them what its filters no longer offer: "remote", "hybrid",
+    "senior", "internship", "contract". Every job of the place when left out. Examples: "Data
+    Engineer".
+    """
+    location: Union[str, int]
+    """Where the jobs are: a place as LinkedIn names it in its location box (United States; Austin,
+    Texas, United States; San Francisco Bay Area), Worldwide, or a place's id on LinkedIn, a
+    number (103644278, the United States). Default: "Worldwide". Examples: "United States",
+    "Austin, Texas, United States".
+    """
+    distance_miles: LinkedinJobsSearchOptionsDistanceMiles
+    """How far around a city the jobs can be, in miles; LinkedIn's own is 25. Nothing to a country.
+    Default: 25.
+    """
+    posted_within_seconds: int
+    """The jobs posted in this many seconds before now: 86400 for the past 24 hours, 604800 the
+    past week, 2592000 the past month, as LinkedIn's Date posted filter, or any other (3600, the
+    past hour). Any time when left out. Examples: 86400.
+    """
+    company_ids: List[Union[str, int]]
+    """The jobs of these companies only, by their id on LinkedIn (1586, Amazon): the `company.id`
+    of a job read with linkedin/jobs/get. Examples: [1586].
+    """
+    easy_apply: bool
+    """True for the jobs you apply to on LinkedIn itself (Easy Apply) only. Default: false."""
+    under_10_applicants: bool
+    """True for the jobs fewer than 10 people applied to only. Default: false."""
+    page: int
+    """The page to start at, 10 jobs a page; `next` goes on from there, to page 100. Default: 1."""
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class LinkedinJobsSearchRecordIds(TypedDict):
+    job_id: str
+
+
+class LinkedinJobsSearchRecordCompany(TypedDict):
+    name: Optional[str]
+    """The hiring company, as the job names it."""
+    url: Optional[str]
+    """Its page on LinkedIn; null for a company that has none."""
+    slug: Optional[str]
+    """Its name in its page's address (amazon-web-services)."""
+    logo_url: Optional[str]
+    """Its logo, 100 pixels square; null when it has none."""
+
+
+class LinkedinJobsSearchRecordHighlight(TypedDict):
+    """The line LinkedIn puts under the job (Actively Hiring, Be an early applicant, Medical
+    insurance), and how many benefits it counts beside it (Actively Hiring +4 benefits); null
+    when there is none.
+    """
+
+    text: Optional[str]
+    more_benefits: Optional[int]
+    """The benefits counted beside the line, when it says some (+4 benefits)."""
+
+
+class LinkedinJobsSearchRecord(TypedDict):
+    """A record of ``linkedin/jobs/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["job"]
+    position: int
+    """The job's rank in the search, across pages."""
+    id: str
+    """The job's id on LinkedIn, a number, as in its address: linkedin/jobs/get takes it."""
+    ids: LinkedinJobsSearchRecordIds
+    url: str
+    """The job's page on LinkedIn."""
+    title: Optional[str]
+    """As the company wrote it."""
+    company: LinkedinJobsSearchRecordCompany
+    location: Optional[str]
+    """Where the job is, as LinkedIn says it (Seattle, WA; United States; Greater Indianapolis)."""
+    posted_date: Optional[str]
+    """The day LinkedIn lists the job from."""
+    posted_ago: Optional[str]
+    """How long ago, as LinkedIn says it in English (48 minutes ago, 2 weeks ago): finer than
+    `posted_date` for a job of the last day.
+    """
+    is_new: bool
+    """Whether LinkedIn marks the job as new: posted in the last 24 hours."""
+    highlight: Optional[LinkedinJobsSearchRecordHighlight]
+    """The line LinkedIn puts under the job (Actively Hiring, Be an early applicant, Medical
+    insurance), and how many benefits it counts beside it (Actively Hiring +4 benefits); null
+    when there is none.
+    """
+    source_url: str
+    """The call the job was read from."""
+    observed_at: str
+
+
 # -- pinterest/pins/get
 
 
@@ -12273,6 +12605,8 @@ class RealtorListingsSearchRecordAddress(TypedDict):
     state_code: Optional[str]
     """TX."""
     postal_code: Optional[str]
+    county: Optional[str]
+    """Travis."""
     county_fips: Optional[str]
     """The county's FIPS code (48453, Travis)."""
 
@@ -12322,6 +12656,8 @@ class RealtorListingsSearchRecordCommunity(TypedDict):
     """Its promotions by kind: flex_cash..."""
     promotion_urls: List[str]
     """Its promotions' pages on the builder's site, as realtor.com links them."""
+    promotion_categories: List[str]
+    """Its promotions' categories, each once: reduced_rates, flex_cash..."""
 
 
 class RealtorListingsSearchRecordBrokerage(TypedDict):
@@ -17831,6 +18167,920 @@ class XTweetsSearchRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- yelp/businesses/get
+
+
+class YelpBusinessesGetOptions(TypedDict):
+    """The options of ``yelp/businesses/get``."""
+
+    business: str
+    """The business: its page on Yelp, from any of its sites (yelp.com/biz/<name>), its alias (the
+    <name>), or Yelp's id for it (22 letters and digits, the `id` of yelp/businesses/search).
+    For a page or an alias, Yelp is asked its id first, in the same call; an id goes straight to
+    the profile. Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+    "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+    """
+
+
+class YelpBusinessesGetRecordAddress(TypedDict):
+    full: Optional[str]
+    """As the page writes it, on one line: 2725 86th St, Brooklyn, NY 11223."""
+    street: Optional[str]
+    unit: Optional[str]
+    """The suite or floor, when the address has one: Ste 418."""
+    city: Optional[str]
+    state: Optional[str]
+    """The state or region, as a code: NY."""
+    postal_code: Optional[str]
+    country_code: Optional[str]
+
+
+class YelpBusinessesGetRecordLocation(TypedDict):
+    latitude: float
+    longitude: float
+
+
+class YelpBusinessesGetRecordCategoriesItem(TypedDict):
+    alias: Optional[str]
+    title: str
+    root: Optional[str]
+    """The family of categories: restaurants, health, homeservices."""
+
+
+class YelpBusinessesGetRecordPrice(TypedDict):
+    display: str
+    """As the page shows it, in the place's currency symbol: $$."""
+    level: int
+
+
+class YelpBusinessesGetRecordRating(TypedDict):
+    value: float
+    scale: Literal[5]
+    count: int
+
+
+class YelpBusinessesGetRecordHoursMondayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHoursTuesdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHoursWednesdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHoursThursdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHoursFridayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHoursSaturdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHoursSundayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordHours(TypedDict):
+    """This week's opening hours, in the business's time, a holiday's own included: each day's
+    openings, none on a day it is closed; a closing after midnight says the next day's time
+    (02:00), midnight itself 24:00.
+    """
+
+    monday: List[YelpBusinessesGetRecordHoursMondayItem]
+    tuesday: List[YelpBusinessesGetRecordHoursTuesdayItem]
+    wednesday: List[YelpBusinessesGetRecordHoursWednesdayItem]
+    thursday: List[YelpBusinessesGetRecordHoursThursdayItem]
+    friday: List[YelpBusinessesGetRecordHoursFridayItem]
+    saturday: List[YelpBusinessesGetRecordHoursSaturdayItem]
+    sunday: List[YelpBusinessesGetRecordHoursSundayItem]
+
+
+class YelpBusinessesGetRecordRegularHoursMondayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHoursTuesdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHoursWednesdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHoursThursdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHoursFridayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHoursSaturdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHoursSundayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesGetRecordRegularHours(TypedDict):
+    """The usual week, without a holiday's own hours."""
+
+    monday: List[YelpBusinessesGetRecordRegularHoursMondayItem]
+    tuesday: List[YelpBusinessesGetRecordRegularHoursTuesdayItem]
+    wednesday: List[YelpBusinessesGetRecordRegularHoursWednesdayItem]
+    thursday: List[YelpBusinessesGetRecordRegularHoursThursdayItem]
+    friday: List[YelpBusinessesGetRecordRegularHoursFridayItem]
+    saturday: List[YelpBusinessesGetRecordRegularHoursSaturdayItem]
+    sunday: List[YelpBusinessesGetRecordRegularHoursSundayItem]
+
+
+class YelpBusinessesGetRecordAboutOwner(TypedDict):
+    name: Optional[str]
+    """As Yelp shows it: Dentist Robin B."""
+    role: Optional[str]
+    """Business Owner, Manager..."""
+    bio: Optional[str]
+    photo_url: Optional[str]
+
+
+class YelpBusinessesGetRecordAbout(TypedDict):
+    """ "About the business", as its owner wrote it."""
+
+    history: Optional[str]
+    year_established: Optional[int]
+    specialties: Optional[str]
+    owner: Optional[YelpBusinessesGetRecordAboutOwner]
+
+
+class YelpBusinessesGetRecordAmenitiesItem(TypedDict):
+    id: Optional[str]
+    """Yelp's name for it, as yelp/businesses/search's `features` take it: RestaurantsDelivery."""
+    name: str
+    """As the page writes it: Offers delivery."""
+    available: bool
+    """Whether the business has it (false: the page shows it crossed out)."""
+
+
+class YelpBusinessesGetRecordHealthInspectionsItem(TypedDict):
+    score: Optional[str]
+    """As the inspector grades: A."""
+    inspected_at: Optional[str]
+    violations: List[str]
+    source: Optional[str]
+    """Who Yelp has the inspection from."""
+    source_url: Optional[str]
+
+
+class YelpBusinessesGetRecordCallToAction(TypedDict):
+    """The page's own button for the business, when it has one: Book now."""
+
+    label: str
+    description: Optional[str]
+    url: Optional[str]
+    """Where it leads, through Yelp's redirect."""
+
+
+class YelpBusinessesGetRecordPopularDishesItem(TypedDict):
+    name: str
+    rating: Optional[float]
+    """The mean rating of the reviews naming it."""
+    review_count: Optional[int]
+    photo_count: Optional[int]
+    price: Optional[str]
+    photo_url: Optional[str]
+
+
+class YelpBusinessesGetRecordMessagingResponsiveness(TypedDict):
+    response_rate: Optional[float]
+    response_rate_text: Optional[str]
+    response_time: Optional[float]
+    response_time_text: Optional[str]
+    """As the page says it: Typically responds within an hour."""
+
+
+class YelpBusinessesGetRecordMessaging(TypedDict):
+    enabled: bool
+    """Whether the business takes messages on Yelp."""
+    responsiveness: Optional[YelpBusinessesGetRecordMessagingResponsiveness]
+
+
+class YelpBusinessesGetRecordVerifiedLicensesItem(TypedDict):
+    trade: Optional[str]
+    licensee: Optional[str]
+    number: Optional[str]
+    authority: Optional[str]
+    verified_on: Optional[str]
+
+
+class YelpBusinessesGetRecordContainerBusiness(TypedDict):
+    """The place the business is inside of (a shopping center, a food hall)."""
+
+    id: Optional[str]
+    alias: Optional[str]
+    name: Optional[str]
+
+
+class YelpBusinessesGetRecordIds(TypedDict):
+    business_id: str
+    alias: Optional[str]
+
+
+class YelpBusinessesGetRecord(TypedDict):
+    """A record of ``yelp/businesses/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["business"]
+    """The kind of record: a business on Yelp."""
+    id: str
+    """Yelp's id for the business (22 letters and digits)."""
+    alias: Optional[str]
+    """The business's name in its page's address: yelp.com/biz/<alias>."""
+    name: Optional[str]
+    alternate_names: List[str]
+    """Other names Yelp knows the business by."""
+    phone: Optional[str]
+    """E.164, from the number Yelp shows and the business's country."""
+    website_url: Optional[str]
+    """The business's own website, as its page links it."""
+    menu_url: Optional[str]
+    """The menu the page links, on the business's own site."""
+    address: YelpBusinessesGetRecordAddress
+    location: Optional[YelpBusinessesGetRecordLocation]
+    neighborhoods: List[str]
+    """The neighborhoods Yelp files it under: Gravesend."""
+    service_area: List[str]
+    """For a business that comes to its customers, every area it serves: Long Island, NY."""
+    has_storefront: Optional[bool]
+    """Whether customers come to its address (false: it only serves an area)."""
+    categories: List[YelpBusinessesGetRecordCategoriesItem]
+    price: Optional[YelpBusinessesGetRecordPrice]
+    rating: Optional[YelpBusinessesGetRecordRating]
+    hours: Optional[YelpBusinessesGetRecordHours]
+    """This week's opening hours, in the business's time, a holiday's own included: each day's
+    openings, none on a day it is closed; a closing after midnight says the next day's time
+    (02:00), midnight itself 24:00.
+    """
+    regular_hours: Optional[YelpBusinessesGetRecordRegularHours]
+    """The usual week, without a holiday's own hours."""
+    special_days: List[str]
+    """The days of this week whose hours are a holiday's own, not the usual ones."""
+    closed: bool
+    """Whether Yelp marks the business closed for good."""
+    closed_until: Optional[str]
+    """When a business closed for a while opens again, as Yelp says it."""
+    claimed: Optional[bool]
+    """Whether its owner claimed it on Yelp."""
+    summary: Optional[str]
+    """Yelp's one-line summary of the business."""
+    about: YelpBusinessesGetRecordAbout
+    """"About the business", as its owner wrote it."""
+    amenities: List[YelpBusinessesGetRecordAmenitiesItem]
+    """Every amenity the page lists under "Amenities and more", those the business has and those it
+    has not.
+    """
+    health_inspections: List[YelpBusinessesGetRecordHealthInspectionsItem]
+    """The health inspections the page shows, for a restaurant: the score, when, and each violation
+    found.
+    """
+    call_to_action: Optional[YelpBusinessesGetRecordCallToAction]
+    """The page's own button for the business, when it has one: Book now."""
+    popular_dishes: List[YelpBusinessesGetRecordPopularDishesItem]
+    """A restaurant's popular dishes, as the page's menu shows them."""
+    messaging: YelpBusinessesGetRecordMessaging
+    verified_licenses: List[YelpBusinessesGetRecordVerifiedLicensesItem]
+    container_business: Optional[YelpBusinessesGetRecordContainerBusiness]
+    """The place the business is inside of (a shopping center, a food hall)."""
+    yelp_guaranteed: bool
+    multi_location: bool
+    """Whether the business has other locations on Yelp."""
+    photo_url: Optional[str]
+    """Its main photo."""
+    ids: YelpBusinessesGetRecordIds
+    url: str
+    """The business's page on Yelp."""
+    source_url: str
+    observed_at: str
+
+
+# -- yelp/businesses/search
+
+
+YelpBusinessesSearchOptionsSort = Literal["recommended", "highest_rated", "most_reviewed"]
+
+
+class YelpBusinessesSearchOptionsMapArea(TypedDict):
+    """Only the businesses inside this box on the map, as the page's "Search as map moves" and its
+    distances (walking, within 4 blocks) do; `location` still names the place searched. In
+    degrees: south and north latitudes, west and east longitudes.
+    """
+
+    south: float
+    west: float
+    north: float
+    east: float
+
+
+class _YelpBusinessesSearchOptionsRequired(TypedDict):
+    query: str
+    """What you would type in Yelp's search box: a kind of business (pizza, dentist, plumber), a
+    dish, or a business's name. Yelp always lists businesses near `location`: a search it cannot
+    match lists others nearby. Examples: "pizza", "dentist", "coffee shops".
+    """
+    location: str
+    """Where to search, as Yelp's location box takes it: a city with its state ("Brooklyn, NY"), a
+    ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"), an address, or a city
+    elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn, NY", "Austin, TX", "94103".
+    """
+
+
+class YelpBusinessesSearchOptions(_YelpBusinessesSearchOptionsRequired, total=False):
+    """The options of ``yelp/businesses/search``."""
+
+    category: str
+    """Only the businesses of one Yelp category, by its alias, as the page's Category filter does:
+    italian, pizza, coffee, generaldentistry, plumbing. A record's `categories` say each
+    category's alias. Examples: "italian", "generaldentistry".
+    """
+    features: List[str]
+    """Only the businesses with all these features, by Yelp's names for them, as the page's filters
+    do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut, OnlineReservations,
+    OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids, Open24Hours, BusinessAcceptsApplePay,
+    WheelchairAccessible. A name Yelp does not know is ignored by Yelp. Examples:
+    ["RestaurantsDelivery"], ["OutdoorSeating", "DogsAllowed"].
+    """
+    price: List[int]
+    """Only these price levels, from 1 ($, inexpensive) to 4 ($$$$, very expensive): [1, 2] for $
+    and $$. Examples: [1, 2].
+    """
+    sort: YelpBusinessesSearchOptionsSort
+    """The order of the list: Yelp's own recommendation (its default), the highest rated first, or
+    the most reviewed first. Default: "recommended".
+    """
+    map_area: YelpBusinessesSearchOptionsMapArea
+    """Only the businesses inside this box on the map, as the page's "Search as map moves" and its
+    distances (walking, within 4 blocks) do; `location` still names the place searched. In
+    degrees: south and north latitudes, west and east longitudes. Examples: {"south": 40.6425,
+    "west": -73.9522, "north": 40.6621, "east": -73.9266}.
+    """
+    page: int
+    """The page to start at, 10 businesses a page; `next` in an answer goes on from it with
+    `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the last. Default: 1.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at `page`.
+    """
+
+
+class YelpBusinessesSearchRecordAdOffer(TypedDict):
+    """The offer the ad promotes, when it promotes one."""
+
+    type: Optional[str]
+    """special_offer."""
+    title: str
+    """Two pizzas and a dessert for $21.99."""
+    description: Optional[str]
+    photo_url: Optional[str]
+    button: Optional[str]
+    """The offer's button: Order online."""
+
+
+class YelpBusinessesSearchRecordAd(TypedDict):
+    """Where a sponsored result was shown and what it promotes; null for a result."""
+
+    placement: Optional[str]
+    """Where on the page: top (the block above the results) or bottom (below them); Yelp's own name
+    for another place.
+    """
+    slot: Optional[int]
+    """Its place in that block, from 1."""
+    campaign_id: Optional[str]
+    """The advertiser's campaign on Yelp: the same id on every search the campaign appears in."""
+    showcase: bool
+    """Whether it is a Showcase ad, Yelp's larger ad with an offer."""
+    offer: Optional[YelpBusinessesSearchRecordAdOffer]
+    """The offer the ad promotes, when it promotes one."""
+
+
+class YelpBusinessesSearchRecordCategoriesItem(TypedDict):
+    alias: Optional[str]
+    """The category's alias, as `category` takes it: pizza."""
+    title: str
+    """Its name on Yelp: Pizza."""
+    root: Optional[str]
+    """The family of categories it belongs to, by alias: restaurants, health, homeservices."""
+
+
+class YelpBusinessesSearchRecordPrice(TypedDict):
+    """The business's price level, as Yelp shows it; null when Yelp gives none."""
+
+    display: str
+    """As the page shows it, in the place's currency symbol: $$, or €€ in Paris."""
+    level: int
+    """From 1 (inexpensive) to 4 (very expensive), as `price` takes it."""
+
+
+class YelpBusinessesSearchRecordRating(TypedDict):
+    """The average rating and how many reviews make it; null when the business has no review yet."""
+
+    value: float
+    scale: Literal[5]
+    """The best possible value: ratings from other sites compare once divided by it."""
+    count: int
+    """The reviews Yelp recommends and counts on the business's page."""
+
+
+class YelpBusinessesSearchRecordAddress(TypedDict):
+    """Where the business is, as Yelp lists it: the street address and the city (a search gives no
+    postal code; its page does).
+    """
+
+    street: Optional[str]
+    """The street address: 237 5th Ave. Null for a business that serves an area from no public
+    address.
+    """
+    city: Optional[str]
+    neighborhoods: List[str]
+    """The neighborhoods Yelp files it under: Park Slope."""
+
+
+class YelpBusinessesSearchRecordLocation(TypedDict):
+    """The business's point on Yelp's map."""
+
+    latitude: float
+    longitude: float
+
+
+class YelpBusinessesSearchRecordHoursMondayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHoursTuesdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHoursWednesdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHoursThursdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHoursFridayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHoursSaturdayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHoursSundayItem(TypedDict):
+    open: str
+    close: str
+
+
+class YelpBusinessesSearchRecordHours(TypedDict):
+    """This week's opening hours, in the business's time, a holiday's special hours included: each
+    day's openings, none on a day it is closed. A closing after midnight says the next day's
+    time (03:00), midnight itself 24:00. Null when Yelp gives no hours.
+    """
+
+    monday: List[YelpBusinessesSearchRecordHoursMondayItem]
+    tuesday: List[YelpBusinessesSearchRecordHoursTuesdayItem]
+    wednesday: List[YelpBusinessesSearchRecordHoursWednesdayItem]
+    thursday: List[YelpBusinessesSearchRecordHoursThursdayItem]
+    friday: List[YelpBusinessesSearchRecordHoursFridayItem]
+    saturday: List[YelpBusinessesSearchRecordHoursSaturdayItem]
+    sunday: List[YelpBusinessesSearchRecordHoursSundayItem]
+
+
+class YelpBusinessesSearchRecordSnippet(TypedDict):
+    """The excerpt Yelp shows under the business for this search; null when it shows none."""
+
+    type: Optional[str]
+    """Where the excerpt comes from: review."""
+    text: str
+    """As the page shows it, cut by Yelp (it ends with ...)."""
+    highlights: List[str]
+    """The words of the excerpt Yelp shows in bold, those that matched the search: Delicious pizza."""
+    review_id: Optional[str]
+    """The review's id on Yelp, as yelp/reviews/list's records give it."""
+    url: Optional[str]
+    """The review on the business's page."""
+
+
+class YelpBusinessesSearchRecordHighlightsItem(TypedDict):
+    id: Optional[str]
+    """Yelp's name for the highlight, the same in every search: YEARS_IN_BUSINESS."""
+    title: str
+
+
+class YelpBusinessesSearchRecordActionsItem(TypedDict):
+    type: Optional[Literal["order", "quote"]]
+    """What the button does: order (food, through a partner), quote (ask the business for a quote);
+    null for another kind, its label said.
+    """
+    label: str
+    """Its text on the page: Start Order, Request a quote."""
+    partner: Optional[str]
+    """The service an order goes through, as Yelp names it: DoorDash, grubhub_linkout."""
+    url: Optional[str]
+    """Where the button leads: the partner's order page, or Yelp's quote form."""
+    note: Optional[str]
+    """The line under the button, when there is one: 139 locals recently requested a quote."""
+
+
+class YelpBusinessesSearchRecordPhoto(TypedDict):
+    """The business's main photo on Yelp."""
+
+    id: str
+    url: Optional[str]
+    """The photo, 1000 pixels wide."""
+    caption: Optional[str]
+    author: Optional[str]
+    """Who posted it, as Yelp names them: Carmen H."""
+    keywords: List[str]
+    """What Yelp sees in it: pizza, food."""
+    uploaded_at: Optional[str]
+
+
+class YelpBusinessesSearchRecordPortfolioProjectsItem(TypedDict):
+    id: Optional[str]
+    caption: Optional[str]
+    photo_url: Optional[str]
+
+
+class YelpBusinessesSearchRecordVerifiedLicensesItem(TypedDict):
+    trade: Optional[str]
+    licensee: Optional[str]
+    number: Optional[str]
+    authority: Optional[str]
+    """Who issued it."""
+    verified_on: Optional[str]
+    """When Yelp verified it, as Yelp says it."""
+    expires_on: Optional[str]
+    """When it expires (2027-01-31), where the search says it: on a sponsored result."""
+
+
+class YelpBusinessesSearchRecordContainerBusiness(TypedDict):
+    """The place the business is inside of, on Yelp (a shopping center, a food hall); null
+    otherwise.
+    """
+
+    id: Optional[str]
+    alias: Optional[str]
+    name: Optional[str]
+
+
+class YelpBusinessesSearchRecordIds(TypedDict):
+    business_id: str
+    """Yelp's id for the business, as `id`."""
+    alias: Optional[str]
+
+
+class YelpBusinessesSearchRecord(TypedDict):
+    """A record of ``yelp/businesses/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["business"]
+    """The kind of record: a business on Yelp."""
+    id: str
+    """Yelp's id for the business (22 letters and digits), as yelp/reviews/list takes it."""
+    alias: Optional[str]
+    """The business's name in its page's address: yelp.com/biz/<alias>."""
+    position: Optional[int]
+    """Its rank in the search's results, across pages and without sponsored results: 11 is the
+    first of page 2. Null for a sponsored result.
+    """
+    sponsored: bool
+    """Whether it is a sponsored result, an ad bought for the search; a business that advertises
+    and also ranks comes twice, once each way.
+    """
+    ad: Optional[YelpBusinessesSearchRecordAd]
+    """Where a sponsored result was shown and what it promotes; null for a result."""
+    name: str
+    alternate_names: List[str]
+    """Other names Yelp knows the business by, in other languages or scripts."""
+    phone: Optional[str]
+    """E.164. Yelp's search says a sponsored result's phone, not a result's: null for those (the
+    business's page has it).
+    """
+    categories: List[YelpBusinessesSearchRecordCategoriesItem]
+    """Yelp's categories for the business, the main one first."""
+    price: Optional[YelpBusinessesSearchRecordPrice]
+    """The business's price level, as Yelp shows it; null when Yelp gives none."""
+    rating: Optional[YelpBusinessesSearchRecordRating]
+    """The average rating and how many reviews make it; null when the business has no review yet."""
+    address: YelpBusinessesSearchRecordAddress
+    """Where the business is, as Yelp lists it: the street address and the city (a search gives no
+    postal code; its page does).
+    """
+    service_area: Optional[str]
+    """For a business that comes to its customers (a plumber, a mover): the area it serves, as Yelp
+    names it. Null otherwise.
+    """
+    location: Optional[YelpBusinessesSearchRecordLocation]
+    """The business's point on Yelp's map."""
+    timezone: Optional[str]
+    """The business's time zone, its hours' own: America/New_York."""
+    hours: Optional[YelpBusinessesSearchRecordHours]
+    """This week's opening hours, in the business's time, a holiday's special hours included: each
+    day's openings, none on a day it is closed. A closing after midnight says the next day's
+    time (03:00), midnight itself 24:00. Null when Yelp gives no hours.
+    """
+    snippet: Optional[YelpBusinessesSearchRecordSnippet]
+    """The excerpt Yelp shows under the business for this search; null when it shows none."""
+    highlights: List[YelpBusinessesSearchRecordHighlightsItem]
+    """What the business chose to show about itself under its name: Established in 2009,
+    Consultations available.
+    """
+    tags: List[str]
+    """The features of a filter the business has, as the page notes them under it: Pets allowed."""
+    actions: List[YelpBusinessesSearchRecordActionsItem]
+    """The buttons the page shows with the business: order food through a delivery partner, request
+    a quote.
+    """
+    photo: Optional[YelpBusinessesSearchRecordPhoto]
+    """The business's main photo on Yelp."""
+    photos: List[str]
+    """The photos the results list shows with the business."""
+    photos_url: Optional[str]
+    """The business's page of photos on Yelp."""
+    portfolio_projects: List[YelpBusinessesSearchRecordPortfolioProjectsItem]
+    """The work a service business shows under its name (a car wrapped, a kitchen redone)."""
+    verified_licenses: List[YelpBusinessesSearchRecordVerifiedLicensesItem]
+    """The professional licenses Yelp verified for the business (a contractor, an electrician)."""
+    container_business: Optional[YelpBusinessesSearchRecordContainerBusiness]
+    """The place the business is inside of, on Yelp (a shopping center, a food hall); null
+    otherwise.
+    """
+    yelp_guaranteed: bool
+    """Whether the business is in Yelp Guaranteed, Yelp's guarantee on a service business's work."""
+    ids: YelpBusinessesSearchRecordIds
+    url: str
+    """The business's page on Yelp."""
+    source_url: str
+    """The search's page on Yelp, at this page."""
+    observed_at: str
+
+
+# -- yelp/photos/list
+
+
+class _YelpPhotosListOptionsRequired(TypedDict):
+    business: str
+    """The business: its page on Yelp, from any of its sites (yelp.com/biz/<name>, its page of
+    photos yelp.com/biz_photos/<name>...), its alias (the <name>), or Yelp's id for it (22
+    letters and digits, the `id` of yelp/businesses/search). Examples:
+    "https://www.yelp.com/biz/acme-pizza-brooklyn", "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+    """
+
+
+class YelpPhotosListOptions(_YelpPhotosListOptionsRequired, total=False):
+    """The options of ``yelp/photos/list``."""
+
+    tab: str
+    """The tab of the business's photos, as its page names them: all (photos and videos, Yelp's
+    order), food, drink, inside, outside, menu, videos, or a tab's own (a pizzeria's Food holds
+    pizza, dessert, pasta). A business has the tabs its photos fill; a tab it does not have
+    answers an empty page. Default: "all". Examples: "food", "videos".
+    """
+    query: str
+    """A word or a few, as the page's Search photos box: the photos Yelp finds for it, from what
+    they show as much as from their caption (cannoli finds desserts, some without a caption),
+    its best first. Every photo is searched: leave `tab` out with it. Examples: "cannoli".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the business, tab
+    and search it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class YelpPhotosListRecordVideoFilesItem(TypedDict):
+    url: str
+    rendition: Optional[str]
+    """The host's name for the file's quality: progressive_video_high."""
+
+
+class YelpPhotosListRecordVideo(TypedDict):
+    """A video's length and files; null for a photo."""
+
+    duration_ms: Optional[int]
+    """Its length, in milliseconds."""
+    stream_url: Optional[str]
+    """The video to play, as the page plays it."""
+    files: List[YelpPhotosListRecordVideoFilesItem]
+
+
+class YelpPhotosListRecordAuthor(TypedDict):
+    """Who posted it, as Yelp shows them (a first name and an initial); the business itself for its
+    own.
+    """
+
+    id: str
+    """Yelp's id of the person."""
+    name: Optional[str]
+    photo_url: Optional[str]
+
+
+class YelpPhotosListRecordReviewAuthor(TypedDict):
+    id: Optional[str]
+    name: Optional[str]
+    review_count: Optional[int]
+    friend_count: Optional[int]
+    photo_count: Optional[int]
+    """The photos of businesses the reviewer posted."""
+    photo_url: Optional[str]
+
+
+class YelpPhotosListRecordReview(TypedDict):
+    """The review the photo was posted with, as yelp/reviews/list gives it in short; null for a
+    photo posted alone.
+    """
+
+    id: str
+    rating: Optional[int]
+    text: Optional[str]
+    created_at: Optional[str]
+    author: Optional[YelpPhotosListRecordReviewAuthor]
+
+
+class YelpPhotosListRecordBusiness(TypedDict):
+    id: Optional[str]
+    alias: Optional[str]
+    name: Optional[str]
+
+
+class YelpPhotosListRecord(TypedDict):
+    """A record of ``yelp/photos/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["photo"]
+    """The kind of record: a photo or a video of a business."""
+    id: str
+    """Yelp's id of the photo or video."""
+    position: int
+    """Its rank in the list, across pages: 101 is the first of page 2."""
+    kind: Literal["photo", "video"]
+    """A photo, or a video (its files in `video`)."""
+    url: Optional[str]
+    """The photo at its original size; a video's still."""
+    width: Optional[int]
+    """The original's width in pixels; null for a video."""
+    height: Optional[int]
+    """The original's height in pixels; null for a video."""
+    video: Optional[YelpPhotosListRecordVideo]
+    """A video's length and files; null for a photo."""
+    caption: Optional[str]
+    """As its author wrote it."""
+    keywords: List[str]
+    """What Yelp sees in the photo: pizza, food. Empty for a video."""
+    uploaded_at: Optional[str]
+    likes: int
+    author: Optional[YelpPhotosListRecordAuthor]
+    """Who posted it, as Yelp shows them (a first name and an initial); the business itself for its
+    own.
+    """
+    review: Optional[YelpPhotosListRecordReview]
+    """The review the photo was posted with, as yelp/reviews/list gives it in short; null for a
+    photo posted alone.
+    """
+    business: Optional[YelpPhotosListRecordBusiness]
+    page_url: str
+    """The photo on Yelp, opened on the business's page of photos."""
+    source_url: str
+    """The business's page of photos, at this tab and page."""
+    observed_at: str
+
+
+# -- yelp/questions/list
+
+
+YelpQuestionsListOptionsSort = Literal["popular", "newest", "most_answered"]
+
+
+class _YelpQuestionsListOptionsRequired(TypedDict):
+    business: str
+    """The business: its page on Yelp (yelp.com/biz/<name>), its alias (the <name>), or Yelp's id
+    for it (22 letters and digits, the `id` of yelp/businesses/search). For a page or an alias,
+    Yelp is asked its id first, in the same call. Examples:
+    "https://www.yelp.com/biz/acme-pizza-brooklyn", "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+    """
+
+
+class YelpQuestionsListOptions(_YelpQuestionsListOptionsRequired, total=False):
+    """The options of ``yelp/questions/list``."""
+
+    sort: YelpQuestionsListOptionsSort
+    """The order of the list, as its page's: popular (Yelp's own, the page's default), newest
+    (Newest First), the most answered first. Yelp may list newest in its popular order (a
+    pizzeria's, 06/12, on its page too). Default: "popular".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the business and
+    sort it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class YelpQuestionsListRecordAuthor(TypedDict):
+    """Who asked it, as Yelp shows them (a first name and an initial)."""
+
+    id: str
+    name: Optional[str]
+    photo_url: Optional[str]
+
+
+class YelpQuestionsListRecordTopAnswerAuthor(TypedDict):
+    id: str
+    name: Optional[str]
+    photo_url: Optional[str]
+    role: Optional[str]
+    """owner when the business answers through its owner; null for anyone else."""
+
+
+class YelpQuestionsListRecordTopAnswer(TypedDict):
+    """Its best answer, as the page shows it under the question; null when no one answered."""
+
+    id: str
+    text: Optional[str]
+    created_at: Optional[str]
+    helpful_count: int
+    author: Optional[YelpQuestionsListRecordTopAnswerAuthor]
+
+
+class YelpQuestionsListRecordAssistantAnswerSourcesItem(TypedDict):
+    type: Optional[str]
+    """What it read: biz_menu (the business's menu), its website..."""
+    texts: List[str]
+    highlights: List[str]
+    title: Optional[str]
+    url: Optional[str]
+
+
+class YelpQuestionsListRecordAssistantAnswer(TypedDict):
+    """Yelp Assistant's answer, Yelp's AI, when it gave one, and what it read to give it."""
+
+    text: str
+    sources: List[YelpQuestionsListRecordAssistantAnswerSourcesItem]
+
+
+class YelpQuestionsListRecordBusiness(TypedDict):
+    id: Optional[str]
+    alias: Optional[str]
+    name: Optional[str]
+
+
+class YelpQuestionsListRecord(TypedDict):
+    """A record of ``yelp/questions/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["question"]
+    """The kind of record: a question asked of a business."""
+    id: str
+    """Yelp's id of the question."""
+    position: int
+    """Its rank in the list, across pages: 11 is the first of page 2."""
+    text: Optional[str]
+    author: Optional[YelpQuestionsListRecordAuthor]
+    """Who asked it, as Yelp shows them (a first name and an initial)."""
+    asked_from: Optional[str]
+    """Where it was asked: web, or one of the apps."""
+    answer_count: int
+    top_answer: Optional[YelpQuestionsListRecordTopAnswer]
+    """Its best answer, as the page shows it under the question; null when no one answered."""
+    assistant_answer: Optional[YelpQuestionsListRecordAssistantAnswer]
+    """Yelp Assistant's answer, Yelp's AI, when it gave one, and what it read to give it."""
+    business: YelpQuestionsListRecordBusiness
+    source_url: str
+    """The business's page of questions, at this sort and page."""
+    observed_at: str
+
+
 # -- yelp/reviews/list
 
 
@@ -22166,7 +23416,7 @@ class _GoogleShoppingProductsSearchOperation:
 
 
 class _IdealistaListingsGetOperation:
-    """``idealista/listings/get``: One Idealista listing whole, every detail of it, by its id or
+    """``idealista/listings/get``: One idealista listing whole, every detail of it, by its id or
     its page's url, in Spain, Italy or Portugal.
     """
 
@@ -22185,7 +23435,7 @@ class _IdealistaListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[IdealistaListingsGetRecord]":
-        """One Idealista listing whole, every detail of it, by its id or its page's url, in Spain,
+        """One idealista listing whole, every detail of it, by its id or its page's url, in Spain,
         Italy or Portugal.
 
         Args:
@@ -22196,9 +23446,9 @@ class _IdealistaListingsGetOperation:
                 "https://www.idealista.it/immobile/37705538/".
             country: The listing's country, with an id: es (Spain, when not given), it (Italy)
                 or pt (Portugal). A page names its own.
-            language: The language of what Idealista writes itself (the title, the
+            language: The language of what idealista writes itself (the title, the
                 characteristics, the energy certificate, the labels) and of the description, when
-                Idealista has it in that language; descriptions holds every language it has.
+                idealista has it in that language; descriptions holds every language it has.
                 Default: "en".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -22223,9 +23473,9 @@ class _IdealistaListingsGetOperation:
 
 
 class _IdealistaListingsSearchOperation:
-    """``idealista/listings/search``: One page of an Idealista search in a place (a city, a
+    """``idealista/listings/search``: One page of an idealista search in a place (a city, a
     district, a zone of the map), up to 30 listings for sale or rentals in Spain, Italy or
-    Portugal, with every field Idealista gives.
+    Portugal, with every field idealista gives.
     """
 
     operation = "idealista/listings/search"
@@ -22259,21 +23509,21 @@ class _IdealistaListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[IdealistaListingsSearchRecord]":
-        """One page of an Idealista search in a place (a city, a district, a zone of the map), up
+        """One page of an idealista search in a place (a city, a district, a zone of the map), up
         to 30 listings for sale or rentals in Spain, Italy or Portugal, with every field
-        Idealista gives.
+        idealista gives.
 
         Args:
             url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
                 shows it: its place (a city, a district, several zones, a zone drawn on the map, the
-                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                map's view), its filters and its order (?ordenado-por=...), which idealista reads
                 itself. Give url or location, not both: the other options of the search are refused
                 with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
                 "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
                 "https://www.idealista.it/vendita-case/roma-roma/".
             location: Where, when url is not given: a place's name (a city, a district, a
-                neighbourhood, a province), the first place Idealista's place box suggests for it in
-                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                neighbourhood, a province), the first place idealista's place box suggests for it in
+                `country`; or idealista's id of a place, as a record's location.location_id says it
                 (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
                 "Barcelona", "0-EU-ES-28-07-001-079".
             country: The country a place's name is looked for in, with location: es (Spain, when
@@ -22296,7 +23546,7 @@ class _IdealistaListingsSearchOperation:
             condition: The properties in good condition, to renovate, or new developments. All
                 when empty. Default: [].
             published_within: The listings published in the last 24 or 48 hours, week or month.
-                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
                 with the values it takes).
             features: The site's filters, each narrowing the search to the listings that have
                 it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
@@ -22305,13 +23555,13 @@ class _IdealistaListingsSearchOperation:
                 allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
                 occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
                 "terrace"].
-            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+            sort: The order, with location, as the site's menu offers it: idealista's relevance
                 (when not given), the newest or oldest first (by the day the listing was published,
                 which a record says in first_published_at for a rent or a room), the lowest or
                 highest price, the biggest price drops, the lowest or highest price per m², the
                 largest or smallest, the highest or lowest floor first. With url, the page's own
                 order.
-            language: The language of what Idealista writes itself (a listing's title, its
+            language: The language of what idealista writes itself (a listing's title, its
                 labels, the price's words) and of its translation of a seller's description when it
                 has one; a description it has not translated stays in the seller's language.
                 Default: "en".
@@ -22397,14 +23647,14 @@ class _IdealistaListingsSearchOperation:
         Args:
             url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
                 shows it: its place (a city, a district, several zones, a zone drawn on the map, the
-                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                map's view), its filters and its order (?ordenado-por=...), which idealista reads
                 itself. Give url or location, not both: the other options of the search are refused
                 with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
                 "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
                 "https://www.idealista.it/vendita-case/roma-roma/".
             location: Where, when url is not given: a place's name (a city, a district, a
-                neighbourhood, a province), the first place Idealista's place box suggests for it in
-                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                neighbourhood, a province), the first place idealista's place box suggests for it in
+                `country`; or idealista's id of a place, as a record's location.location_id says it
                 (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
                 "Barcelona", "0-EU-ES-28-07-001-079".
             country: The country a place's name is looked for in, with location: es (Spain, when
@@ -22427,7 +23677,7 @@ class _IdealistaListingsSearchOperation:
             condition: The properties in good condition, to renovate, or new developments. All
                 when empty. Default: [].
             published_within: The listings published in the last 24 or 48 hours, week or month.
-                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
                 with the values it takes).
             features: The site's filters, each narrowing the search to the listings that have
                 it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
@@ -22436,13 +23686,13 @@ class _IdealistaListingsSearchOperation:
                 allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
                 occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
                 "terrace"].
-            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+            sort: The order, with location, as the site's menu offers it: idealista's relevance
                 (when not given), the newest or oldest first (by the day the listing was published,
                 which a record says in first_published_at for a rent or a room), the lowest or
                 highest price, the biggest price drops, the lowest or highest price per m², the
                 largest or smallest, the highest or lowest floor first. With url, the page's own
                 order.
-            language: The language of what Idealista writes itself (a listing's title, its
+            language: The language of what idealista writes itself (a listing's title, its
                 labels, the price's words) and of its translation of a seller's description when it
                 has one; a description it has not translated stays in the seller's language.
                 Default: "en".
@@ -23232,6 +24482,227 @@ class _LeboncoinPhonesGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("Run[LeboncoinPhonesGetRecord]", run)
+
+
+class _LinkedinJobsGetOperation:
+    """``linkedin/jobs/get``: One LinkedIn job whole: its description, the pay range its company
+    gave, its applicant count, the seniority, employment type and industries, the benefits, and
+    the company with its id, read signed out of LinkedIn.
+    """
+
+    operation = "linkedin/jobs/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        job: Union[str, int],
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinJobsGetRecord]":
+        """One LinkedIn job whole: its description, the pay range its company gave, its applicant
+        count, the seniority, employment type and industries, the benefits, and the company with
+        its id, read signed out of LinkedIn.
+
+        Args:
+            job: The job: its id on LinkedIn, a number (the `id` of linkedin/jobs/search), or
+                its link (https://www.linkedin.com/jobs/view/data-engineer-at-amazon-4493232607, or
+                a search's link that shows it, with `currentJobId`). Examples: "4493232607".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinJobsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/jobs/get
+        """
+        run = self._client.run(
+            "linkedin/jobs/get",
+            _options({"job": job}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinJobsGetRecord]", run)
+
+
+class _LinkedinJobsSearchOperation:
+    """``linkedin/jobs/search``: One page of a LinkedIn job search, 10 jobs, each as its card shows
+    it: the title, the company, the place, the day it was posted and what LinkedIn puts forward
+    of it, read signed out of LinkedIn.
+    """
+
+    operation = "linkedin/jobs/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        location: Optional[Union[str, int]] = None,
+        distance_miles: Optional[LinkedinJobsSearchOptionsDistanceMiles] = None,
+        posted_within_seconds: Optional[int] = None,
+        company_ids: Optional[List[Union[str, int]]] = None,
+        easy_apply: Optional[bool] = None,
+        under_10_applicants: Optional[bool] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinJobsSearchRecord]":
+        """One page of a LinkedIn job search, 10 jobs, each as its card shows it: the title, the
+        company, the place, the day it was posted and what LinkedIn puts forward of it, read
+        signed out of LinkedIn.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name. LinkedIn's search reads in them what its filters no longer
+                offer: "remote", "hybrid", "senior", "internship", "contract". Every job of the
+                place when left out. Examples: "Data Engineer".
+            location: Where the jobs are: a place as LinkedIn names it in its location box
+                (United States; Austin, Texas, United States; San Francisco Bay Area), Worldwide, or
+                a place's id on LinkedIn, a number (103644278, the United States). Default:
+                "Worldwide". Examples: "United States", "Austin, Texas, United States".
+            distance_miles: How far around a city the jobs can be, in miles; LinkedIn's own is
+                25. Nothing to a country. Default: 25.
+            posted_within_seconds: The jobs posted in this many seconds before now: 86400 for
+                the past 24 hours, 604800 the past week, 2592000 the past month, as LinkedIn's Date
+                posted filter, or any other (3600, the past hour). Any time when left out. Examples:
+                86400.
+            company_ids: The jobs of these companies only, by their id on LinkedIn (1586,
+                Amazon): the `company.id` of a job read with linkedin/jobs/get. Examples: [1586].
+            easy_apply: True for the jobs you apply to on LinkedIn itself (Easy Apply) only.
+                Default: false.
+            under_10_applicants: True for the jobs fewer than 10 people applied to only.
+                Default: false.
+            page: The page to start at, 10 jobs a page; `next` goes on from there, to page 100.
+                Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinJobsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/jobs/search
+        """
+        run = self._client.run(
+            "linkedin/jobs/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "location": location,
+                    "distance_miles": distance_miles,
+                    "posted_within_seconds": posted_within_seconds,
+                    "company_ids": company_ids,
+                    "easy_apply": easy_apply,
+                    "under_10_applicants": under_10_applicants,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinJobsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        location: Optional[Union[str, int]] = None,
+        distance_miles: Optional[LinkedinJobsSearchOptionsDistanceMiles] = None,
+        posted_within_seconds: Optional[int] = None,
+        company_ids: Optional[List[Union[str, int]]] = None,
+        easy_apply: Optional[bool] = None,
+        under_10_applicants: Optional[bool] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinJobsSearchRecord]":
+        """Every page's records of ``linkedin/jobs/search``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name. LinkedIn's search reads in them what its filters no longer
+                offer: "remote", "hybrid", "senior", "internship", "contract". Every job of the
+                place when left out. Examples: "Data Engineer".
+            location: Where the jobs are: a place as LinkedIn names it in its location box
+                (United States; Austin, Texas, United States; San Francisco Bay Area), Worldwide, or
+                a place's id on LinkedIn, a number (103644278, the United States). Default:
+                "Worldwide". Examples: "United States", "Austin, Texas, United States".
+            distance_miles: How far around a city the jobs can be, in miles; LinkedIn's own is
+                25. Nothing to a country. Default: 25.
+            posted_within_seconds: The jobs posted in this many seconds before now: 86400 for
+                the past 24 hours, 604800 the past week, 2592000 the past month, as LinkedIn's Date
+                posted filter, or any other (3600, the past hour). Any time when left out. Examples:
+                86400.
+            company_ids: The jobs of these companies only, by their id on LinkedIn (1586,
+                Amazon): the `company.id` of a job read with linkedin/jobs/get. Examples: [1586].
+            easy_apply: True for the jobs you apply to on LinkedIn itself (Easy Apply) only.
+                Default: false.
+            under_10_applicants: True for the jobs fewer than 10 people applied to only.
+                Default: false.
+            page: The page to start at, 10 jobs a page; `next` goes on from there, to page 100.
+                Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/jobs/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "location": location,
+                    "distance_miles": distance_miles,
+                    "posted_within_seconds": posted_within_seconds,
+                    "company_ids": company_ids,
+                    "easy_apply": easy_apply,
+                    "under_10_applicants": under_10_applicants,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinJobsSearchRecord]", records)
 
 
 class _PinterestPinsGetOperation:
@@ -25489,6 +26960,471 @@ class _XTweetsSearchOperation:
         return cast("Iterator[XTweetsSearchRecord]", records)
 
 
+class _YelpBusinessesGetOperation:
+    """``yelp/businesses/get``: A Yelp business's whole profile: its phone, website, full address
+    and coordinates, hours, rating, categories, amenities, health inspections, owner and
+    history, popular dishes, licenses and whether it is claimed.
+    """
+
+    operation = "yelp/businesses/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        business: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YelpBusinessesGetRecord]":
+        """A Yelp business's whole profile: its phone, website, full address and coordinates,
+        hours, rating, categories, amenities, health inspections, owner and history, popular
+        dishes, licenses and whether it is claimed.
+
+        Args:
+            business: The business: its page on Yelp, from any of its sites
+                (yelp.com/biz/<name>), its alias (the <name>), or Yelp's id for it (22 letters and
+                digits, the `id` of yelp/businesses/search). For a page or an alias, Yelp is asked
+                its id first, in the same call; an id goes straight to the profile. Examples:
+                "https://www.yelp.com/biz/acme-pizza-brooklyn", "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YelpBusinessesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/businesses/get
+        """
+        run = self._client.run(
+            "yelp/businesses/get",
+            _options({"business": business}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YelpBusinessesGetRecord]", run)
+
+
+class _YelpBusinessesSearchOperation:
+    """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 10 at most,
+    and the sponsored ones it shows with them: each business with its Yelp rating, categories,
+    price, address, coordinates, this week's hours and a review's excerpt.
+    """
+
+    operation = "yelp/businesses/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        location: str,
+        category: Optional[str] = None,
+        features: Optional[List[str]] = None,
+        price: Optional[List[int]] = None,
+        sort: Optional[YelpBusinessesSearchOptionsSort] = None,
+        map_area: Optional[YelpBusinessesSearchOptionsMapArea] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YelpBusinessesSearchRecord]":
+        """One page of the businesses Yelp lists for a search, 10 at most, and the sponsored ones
+        it shows with them: each business with its Yelp rating, categories, price, address,
+        coordinates, this week's hours and a review's excerpt.
+
+        Args:
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Examples: "pizza",
+                "dentist", "coffee shops".
+            location: Where to search, as Yelp's location box takes it: a city with its state
+                ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
+                an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
+                NY", "Austin, TX", "94103".
+            category: Only the businesses of one Yelp category, by its alias, as the page's
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
+                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+            features: Only the businesses with all these features, by Yelp's names for them, as
+                the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
+                OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
+                Open24Hours, BusinessAcceptsApplePay, WheelchairAccessible. A name Yelp does not
+                know is ignored by Yelp. Examples: ["RestaurantsDelivery"], ["OutdoorSeating",
+                "DogsAllowed"].
+            price: Only these price levels, from 1 ($, inexpensive) to 4 ($$$$, very expensive):
+                [1, 2] for $ and $$. Examples: [1, 2].
+            sort: The order of the list: Yelp's own recommendation (its default), the highest
+                rated first, or the most reviewed first. Default: "recommended".
+            map_area: Only the businesses inside this box on the map, as the page's "Search as
+                map moves" and its distances (walking, within 4 blocks) do; `location` still names
+                the place searched. In degrees: south and north latitudes, west and east longitudes.
+                Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
+            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+                last. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpBusinessesSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/businesses/search
+        """
+        run = self._client.run(
+            "yelp/businesses/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "category": category,
+                    "features": features,
+                    "price": price,
+                    "sort": sort,
+                    "map_area": map_area,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YelpBusinessesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        location: str,
+        category: Optional[str] = None,
+        features: Optional[List[str]] = None,
+        price: Optional[List[int]] = None,
+        sort: Optional[YelpBusinessesSearchOptionsSort] = None,
+        map_area: Optional[YelpBusinessesSearchOptionsMapArea] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YelpBusinessesSearchRecord]":
+        """Every page's records of ``yelp/businesses/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Examples: "pizza",
+                "dentist", "coffee shops".
+            location: Where to search, as Yelp's location box takes it: a city with its state
+                ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
+                an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
+                NY", "Austin, TX", "94103".
+            category: Only the businesses of one Yelp category, by its alias, as the page's
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
+                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+            features: Only the businesses with all these features, by Yelp's names for them, as
+                the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
+                OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
+                Open24Hours, BusinessAcceptsApplePay, WheelchairAccessible. A name Yelp does not
+                know is ignored by Yelp. Examples: ["RestaurantsDelivery"], ["OutdoorSeating",
+                "DogsAllowed"].
+            price: Only these price levels, from 1 ($, inexpensive) to 4 ($$$$, very expensive):
+                [1, 2] for $ and $$. Examples: [1, 2].
+            sort: The order of the list: Yelp's own recommendation (its default), the highest
+                rated first, or the most reviewed first. Default: "recommended".
+            map_area: Only the businesses inside this box on the map, as the page's "Search as
+                map moves" and its distances (walking, within 4 blocks) do; `location` still names
+                the place searched. In degrees: south and north latitudes, west and east longitudes.
+                Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
+            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+                last. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/businesses/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "category": category,
+                    "features": features,
+                    "price": price,
+                    "sort": sort,
+                    "map_area": map_area,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YelpBusinessesSearchRecord]", records)
+
+
+class _YelpPhotosListOperation:
+    """``yelp/photos/list``: One page of a Yelp business's photos and videos, 100 at most: each at
+    full size, with its caption, who posted it and when, its likes, and the review it came with.
+    """
+
+    operation = "yelp/photos/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        business: str,
+        tab: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YelpPhotosListRecord]":
+        """One page of a Yelp business's photos and videos, 100 at most: each at full size, with
+        its caption, who posted it and when, its likes, and the review it came with.
+
+        Args:
+            business: The business: its page on Yelp, from any of its sites
+                (yelp.com/biz/<name>, its page of photos yelp.com/biz_photos/<name>...), its alias
+                (the <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            tab: The tab of the business's photos, as its page names them: all (photos and
+                videos, Yelp's order), food, drink, inside, outside, menu, videos, or a tab's own (a
+                pizzeria's Food holds pizza, dessert, pasta). A business has the tabs its photos
+                fill; a tab it does not have answers an empty page. Default: "all". Examples:
+                "food", "videos".
+            query: A word or a few, as the page's Search photos box: the photos Yelp finds for
+                it, from what they show as much as from their caption (cannoli finds desserts, some
+                without a caption), its best first. Every photo is searched: leave `tab` out with
+                it. Examples: "cannoli".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, tab and search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpPhotosListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/photos/list
+        """
+        run = self._client.run(
+            "yelp/photos/list",
+            _options({"business": business, "tab": tab, "query": query, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YelpPhotosListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        business: str,
+        tab: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YelpPhotosListRecord]":
+        """Every page's records of ``yelp/photos/list``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            business: The business: its page on Yelp, from any of its sites
+                (yelp.com/biz/<name>, its page of photos yelp.com/biz_photos/<name>...), its alias
+                (the <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            tab: The tab of the business's photos, as its page names them: all (photos and
+                videos, Yelp's order), food, drink, inside, outside, menu, videos, or a tab's own (a
+                pizzeria's Food holds pizza, dessert, pasta). A business has the tabs its photos
+                fill; a tab it does not have answers an empty page. Default: "all". Examples:
+                "food", "videos".
+            query: A word or a few, as the page's Search photos box: the photos Yelp finds for
+                it, from what they show as much as from their caption (cannoli finds desserts, some
+                without a caption), its best first. Every photo is searched: leave `tab` out with
+                it. Examples: "cannoli".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, tab and search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/photos/list",
+            _options({"business": business, "tab": tab, "query": query, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YelpPhotosListRecord]", records)
+
+
+class _YelpQuestionsListOperation:
+    """``yelp/questions/list``: One page of the questions asked of a Yelp business ("Ask the
+    community"), 10 at most: each with its best answer (its author, the owner's own marked), its
+    answer count, and Yelp Assistant's answer.
+    """
+
+    operation = "yelp/questions/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        business: str,
+        sort: Optional[YelpQuestionsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YelpQuestionsListRecord]":
+        """One page of the questions asked of a Yelp business ("Ask the community"), 10 at most:
+        each with its best answer (its author, the owner's own marked), its answer count, and
+        Yelp Assistant's answer.
+
+        Args:
+            business: The business: its page on Yelp (yelp.com/biz/<name>), its alias (the
+                <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). For a page or an alias, Yelp is asked its id first, in the
+                same call. Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            sort: The order of the list, as its page's: popular (Yelp's own, the page's
+                default), newest (Newest First), the most answered first. Yelp may list newest in
+                its popular order (a pizzeria's, 06/12, on its page too). Default: "popular".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpQuestionsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/questions/list
+        """
+        run = self._client.run(
+            "yelp/questions/list",
+            _options({"business": business, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YelpQuestionsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        business: str,
+        sort: Optional[YelpQuestionsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YelpQuestionsListRecord]":
+        """Every page's records of ``yelp/questions/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            business: The business: its page on Yelp (yelp.com/biz/<name>), its alias (the
+                <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). For a page or an alias, Yelp is asked its id first, in the
+                same call. Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            sort: The order of the list, as its page's: popular (Yelp's own, the page's
+                default), newest (Newest First), the most answered first. Yelp may list newest in
+                its popular order (a pizzeria's, 06/12, on its page too). Default: "popular".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/questions/list",
+            _options({"business": business, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YelpQuestionsListRecord]", records)
+
+
 class _YelpReviewsListOperation:
     """``yelp/reviews/list``: One page of a Yelp business's reviews (a hotel, a restaurant, a
     museum, a plumber...), 49 at most, each with its rating out of 5, text, photos and videos,
@@ -26677,6 +28613,26 @@ class _LeboncoinSource:
         self.phones = _LeboncoinPhonesResource(client)
 
 
+class _LinkedinJobsResource:
+    """``linkedin/jobs/...``"""
+
+    get: _LinkedinJobsGetOperation
+    search: _LinkedinJobsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _LinkedinJobsGetOperation(client)
+        self.search = _LinkedinJobsSearchOperation(client)
+
+
+class _LinkedinSource:
+    """The operations on ``linkedin``."""
+
+    jobs: _LinkedinJobsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.jobs = _LinkedinJobsResource(client)
+
+
 class _PinterestPinsResource:
     """``pinterest/pins/...``"""
 
@@ -26914,6 +28870,35 @@ class _XSource:
         self.tweets = _XTweetsResource(client)
 
 
+class _YelpBusinessesResource:
+    """``yelp/businesses/...``"""
+
+    get: _YelpBusinessesGetOperation
+    search: _YelpBusinessesSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _YelpBusinessesGetOperation(client)
+        self.search = _YelpBusinessesSearchOperation(client)
+
+
+class _YelpPhotosResource:
+    """``yelp/photos/...``"""
+
+    list: _YelpPhotosListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _YelpPhotosListOperation(client)
+
+
+class _YelpQuestionsResource:
+    """``yelp/questions/...``"""
+
+    list: _YelpQuestionsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _YelpQuestionsListOperation(client)
+
+
 class _YelpReviewsResource:
     """``yelp/reviews/...``"""
 
@@ -26926,9 +28911,15 @@ class _YelpReviewsResource:
 class _YelpSource:
     """The operations on ``yelp``."""
 
+    businesses: _YelpBusinessesResource
+    photos: _YelpPhotosResource
+    questions: _YelpQuestionsResource
     reviews: _YelpReviewsResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.businesses = _YelpBusinessesResource(client)
+        self.photos = _YelpPhotosResource(client)
+        self.questions = _YelpQuestionsResource(client)
         self.reviews = _YelpReviewsResource(client)
 
 
@@ -27004,6 +28995,7 @@ class SyncOperations:
     idealista: _IdealistaSource
     lacentrale: _LacentraleSource
     leboncoin: _LeboncoinSource
+    linkedin: _LinkedinSource
     pinterest: _PinterestSource
     realtor: _RealtorSource
     sales_navigator: _SalesNavigatorSource
@@ -27029,6 +29021,7 @@ class SyncOperations:
         self.idealista = _IdealistaSource(client)
         self.lacentrale = _LacentraleSource(client)
         self.leboncoin = _LeboncoinSource(client)
+        self.linkedin = _LinkedinSource(client)
         self.pinterest = _PinterestSource(client)
         self.realtor = _RealtorSource(client)
         self.sales_navigator = _SalesNavigatorSource(client)
@@ -29934,7 +31927,7 @@ class _AsyncGoogleShoppingProductsSearchOperation:
 
 
 class _AsyncIdealistaListingsGetOperation:
-    """``idealista/listings/get``: One Idealista listing whole, every detail of it, by its id or
+    """``idealista/listings/get``: One idealista listing whole, every detail of it, by its id or
     its page's url, in Spain, Italy or Portugal.
     """
 
@@ -29953,7 +31946,7 @@ class _AsyncIdealistaListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[IdealistaListingsGetRecord]":
-        """One Idealista listing whole, every detail of it, by its id or its page's url, in Spain,
+        """One idealista listing whole, every detail of it, by its id or its page's url, in Spain,
         Italy or Portugal.
 
         Args:
@@ -29964,9 +31957,9 @@ class _AsyncIdealistaListingsGetOperation:
                 "https://www.idealista.it/immobile/37705538/".
             country: The listing's country, with an id: es (Spain, when not given), it (Italy)
                 or pt (Portugal). A page names its own.
-            language: The language of what Idealista writes itself (the title, the
+            language: The language of what idealista writes itself (the title, the
                 characteristics, the energy certificate, the labels) and of the description, when
-                Idealista has it in that language; descriptions holds every language it has.
+                idealista has it in that language; descriptions holds every language it has.
                 Default: "en".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -29991,9 +31984,9 @@ class _AsyncIdealistaListingsGetOperation:
 
 
 class _AsyncIdealistaListingsSearchOperation:
-    """``idealista/listings/search``: One page of an Idealista search in a place (a city, a
+    """``idealista/listings/search``: One page of an idealista search in a place (a city, a
     district, a zone of the map), up to 30 listings for sale or rentals in Spain, Italy or
-    Portugal, with every field Idealista gives.
+    Portugal, with every field idealista gives.
     """
 
     operation = "idealista/listings/search"
@@ -30027,21 +32020,21 @@ class _AsyncIdealistaListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[IdealistaListingsSearchRecord]":
-        """One page of an Idealista search in a place (a city, a district, a zone of the map), up
+        """One page of an idealista search in a place (a city, a district, a zone of the map), up
         to 30 listings for sale or rentals in Spain, Italy or Portugal, with every field
-        Idealista gives.
+        idealista gives.
 
         Args:
             url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
                 shows it: its place (a city, a district, several zones, a zone drawn on the map, the
-                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                map's view), its filters and its order (?ordenado-por=...), which idealista reads
                 itself. Give url or location, not both: the other options of the search are refused
                 with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
                 "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
                 "https://www.idealista.it/vendita-case/roma-roma/".
             location: Where, when url is not given: a place's name (a city, a district, a
-                neighbourhood, a province), the first place Idealista's place box suggests for it in
-                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                neighbourhood, a province), the first place idealista's place box suggests for it in
+                `country`; or idealista's id of a place, as a record's location.location_id says it
                 (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
                 "Barcelona", "0-EU-ES-28-07-001-079".
             country: The country a place's name is looked for in, with location: es (Spain, when
@@ -30064,7 +32057,7 @@ class _AsyncIdealistaListingsSearchOperation:
             condition: The properties in good condition, to renovate, or new developments. All
                 when empty. Default: [].
             published_within: The listings published in the last 24 or 48 hours, week or month.
-                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
                 with the values it takes).
             features: The site's filters, each narrowing the search to the listings that have
                 it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
@@ -30073,13 +32066,13 @@ class _AsyncIdealistaListingsSearchOperation:
                 allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
                 occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
                 "terrace"].
-            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+            sort: The order, with location, as the site's menu offers it: idealista's relevance
                 (when not given), the newest or oldest first (by the day the listing was published,
                 which a record says in first_published_at for a rent or a room), the lowest or
                 highest price, the biggest price drops, the lowest or highest price per m², the
                 largest or smallest, the highest or lowest floor first. With url, the page's own
                 order.
-            language: The language of what Idealista writes itself (a listing's title, its
+            language: The language of what idealista writes itself (a listing's title, its
                 labels, the price's words) and of its translation of a seller's description when it
                 has one; a description it has not translated stays in the seller's language.
                 Default: "en".
@@ -30165,14 +32158,14 @@ class _AsyncIdealistaListingsSearchOperation:
         Args:
             url: A search's page on idealista.com, idealista.it or idealista.pt, as the browser
                 shows it: its place (a city, a district, several zones, a zone drawn on the map, the
-                map's view), its filters and its order (?ordenado-por=...), which Idealista reads
+                map's view), its filters and its order (?ordenado-por=...), which idealista reads
                 itself. Give url or location, not both: the other options of the search are refused
                 with url. Examples: "https://www.idealista.com/venta-viviendas/madrid-madrid/",
                 "https://www.idealista.com/alquiler-viviendas/barcelona-barcelona/con-precio-hasta_1500,ascensor/?ordenado-por=fecha-publicacion-desc",
                 "https://www.idealista.it/vendita-case/roma-roma/".
             location: Where, when url is not given: a place's name (a city, a district, a
-                neighbourhood, a province), the first place Idealista's place box suggests for it in
-                `country`; or Idealista's id of a place, as a record's location.location_id says it
+                neighbourhood, a province), the first place idealista's place box suggests for it in
+                `country`; or idealista's id of a place, as a record's location.location_id says it
                 (0-EU-ES-28-07-001-079 is Madrid), which names its country. Examples: "Madrid",
                 "Barcelona", "0-EU-ES-28-07-001-079".
             country: The country a place's name is looked for in, with location: es (Spain, when
@@ -30195,7 +32188,7 @@ class _AsyncIdealistaListingsSearchOperation:
             condition: The properties in good condition, to renovate, or new developments. All
                 when empty. Default: [].
             published_within: The listings published in the last 24 or 48 hours, week or month.
-                Idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
+                idealista takes last_24_hours for a rent alone: a sale is refused it (invalid_input,
                 with the values it takes).
             features: The site's filters, each narrowing the search to the listings that have
                 it: a lift, a terrace, a swimming pool, air conditioning, a parking space, a garden,
@@ -30204,13 +32197,13 @@ class _AsyncIdealistaListingsSearchOperation:
                 allowed (a rent), a home a bank sells. The site's other filters (floors, energy,
                 occupation, a house's kind) are reached with url. Default: []. Examples: ["lift",
                 "terrace"].
-            sort: The order, with location, as the site's menu offers it: Idealista's relevance
+            sort: The order, with location, as the site's menu offers it: idealista's relevance
                 (when not given), the newest or oldest first (by the day the listing was published,
                 which a record says in first_published_at for a rent or a room), the lowest or
                 highest price, the biggest price drops, the lowest or highest price per m², the
                 largest or smallest, the highest or lowest floor first. With url, the page's own
                 order.
-            language: The language of what Idealista writes itself (a listing's title, its
+            language: The language of what idealista writes itself (a listing's title, its
                 labels, the price's words) and of its translation of a seller's description when it
                 has one; a description it has not translated stays in the seller's language.
                 Default: "en".
@@ -31000,6 +32993,227 @@ class _AsyncLeboncoinPhonesGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("AsyncRun[LeboncoinPhonesGetRecord]", run)
+
+
+class _AsyncLinkedinJobsGetOperation:
+    """``linkedin/jobs/get``: One LinkedIn job whole: its description, the pay range its company
+    gave, its applicant count, the seniority, employment type and industries, the benefits, and
+    the company with its id, read signed out of LinkedIn.
+    """
+
+    operation = "linkedin/jobs/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        job: Union[str, int],
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinJobsGetRecord]":
+        """One LinkedIn job whole: its description, the pay range its company gave, its applicant
+        count, the seniority, employment type and industries, the benefits, and the company with
+        its id, read signed out of LinkedIn.
+
+        Args:
+            job: The job: its id on LinkedIn, a number (the `id` of linkedin/jobs/search), or
+                its link (https://www.linkedin.com/jobs/view/data-engineer-at-amazon-4493232607, or
+                a search's link that shows it, with `currentJobId`). Examples: "4493232607".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinJobsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/jobs/get
+        """
+        run = await self._client.run(
+            "linkedin/jobs/get",
+            _options({"job": job}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinJobsGetRecord]", run)
+
+
+class _AsyncLinkedinJobsSearchOperation:
+    """``linkedin/jobs/search``: One page of a LinkedIn job search, 10 jobs, each as its card shows
+    it: the title, the company, the place, the day it was posted and what LinkedIn puts forward
+    of it, read signed out of LinkedIn.
+    """
+
+    operation = "linkedin/jobs/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        location: Optional[Union[str, int]] = None,
+        distance_miles: Optional[LinkedinJobsSearchOptionsDistanceMiles] = None,
+        posted_within_seconds: Optional[int] = None,
+        company_ids: Optional[List[Union[str, int]]] = None,
+        easy_apply: Optional[bool] = None,
+        under_10_applicants: Optional[bool] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinJobsSearchRecord]":
+        """One page of a LinkedIn job search, 10 jobs, each as its card shows it: the title, the
+        company, the place, the day it was posted and what LinkedIn puts forward of it, read
+        signed out of LinkedIn.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name. LinkedIn's search reads in them what its filters no longer
+                offer: "remote", "hybrid", "senior", "internship", "contract". Every job of the
+                place when left out. Examples: "Data Engineer".
+            location: Where the jobs are: a place as LinkedIn names it in its location box
+                (United States; Austin, Texas, United States; San Francisco Bay Area), Worldwide, or
+                a place's id on LinkedIn, a number (103644278, the United States). Default:
+                "Worldwide". Examples: "United States", "Austin, Texas, United States".
+            distance_miles: How far around a city the jobs can be, in miles; LinkedIn's own is
+                25. Nothing to a country. Default: 25.
+            posted_within_seconds: The jobs posted in this many seconds before now: 86400 for
+                the past 24 hours, 604800 the past week, 2592000 the past month, as LinkedIn's Date
+                posted filter, or any other (3600, the past hour). Any time when left out. Examples:
+                86400.
+            company_ids: The jobs of these companies only, by their id on LinkedIn (1586,
+                Amazon): the `company.id` of a job read with linkedin/jobs/get. Examples: [1586].
+            easy_apply: True for the jobs you apply to on LinkedIn itself (Easy Apply) only.
+                Default: false.
+            under_10_applicants: True for the jobs fewer than 10 people applied to only.
+                Default: false.
+            page: The page to start at, 10 jobs a page; `next` goes on from there, to page 100.
+                Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinJobsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/jobs/search
+        """
+        run = await self._client.run(
+            "linkedin/jobs/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "location": location,
+                    "distance_miles": distance_miles,
+                    "posted_within_seconds": posted_within_seconds,
+                    "company_ids": company_ids,
+                    "easy_apply": easy_apply,
+                    "under_10_applicants": under_10_applicants,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinJobsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        location: Optional[Union[str, int]] = None,
+        distance_miles: Optional[LinkedinJobsSearchOptionsDistanceMiles] = None,
+        posted_within_seconds: Optional[int] = None,
+        company_ids: Optional[List[Union[str, int]]] = None,
+        easy_apply: Optional[bool] = None,
+        under_10_applicants: Optional[bool] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinJobsSearchRecord]":
+        """Every page's records of ``linkedin/jobs/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name. LinkedIn's search reads in them what its filters no longer
+                offer: "remote", "hybrid", "senior", "internship", "contract". Every job of the
+                place when left out. Examples: "Data Engineer".
+            location: Where the jobs are: a place as LinkedIn names it in its location box
+                (United States; Austin, Texas, United States; San Francisco Bay Area), Worldwide, or
+                a place's id on LinkedIn, a number (103644278, the United States). Default:
+                "Worldwide". Examples: "United States", "Austin, Texas, United States".
+            distance_miles: How far around a city the jobs can be, in miles; LinkedIn's own is
+                25. Nothing to a country. Default: 25.
+            posted_within_seconds: The jobs posted in this many seconds before now: 86400 for
+                the past 24 hours, 604800 the past week, 2592000 the past month, as LinkedIn's Date
+                posted filter, or any other (3600, the past hour). Any time when left out. Examples:
+                86400.
+            company_ids: The jobs of these companies only, by their id on LinkedIn (1586,
+                Amazon): the `company.id` of a job read with linkedin/jobs/get. Examples: [1586].
+            easy_apply: True for the jobs you apply to on LinkedIn itself (Easy Apply) only.
+                Default: false.
+            under_10_applicants: True for the jobs fewer than 10 people applied to only.
+                Default: false.
+            page: The page to start at, 10 jobs a page; `next` goes on from there, to page 100.
+                Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/jobs/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "location": location,
+                    "distance_miles": distance_miles,
+                    "posted_within_seconds": posted_within_seconds,
+                    "company_ids": company_ids,
+                    "easy_apply": easy_apply,
+                    "under_10_applicants": under_10_applicants,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinJobsSearchRecord]", records)
 
 
 class _AsyncPinterestPinsGetOperation:
@@ -33257,6 +35471,471 @@ class _AsyncXTweetsSearchOperation:
         return cast("AsyncIterator[XTweetsSearchRecord]", records)
 
 
+class _AsyncYelpBusinessesGetOperation:
+    """``yelp/businesses/get``: A Yelp business's whole profile: its phone, website, full address
+    and coordinates, hours, rating, categories, amenities, health inspections, owner and
+    history, popular dishes, licenses and whether it is claimed.
+    """
+
+    operation = "yelp/businesses/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        business: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YelpBusinessesGetRecord]":
+        """A Yelp business's whole profile: its phone, website, full address and coordinates,
+        hours, rating, categories, amenities, health inspections, owner and history, popular
+        dishes, licenses and whether it is claimed.
+
+        Args:
+            business: The business: its page on Yelp, from any of its sites
+                (yelp.com/biz/<name>), its alias (the <name>), or Yelp's id for it (22 letters and
+                digits, the `id` of yelp/businesses/search). For a page or an alias, Yelp is asked
+                its id first, in the same call; an id goes straight to the profile. Examples:
+                "https://www.yelp.com/biz/acme-pizza-brooklyn", "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``YelpBusinessesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/businesses/get
+        """
+        run = await self._client.run(
+            "yelp/businesses/get",
+            _options({"business": business}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YelpBusinessesGetRecord]", run)
+
+
+class _AsyncYelpBusinessesSearchOperation:
+    """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 10 at most,
+    and the sponsored ones it shows with them: each business with its Yelp rating, categories,
+    price, address, coordinates, this week's hours and a review's excerpt.
+    """
+
+    operation = "yelp/businesses/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        location: str,
+        category: Optional[str] = None,
+        features: Optional[List[str]] = None,
+        price: Optional[List[int]] = None,
+        sort: Optional[YelpBusinessesSearchOptionsSort] = None,
+        map_area: Optional[YelpBusinessesSearchOptionsMapArea] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YelpBusinessesSearchRecord]":
+        """One page of the businesses Yelp lists for a search, 10 at most, and the sponsored ones
+        it shows with them: each business with its Yelp rating, categories, price, address,
+        coordinates, this week's hours and a review's excerpt.
+
+        Args:
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Examples: "pizza",
+                "dentist", "coffee shops".
+            location: Where to search, as Yelp's location box takes it: a city with its state
+                ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
+                an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
+                NY", "Austin, TX", "94103".
+            category: Only the businesses of one Yelp category, by its alias, as the page's
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
+                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+            features: Only the businesses with all these features, by Yelp's names for them, as
+                the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
+                OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
+                Open24Hours, BusinessAcceptsApplePay, WheelchairAccessible. A name Yelp does not
+                know is ignored by Yelp. Examples: ["RestaurantsDelivery"], ["OutdoorSeating",
+                "DogsAllowed"].
+            price: Only these price levels, from 1 ($, inexpensive) to 4 ($$$$, very expensive):
+                [1, 2] for $ and $$. Examples: [1, 2].
+            sort: The order of the list: Yelp's own recommendation (its default), the highest
+                rated first, or the most reviewed first. Default: "recommended".
+            map_area: Only the businesses inside this box on the map, as the page's "Search as
+                map moves" and its distances (walking, within 4 blocks) do; `location` still names
+                the place searched. In degrees: south and north latitudes, west and east longitudes.
+                Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
+            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+                last. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpBusinessesSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/businesses/search
+        """
+        run = await self._client.run(
+            "yelp/businesses/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "category": category,
+                    "features": features,
+                    "price": price,
+                    "sort": sort,
+                    "map_area": map_area,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YelpBusinessesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        location: str,
+        category: Optional[str] = None,
+        features: Optional[List[str]] = None,
+        price: Optional[List[int]] = None,
+        sort: Optional[YelpBusinessesSearchOptionsSort] = None,
+        map_area: Optional[YelpBusinessesSearchOptionsMapArea] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YelpBusinessesSearchRecord]":
+        """Every page's records of ``yelp/businesses/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Examples: "pizza",
+                "dentist", "coffee shops".
+            location: Where to search, as Yelp's location box takes it: a city with its state
+                ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
+                an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
+                NY", "Austin, TX", "94103".
+            category: Only the businesses of one Yelp category, by its alias, as the page's
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
+                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+            features: Only the businesses with all these features, by Yelp's names for them, as
+                the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
+                OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
+                Open24Hours, BusinessAcceptsApplePay, WheelchairAccessible. A name Yelp does not
+                know is ignored by Yelp. Examples: ["RestaurantsDelivery"], ["OutdoorSeating",
+                "DogsAllowed"].
+            price: Only these price levels, from 1 ($, inexpensive) to 4 ($$$$, very expensive):
+                [1, 2] for $ and $$. Examples: [1, 2].
+            sort: The order of the list: Yelp's own recommendation (its default), the highest
+                rated first, or the most reviewed first. Default: "recommended".
+            map_area: Only the businesses inside this box on the map, as the page's "Search as
+                map moves" and its distances (walking, within 4 blocks) do; `location` still names
+                the place searched. In degrees: south and north latitudes, west and east longitudes.
+                Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
+            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+                last. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/businesses/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "category": category,
+                    "features": features,
+                    "price": price,
+                    "sort": sort,
+                    "map_area": map_area,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YelpBusinessesSearchRecord]", records)
+
+
+class _AsyncYelpPhotosListOperation:
+    """``yelp/photos/list``: One page of a Yelp business's photos and videos, 100 at most: each at
+    full size, with its caption, who posted it and when, its likes, and the review it came with.
+    """
+
+    operation = "yelp/photos/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        business: str,
+        tab: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YelpPhotosListRecord]":
+        """One page of a Yelp business's photos and videos, 100 at most: each at full size, with
+        its caption, who posted it and when, its likes, and the review it came with.
+
+        Args:
+            business: The business: its page on Yelp, from any of its sites
+                (yelp.com/biz/<name>, its page of photos yelp.com/biz_photos/<name>...), its alias
+                (the <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            tab: The tab of the business's photos, as its page names them: all (photos and
+                videos, Yelp's order), food, drink, inside, outside, menu, videos, or a tab's own (a
+                pizzeria's Food holds pizza, dessert, pasta). A business has the tabs its photos
+                fill; a tab it does not have answers an empty page. Default: "all". Examples:
+                "food", "videos".
+            query: A word or a few, as the page's Search photos box: the photos Yelp finds for
+                it, from what they show as much as from their caption (cannoli finds desserts, some
+                without a caption), its best first. Every photo is searched: leave `tab` out with
+                it. Examples: "cannoli".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, tab and search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpPhotosListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/photos/list
+        """
+        run = await self._client.run(
+            "yelp/photos/list",
+            _options({"business": business, "tab": tab, "query": query, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YelpPhotosListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        business: str,
+        tab: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YelpPhotosListRecord]":
+        """Every page's records of ``yelp/photos/list`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            business: The business: its page on Yelp, from any of its sites
+                (yelp.com/biz/<name>, its page of photos yelp.com/biz_photos/<name>...), its alias
+                (the <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            tab: The tab of the business's photos, as its page names them: all (photos and
+                videos, Yelp's order), food, drink, inside, outside, menu, videos, or a tab's own (a
+                pizzeria's Food holds pizza, dessert, pasta). A business has the tabs its photos
+                fill; a tab it does not have answers an empty page. Default: "all". Examples:
+                "food", "videos".
+            query: A word or a few, as the page's Search photos box: the photos Yelp finds for
+                it, from what they show as much as from their caption (cannoli finds desserts, some
+                without a caption), its best first. Every photo is searched: leave `tab` out with
+                it. Examples: "cannoli".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, tab and search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/photos/list",
+            _options({"business": business, "tab": tab, "query": query, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YelpPhotosListRecord]", records)
+
+
+class _AsyncYelpQuestionsListOperation:
+    """``yelp/questions/list``: One page of the questions asked of a Yelp business ("Ask the
+    community"), 10 at most: each with its best answer (its author, the owner's own marked), its
+    answer count, and Yelp Assistant's answer.
+    """
+
+    operation = "yelp/questions/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        business: str,
+        sort: Optional[YelpQuestionsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YelpQuestionsListRecord]":
+        """One page of the questions asked of a Yelp business ("Ask the community"), 10 at most:
+        each with its best answer (its author, the owner's own marked), its answer count, and
+        Yelp Assistant's answer.
+
+        Args:
+            business: The business: its page on Yelp (yelp.com/biz/<name>), its alias (the
+                <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). For a page or an alias, Yelp is asked its id first, in the
+                same call. Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            sort: The order of the list, as its page's: popular (Yelp's own, the page's
+                default), newest (Newest First), the most answered first. Yelp may list newest in
+                its popular order (a pizzeria's, 06/12, on its page too). Default: "popular".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpQuestionsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/questions/list
+        """
+        run = await self._client.run(
+            "yelp/questions/list",
+            _options({"business": business, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YelpQuestionsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        business: str,
+        sort: Optional[YelpQuestionsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YelpQuestionsListRecord]":
+        """Every page's records of ``yelp/questions/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            business: The business: its page on Yelp (yelp.com/biz/<name>), its alias (the
+                <name>), or Yelp's id for it (22 letters and digits, the `id` of
+                yelp/businesses/search). For a page or an alias, Yelp is asked its id first, in the
+                same call. Examples: "https://www.yelp.com/biz/acme-pizza-brooklyn",
+                "Ab3Kd8Zq1Vx6Mb2Ny9Lr4T".
+            sort: The order of the list, as its page's: popular (Yelp's own, the page's
+                default), newest (Newest First), the most answered first. Yelp may list newest in
+                its popular order (a pizzeria's, 06/12, on its page too). Default: "popular".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/questions/list",
+            _options({"business": business, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YelpQuestionsListRecord]", records)
+
+
 class _AsyncYelpReviewsListOperation:
     """``yelp/reviews/list``: One page of a Yelp business's reviews (a hotel, a restaurant, a
     museum, a plumber...), 49 at most, each with its rating out of 5, text, photos and videos,
@@ -34445,6 +37124,26 @@ class _AsyncLeboncoinSource:
         self.phones = _AsyncLeboncoinPhonesResource(client)
 
 
+class _AsyncLinkedinJobsResource:
+    """``linkedin/jobs/...``"""
+
+    get: _AsyncLinkedinJobsGetOperation
+    search: _AsyncLinkedinJobsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncLinkedinJobsGetOperation(client)
+        self.search = _AsyncLinkedinJobsSearchOperation(client)
+
+
+class _AsyncLinkedinSource:
+    """The operations on ``linkedin``."""
+
+    jobs: _AsyncLinkedinJobsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.jobs = _AsyncLinkedinJobsResource(client)
+
+
 class _AsyncPinterestPinsResource:
     """``pinterest/pins/...``"""
 
@@ -34682,6 +37381,35 @@ class _AsyncXSource:
         self.tweets = _AsyncXTweetsResource(client)
 
 
+class _AsyncYelpBusinessesResource:
+    """``yelp/businesses/...``"""
+
+    get: _AsyncYelpBusinessesGetOperation
+    search: _AsyncYelpBusinessesSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncYelpBusinessesGetOperation(client)
+        self.search = _AsyncYelpBusinessesSearchOperation(client)
+
+
+class _AsyncYelpPhotosResource:
+    """``yelp/photos/...``"""
+
+    list: _AsyncYelpPhotosListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncYelpPhotosListOperation(client)
+
+
+class _AsyncYelpQuestionsResource:
+    """``yelp/questions/...``"""
+
+    list: _AsyncYelpQuestionsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncYelpQuestionsListOperation(client)
+
+
 class _AsyncYelpReviewsResource:
     """``yelp/reviews/...``"""
 
@@ -34694,9 +37422,15 @@ class _AsyncYelpReviewsResource:
 class _AsyncYelpSource:
     """The operations on ``yelp``."""
 
+    businesses: _AsyncYelpBusinessesResource
+    photos: _AsyncYelpPhotosResource
+    questions: _AsyncYelpQuestionsResource
     reviews: _AsyncYelpReviewsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.businesses = _AsyncYelpBusinessesResource(client)
+        self.photos = _AsyncYelpPhotosResource(client)
+        self.questions = _AsyncYelpQuestionsResource(client)
         self.reviews = _AsyncYelpReviewsResource(client)
 
 
@@ -34772,6 +37506,7 @@ class AsyncOperations:
     idealista: _AsyncIdealistaSource
     lacentrale: _AsyncLacentraleSource
     leboncoin: _AsyncLeboncoinSource
+    linkedin: _AsyncLinkedinSource
     pinterest: _AsyncPinterestSource
     realtor: _AsyncRealtorSource
     sales_navigator: _AsyncSalesNavigatorSource
@@ -34797,6 +37532,7 @@ class AsyncOperations:
         self.idealista = _AsyncIdealistaSource(client)
         self.lacentrale = _AsyncLacentraleSource(client)
         self.leboncoin = _AsyncLeboncoinSource(client)
+        self.linkedin = _AsyncLinkedinSource(client)
         self.pinterest = _AsyncPinterestSource(client)
         self.realtor = _AsyncRealtorSource(client)
         self.sales_navigator = _AsyncSalesNavigatorSource(client)
