@@ -818,6 +818,24 @@ __all__ = [
     "SelogerListingsGetRecordVideosItem",
     "SelogerListingsGetRecordVirtualToursItem",
     "SelogerListingsSearchOptions",
+    "SelogerListingsSearchOptionsDeliveryTimeline",
+    "SelogerListingsSearchOptionsEnergyClassesItem",
+    "SelogerListingsSearchOptionsEnergyTypesItem",
+    "SelogerListingsSearchOptionsFeaturesItem",
+    "SelogerListingsSearchOptionsFloorsExcludedItem",
+    "SelogerListingsSearchOptionsFloorsIncludedItem",
+    "SelogerListingsSearchOptionsFurnishedItem",
+    "SelogerListingsSearchOptionsGoodwillSale",
+    "SelogerListingsSearchOptionsKeywordsMatch",
+    "SelogerListingsSearchOptionsPriceType",
+    "SelogerListingsSearchOptionsProjectTypesItem",
+    "SelogerListingsSearchOptionsPropertySubtypesItem",
+    "SelogerListingsSearchOptionsPropertyTypesItem",
+    "SelogerListingsSearchOptionsSellerType",
+    "SelogerListingsSearchOptionsSort",
+    "SelogerListingsSearchOptionsSubsidizedHousing",
+    "SelogerListingsSearchOptionsTransaction",
+    "SelogerListingsSearchOptionsUsesItem",
     "SelogerListingsSearchRecord",
     "SelogerListingsSearchRecordFactsItem",
     "SelogerListingsSearchRecordFloorPlansItem",
@@ -1019,6 +1037,8 @@ __all__ = [
     "XTimelineListRecordSmartTagsItem",
     "XTimelineListRecordTimestampsItem",
     "XTimelineListRecordUrlsItem",
+    "XTweetsDeleteOptions",
+    "XTweetsDeleteRecord",
     "XTweetsGetOptions",
     "XTweetsGetRecord",
     "XTweetsGetRecordArticle",
@@ -1253,10 +1273,50 @@ __all__ = [
     "YoutubeVideosSearchRecordIds",
     "YoutubeVideosSearchRecordMovingThumbnail",
     "YoutubeVideosSearchRecordThumbnailsItem",
+    "ZillowHomesGetOptions",
+    "ZillowHomesGetRecord",
+    "ZillowHomesGetRecordAddress",
+    "ZillowHomesGetRecordAgent",
+    "ZillowHomesGetRecordBrokerage",
+    "ZillowHomesGetRecordBuyerAgent",
+    "ZillowHomesGetRecordCoAgent",
+    "ZillowHomesGetRecordFlags",
+    "ZillowHomesGetRecordHomeValueHistoryItem",
+    "ZillowHomesGetRecordIds",
+    "ZillowHomesGetRecordLivingArea",
+    "ZillowHomesGetRecordLocation",
+    "ZillowHomesGetRecordLot",
+    "ZillowHomesGetRecordMls",
+    "ZillowHomesGetRecordOpenHousesItem",
+    "ZillowHomesGetRecordPhotosItem",
+    "ZillowHomesGetRecordPrice",
+    "ZillowHomesGetRecordPriceHistoryItem",
+    "ZillowHomesGetRecordRentZestimate",
+    "ZillowHomesGetRecordSchoolsItem",
+    "ZillowHomesGetRecordSchoolsItemThemedRatingsItem",
+    "ZillowHomesGetRecordSold",
+    "ZillowHomesGetRecordTaxHistoryItem",
+    "ZillowHomesGetRecordTours",
+    "ZillowHomesGetRecordZestimate",
+    "ZillowHomesSearchOptions",
+    "ZillowHomesSearchOptionsHomeTypesItem",
+    "ZillowHomesSearchOptionsSort",
+    "ZillowHomesSearchOptionsStatus",
+    "ZillowHomesSearchRecord",
+    "ZillowHomesSearchRecordAddress",
+    "ZillowHomesSearchRecordBrokerage",
+    "ZillowHomesSearchRecordFlags",
+    "ZillowHomesSearchRecordIds",
+    "ZillowHomesSearchRecordLocation",
+    "ZillowHomesSearchRecordLot",
+    "ZillowHomesSearchRecordOpenHousesItem",
+    "ZillowHomesSearchRecordPrice",
+    "ZillowHomesSearchRecordPriceChange",
+    "ZillowHomesSearchRecordSold",
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (72), as ``source/resource/verb``.
+#: Every operation this module knows (75), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1315,6 +1375,7 @@ OPERATIONS: Tuple[str, ...] = (
     "x/profiles/get",
     "x/replies/list",
     "x/timeline/list",
+    "x/tweets/delete",
     "x/tweets/get",
     "x/tweets/list",
     "x/tweets/search",
@@ -1330,6 +1391,8 @@ OPERATIONS: Tuple[str, ...] = (
     "youtube/videos/get",
     "youtube/videos/list",
     "youtube/videos/search",
+    "zillow/homes/get",
+    "zillow/homes/search",
 )
 
 _Fields = Union[str, Sequence[str], None]
@@ -13651,26 +13714,337 @@ class SelogerListingsGetRecord(TypedDict):
 # -- seloger/listings/search
 
 
+SelogerListingsSearchOptionsTransaction = Literal[
+    "buy", "rent", "buy_auction", "compulsory_auction"
+]
+
+
+SelogerListingsSearchOptionsPropertyTypesItem = Literal[
+    "house",
+    "apartment",
+    "senior",
+    "parking",
+    "plot",
+    "miscellaneous",
+    "office",
+    "trading",
+    "gastronomy_hotel",
+    "storage_production",
+    "agriculture_forestry",
+    "building",
+]
+
+
+SelogerListingsSearchOptionsPropertySubtypesItem = Literal[
+    "agriculture_company",
+    "farm_ranch",
+    "forestry",
+    "riding",
+    "winery",
+    "gardening_orchard",
+    "hunting_fishing",
+    "loft",
+    "multi_storey",
+    "penthouse",
+    "studio",
+    "terrace",
+    "cafe_bar_pub",
+    "club_discotheque",
+    "restaurant",
+    "hotel_pension",
+    "bungalow",
+    "castle",
+    "chalet",
+    "farmhouse",
+    "finca",
+    "manor_house",
+    "multi_family_house",
+    "rustico",
+    "semidetached_house",
+    "single_family_house",
+    "terrace_house",
+    "town_house",
+    "villa",
+    "mansion",
+    "atelier",
+    "coworking",
+    "living_and_commercial_building",
+    "medical",
+    "office",
+    "carport",
+    "duplex",
+    "garage",
+    "outside",
+    "underground_garage",
+    "commercial",
+    "leisure_facility",
+    "living",
+    "garage_repair",
+    "logistics_center",
+    "misc_storage",
+    "outdoor_space",
+    "production_hall",
+    "warehouse_hall",
+    "kiosk",
+    "sales_area",
+    "shopping_centre",
+    "showroom_space",
+    "store",
+    "boutique",
+    "apartment_house",
+]
+
+
+SelogerListingsSearchOptionsUsesItem = Literal[
+    "living", "mixed", "commercial", "office", "industrial"
+]
+
+
+SelogerListingsSearchOptionsProjectTypesItem = Literal[
+    "flatsharing",
+    "investment",
+    "new_build",
+    "projected",
+    "resale",
+    "short_time_rental",
+    "stock",
+    "swap_apartment",
+    "life_annuity",
+]
+
+
+SelogerListingsSearchOptionsPriceType = Literal["default", "coldrent", "warmrent"]
+
+
+SelogerListingsSearchOptionsEnergyClassesItem = Literal["A", "B", "C", "D", "E", "F", "G"]
+
+
+SelogerListingsSearchOptionsEnergyTypesItem = Literal[
+    "heat_pump",
+    "underfloor",
+    "solar_power",
+    "solar_heat",
+    "thermic_panels",
+    "photovoltaic_panels",
+    "central",
+    "storey",
+]
+
+
+SelogerListingsSearchOptionsFeaturesItem = Literal[
+    "balcony_terrace",
+    "garden",
+    "parking_garage",
+    "kitchen_fully_equipped",
+    "bathroom_window",
+    "bathtub",
+    "cellar",
+    "vacant",
+    "pets_allowed",
+    "reduce_mobility_access",
+    "elevator",
+    "commission_free",
+    "swimming_pool",
+    "exclusive",
+    "assisted_living",
+    "houseboat",
+]
+
+
+SelogerListingsSearchOptionsFurnishedItem = Literal["full", "no", "not_applicable"]
+
+
+SelogerListingsSearchOptionsFloorsIncludedItem = Literal["groundfloor", "roof_storey", "others"]
+
+
+SelogerListingsSearchOptionsFloorsExcludedItem = Literal["groundfloor", "roof_storey"]
+
+
+SelogerListingsSearchOptionsSellerType = Literal["any", "private", "professional"]
+
+
+SelogerListingsSearchOptionsSubsidizedHousing = Literal["any", "yes", "no"]
+
+
+SelogerListingsSearchOptionsGoodwillSale = Literal["any", "yes", "no"]
+
+
+SelogerListingsSearchOptionsDeliveryTimeline = Literal[
+    "all", "now", "6_months", "12_months", "24_months"
+]
+
+
+SelogerListingsSearchOptionsKeywordsMatch = Literal["all", "any"]
+
+
+SelogerListingsSearchOptionsSort = Literal[
+    "relevance",
+    "newest",
+    "lowest_price",
+    "highest_price",
+    "lowest_price_per_m2",
+    "highest_price_per_m2",
+    "fewest_rooms",
+    "most_rooms",
+    "smallest",
+    "largest",
+]
+
+
 class _SelogerListingsSearchOptionsRequired(TypedDict):
-    url: str
-    """A seloger.com search, exactly as the browser shows it once the search is set up (place,
-    property types, filters, sort), its `page` the page to start at (page=2 is the second page).
-    Sort by date, newest first, with order=DateDesc. Every filter SeLoger reads is read; a
-    parameter SeLoger does not filter on is refused, never ignored. SeLoger serves the first
-    9,990 results of a search (333 pages): narrow it (a price range, a smaller place) for more.
-    Examples:
-    "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=House,Apartment&locations=AD08FR31096&order=DateDesc",
-    "https://www.seloger.com/classified-search?distributionTypes=Rent&estateTypes=Apartment&locations=AD08FR28808&priceMax=1500",
-    "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&projectTypes=New_Build&locations=AD08FR13100".
+    locations: List[str]
+    """Where: places as a person types them in SeLoger's search box (a city, a district, a
+    department, a region, a postal code, a street), each the first place the box suggests for it
+    (Soustons is the commune, Landes the department, 40140 the postal code with all its
+    communes); or a place by SeLoger's own id, used as it is (`AD08FR16201` Soustons,
+    `AD08FR31096` Paris, `AD06FR41` Landes, `POCOFR2378` 40140): each record's
+    `location.place_ids` gives them. Several places are searched together. A former numeric id
+    of SeLoger's (400310, or `ci=400310` in its old addresses) is not a place its search takes,
+    and its box reads it as another place (the postal code 40310): it is refused; name the place
+    instead. A search's `url` is no longer taken (3.0.0): write its places and filters as
+    options. Examples: ["Soustons"], ["Lyon", "Villeurbanne"], ["AD08FR31096"].
     """
 
 
 class SelogerListingsSearchOptions(_SelogerListingsSearchOptionsRequired, total=False):
     """The options of ``seloger/listings/search``."""
 
+    transaction: SelogerListingsSearchOptionsTransaction
+    """To buy, to rent, or SeLoger's auctions (voluntary, compulsory); its distributionTypes.
+    Default: "buy".
+    """
+    property_types: List[SelogerListingsSearchOptionsPropertyTypesItem]
+    """The kinds of property, SeLoger's own (estateTypes): houses, apartments, senior residences,
+    parking spaces and garages, plots of land, other (miscellaneous), offices, shops and
+    commercial premises (trading), hotels and restaurants, warehouses and workshops, farms and
+    forests, buildings. The search box's default: houses and apartments. Default: ["house",
+    "apartment"]. Examples: ["apartment"].
+    """
+    property_subtypes: List[SelogerListingsSearchOptionsPropertySubtypesItem]
+    """Kinds within the property types, SeLoger's own (estateSubTypes): a loft, a duplex, a studio,
+    a penthouse, a villa, a castle, a farmhouse, a town house... All when empty. Default: [].
+    Examples: ["loft", "duplex"].
+    """
+    uses: List[SelogerListingsSearchOptionsUsesItem]
+    """What the property is for (useFor): living, mixed, commercial, office, industrial. All when
+    empty. Default: [].
+    """
+    project_types: List[SelogerListingsSearchOptionsProjectTypesItem]
+    """SeLoger's kinds of sale or rent (projectTypes): new builds, resales (old properties),
+    projects off-plan (projected), life annuities (viager), investment; flat shares, classic
+    rents (stock), holiday lets (short_time_rental), flat swaps. Empty: SeLoger's own for the
+    search, as its page applies them (a sale of homes: resales, new builds, projects, life
+    annuities; a rent of homes: classic rents and flat shares, never holiday lets). Default: [].
+    Examples: ["new_build"].
+    """
+    price_min: float
+    """The lowest price, in euros: a sale's, or a month's rent."""
+    price_max: float
+    """The highest price, in euros: a sale's, or a month's rent."""
+    price_type: SelogerListingsSearchOptionsPriceType
+    """How a rent's price_min and price_max are read (priceType): SeLoger's default, without
+    charges (coldrent), or charges included (warmrent, the form's « charges comprises »).
+    Default: "default".
+    """
+    area_min: float
+    """The smallest living area, in m²."""
+    area_max: float
+    """The largest living area, in m²."""
+    land_area_min: float
+    """The smallest land, in m² (plotSpace)."""
+    land_area_max: float
+    """The largest land, in m²."""
+    rooms_min: int
+    """The fewest rooms (pièces: bedrooms and living rooms)."""
+    rooms_max: int
+    """The most rooms."""
+    bedrooms_min: int
+    """The fewest bedrooms."""
+    bedrooms_max: int
+    """The most bedrooms."""
+    year_built_min: int
+    """Built in this year or later (yearOfConstruction)."""
+    year_built_max: int
+    """Built in this year or before."""
+    energy_classes: List[SelogerListingsSearchOptionsEnergyClassesItem]
+    """The listings of these energy classes (DPE) only. All when empty. Default: []. Examples:
+    ["A", "B", "C"].
+    """
+    energy_types: List[SelogerListingsSearchOptionsEnergyTypesItem]
+    """Heating and energy (energyTypes): a heat pump, underfloor heating, solar power or heat,
+    thermal or photovoltaic panels, central heating, heating by floor (storey). All when empty.
+    Default: [].
+    """
+    features: List[SelogerListingsSearchOptionsFeaturesItem]
+    """The search form's features (featuresIncluded), each one narrowing the search to the listings
+    that have it: a balcony or terrace, a garden, a parking space or garage, a fitted kitchen, a
+    bathroom with a window, a bathtub, a cellar, vacant, pets allowed, access for reduced
+    mobility, an elevator, no agency fee, a pool, an exclusive listing, assisted living, a
+    houseboat. Default: []. Examples: ["balcony_terrace", "elevator"].
+    """
+    furnished: List[SelogerListingsSearchOptionsFurnishedItem]
+    """Furnished (full), unfurnished (no), or not applicable: SeLoger's furnished. All when empty.
+    Default: [].
+    """
+    floors_included: List[SelogerListingsSearchOptionsFloorsIncludedItem]
+    """Only on these floors (locationsInBuildingIncluded): the ground floor, the top floor, the
+    others. All when empty. Default: [].
+    """
+    floors_excluded: List[SelogerListingsSearchOptionsFloorsExcludedItem]
+    """Never on these floors (locationsInBuildingExcluded): the ground floor, the top floor. None
+    when empty. Default: [].
+    """
+    build_states: List[Literal["need_of_renovation"]]
+    """Only properties to renovate (buildState, the form's « à rénover »). All when empty. Default:
+    [].
+    """
+    listings_display: List[Literal["exclusive_mandate"]]
+    """Only listings under an exclusive mandate (listingsDisplay). All when empty. Default: []."""
+    seller_type: SelogerListingsSearchOptionsSellerType
+    """Listings by private owners only, by professionals only (agencies, developers), or both
+    (classifiedBusiness). Default: "any".
+    """
+    subsidized_housing: SelogerListingsSearchOptionsSubsidizedHousing
+    """Subsidized housing, which asks a certificate of eligibility
+    (certificateOfEligibilityNeeded): only it (yes), none of it (no), or both. Default: "any".
+    """
+    goodwill_sale: SelogerListingsSearchOptionsGoodwillSale
+    """A business's goodwill for sale (isSaleGoodwill, a « cession de fonds de commerce »): only
+    (yes), none (no), or both. Default: "any".
+    """
+    available_before: str
+    """Available by this date (availableFromMax, 2027-06-30): a new build's delivery, a rent's
+    availability. Not with delivery_timeline.
+    """
+    delivery_timeline: SelogerListingsSearchOptionsDeliveryTimeline
+    """Available now, or within 6, 12 or 24 months from today, as the search form offers it
+    (deliveryTimeline), or at any time (all). Not with available_before. Default: "all".
+    """
+    available_without_date: bool
+    """With available_before or delivery_timeline, the listings that give no availability date come
+    too (availableFromIsLooseMode). Default: false.
+    """
+    keywords: List[str]
+    """Words the listings say, as the search form's keywords (parquet, moulures). None when empty.
+    Default: []. Examples: ["parquet", "cheminée"].
+    """
+    keywords_match: SelogerListingsSearchOptionsKeywordsMatch
+    """With two keywords or more, listings that say them all, or any of them (keywordsIsLooseMode).
+    Default: "all".
+    """
+    sort: SelogerListingsSearchOptionsSort
+    """The order, as the search page's sort menu offers it: SeLoger's relevance, the newest first,
+    the lowest or highest price, the lowest or highest price per m², the fewest or most rooms,
+    the smallest or largest living area first. Default: "relevance".
+    """
+    page: int
+    """The page to start at, 30 listings a page; `next` goes on from there. SeLoger serves the
+    first 9,990 results of a search (333 pages): narrow it (a price range, a smaller place) for
+    more. Default: 1.
+    """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
-    given with (otherwise `invalid_cursor`). Leave it out to start at the URL's page.
+    given with (otherwise `invalid_cursor`).
     """
 
 
@@ -13750,8 +14124,8 @@ class SelogerListingsSearchRecordLocation(TypedDict):
     address_published: bool
     """The seller shows the street on the listing's page (a search never gives it)."""
     place_ids: List[SelogerListingsSearchRecordLocationPlaceIdsItem]
-    """SeLoger's places the listing is in, from the smallest: each id can be a search's
-    `locations=`.
+    """SeLoger's places the listing is in, from the smallest: each id can be one of a search's
+    locations.
     """
     transport: List[SelogerListingsSearchRecordLocationTransportItem]
     """The lines nearby the card shows, by kind."""
@@ -16275,8 +16649,11 @@ class XProfilesGetOptions(_XProfilesGetOptionsRequired, total=False):
     """The options of ``x/profiles/get``."""
 
     account: str
-    """The connected X account to read with (GET /v2/accounts). Left out, the platform takes the
-    first of your X accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """A connected X account to read with (the profile's like count, its professional profile's
+    type and X's earlier verification come back with one), connected with POST /v2/accounts
+    {"site": "x", "cookies": ...} (GET /v2/accounts lists yours). Left out, the call goes out
+    signed out, as a visitor's browser: never an account taken in silence. Examples:
+    "acc_7Hq2Kd9mX4pL".
     """
 
 
@@ -16284,7 +16661,7 @@ class XProfilesGetRecordProfessional(TypedDict):
     """The professional profile the account declared; null when it declared none."""
 
     type: Optional[str]
-    """business or creator."""
+    """business or creator; with a connected account only."""
     categories: List[Optional[str]]
     """As X names them (Media Personality)."""
 
@@ -16357,11 +16734,11 @@ class XProfilesGetRecord(TypedDict):
     media_count: Optional[int]
     """Its tweets with a photo or a video."""
     like_count: Optional[int]
-    """The tweets the account liked."""
+    """The tweets the account liked; with a connected account only."""
     is_blue_verified: Optional[bool]
     """The check mark next to the name, whatever its colour."""
     is_verified: Optional[bool]
-    """X's earlier verification."""
+    """X's earlier verification; with a connected account only."""
     verified_type: Optional[str]
     """business (gold check) or government (grey check), when X says so."""
     is_protected: Optional[bool]
@@ -16376,7 +16753,7 @@ class XProfilesGetRecord(TypedDict):
     pinned_tweet_ids: List[str]
     """The tweet pinned at the top of its posts."""
     is_identity_verified: Optional[bool]
-    """Whether X checked an identity document."""
+    """Whether X checked an identity document; with a connected account only."""
     verified_since: Optional[str]
     """Since when it is verified; null when it is not, or when X writes a date outside the
     calendar.
@@ -16401,6 +16778,10 @@ class XProfilesGetRecord(TypedDict):
     """Whether it hides them on its profile."""
     is_subscribable: Optional[bool]
     """Whether the account sells subscriptions."""
+    subscriber_count: Optional[int]
+    """How many subscribe to the account (X Subscriptions), as x.com tells a visitor signed out;
+    null with a connected account, whose answer from X does not carry it.
+    """
     birthdate: Optional[XProfilesGetRecordBirthdate]
     """The birth date the profile shows; null when it shows none."""
     observed_at: str
@@ -17109,6 +17490,39 @@ class XTimelineListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- x/tweets/delete
+
+
+class XTweetsDeleteOptions(TypedDict):
+    """The options of ``x/tweets/delete``."""
+
+    tweet: str
+    """The tweet to delete: its address on x.com (https://x.com/i/status/2122000000000000001, or
+    with the account's handle in place of `i`) or its id alone (2122000000000000001). Examples:
+    "https://x.com/i/status/2122000000000000001", "2122000000000000001".
+    """
+    account: str
+    """The connected X account that posted the tweet (GET /v2/accounts). Always given: a deletion
+    is never sent from an account you did not name. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class XTweetsDeleteRecord(TypedDict):
+    """A record of ``x/tweets/delete``. With ``fields``, only the fields asked come."""
+
+    object: Literal["tweet"]
+    id: str
+    """The tweet's id."""
+    url: str
+    """The address the tweet had on x.com."""
+    deleted: Literal[True]
+    """X says the tweet is deleted, as it says of one deleted before."""
+    source_url: str
+    """The tweet's page on x.com."""
+    observed_at: str
+    """When X said it deleted the tweet, UTC."""
+
+
 # -- x/tweets/get
 
 
@@ -17469,8 +17883,10 @@ class XTweetsListOptions(_XTweetsListOptionsRequired, total=False):
     tab, videos or photos. Default: "posts".
     """
     account: str
-    """The connected X account to read with (GET /v2/accounts). Left out, the platform takes the
-    first of your X accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """A connected X account to read with (every tab and page, and the fields a visitor is not
+    shown), connected with POST /v2/accounts {"site": "x", "cookies": ...} (GET /v2/accounts
+    lists yours). Left out, the call goes out signed out, as a visitor's browser, and reads the
+    profile's 5 latest posts: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile and tab
@@ -17750,7 +18166,8 @@ class XTweetsListRecord(TypedDict):
     """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
     observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
     a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which).
+    which). Signed out, its author has what x.com shows a visitor beside a post (id, handle,
+    name, bio, location, counts, avatar, verification, label), the rest null.
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -20521,6 +20938,579 @@ class YoutubeVideosSearchRecord(TypedDict):
     source_url: str
     """The results page of youtube.com for this search."""
     observed_at: str
+
+
+# -- zillow/homes/get
+
+
+class ZillowHomesGetOptions(TypedDict):
+    """The options of ``zillow/homes/get``."""
+
+    home: str
+    """The home: its zpid (58299358, the `id` of zillow/homes/search) or its page on Zillow
+    (https://www.zillow.com/homedetails/4306-Walhill-Ln-Austin-TX-78759/58299358_zpid/).
+    Examples: "58299358",
+    "https://www.zillow.com/homedetails/4306-Walhill-Ln-Austin-TX-78759/58299358_zpid/".
+    """
+
+
+class ZillowHomesGetRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The asking price; null when Zillow shows none (a sold home in a state that does not disclose
+    sale prices).
+    """
+    currency: Literal["USD"]
+
+
+class ZillowHomesGetRecordZestimate(TypedDict):
+    """Zillow's estimate of the home's value, when it gives one, and its range."""
+
+    value: Optional[float]
+    """In USD."""
+    low_percent: Optional[float]
+    """How far below the value its range goes, in percent (7)."""
+    high_percent: Optional[float]
+    """How far above, in percent (9)."""
+    value_30_days_ago: Optional[float]
+    """The Zestimate 30 days ago, in USD."""
+
+
+class ZillowHomesGetRecordRentZestimate(TypedDict):
+    value: Optional[float]
+    """Zillow's estimate of its monthly rent, in USD."""
+    value_30_days_ago: Optional[float]
+
+
+class ZillowHomesGetRecordLivingArea(TypedDict):
+    value: Optional[float]
+    unit: Optional[str]
+    """Square Feet."""
+
+
+class ZillowHomesGetRecordLot(TypedDict):
+    value: Optional[float]
+    unit: Optional[str]
+    """Acres or Square Feet, as Zillow writes it."""
+
+
+class ZillowHomesGetRecordAddress(TypedDict):
+    line: Optional[str]
+    city: Optional[str]
+    state_code: Optional[str]
+    """TX."""
+    postal_code: Optional[str]
+    county: Optional[str]
+    """Travis County."""
+    county_fips: Optional[str]
+    """The county's FIPS code (48453)."""
+    neighborhood: Optional[str]
+    subdivision: Optional[str]
+    community: Optional[str]
+    """A new-home community's name."""
+    country: Optional[str]
+    """USA."""
+
+
+class ZillowHomesGetRecordLocation(TypedDict):
+    lat: float
+    lng: float
+
+
+class ZillowHomesGetRecordSold(TypedDict):
+    """Its last sale on record: its price and day. Null for a home with none."""
+
+    price: Optional[float]
+    """The sale price, when the state discloses it (null in Texas, 07/12)."""
+    date: Optional[str]
+    """The day of the sale (2022-08-31)."""
+
+
+class ZillowHomesGetRecordOpenHousesItem(TypedDict):
+    start: Optional[str]
+    """2026-12-12T13:00:00."""
+    end: Optional[str]
+
+
+class ZillowHomesGetRecordPriceHistoryItem(TypedDict):
+    date: Optional[str]
+    """2026-12-01."""
+    event: Optional[str]
+    """Listed for sale, Price change, Pending sale, Sold."""
+    price: Optional[float]
+    """In the home's price.currency; null when the page shows none (a sale in Texas, which does not
+    disclose it).
+    """
+    price_per_sqft: Optional[float]
+    change_rate: Optional[float]
+    """As Zillow computes it: the change from the event with a price before it in the list, as a
+    ratio (-0.0045: $1,095,000 after $1,100,000).
+    """
+    source: Optional[str]
+    """Where Zillow had it: an MLS, Public Record, Agent Provided."""
+    buyer_agent: Optional[str]
+    seller_agent: Optional[str]
+    rental: bool
+    """An event of a rental listing (listed for rent, rent changed): the list holds both; a sale's
+    history is the events with rental false.
+    """
+
+
+class ZillowHomesGetRecordTaxHistoryItem(TypedDict):
+    year: Optional[int]
+    tax_paid: Optional[float]
+    """In USD."""
+    tax_change_rate: Optional[float]
+    assessed_value: Optional[float]
+    """In USD."""
+    value_change_rate: Optional[float]
+
+
+class ZillowHomesGetRecordHomeValueHistoryItem(TypedDict):
+    date: Optional[str]
+    value: Optional[float]
+
+
+class ZillowHomesGetRecordSchoolsItemThemedRatingsItem(TypedDict):
+    name: Optional[str]
+    """Test scores rating, Student growth rating..."""
+    rating: Optional[float]
+
+
+class ZillowHomesGetRecordSchoolsItem(TypedDict):
+    name: Optional[str]
+    rating: Optional[float]
+    """GreatSchools' rating out of 10."""
+    grades: Optional[str]
+    """PK-5."""
+    level: Optional[str]
+    """Primary, Middle, High."""
+    distance_mi: Optional[float]
+    """From the home, in miles."""
+    url: Optional[str]
+    """The school's page on GreatSchools."""
+    district: Optional[str]
+    enrollment: Optional[float]
+    student_teacher_ratio: Optional[float]
+    themed_ratings: List[ZillowHomesGetRecordSchoolsItemThemedRatingsItem]
+    id: Optional[str]
+
+
+class ZillowHomesGetRecordPhotosItem(TypedDict):
+    url: str
+    """The photo at the largest size Zillow gives (1536 px wide)."""
+    width: Optional[float]
+    caption: Optional[str]
+
+
+class ZillowHomesGetRecordTours(TypedDict):
+    three_d: bool
+    viewer_urls: List[str]
+    """Its 3D tour and interactive floor plan, in Zillow's viewer."""
+    floor_plan_url: Optional[str]
+    """A builder's interactive floor plan, on the builder's provider."""
+
+
+class ZillowHomesGetRecordAgent(TypedDict):
+    """The listing agent, as the listing credits them."""
+
+    name: Optional[str]
+    phone: Optional[str]
+    """E.164: +13256659116."""
+    phone_as_written: Optional[str]
+    """(325) 665-9116."""
+    email: Optional[str]
+    license: Optional[str]
+
+
+class ZillowHomesGetRecordCoAgent(TypedDict):
+    """A second listing agent."""
+
+    name: Optional[str]
+    phone: Optional[str]
+    """E.164: +13256659116."""
+    phone_as_written: Optional[str]
+    """(325) 665-9116."""
+    email: Optional[str]
+    license: Optional[str]
+
+
+class ZillowHomesGetRecordBrokerage(TypedDict):
+    name: Optional[str]
+    phone: Optional[str]
+    """E.164."""
+    phone_as_written: Optional[str]
+
+
+class ZillowHomesGetRecordBuyerAgent(TypedDict):
+    """A sold home's buyer's agent, when the MLS gives one."""
+
+    name: Optional[str]
+    license: Optional[str]
+    brokerage: Optional[str]
+
+
+class ZillowHomesGetRecordMls(TypedDict):
+    name: Optional[str]
+    """Unlock MLS."""
+    id: Optional[str]
+    """The listing's number in that MLS (7331408)."""
+    disclaimer: Optional[str]
+    """The MLS's own terms for its data, as the page shows them."""
+    last_checked: Optional[str]
+    """When Zillow last checked the MLS, in the MLS's own words and zone."""
+    last_updated: Optional[str]
+
+
+class ZillowHomesGetRecordFlags(TypedDict):
+    for_sale_by_agent: bool
+    for_sale_by_owner: bool
+    pending: bool
+    new_construction: bool
+    foreclosure: bool
+    bank_owned: bool
+    auction: bool
+    open_house: bool
+    coming_soon: bool
+    showcase: bool
+    """Zillow's Showcase listing (its richer page, a paid product)."""
+    premier_builder: bool
+    """A builder on Zillow's Premier Builder program."""
+
+
+class ZillowHomesGetRecordIds(TypedDict):
+    zpid: str
+    parcel_id: Optional[str]
+    """The county's parcel number."""
+    mls_listing_id: Optional[str]
+    provider_listing_id: Optional[str]
+    """The listing's id at the feed that gave it (a builder's)."""
+    pals_ids: List[str]
+    """The listing's ids in Zillow's feeds."""
+    city_id: Optional[str]
+    """Zillow's region ids, for its own searches."""
+    zipcode_id: Optional[str]
+    neighborhood_id: Optional[str]
+    county_id: Optional[str]
+
+
+class ZillowHomesGetRecord(TypedDict):
+    """A record of ``zillow/homes/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["home"]
+    """The kind of record: a home on Zillow."""
+    id: str
+    """Zillow's id for the home, its zpid (58299358)."""
+    url: Optional[str]
+    """The home's page on Zillow."""
+    status: Optional[str]
+    """Zillow's status: for_sale, pending, recently_sold, off_market, for_rent..."""
+    listing_type: Optional[str]
+    """Who sells, as Zillow says it: For Sale by Agent, For Sale by Owner, New Construction Plan."""
+    home_type: Optional[str]
+    """single_family, townhouse, condo, multi_family, lot, manufactured, apartment."""
+    property_type: Optional[str]
+    """The kind of home as the page writes it: Single Family, Multi Family, Condo."""
+    price: ZillowHomesGetRecordPrice
+    zestimate: ZillowHomesGetRecordZestimate
+    """Zillow's estimate of the home's value, when it gives one, and its range."""
+    rent_zestimate: ZillowHomesGetRecordRentZestimate
+    beds: Optional[float]
+    baths: Optional[float]
+    living_area: ZillowHomesGetRecordLivingArea
+    lot: Optional[ZillowHomesGetRecordLot]
+    year_built: Optional[float]
+    description: Optional[str]
+    """The listing's description, whole."""
+    address: ZillowHomesGetRecordAddress
+    location: Optional[ZillowHomesGetRecordLocation]
+    time_zone: Optional[str]
+    """The home's time zone: America/Chicago."""
+    days_on_zillow: Optional[float]
+    sold: Optional[ZillowHomesGetRecordSold]
+    """Its last sale on record: its price and day. Null for a home with none."""
+    page_views: Optional[float]
+    """The listing's views on Zillow."""
+    favorites: Optional[float]
+    """How many Zillow users saved it."""
+    open_houses: List[ZillowHomesGetRecordOpenHousesItem]
+    """Its open houses to come, in the home's local time, without a zone."""
+    price_history: List[ZillowHomesGetRecordPriceHistoryItem]
+    """The home's events on Zillow, newest first: listed, price change, pending, sold, listed for
+    rent...
+    """
+    tax_history: List[ZillowHomesGetRecordTaxHistoryItem]
+    property_tax_rate: Optional[float]
+    """In percent (1.46)."""
+    hoa_fee_monthly: Optional[float]
+    """In USD."""
+    home_value_history: List[ZillowHomesGetRecordHomeValueHistoryItem]
+    """The home's value month by month, as Zillow's chart draws it (its Zestimate's history)."""
+    schools: List[ZillowHomesGetRecordSchoolsItem]
+    photos: List[ZillowHomesGetRecordPhotosItem]
+    photo_count: Optional[float]
+    tours: ZillowHomesGetRecordTours
+    new_construction_type: Optional[str]
+    """A new home: plan, a builder's floor plan still to build (no street address, its price the
+    lowest it sells at), or spec, a new home built or being built. Null for any other home.
+    """
+    plan_name: Optional[str]
+    """A builder's plan's name (Coolidge)."""
+    agent: Optional[ZillowHomesGetRecordAgent]
+    """The listing agent, as the listing credits them."""
+    co_agent: Optional[ZillowHomesGetRecordCoAgent]
+    """A second listing agent."""
+    brokerage: Optional[ZillowHomesGetRecordBrokerage]
+    buyer_agent: Optional[ZillowHomesGetRecordBuyerAgent]
+    """A sold home's buyer's agent, when the MLS gives one."""
+    mls: Optional[ZillowHomesGetRecordMls]
+    flags: ZillowHomesGetRecordFlags
+    facts: Dict[str, Any]
+    """Every fact of the home the MLS gives, under Zillow's own names, those that hold a value
+    (heating, cooling, parkingFeatures, appliances, constructionMaterials, roofType, hoaFee,
+    atAGlanceFacts...): from about 30 to 70 a home.
+    """
+    ids: ZillowHomesGetRecordIds
+    source_url: str
+    """The home's page these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- zillow/homes/search
+
+
+ZillowHomesSearchOptionsStatus = Literal["for_sale", "sold"]
+
+
+ZillowHomesSearchOptionsHomeTypesItem = Literal[
+    "houses", "townhomes", "multi_family", "condos", "lots_land", "apartments", "manufactured"
+]
+
+
+ZillowHomesSearchOptionsSort = Literal[
+    "relevance", "newest", "price_high", "price_low", "beds", "baths", "size"
+]
+
+
+class _ZillowHomesSearchOptionsRequired(TypedDict):
+    location: str
+    """Where to search, as Zillow's search box takes it: a city with its state ("Austin, TX"), a
+    ZIP code ("78704"), a neighborhood ("Hyde Park, Austin, TX"), a county ("Travis County, TX")
+    or a state. Zillow's first suggestion for it is the place searched; an address is not a
+    place (`place_not_found`). Examples: "Austin, TX", "78704", "Hyde Park, Austin, TX".
+    """
+
+
+class ZillowHomesSearchOptions(_ZillowHomesSearchOptionsRequired, total=False):
+    """The options of ``zillow/homes/search``."""
+
+    status: ZillowHomesSearchOptionsStatus
+    """Homes for sale, or recently sold (Zillow's Sold: the last months' sales, their price when
+    the state discloses it). Default: "for_sale".
+    """
+    price_min: int
+    """The lowest price, in USD (a sold home's last asking or sale price, as Zillow filters it).
+    Examples: 400000.
+    """
+    price_max: int
+    """The highest price, in USD. Examples: 700000."""
+    beds_min: int
+    """At least this many bedrooms (Zillow's 1+ to 5+). Examples: 3."""
+    beds_max: int
+    """At most this many bedrooms. With `beds_min` the same, exactly that many (Zillow's exact
+    match). Examples: 3.
+    """
+    baths_min: float
+    """At least this many bathrooms (Zillow's 1+, 1.5+, 2+, 3+, 4+). Examples: 2."""
+    home_types: List[ZillowHomesSearchOptionsHomeTypesItem]
+    """Only these kinds of homes, as Zillow's Property type menu names them; every kind when not
+    set. Each home's `home_type` names its kind as Zillow's data does: houses single_family,
+    townhomes townhouse, condos condo, multi_family multi_family, lots_land lot, apartments
+    apartment, manufactured manufactured. Examples: ["houses", "townhomes"].
+    """
+    sort: ZillowHomesSearchOptionsSort
+    """The list's order, as Zillow's Sort menu: its own (Homes for You), the newest listings first,
+    the dearest or the cheapest first, the most bedrooms, bathrooms or square feet first.
+    Default: "relevance".
+    """
+    page: int
+    """The page to start at, 41 homes a page; `next` goes on from it with `cursor`. Zillow shows 20
+    pages of a search. Default: 1.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at `page`.
+    """
+
+
+class ZillowHomesSearchRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The asking price; a sold home's sale price (as sold.price); null when Zillow shows none (a
+    sold home in Texas, which does not disclose sale prices).
+    """
+    currency: Literal["USD"]
+
+
+class ZillowHomesSearchRecordPriceChange(TypedDict):
+    """The last price change, when the card shows one."""
+
+    amount: Optional[float]
+    """In USD, negative for a cut (-7900)."""
+    date: Optional[str]
+    """The day it changed (2026-11-12)."""
+    label: Optional[str]
+    """As the card says it: $7,900 (Nov 12)."""
+
+
+class ZillowHomesSearchRecordSold(TypedDict):
+    """A sold home: its sale price and day. Null for a home on the market."""
+
+    price: Optional[float]
+    """The sale price, when the state discloses it (null in Texas, 07/12)."""
+    date: Optional[str]
+    """The day it sold (2026-12-04)."""
+
+
+class ZillowHomesSearchRecordLot(TypedDict):
+    value: Optional[float]
+    unit: Optional[str]
+    """acres or sqft, as Zillow gives it."""
+
+
+class ZillowHomesSearchRecordAddress(TypedDict):
+    full: Optional[str]
+    """4306 Walhill Ln, Austin, TX 78759. A builder's plan has no street yet: its name and its
+    community (Coolidge Plan, Cameron Place), its city and postal code still given.
+    """
+    line: Optional[str]
+    unit: Optional[str]
+    """# 1 & 2, Apt 1601."""
+    city: Optional[str]
+    state_code: Optional[str]
+    """TX."""
+    postal_code: Optional[str]
+    country: Optional[str]
+    """USA."""
+    undisclosed: bool
+    """Zillow hides the address at the seller's request."""
+
+
+class ZillowHomesSearchRecordLocation(TypedDict):
+    lat: float
+    lng: float
+
+
+class ZillowHomesSearchRecordOpenHousesItem(TypedDict):
+    start: Optional[str]
+    """2026-12-12T13:00:00."""
+    end: Optional[str]
+
+
+class ZillowHomesSearchRecordBrokerage(TypedDict):
+    name: Optional[str]
+    """eXp Realty, LLC."""
+    logo_url: Optional[str]
+    agent_line: Optional[str]
+    """The agent and license some MLSs require on the card: Kyle Lancaster TREC #736711."""
+
+
+class ZillowHomesSearchRecordFlags(TypedDict):
+    for_sale_by_agent: bool
+    for_sale_by_owner: bool
+    new_construction: bool
+    coming_soon: bool
+    open_house: bool
+    showcase: bool
+    """Zillow's Showcase listing (its richer page, a paid product)."""
+    featured: bool
+    """A placement paid on Zillow."""
+    premier_builder: bool
+    paid_builder: bool
+    """A builder's home placed by a paid program."""
+    zillow_owned: bool
+    three_d_tour: bool
+    video: bool
+    non_owner_occupied: bool
+    """Zillow says the home is not lived in by its owner."""
+
+
+class ZillowHomesSearchRecordIds(TypedDict):
+    zpid: str
+    pals_id: Optional[str]
+    """The listing's id in Zillow's feed: its MLS's code and the MLS number (27001_7331408)."""
+    provider_listing_id: Optional[str]
+    """A builder's or a feed's own id for the listing."""
+
+
+class ZillowHomesSearchRecord(TypedDict):
+    """A record of ``zillow/homes/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["home"]
+    """The kind of record: a home on Zillow."""
+    id: str
+    """Zillow's id for the home, its zpid (58299358): zillow/homes/get takes it."""
+    position: int
+    """Its place in the search, across pages (page 2 starts at 42)."""
+    url: Optional[str]
+    """The home's page on Zillow."""
+    status: Optional[str]
+    """Zillow's status: for_sale, recently_sold, pending..."""
+    status_label: Optional[str]
+    """The status as the card says it: Active, Sold, Pending."""
+    listing_type: Optional[str]
+    """Who sells, as the card's label says it: For Sale by Agent, For Sale by Owner, New
+    Construction Spec... For a new home read `new_construction_type`: this label swaps plan and
+    spec (07/12).
+    """
+    home_type: Optional[str]
+    """single_family, townhouse, condo, multi_family, lot, manufactured, apartment."""
+    price: ZillowHomesSearchRecordPrice
+    price_change: Optional[ZillowHomesSearchRecordPriceChange]
+    """The last price change, when the card shows one."""
+    sold: Optional[ZillowHomesSearchRecordSold]
+    """A sold home: its sale price and day. Null for a home on the market."""
+    zestimate: Optional[float]
+    """Zillow's estimate of the home's value, in USD; null when Zillow shows none for it."""
+    rent_zestimate: Optional[float]
+    """Zillow's estimate of its monthly rent, in USD."""
+    tax_assessed_value: Optional[float]
+    """Its last tax assessment, in USD."""
+    beds: Optional[float]
+    baths: Optional[float]
+    """Bathrooms, as Zillow counts them (2.5)."""
+    living_area_sqft: Optional[float]
+    """The living area, in square feet."""
+    lot: Optional[ZillowHomesSearchRecordLot]
+    address: ZillowHomesSearchRecordAddress
+    location: Optional[ZillowHomesSearchRecordLocation]
+    days_on_zillow: Optional[float]
+    """Days since it was listed; 0 for a builder's plan, as Zillow counts it."""
+    coming_soon_date: Optional[str]
+    """A Coming soon home: the day it goes on the market."""
+    available_at: Optional[str]
+    """When the home is available, as Zillow writes it."""
+    open_houses: List[ZillowHomesSearchRecordOpenHousesItem]
+    """Its open houses to come, in the home's local time (Zillow's own clock for the home), without
+    a zone.
+    """
+    card_text: Optional[str]
+    """The card's banner: Open: Sat 1-4pm (12/12), Crisp white interiors, Showcase."""
+    photos: List[str]
+    """The card's photos, at the size the list shows them."""
+    brokerage: ZillowHomesSearchRecordBrokerage
+    builder: Optional[str]
+    """A new home's builder, as the card names it."""
+    new_construction_type: Optional[str]
+    """A new home: plan, a builder's floor plan still to build (no street address, its price the
+    lowest it sells at: $422,590+), or spec, a new home built or being built. Null for any other
+    home.
+    """
+    flags: ZillowHomesSearchRecordFlags
+    ids: ZillowHomesSearchRecordIds
+    source_url: str
+    """The search these values were read from, its page included."""
+    observed_at: str
+    """When they were read, UTC."""
 
 
 # -- Lobstr's typed operations
@@ -25448,7 +26438,43 @@ class _SelogerListingsSearchOperation:
     def __call__(
         self,
         *,
-        url: str,
+        locations: List[str],
+        transaction: Optional[SelogerListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[SelogerListingsSearchOptionsPropertyTypesItem]] = None,
+        property_subtypes: Optional[List[SelogerListingsSearchOptionsPropertySubtypesItem]] = None,
+        uses: Optional[List[SelogerListingsSearchOptionsUsesItem]] = None,
+        project_types: Optional[List[SelogerListingsSearchOptionsProjectTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        price_type: Optional[SelogerListingsSearchOptionsPriceType] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        year_built_min: Optional[int] = None,
+        year_built_max: Optional[int] = None,
+        energy_classes: Optional[List[SelogerListingsSearchOptionsEnergyClassesItem]] = None,
+        energy_types: Optional[List[SelogerListingsSearchOptionsEnergyTypesItem]] = None,
+        features: Optional[List[SelogerListingsSearchOptionsFeaturesItem]] = None,
+        furnished: Optional[List[SelogerListingsSearchOptionsFurnishedItem]] = None,
+        floors_included: Optional[List[SelogerListingsSearchOptionsFloorsIncludedItem]] = None,
+        floors_excluded: Optional[List[SelogerListingsSearchOptionsFloorsExcludedItem]] = None,
+        build_states: Optional[List[Literal["need_of_renovation"]]] = None,
+        listings_display: Optional[List[Literal["exclusive_mandate"]]] = None,
+        seller_type: Optional[SelogerListingsSearchOptionsSellerType] = None,
+        subsidized_housing: Optional[SelogerListingsSearchOptionsSubsidizedHousing] = None,
+        goodwill_sale: Optional[SelogerListingsSearchOptionsGoodwillSale] = None,
+        available_before: Optional[str] = None,
+        delivery_timeline: Optional[SelogerListingsSearchOptionsDeliveryTimeline] = None,
+        available_without_date: Optional[bool] = None,
+        keywords: Optional[List[str]] = None,
+        keywords_match: Optional[SelogerListingsSearchOptionsKeywordsMatch] = None,
+        sort: Optional[SelogerListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -25459,18 +26485,99 @@ class _SelogerListingsSearchOperation:
         agency's phone included.
 
         Args:
-            url: A seloger.com search, exactly as the browser shows it once the search is set up
-                (place, property types, filters, sort), its `page` the page to start at (page=2 is
-                the second page). Sort by date, newest first, with order=DateDesc. Every filter
-                SeLoger reads is read; a parameter SeLoger does not filter on is refused, never
-                ignored. SeLoger serves the first 9,990 results of a search (333 pages): narrow it
-                (a price range, a smaller place) for more. Examples:
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=House,Apartment&locations=AD08FR31096&order=DateDesc",
-                "https://www.seloger.com/classified-search?distributionTypes=Rent&estateTypes=Apartment&locations=AD08FR28808&priceMax=1500",
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&projectTypes=New_Build&locations=AD08FR13100".
+            locations: Where: places as a person types them in SeLoger's search box (a city, a
+                district, a department, a region, a postal code, a street), each the first place the
+                box suggests for it (Soustons is the commune, Landes the department, 40140 the
+                postal code with all its communes); or a place by SeLoger's own id, used as it is
+                (`AD08FR16201` Soustons, `AD08FR31096` Paris, `AD06FR41` Landes, `POCOFR2378`
+                40140): each record's `location.place_ids` gives them. Several places are searched
+                together. A former numeric id of SeLoger's (400310, or `ci=400310` in its old
+                addresses) is not a place its search takes, and its box reads it as another place
+                (the postal code 40310): it is refused; name the place instead. A search's `url` is
+                no longer taken (3.0.0): write its places and filters as options. Examples:
+                ["Soustons"], ["Lyon", "Villeurbanne"], ["AD08FR31096"].
+            transaction: To buy, to rent, or SeLoger's auctions (voluntary, compulsory); its
+                distributionTypes. Default: "buy".
+            property_types: The kinds of property, SeLoger's own (estateTypes): houses,
+                apartments, senior residences, parking spaces and garages, plots of land, other
+                (miscellaneous), offices, shops and commercial premises (trading), hotels and
+                restaurants, warehouses and workshops, farms and forests, buildings. The search
+                box's default: houses and apartments. Default: ["house", "apartment"]. Examples:
+                ["apartment"].
+            property_subtypes: Kinds within the property types, SeLoger's own (estateSubTypes):
+                a loft, a duplex, a studio, a penthouse, a villa, a castle, a farmhouse, a town
+                house... All when empty. Default: []. Examples: ["loft", "duplex"].
+            uses: What the property is for (useFor): living, mixed, commercial, office,
+                industrial. All when empty. Default: [].
+            project_types: SeLoger's kinds of sale or rent (projectTypes): new builds, resales
+                (old properties), projects off-plan (projected), life annuities (viager),
+                investment; flat shares, classic rents (stock), holiday lets (short_time_rental),
+                flat swaps. Empty: SeLoger's own for the search, as its page applies them (a sale of
+                homes: resales, new builds, projects, life annuities; a rent of homes: classic rents
+                and flat shares, never holiday lets). Default: []. Examples: ["new_build"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            price_type: How a rent's price_min and price_max are read (priceType): SeLoger's
+                default, without charges (coldrent), or charges included (warmrent, the form's «
+                charges comprises »). Default: "default".
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (plotSpace).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            year_built_min: Built in this year or later (yearOfConstruction).
+            year_built_max: Built in this year or before.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            energy_types: Heating and energy (energyTypes): a heat pump, underfloor heating,
+                solar power or heat, thermal or photovoltaic panels, central heating, heating by
+                floor (storey). All when empty. Default: [].
+            features: The search form's features (featuresIncluded), each one narrowing the
+                search to the listings that have it: a balcony or terrace, a garden, a parking space
+                or garage, a fitted kitchen, a bathroom with a window, a bathtub, a cellar, vacant,
+                pets allowed, access for reduced mobility, an elevator, no agency fee, a pool, an
+                exclusive listing, assisted living, a houseboat. Default: []. Examples:
+                ["balcony_terrace", "elevator"].
+            furnished: Furnished (full), unfurnished (no), or not applicable: SeLoger's
+                furnished. All when empty. Default: [].
+            floors_included: Only on these floors (locationsInBuildingIncluded): the ground
+                floor, the top floor, the others. All when empty. Default: [].
+            floors_excluded: Never on these floors (locationsInBuildingExcluded): the ground
+                floor, the top floor. None when empty. Default: [].
+            build_states: Only properties to renovate (buildState, the form's « à rénover »).
+                All when empty. Default: [].
+            listings_display: Only listings under an exclusive mandate (listingsDisplay). All
+                when empty. Default: [].
+            seller_type: Listings by private owners only, by professionals only (agencies,
+                developers), or both (classifiedBusiness). Default: "any".
+            subsidized_housing: Subsidized housing, which asks a certificate of eligibility
+                (certificateOfEligibilityNeeded): only it (yes), none of it (no), or both. Default:
+                "any".
+            goodwill_sale: A business's goodwill for sale (isSaleGoodwill, a « cession de fonds
+                de commerce »): only (yes), none (no), or both. Default: "any".
+            available_before: Available by this date (availableFromMax, 2027-06-30): a new
+                build's delivery, a rent's availability. Not with delivery_timeline.
+            delivery_timeline: Available now, or within 6, 12 or 24 months from today, as the
+                search form offers it (deliveryTimeline), or at any time (all). Not with
+                available_before. Default: "all".
+            available_without_date: With available_before or delivery_timeline, the listings
+                that give no availability date come too (availableFromIsLooseMode). Default: false.
+            keywords: Words the listings say, as the search form's keywords (parquet, moulures).
+                None when empty. Default: []. Examples: ["parquet", "cheminée"].
+            keywords_match: With two keywords or more, listings that say them all, or any of
+                them (keywordsIsLooseMode). Default: "all".
+            sort: The order, as the search page's sort menu offers it: SeLoger's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                fewest or most rooms, the smallest or largest living area first. Default:
+                "relevance".
+            page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
+                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
+                smaller place) for more. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page.
+                search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -25487,7 +26594,48 @@ class _SelogerListingsSearchOperation:
         """
         run = self._client.run(
             "seloger/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "property_subtypes": property_subtypes,
+                    "uses": uses,
+                    "project_types": project_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "price_type": price_type,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "year_built_min": year_built_min,
+                    "year_built_max": year_built_max,
+                    "energy_classes": energy_classes,
+                    "energy_types": energy_types,
+                    "features": features,
+                    "furnished": furnished,
+                    "floors_included": floors_included,
+                    "floors_excluded": floors_excluded,
+                    "build_states": build_states,
+                    "listings_display": listings_display,
+                    "seller_type": seller_type,
+                    "subsidized_housing": subsidized_housing,
+                    "goodwill_sale": goodwill_sale,
+                    "available_before": available_before,
+                    "delivery_timeline": delivery_timeline,
+                    "available_without_date": available_without_date,
+                    "keywords": keywords,
+                    "keywords_match": keywords_match,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -25498,7 +26646,43 @@ class _SelogerListingsSearchOperation:
     def iterate(
         self,
         *,
-        url: str,
+        locations: List[str],
+        transaction: Optional[SelogerListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[SelogerListingsSearchOptionsPropertyTypesItem]] = None,
+        property_subtypes: Optional[List[SelogerListingsSearchOptionsPropertySubtypesItem]] = None,
+        uses: Optional[List[SelogerListingsSearchOptionsUsesItem]] = None,
+        project_types: Optional[List[SelogerListingsSearchOptionsProjectTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        price_type: Optional[SelogerListingsSearchOptionsPriceType] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        year_built_min: Optional[int] = None,
+        year_built_max: Optional[int] = None,
+        energy_classes: Optional[List[SelogerListingsSearchOptionsEnergyClassesItem]] = None,
+        energy_types: Optional[List[SelogerListingsSearchOptionsEnergyTypesItem]] = None,
+        features: Optional[List[SelogerListingsSearchOptionsFeaturesItem]] = None,
+        furnished: Optional[List[SelogerListingsSearchOptionsFurnishedItem]] = None,
+        floors_included: Optional[List[SelogerListingsSearchOptionsFloorsIncludedItem]] = None,
+        floors_excluded: Optional[List[SelogerListingsSearchOptionsFloorsExcludedItem]] = None,
+        build_states: Optional[List[Literal["need_of_renovation"]]] = None,
+        listings_display: Optional[List[Literal["exclusive_mandate"]]] = None,
+        seller_type: Optional[SelogerListingsSearchOptionsSellerType] = None,
+        subsidized_housing: Optional[SelogerListingsSearchOptionsSubsidizedHousing] = None,
+        goodwill_sale: Optional[SelogerListingsSearchOptionsGoodwillSale] = None,
+        available_before: Optional[str] = None,
+        delivery_timeline: Optional[SelogerListingsSearchOptionsDeliveryTimeline] = None,
+        available_without_date: Optional[bool] = None,
+        keywords: Optional[List[str]] = None,
+        keywords_match: Optional[SelogerListingsSearchOptionsKeywordsMatch] = None,
+        sort: Optional[SelogerListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -25510,18 +26694,99 @@ class _SelogerListingsSearchOperation:
         or a cap is hit.
 
         Args:
-            url: A seloger.com search, exactly as the browser shows it once the search is set up
-                (place, property types, filters, sort), its `page` the page to start at (page=2 is
-                the second page). Sort by date, newest first, with order=DateDesc. Every filter
-                SeLoger reads is read; a parameter SeLoger does not filter on is refused, never
-                ignored. SeLoger serves the first 9,990 results of a search (333 pages): narrow it
-                (a price range, a smaller place) for more. Examples:
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=House,Apartment&locations=AD08FR31096&order=DateDesc",
-                "https://www.seloger.com/classified-search?distributionTypes=Rent&estateTypes=Apartment&locations=AD08FR28808&priceMax=1500",
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&projectTypes=New_Build&locations=AD08FR13100".
+            locations: Where: places as a person types them in SeLoger's search box (a city, a
+                district, a department, a region, a postal code, a street), each the first place the
+                box suggests for it (Soustons is the commune, Landes the department, 40140 the
+                postal code with all its communes); or a place by SeLoger's own id, used as it is
+                (`AD08FR16201` Soustons, `AD08FR31096` Paris, `AD06FR41` Landes, `POCOFR2378`
+                40140): each record's `location.place_ids` gives them. Several places are searched
+                together. A former numeric id of SeLoger's (400310, or `ci=400310` in its old
+                addresses) is not a place its search takes, and its box reads it as another place
+                (the postal code 40310): it is refused; name the place instead. A search's `url` is
+                no longer taken (3.0.0): write its places and filters as options. Examples:
+                ["Soustons"], ["Lyon", "Villeurbanne"], ["AD08FR31096"].
+            transaction: To buy, to rent, or SeLoger's auctions (voluntary, compulsory); its
+                distributionTypes. Default: "buy".
+            property_types: The kinds of property, SeLoger's own (estateTypes): houses,
+                apartments, senior residences, parking spaces and garages, plots of land, other
+                (miscellaneous), offices, shops and commercial premises (trading), hotels and
+                restaurants, warehouses and workshops, farms and forests, buildings. The search
+                box's default: houses and apartments. Default: ["house", "apartment"]. Examples:
+                ["apartment"].
+            property_subtypes: Kinds within the property types, SeLoger's own (estateSubTypes):
+                a loft, a duplex, a studio, a penthouse, a villa, a castle, a farmhouse, a town
+                house... All when empty. Default: []. Examples: ["loft", "duplex"].
+            uses: What the property is for (useFor): living, mixed, commercial, office,
+                industrial. All when empty. Default: [].
+            project_types: SeLoger's kinds of sale or rent (projectTypes): new builds, resales
+                (old properties), projects off-plan (projected), life annuities (viager),
+                investment; flat shares, classic rents (stock), holiday lets (short_time_rental),
+                flat swaps. Empty: SeLoger's own for the search, as its page applies them (a sale of
+                homes: resales, new builds, projects, life annuities; a rent of homes: classic rents
+                and flat shares, never holiday lets). Default: []. Examples: ["new_build"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            price_type: How a rent's price_min and price_max are read (priceType): SeLoger's
+                default, without charges (coldrent), or charges included (warmrent, the form's «
+                charges comprises »). Default: "default".
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (plotSpace).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            year_built_min: Built in this year or later (yearOfConstruction).
+            year_built_max: Built in this year or before.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            energy_types: Heating and energy (energyTypes): a heat pump, underfloor heating,
+                solar power or heat, thermal or photovoltaic panels, central heating, heating by
+                floor (storey). All when empty. Default: [].
+            features: The search form's features (featuresIncluded), each one narrowing the
+                search to the listings that have it: a balcony or terrace, a garden, a parking space
+                or garage, a fitted kitchen, a bathroom with a window, a bathtub, a cellar, vacant,
+                pets allowed, access for reduced mobility, an elevator, no agency fee, a pool, an
+                exclusive listing, assisted living, a houseboat. Default: []. Examples:
+                ["balcony_terrace", "elevator"].
+            furnished: Furnished (full), unfurnished (no), or not applicable: SeLoger's
+                furnished. All when empty. Default: [].
+            floors_included: Only on these floors (locationsInBuildingIncluded): the ground
+                floor, the top floor, the others. All when empty. Default: [].
+            floors_excluded: Never on these floors (locationsInBuildingExcluded): the ground
+                floor, the top floor. None when empty. Default: [].
+            build_states: Only properties to renovate (buildState, the form's « à rénover »).
+                All when empty. Default: [].
+            listings_display: Only listings under an exclusive mandate (listingsDisplay). All
+                when empty. Default: [].
+            seller_type: Listings by private owners only, by professionals only (agencies,
+                developers), or both (classifiedBusiness). Default: "any".
+            subsidized_housing: Subsidized housing, which asks a certificate of eligibility
+                (certificateOfEligibilityNeeded): only it (yes), none of it (no), or both. Default:
+                "any".
+            goodwill_sale: A business's goodwill for sale (isSaleGoodwill, a « cession de fonds
+                de commerce »): only (yes), none (no), or both. Default: "any".
+            available_before: Available by this date (availableFromMax, 2027-06-30): a new
+                build's delivery, a rent's availability. Not with delivery_timeline.
+            delivery_timeline: Available now, or within 6, 12 or 24 months from today, as the
+                search form offers it (deliveryTimeline), or at any time (all). Not with
+                available_before. Default: "all".
+            available_without_date: With available_before or delivery_timeline, the listings
+                that give no availability date come too (availableFromIsLooseMode). Default: false.
+            keywords: Words the listings say, as the search form's keywords (parquet, moulures).
+                None when empty. Default: []. Examples: ["parquet", "cheminée"].
+            keywords_match: With two keywords or more, listings that say them all, or any of
+                them (keywordsIsLooseMode). Default: "all".
+            sort: The order, as the search page's sort menu offers it: SeLoger's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                fewest or most rooms, the smallest or largest living area first. Default:
+                "relevance".
+            page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
+                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
+                smaller place) for more. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page.
+                search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -25533,7 +26798,48 @@ class _SelogerListingsSearchOperation:
         """
         records = self._client.iterate(
             "seloger/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "property_subtypes": property_subtypes,
+                    "uses": uses,
+                    "project_types": project_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "price_type": price_type,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "year_built_min": year_built_min,
+                    "year_built_max": year_built_max,
+                    "energy_classes": energy_classes,
+                    "energy_types": energy_types,
+                    "features": features,
+                    "furnished": furnished,
+                    "floors_included": floors_included,
+                    "floors_excluded": floors_excluded,
+                    "build_states": build_states,
+                    "listings_display": listings_display,
+                    "seller_type": seller_type,
+                    "subsidized_housing": subsidized_housing,
+                    "goodwill_sale": goodwill_sale,
+                    "available_before": available_before,
+                    "delivery_timeline": delivery_timeline,
+                    "available_without_date": available_without_date,
+                    "keywords": keywords,
+                    "keywords_match": keywords_match,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -26415,7 +27721,7 @@ class _XFollowingListOperation:
 
 class _XProfilesGetOperation:
     """``x/profiles/get``: A profile on X (Twitter) by its handle: its name, bio, links, follower
-    and tweet counts, verification, affiliation and images, read with your connected X account.
+    and tweet counts, verification, affiliation and images. No X account needed.
     """
 
     operation = "x/profiles/get"
@@ -26433,15 +27739,17 @@ class _XProfilesGetOperation:
         idempotency_key: Optional[str] = None,
     ) -> "Run[XProfilesGetRecord]":
         """A profile on X (Twitter) by its handle: its name, bio, links, follower and tweet counts,
-        verification, affiliation and images, read with your connected X account.
+        verification, affiliation and images. No X account needed.
 
         Args:
             profile: The profile: its handle, with or without the @ (nasa, @nasa), or its
                 address on x.com (https://x.com/nasa). Not its display name. Examples: "nasa",
                 "@nasa", "https://x.com/nasa".
-            account: The connected X account to read with (GET /v2/accounts). Left out, the
-                platform takes the first of your X accounts with a free slot. Examples:
-                "acc_7Hq2Kd9mX4pL".
+            account: A connected X account to read with (the profile's like count, its
+                professional profile's type and X's earlier verification come back with one),
+                connected with POST /v2/accounts {"site": "x", "cookies": ...} (GET /v2/accounts
+                lists yours). Left out, the call goes out signed out, as a visitor's browser: never
+                an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -26676,6 +27984,58 @@ class _XTimelineListOperation:
         return cast("Iterator[XTimelineListRecord]", records)
 
 
+class _XTweetsDeleteOperation:
+    """``x/tweets/delete``: Deletes one of your connected X account's own tweets, by its address or
+    its id, as x.com does when you delete it.
+    """
+
+    operation = "x/tweets/delete"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        tweet: str,
+        account: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[XTweetsDeleteRecord]":
+        """Deletes one of your connected X account's own tweets, by its address or its id, as x.com
+        does when you delete it.
+
+        Args:
+            tweet: The tweet to delete: its address on x.com
+                (https://x.com/i/status/2122000000000000001, or with the account's handle in place
+                of `i`) or its id alone (2122000000000000001). Examples:
+                "https://x.com/i/status/2122000000000000001", "2122000000000000001".
+            account: The connected X account that posted the tweet (GET /v2/accounts). Always
+                given: a deletion is never sent from an account you did not name. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``XTweetsDeleteRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/x/tweets/delete
+        """
+        run = self._client.run(
+            "x/tweets/delete",
+            _options({"tweet": tweet, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[XTweetsDeleteRecord]", run)
+
+
 class _XTweetsGetOperation:
     """``x/tweets/get``: One tweet on X (Twitter), by its address or its id: its text, counts,
     media, author, the tweet it quotes or answers, read with your connected X account.
@@ -26731,7 +28091,8 @@ class _XTweetsGetOperation:
 class _XTweetsListOperation:
     """``x/tweets/list``: The tweets of a profile on X (Twitter), tab by tab (posts, replies,
     reposts, videos, photos), newest first, 20 or so a page, with their text, counts, media and
-    author, read with your connected X account.
+    author. No X account needed for a profile's latest posts; with your connected X account,
+    every tab and every page.
     """
 
     operation = "x/tweets/list"
@@ -26752,8 +28113,9 @@ class _XTweetsListOperation:
         idempotency_key: Optional[str] = None,
     ) -> "Run[XTweetsListRecord]":
         """The tweets of a profile on X (Twitter), tab by tab (posts, replies, reposts, videos,
-        photos), newest first, 20 or so a page, with their text, counts, media and author, read
-        with your connected X account.
+        photos), newest first, 20 or so a page, with their text, counts, media and author. No X
+        account needed for a profile's latest posts; with your connected X account, every tab
+        and every page.
 
         Args:
             profile: The profile: its handle, with or without the @ (nasa, @nasa), or its
@@ -26761,9 +28123,11 @@ class _XTweetsListOperation:
                 "@nasa", "https://x.com/nasa".
             tab: The tab of the profile's page: posts, replies, reposts, or one of the two lists
                 of its Media tab, videos or photos. Default: "posts".
-            account: The connected X account to read with (GET /v2/accounts). Left out, the
-                platform takes the first of your X accounts with a free slot. Examples:
-                "acc_7Hq2Kd9mX4pL".
+            account: A connected X account to read with (every tab and page, and the fields a
+                visitor is not shown), connected with POST /v2/accounts {"site": "x", "cookies":
+                ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
+                visitor's browser, and reads the profile's 5 latest posts: never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the newest tweets.
@@ -26813,9 +28177,11 @@ class _XTweetsListOperation:
                 "@nasa", "https://x.com/nasa".
             tab: The tab of the profile's page: posts, replies, reposts, or one of the two lists
                 of its Media tab, videos or photos. Default: "posts".
-            account: The connected X account to read with (GET /v2/accounts). Left out, the
-                platform takes the first of your X accounts with a free slot. Examples:
-                "acc_7Hq2Kd9mX4pL".
+            account: A connected X account to read with (every tab and page, and the fields a
+                visitor is not shown), connected with POST /v2/accounts {"site": "x", "cookies":
+                ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
+                visitor's browser, and reads the profile's 5 latest posts: never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the newest tweets.
@@ -28252,6 +29618,242 @@ class _YoutubeVideosSearchOperation:
         return cast("Iterator[YoutubeVideosSearchRecord]", records)
 
 
+class _ZillowHomesGetOperation:
+    """``zillow/homes/get``: One Zillow home, whole, as its page shows it: price and Zestimate,
+    price and tax history, schools, the listing agent's phone, the MLS and every fact of the
+    home.
+    """
+
+    operation = "zillow/homes/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        home: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ZillowHomesGetRecord]":
+        """One Zillow home, whole, as its page shows it: price and Zestimate, price and tax
+        history, schools, the listing agent's phone, the MLS and every fact of the home.
+
+        Args:
+            home: The home: its zpid (58299358, the `id` of zillow/homes/search) or its page on
+                Zillow
+                (https://www.zillow.com/homedetails/4306-Walhill-Ln-Austin-TX-78759/58299358_zpid/).
+                Examples: "58299358",
+                "https://www.zillow.com/homedetails/4306-Walhill-Ln-Austin-TX-78759/58299358_zpid/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``ZillowHomesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/zillow/homes/get
+        """
+        run = self._client.run(
+            "zillow/homes/get",
+            _options({"home": home}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ZillowHomesGetRecord]", run)
+
+
+class _ZillowHomesSearchOperation:
+    """``zillow/homes/search``: One page of a Zillow search, 41 homes for sale or sold, as its list
+    shows them, with their Zestimate.
+    """
+
+    operation = "zillow/homes/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        location: str,
+        status: Optional[ZillowHomesSearchOptionsStatus] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        beds_min: Optional[int] = None,
+        beds_max: Optional[int] = None,
+        baths_min: Optional[float] = None,
+        home_types: Optional[List[ZillowHomesSearchOptionsHomeTypesItem]] = None,
+        sort: Optional[ZillowHomesSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ZillowHomesSearchRecord]":
+        """One page of a Zillow search, 41 homes for sale or sold, as its list shows them, with
+        their Zestimate.
+
+        Args:
+            location: Where to search, as Zillow's search box takes it: a city with its state
+                ("Austin, TX"), a ZIP code ("78704"), a neighborhood ("Hyde Park, Austin, TX"), a
+                county ("Travis County, TX") or a state. Zillow's first suggestion for it is the
+                place searched; an address is not a place (`place_not_found`). Examples: "Austin,
+                TX", "78704", "Hyde Park, Austin, TX".
+            status: Homes for sale, or recently sold (Zillow's Sold: the last months' sales,
+                their price when the state discloses it). Default: "for_sale".
+            price_min: The lowest price, in USD (a sold home's last asking or sale price, as
+                Zillow filters it). Examples: 400000.
+            price_max: The highest price, in USD. Examples: 700000.
+            beds_min: At least this many bedrooms (Zillow's 1+ to 5+). Examples: 3.
+            beds_max: At most this many bedrooms. With `beds_min` the same, exactly that many
+                (Zillow's exact match). Examples: 3.
+            baths_min: At least this many bathrooms (Zillow's 1+, 1.5+, 2+, 3+, 4+). Examples:
+                2.
+            home_types: Only these kinds of homes, as Zillow's Property type menu names them;
+                every kind when not set. Each home's `home_type` names its kind as Zillow's data
+                does: houses single_family, townhomes townhouse, condos condo, multi_family
+                multi_family, lots_land lot, apartments apartment, manufactured manufactured.
+                Examples: ["houses", "townhomes"].
+            sort: The list's order, as Zillow's Sort menu: its own (Homes for You), the newest
+                listings first, the dearest or the cheapest first, the most bedrooms, bathrooms or
+                square feet first. Default: "relevance".
+            page: The page to start at, 41 homes a page; `next` goes on from it with `cursor`.
+                Zillow shows 20 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ZillowHomesSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/zillow/homes/search
+        """
+        run = self._client.run(
+            "zillow/homes/search",
+            _options(
+                {
+                    "location": location,
+                    "status": status,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "beds_min": beds_min,
+                    "beds_max": beds_max,
+                    "baths_min": baths_min,
+                    "home_types": home_types,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ZillowHomesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        location: str,
+        status: Optional[ZillowHomesSearchOptionsStatus] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        beds_min: Optional[int] = None,
+        beds_max: Optional[int] = None,
+        baths_min: Optional[float] = None,
+        home_types: Optional[List[ZillowHomesSearchOptionsHomeTypesItem]] = None,
+        sort: Optional[ZillowHomesSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[ZillowHomesSearchRecord]":
+        """Every page's records of ``zillow/homes/search``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            location: Where to search, as Zillow's search box takes it: a city with its state
+                ("Austin, TX"), a ZIP code ("78704"), a neighborhood ("Hyde Park, Austin, TX"), a
+                county ("Travis County, TX") or a state. Zillow's first suggestion for it is the
+                place searched; an address is not a place (`place_not_found`). Examples: "Austin,
+                TX", "78704", "Hyde Park, Austin, TX".
+            status: Homes for sale, or recently sold (Zillow's Sold: the last months' sales,
+                their price when the state discloses it). Default: "for_sale".
+            price_min: The lowest price, in USD (a sold home's last asking or sale price, as
+                Zillow filters it). Examples: 400000.
+            price_max: The highest price, in USD. Examples: 700000.
+            beds_min: At least this many bedrooms (Zillow's 1+ to 5+). Examples: 3.
+            beds_max: At most this many bedrooms. With `beds_min` the same, exactly that many
+                (Zillow's exact match). Examples: 3.
+            baths_min: At least this many bathrooms (Zillow's 1+, 1.5+, 2+, 3+, 4+). Examples:
+                2.
+            home_types: Only these kinds of homes, as Zillow's Property type menu names them;
+                every kind when not set. Each home's `home_type` names its kind as Zillow's data
+                does: houses single_family, townhomes townhouse, condos condo, multi_family
+                multi_family, lots_land lot, apartments apartment, manufactured manufactured.
+                Examples: ["houses", "townhomes"].
+            sort: The list's order, as Zillow's Sort menu: its own (Homes for You), the newest
+                listings first, the dearest or the cheapest first, the most bedrooms, bathrooms or
+                square feet first. Default: "relevance".
+            page: The page to start at, 41 homes a page; `next` goes on from it with `cursor`.
+                Zillow shows 20 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "zillow/homes/search",
+            _options(
+                {
+                    "location": location,
+                    "status": status,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "beds_min": beds_min,
+                    "beds_max": beds_max,
+                    "baths_min": baths_min,
+                    "home_types": home_types,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[ZillowHomesSearchRecord]", records)
+
+
 class _AirbnbHomesResource:
     """``airbnb/homes/...``"""
 
@@ -28839,11 +30441,13 @@ class _XTimelineResource:
 class _XTweetsResource:
     """``x/tweets/...``"""
 
+    delete: _XTweetsDeleteOperation
     get: _XTweetsGetOperation
     list: _XTweetsListOperation
     search: _XTweetsSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
+        self.delete = _XTweetsDeleteOperation(client)
         self.get = _XTweetsGetOperation(client)
         self.list = _XTweetsListOperation(client)
         self.search = _XTweetsSearchOperation(client)
@@ -28980,6 +30584,26 @@ class _YoutubeSource:
         self.videos = _YoutubeVideosResource(client)
 
 
+class _ZillowHomesResource:
+    """``zillow/homes/...``"""
+
+    get: _ZillowHomesGetOperation
+    search: _ZillowHomesSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _ZillowHomesGetOperation(client)
+        self.search = _ZillowHomesSearchOperation(client)
+
+
+class _ZillowSource:
+    """The operations on ``zillow``."""
+
+    homes: _ZillowHomesResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.homes = _ZillowHomesResource(client)
+
+
 class SyncOperations:
     """The typed operations of ``Lobstr``, one attribute per source."""
 
@@ -29006,6 +30630,7 @@ class SyncOperations:
     x: _XSource
     yelp: _YelpSource
     youtube: _YoutubeSource
+    zillow: _ZillowSource
 
     def _init_operations(self) -> None:
         client = cast("Lobstr", self)
@@ -29032,6 +30657,7 @@ class SyncOperations:
         self.x = _XSource(client)
         self.yelp = _YelpSource(client)
         self.youtube = _YoutubeSource(client)
+        self.zillow = _ZillowSource(client)
 
 
 # -- AsyncLobstr's typed operations
@@ -33959,7 +35585,43 @@ class _AsyncSelogerListingsSearchOperation:
     async def __call__(
         self,
         *,
-        url: str,
+        locations: List[str],
+        transaction: Optional[SelogerListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[SelogerListingsSearchOptionsPropertyTypesItem]] = None,
+        property_subtypes: Optional[List[SelogerListingsSearchOptionsPropertySubtypesItem]] = None,
+        uses: Optional[List[SelogerListingsSearchOptionsUsesItem]] = None,
+        project_types: Optional[List[SelogerListingsSearchOptionsProjectTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        price_type: Optional[SelogerListingsSearchOptionsPriceType] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        year_built_min: Optional[int] = None,
+        year_built_max: Optional[int] = None,
+        energy_classes: Optional[List[SelogerListingsSearchOptionsEnergyClassesItem]] = None,
+        energy_types: Optional[List[SelogerListingsSearchOptionsEnergyTypesItem]] = None,
+        features: Optional[List[SelogerListingsSearchOptionsFeaturesItem]] = None,
+        furnished: Optional[List[SelogerListingsSearchOptionsFurnishedItem]] = None,
+        floors_included: Optional[List[SelogerListingsSearchOptionsFloorsIncludedItem]] = None,
+        floors_excluded: Optional[List[SelogerListingsSearchOptionsFloorsExcludedItem]] = None,
+        build_states: Optional[List[Literal["need_of_renovation"]]] = None,
+        listings_display: Optional[List[Literal["exclusive_mandate"]]] = None,
+        seller_type: Optional[SelogerListingsSearchOptionsSellerType] = None,
+        subsidized_housing: Optional[SelogerListingsSearchOptionsSubsidizedHousing] = None,
+        goodwill_sale: Optional[SelogerListingsSearchOptionsGoodwillSale] = None,
+        available_before: Optional[str] = None,
+        delivery_timeline: Optional[SelogerListingsSearchOptionsDeliveryTimeline] = None,
+        available_without_date: Optional[bool] = None,
+        keywords: Optional[List[str]] = None,
+        keywords_match: Optional[SelogerListingsSearchOptionsKeywordsMatch] = None,
+        sort: Optional[SelogerListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -33970,18 +35632,99 @@ class _AsyncSelogerListingsSearchOperation:
         agency's phone included.
 
         Args:
-            url: A seloger.com search, exactly as the browser shows it once the search is set up
-                (place, property types, filters, sort), its `page` the page to start at (page=2 is
-                the second page). Sort by date, newest first, with order=DateDesc. Every filter
-                SeLoger reads is read; a parameter SeLoger does not filter on is refused, never
-                ignored. SeLoger serves the first 9,990 results of a search (333 pages): narrow it
-                (a price range, a smaller place) for more. Examples:
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=House,Apartment&locations=AD08FR31096&order=DateDesc",
-                "https://www.seloger.com/classified-search?distributionTypes=Rent&estateTypes=Apartment&locations=AD08FR28808&priceMax=1500",
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&projectTypes=New_Build&locations=AD08FR13100".
+            locations: Where: places as a person types them in SeLoger's search box (a city, a
+                district, a department, a region, a postal code, a street), each the first place the
+                box suggests for it (Soustons is the commune, Landes the department, 40140 the
+                postal code with all its communes); or a place by SeLoger's own id, used as it is
+                (`AD08FR16201` Soustons, `AD08FR31096` Paris, `AD06FR41` Landes, `POCOFR2378`
+                40140): each record's `location.place_ids` gives them. Several places are searched
+                together. A former numeric id of SeLoger's (400310, or `ci=400310` in its old
+                addresses) is not a place its search takes, and its box reads it as another place
+                (the postal code 40310): it is refused; name the place instead. A search's `url` is
+                no longer taken (3.0.0): write its places and filters as options. Examples:
+                ["Soustons"], ["Lyon", "Villeurbanne"], ["AD08FR31096"].
+            transaction: To buy, to rent, or SeLoger's auctions (voluntary, compulsory); its
+                distributionTypes. Default: "buy".
+            property_types: The kinds of property, SeLoger's own (estateTypes): houses,
+                apartments, senior residences, parking spaces and garages, plots of land, other
+                (miscellaneous), offices, shops and commercial premises (trading), hotels and
+                restaurants, warehouses and workshops, farms and forests, buildings. The search
+                box's default: houses and apartments. Default: ["house", "apartment"]. Examples:
+                ["apartment"].
+            property_subtypes: Kinds within the property types, SeLoger's own (estateSubTypes):
+                a loft, a duplex, a studio, a penthouse, a villa, a castle, a farmhouse, a town
+                house... All when empty. Default: []. Examples: ["loft", "duplex"].
+            uses: What the property is for (useFor): living, mixed, commercial, office,
+                industrial. All when empty. Default: [].
+            project_types: SeLoger's kinds of sale or rent (projectTypes): new builds, resales
+                (old properties), projects off-plan (projected), life annuities (viager),
+                investment; flat shares, classic rents (stock), holiday lets (short_time_rental),
+                flat swaps. Empty: SeLoger's own for the search, as its page applies them (a sale of
+                homes: resales, new builds, projects, life annuities; a rent of homes: classic rents
+                and flat shares, never holiday lets). Default: []. Examples: ["new_build"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            price_type: How a rent's price_min and price_max are read (priceType): SeLoger's
+                default, without charges (coldrent), or charges included (warmrent, the form's «
+                charges comprises »). Default: "default".
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (plotSpace).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            year_built_min: Built in this year or later (yearOfConstruction).
+            year_built_max: Built in this year or before.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            energy_types: Heating and energy (energyTypes): a heat pump, underfloor heating,
+                solar power or heat, thermal or photovoltaic panels, central heating, heating by
+                floor (storey). All when empty. Default: [].
+            features: The search form's features (featuresIncluded), each one narrowing the
+                search to the listings that have it: a balcony or terrace, a garden, a parking space
+                or garage, a fitted kitchen, a bathroom with a window, a bathtub, a cellar, vacant,
+                pets allowed, access for reduced mobility, an elevator, no agency fee, a pool, an
+                exclusive listing, assisted living, a houseboat. Default: []. Examples:
+                ["balcony_terrace", "elevator"].
+            furnished: Furnished (full), unfurnished (no), or not applicable: SeLoger's
+                furnished. All when empty. Default: [].
+            floors_included: Only on these floors (locationsInBuildingIncluded): the ground
+                floor, the top floor, the others. All when empty. Default: [].
+            floors_excluded: Never on these floors (locationsInBuildingExcluded): the ground
+                floor, the top floor. None when empty. Default: [].
+            build_states: Only properties to renovate (buildState, the form's « à rénover »).
+                All when empty. Default: [].
+            listings_display: Only listings under an exclusive mandate (listingsDisplay). All
+                when empty. Default: [].
+            seller_type: Listings by private owners only, by professionals only (agencies,
+                developers), or both (classifiedBusiness). Default: "any".
+            subsidized_housing: Subsidized housing, which asks a certificate of eligibility
+                (certificateOfEligibilityNeeded): only it (yes), none of it (no), or both. Default:
+                "any".
+            goodwill_sale: A business's goodwill for sale (isSaleGoodwill, a « cession de fonds
+                de commerce »): only (yes), none (no), or both. Default: "any".
+            available_before: Available by this date (availableFromMax, 2027-06-30): a new
+                build's delivery, a rent's availability. Not with delivery_timeline.
+            delivery_timeline: Available now, or within 6, 12 or 24 months from today, as the
+                search form offers it (deliveryTimeline), or at any time (all). Not with
+                available_before. Default: "all".
+            available_without_date: With available_before or delivery_timeline, the listings
+                that give no availability date come too (availableFromIsLooseMode). Default: false.
+            keywords: Words the listings say, as the search form's keywords (parquet, moulures).
+                None when empty. Default: []. Examples: ["parquet", "cheminée"].
+            keywords_match: With two keywords or more, listings that say them all, or any of
+                them (keywordsIsLooseMode). Default: "all".
+            sort: The order, as the search page's sort menu offers it: SeLoger's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                fewest or most rooms, the smallest or largest living area first. Default:
+                "relevance".
+            page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
+                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
+                smaller place) for more. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page.
+                search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -33998,7 +35741,48 @@ class _AsyncSelogerListingsSearchOperation:
         """
         run = await self._client.run(
             "seloger/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "property_subtypes": property_subtypes,
+                    "uses": uses,
+                    "project_types": project_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "price_type": price_type,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "year_built_min": year_built_min,
+                    "year_built_max": year_built_max,
+                    "energy_classes": energy_classes,
+                    "energy_types": energy_types,
+                    "features": features,
+                    "furnished": furnished,
+                    "floors_included": floors_included,
+                    "floors_excluded": floors_excluded,
+                    "build_states": build_states,
+                    "listings_display": listings_display,
+                    "seller_type": seller_type,
+                    "subsidized_housing": subsidized_housing,
+                    "goodwill_sale": goodwill_sale,
+                    "available_before": available_before,
+                    "delivery_timeline": delivery_timeline,
+                    "available_without_date": available_without_date,
+                    "keywords": keywords,
+                    "keywords_match": keywords_match,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -34009,7 +35793,43 @@ class _AsyncSelogerListingsSearchOperation:
     def iterate(
         self,
         *,
-        url: str,
+        locations: List[str],
+        transaction: Optional[SelogerListingsSearchOptionsTransaction] = None,
+        property_types: Optional[List[SelogerListingsSearchOptionsPropertyTypesItem]] = None,
+        property_subtypes: Optional[List[SelogerListingsSearchOptionsPropertySubtypesItem]] = None,
+        uses: Optional[List[SelogerListingsSearchOptionsUsesItem]] = None,
+        project_types: Optional[List[SelogerListingsSearchOptionsProjectTypesItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        price_type: Optional[SelogerListingsSearchOptionsPriceType] = None,
+        area_min: Optional[float] = None,
+        area_max: Optional[float] = None,
+        land_area_min: Optional[float] = None,
+        land_area_max: Optional[float] = None,
+        rooms_min: Optional[int] = None,
+        rooms_max: Optional[int] = None,
+        bedrooms_min: Optional[int] = None,
+        bedrooms_max: Optional[int] = None,
+        year_built_min: Optional[int] = None,
+        year_built_max: Optional[int] = None,
+        energy_classes: Optional[List[SelogerListingsSearchOptionsEnergyClassesItem]] = None,
+        energy_types: Optional[List[SelogerListingsSearchOptionsEnergyTypesItem]] = None,
+        features: Optional[List[SelogerListingsSearchOptionsFeaturesItem]] = None,
+        furnished: Optional[List[SelogerListingsSearchOptionsFurnishedItem]] = None,
+        floors_included: Optional[List[SelogerListingsSearchOptionsFloorsIncludedItem]] = None,
+        floors_excluded: Optional[List[SelogerListingsSearchOptionsFloorsExcludedItem]] = None,
+        build_states: Optional[List[Literal["need_of_renovation"]]] = None,
+        listings_display: Optional[List[Literal["exclusive_mandate"]]] = None,
+        seller_type: Optional[SelogerListingsSearchOptionsSellerType] = None,
+        subsidized_housing: Optional[SelogerListingsSearchOptionsSubsidizedHousing] = None,
+        goodwill_sale: Optional[SelogerListingsSearchOptionsGoodwillSale] = None,
+        available_before: Optional[str] = None,
+        delivery_timeline: Optional[SelogerListingsSearchOptionsDeliveryTimeline] = None,
+        available_without_date: Optional[bool] = None,
+        keywords: Optional[List[str]] = None,
+        keywords_match: Optional[SelogerListingsSearchOptionsKeywordsMatch] = None,
+        sort: Optional[SelogerListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -34021,18 +35841,99 @@ class _AsyncSelogerListingsSearchOperation:
         until it is null or a cap is hit.
 
         Args:
-            url: A seloger.com search, exactly as the browser shows it once the search is set up
-                (place, property types, filters, sort), its `page` the page to start at (page=2 is
-                the second page). Sort by date, newest first, with order=DateDesc. Every filter
-                SeLoger reads is read; a parameter SeLoger does not filter on is refused, never
-                ignored. SeLoger serves the first 9,990 results of a search (333 pages): narrow it
-                (a price range, a smaller place) for more. Examples:
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=House,Apartment&locations=AD08FR31096&order=DateDesc",
-                "https://www.seloger.com/classified-search?distributionTypes=Rent&estateTypes=Apartment&locations=AD08FR28808&priceMax=1500",
-                "https://www.seloger.com/classified-search?distributionTypes=Buy&estateTypes=Apartment&projectTypes=New_Build&locations=AD08FR13100".
+            locations: Where: places as a person types them in SeLoger's search box (a city, a
+                district, a department, a region, a postal code, a street), each the first place the
+                box suggests for it (Soustons is the commune, Landes the department, 40140 the
+                postal code with all its communes); or a place by SeLoger's own id, used as it is
+                (`AD08FR16201` Soustons, `AD08FR31096` Paris, `AD06FR41` Landes, `POCOFR2378`
+                40140): each record's `location.place_ids` gives them. Several places are searched
+                together. A former numeric id of SeLoger's (400310, or `ci=400310` in its old
+                addresses) is not a place its search takes, and its box reads it as another place
+                (the postal code 40310): it is refused; name the place instead. A search's `url` is
+                no longer taken (3.0.0): write its places and filters as options. Examples:
+                ["Soustons"], ["Lyon", "Villeurbanne"], ["AD08FR31096"].
+            transaction: To buy, to rent, or SeLoger's auctions (voluntary, compulsory); its
+                distributionTypes. Default: "buy".
+            property_types: The kinds of property, SeLoger's own (estateTypes): houses,
+                apartments, senior residences, parking spaces and garages, plots of land, other
+                (miscellaneous), offices, shops and commercial premises (trading), hotels and
+                restaurants, warehouses and workshops, farms and forests, buildings. The search
+                box's default: houses and apartments. Default: ["house", "apartment"]. Examples:
+                ["apartment"].
+            property_subtypes: Kinds within the property types, SeLoger's own (estateSubTypes):
+                a loft, a duplex, a studio, a penthouse, a villa, a castle, a farmhouse, a town
+                house... All when empty. Default: []. Examples: ["loft", "duplex"].
+            uses: What the property is for (useFor): living, mixed, commercial, office,
+                industrial. All when empty. Default: [].
+            project_types: SeLoger's kinds of sale or rent (projectTypes): new builds, resales
+                (old properties), projects off-plan (projected), life annuities (viager),
+                investment; flat shares, classic rents (stock), holiday lets (short_time_rental),
+                flat swaps. Empty: SeLoger's own for the search, as its page applies them (a sale of
+                homes: resales, new builds, projects, life annuities; a rent of homes: classic rents
+                and flat shares, never holiday lets). Default: []. Examples: ["new_build"].
+            price_min: The lowest price, in euros: a sale's, or a month's rent.
+            price_max: The highest price, in euros: a sale's, or a month's rent.
+            price_type: How a rent's price_min and price_max are read (priceType): SeLoger's
+                default, without charges (coldrent), or charges included (warmrent, the form's «
+                charges comprises »). Default: "default".
+            area_min: The smallest living area, in m².
+            area_max: The largest living area, in m².
+            land_area_min: The smallest land, in m² (plotSpace).
+            land_area_max: The largest land, in m².
+            rooms_min: The fewest rooms (pièces: bedrooms and living rooms).
+            rooms_max: The most rooms.
+            bedrooms_min: The fewest bedrooms.
+            bedrooms_max: The most bedrooms.
+            year_built_min: Built in this year or later (yearOfConstruction).
+            year_built_max: Built in this year or before.
+            energy_classes: The listings of these energy classes (DPE) only. All when empty.
+                Default: []. Examples: ["A", "B", "C"].
+            energy_types: Heating and energy (energyTypes): a heat pump, underfloor heating,
+                solar power or heat, thermal or photovoltaic panels, central heating, heating by
+                floor (storey). All when empty. Default: [].
+            features: The search form's features (featuresIncluded), each one narrowing the
+                search to the listings that have it: a balcony or terrace, a garden, a parking space
+                or garage, a fitted kitchen, a bathroom with a window, a bathtub, a cellar, vacant,
+                pets allowed, access for reduced mobility, an elevator, no agency fee, a pool, an
+                exclusive listing, assisted living, a houseboat. Default: []. Examples:
+                ["balcony_terrace", "elevator"].
+            furnished: Furnished (full), unfurnished (no), or not applicable: SeLoger's
+                furnished. All when empty. Default: [].
+            floors_included: Only on these floors (locationsInBuildingIncluded): the ground
+                floor, the top floor, the others. All when empty. Default: [].
+            floors_excluded: Never on these floors (locationsInBuildingExcluded): the ground
+                floor, the top floor. None when empty. Default: [].
+            build_states: Only properties to renovate (buildState, the form's « à rénover »).
+                All when empty. Default: [].
+            listings_display: Only listings under an exclusive mandate (listingsDisplay). All
+                when empty. Default: [].
+            seller_type: Listings by private owners only, by professionals only (agencies,
+                developers), or both (classifiedBusiness). Default: "any".
+            subsidized_housing: Subsidized housing, which asks a certificate of eligibility
+                (certificateOfEligibilityNeeded): only it (yes), none of it (no), or both. Default:
+                "any".
+            goodwill_sale: A business's goodwill for sale (isSaleGoodwill, a « cession de fonds
+                de commerce »): only (yes), none (no), or both. Default: "any".
+            available_before: Available by this date (availableFromMax, 2027-06-30): a new
+                build's delivery, a rent's availability. Not with delivery_timeline.
+            delivery_timeline: Available now, or within 6, 12 or 24 months from today, as the
+                search form offers it (deliveryTimeline), or at any time (all). Not with
+                available_before. Default: "all".
+            available_without_date: With available_before or delivery_timeline, the listings
+                that give no availability date come too (availableFromIsLooseMode). Default: false.
+            keywords: Words the listings say, as the search form's keywords (parquet, moulures).
+                None when empty. Default: []. Examples: ["parquet", "cheminée"].
+            keywords_match: With two keywords or more, listings that say them all, or any of
+                them (keywordsIsLooseMode). Default: "all".
+            sort: The order, as the search page's sort menu offers it: SeLoger's relevance, the
+                newest first, the lowest or highest price, the lowest or highest price per m², the
+                fewest or most rooms, the smallest or largest living area first. Default:
+                "relevance".
+            page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
+                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
+                smaller place) for more. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page.
+                search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -34044,7 +35945,48 @@ class _AsyncSelogerListingsSearchOperation:
         """
         records = self._client.iterate(
             "seloger/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "locations": locations,
+                    "transaction": transaction,
+                    "property_types": property_types,
+                    "property_subtypes": property_subtypes,
+                    "uses": uses,
+                    "project_types": project_types,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "price_type": price_type,
+                    "area_min": area_min,
+                    "area_max": area_max,
+                    "land_area_min": land_area_min,
+                    "land_area_max": land_area_max,
+                    "rooms_min": rooms_min,
+                    "rooms_max": rooms_max,
+                    "bedrooms_min": bedrooms_min,
+                    "bedrooms_max": bedrooms_max,
+                    "year_built_min": year_built_min,
+                    "year_built_max": year_built_max,
+                    "energy_classes": energy_classes,
+                    "energy_types": energy_types,
+                    "features": features,
+                    "furnished": furnished,
+                    "floors_included": floors_included,
+                    "floors_excluded": floors_excluded,
+                    "build_states": build_states,
+                    "listings_display": listings_display,
+                    "seller_type": seller_type,
+                    "subsidized_housing": subsidized_housing,
+                    "goodwill_sale": goodwill_sale,
+                    "available_before": available_before,
+                    "delivery_timeline": delivery_timeline,
+                    "available_without_date": available_without_date,
+                    "keywords": keywords,
+                    "keywords_match": keywords_match,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -34926,7 +36868,7 @@ class _AsyncXFollowingListOperation:
 
 class _AsyncXProfilesGetOperation:
     """``x/profiles/get``: A profile on X (Twitter) by its handle: its name, bio, links, follower
-    and tweet counts, verification, affiliation and images, read with your connected X account.
+    and tweet counts, verification, affiliation and images. No X account needed.
     """
 
     operation = "x/profiles/get"
@@ -34944,15 +36886,17 @@ class _AsyncXProfilesGetOperation:
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[XProfilesGetRecord]":
         """A profile on X (Twitter) by its handle: its name, bio, links, follower and tweet counts,
-        verification, affiliation and images, read with your connected X account.
+        verification, affiliation and images. No X account needed.
 
         Args:
             profile: The profile: its handle, with or without the @ (nasa, @nasa), or its
                 address on x.com (https://x.com/nasa). Not its display name. Examples: "nasa",
                 "@nasa", "https://x.com/nasa".
-            account: The connected X account to read with (GET /v2/accounts). Left out, the
-                platform takes the first of your X accounts with a free slot. Examples:
-                "acc_7Hq2Kd9mX4pL".
+            account: A connected X account to read with (the profile's like count, its
+                professional profile's type and X's earlier verification come back with one),
+                connected with POST /v2/accounts {"site": "x", "cookies": ...} (GET /v2/accounts
+                lists yours). Left out, the call goes out signed out, as a visitor's browser: never
+                an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -35187,6 +37131,58 @@ class _AsyncXTimelineListOperation:
         return cast("AsyncIterator[XTimelineListRecord]", records)
 
 
+class _AsyncXTweetsDeleteOperation:
+    """``x/tweets/delete``: Deletes one of your connected X account's own tweets, by its address or
+    its id, as x.com does when you delete it.
+    """
+
+    operation = "x/tweets/delete"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        tweet: str,
+        account: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[XTweetsDeleteRecord]":
+        """Deletes one of your connected X account's own tweets, by its address or its id, as x.com
+        does when you delete it.
+
+        Args:
+            tweet: The tweet to delete: its address on x.com
+                (https://x.com/i/status/2122000000000000001, or with the account's handle in place
+                of `i`) or its id alone (2122000000000000001). Examples:
+                "https://x.com/i/status/2122000000000000001", "2122000000000000001".
+            account: The connected X account that posted the tweet (GET /v2/accounts). Always
+                given: a deletion is never sent from an account you did not name. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``XTweetsDeleteRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/x/tweets/delete
+        """
+        run = await self._client.run(
+            "x/tweets/delete",
+            _options({"tweet": tweet, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[XTweetsDeleteRecord]", run)
+
+
 class _AsyncXTweetsGetOperation:
     """``x/tweets/get``: One tweet on X (Twitter), by its address or its id: its text, counts,
     media, author, the tweet it quotes or answers, read with your connected X account.
@@ -35242,7 +37238,8 @@ class _AsyncXTweetsGetOperation:
 class _AsyncXTweetsListOperation:
     """``x/tweets/list``: The tweets of a profile on X (Twitter), tab by tab (posts, replies,
     reposts, videos, photos), newest first, 20 or so a page, with their text, counts, media and
-    author, read with your connected X account.
+    author. No X account needed for a profile's latest posts; with your connected X account,
+    every tab and every page.
     """
 
     operation = "x/tweets/list"
@@ -35263,8 +37260,9 @@ class _AsyncXTweetsListOperation:
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[XTweetsListRecord]":
         """The tweets of a profile on X (Twitter), tab by tab (posts, replies, reposts, videos,
-        photos), newest first, 20 or so a page, with their text, counts, media and author, read
-        with your connected X account.
+        photos), newest first, 20 or so a page, with their text, counts, media and author. No X
+        account needed for a profile's latest posts; with your connected X account, every tab
+        and every page.
 
         Args:
             profile: The profile: its handle, with or without the @ (nasa, @nasa), or its
@@ -35272,9 +37270,11 @@ class _AsyncXTweetsListOperation:
                 "@nasa", "https://x.com/nasa".
             tab: The tab of the profile's page: posts, replies, reposts, or one of the two lists
                 of its Media tab, videos or photos. Default: "posts".
-            account: The connected X account to read with (GET /v2/accounts). Left out, the
-                platform takes the first of your X accounts with a free slot. Examples:
-                "acc_7Hq2Kd9mX4pL".
+            account: A connected X account to read with (every tab and page, and the fields a
+                visitor is not shown), connected with POST /v2/accounts {"site": "x", "cookies":
+                ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
+                visitor's browser, and reads the profile's 5 latest posts: never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the newest tweets.
@@ -35324,9 +37324,11 @@ class _AsyncXTweetsListOperation:
                 "@nasa", "https://x.com/nasa".
             tab: The tab of the profile's page: posts, replies, reposts, or one of the two lists
                 of its Media tab, videos or photos. Default: "posts".
-            account: The connected X account to read with (GET /v2/accounts). Left out, the
-                platform takes the first of your X accounts with a free slot. Examples:
-                "acc_7Hq2Kd9mX4pL".
+            account: A connected X account to read with (every tab and page, and the fields a
+                visitor is not shown), connected with POST /v2/accounts {"site": "x", "cookies":
+                ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
+                visitor's browser, and reads the profile's 5 latest posts: never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the newest tweets.
@@ -36763,6 +38765,242 @@ class _AsyncYoutubeVideosSearchOperation:
         return cast("AsyncIterator[YoutubeVideosSearchRecord]", records)
 
 
+class _AsyncZillowHomesGetOperation:
+    """``zillow/homes/get``: One Zillow home, whole, as its page shows it: price and Zestimate,
+    price and tax history, schools, the listing agent's phone, the MLS and every fact of the
+    home.
+    """
+
+    operation = "zillow/homes/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        home: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ZillowHomesGetRecord]":
+        """One Zillow home, whole, as its page shows it: price and Zestimate, price and tax
+        history, schools, the listing agent's phone, the MLS and every fact of the home.
+
+        Args:
+            home: The home: its zpid (58299358, the `id` of zillow/homes/search) or its page on
+                Zillow
+                (https://www.zillow.com/homedetails/4306-Walhill-Ln-Austin-TX-78759/58299358_zpid/).
+                Examples: "58299358",
+                "https://www.zillow.com/homedetails/4306-Walhill-Ln-Austin-TX-78759/58299358_zpid/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``ZillowHomesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/zillow/homes/get
+        """
+        run = await self._client.run(
+            "zillow/homes/get",
+            _options({"home": home}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ZillowHomesGetRecord]", run)
+
+
+class _AsyncZillowHomesSearchOperation:
+    """``zillow/homes/search``: One page of a Zillow search, 41 homes for sale or sold, as its list
+    shows them, with their Zestimate.
+    """
+
+    operation = "zillow/homes/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        location: str,
+        status: Optional[ZillowHomesSearchOptionsStatus] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        beds_min: Optional[int] = None,
+        beds_max: Optional[int] = None,
+        baths_min: Optional[float] = None,
+        home_types: Optional[List[ZillowHomesSearchOptionsHomeTypesItem]] = None,
+        sort: Optional[ZillowHomesSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ZillowHomesSearchRecord]":
+        """One page of a Zillow search, 41 homes for sale or sold, as its list shows them, with
+        their Zestimate.
+
+        Args:
+            location: Where to search, as Zillow's search box takes it: a city with its state
+                ("Austin, TX"), a ZIP code ("78704"), a neighborhood ("Hyde Park, Austin, TX"), a
+                county ("Travis County, TX") or a state. Zillow's first suggestion for it is the
+                place searched; an address is not a place (`place_not_found`). Examples: "Austin,
+                TX", "78704", "Hyde Park, Austin, TX".
+            status: Homes for sale, or recently sold (Zillow's Sold: the last months' sales,
+                their price when the state discloses it). Default: "for_sale".
+            price_min: The lowest price, in USD (a sold home's last asking or sale price, as
+                Zillow filters it). Examples: 400000.
+            price_max: The highest price, in USD. Examples: 700000.
+            beds_min: At least this many bedrooms (Zillow's 1+ to 5+). Examples: 3.
+            beds_max: At most this many bedrooms. With `beds_min` the same, exactly that many
+                (Zillow's exact match). Examples: 3.
+            baths_min: At least this many bathrooms (Zillow's 1+, 1.5+, 2+, 3+, 4+). Examples:
+                2.
+            home_types: Only these kinds of homes, as Zillow's Property type menu names them;
+                every kind when not set. Each home's `home_type` names its kind as Zillow's data
+                does: houses single_family, townhomes townhouse, condos condo, multi_family
+                multi_family, lots_land lot, apartments apartment, manufactured manufactured.
+                Examples: ["houses", "townhomes"].
+            sort: The list's order, as Zillow's Sort menu: its own (Homes for You), the newest
+                listings first, the dearest or the cheapest first, the most bedrooms, bathrooms or
+                square feet first. Default: "relevance".
+            page: The page to start at, 41 homes a page; `next` goes on from it with `cursor`.
+                Zillow shows 20 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ZillowHomesSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/zillow/homes/search
+        """
+        run = await self._client.run(
+            "zillow/homes/search",
+            _options(
+                {
+                    "location": location,
+                    "status": status,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "beds_min": beds_min,
+                    "beds_max": beds_max,
+                    "baths_min": baths_min,
+                    "home_types": home_types,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ZillowHomesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        location: str,
+        status: Optional[ZillowHomesSearchOptionsStatus] = None,
+        price_min: Optional[int] = None,
+        price_max: Optional[int] = None,
+        beds_min: Optional[int] = None,
+        beds_max: Optional[int] = None,
+        baths_min: Optional[float] = None,
+        home_types: Optional[List[ZillowHomesSearchOptionsHomeTypesItem]] = None,
+        sort: Optional[ZillowHomesSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[ZillowHomesSearchRecord]":
+        """Every page's records of ``zillow/homes/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            location: Where to search, as Zillow's search box takes it: a city with its state
+                ("Austin, TX"), a ZIP code ("78704"), a neighborhood ("Hyde Park, Austin, TX"), a
+                county ("Travis County, TX") or a state. Zillow's first suggestion for it is the
+                place searched; an address is not a place (`place_not_found`). Examples: "Austin,
+                TX", "78704", "Hyde Park, Austin, TX".
+            status: Homes for sale, or recently sold (Zillow's Sold: the last months' sales,
+                their price when the state discloses it). Default: "for_sale".
+            price_min: The lowest price, in USD (a sold home's last asking or sale price, as
+                Zillow filters it). Examples: 400000.
+            price_max: The highest price, in USD. Examples: 700000.
+            beds_min: At least this many bedrooms (Zillow's 1+ to 5+). Examples: 3.
+            beds_max: At most this many bedrooms. With `beds_min` the same, exactly that many
+                (Zillow's exact match). Examples: 3.
+            baths_min: At least this many bathrooms (Zillow's 1+, 1.5+, 2+, 3+, 4+). Examples:
+                2.
+            home_types: Only these kinds of homes, as Zillow's Property type menu names them;
+                every kind when not set. Each home's `home_type` names its kind as Zillow's data
+                does: houses single_family, townhomes townhouse, condos condo, multi_family
+                multi_family, lots_land lot, apartments apartment, manufactured manufactured.
+                Examples: ["houses", "townhomes"].
+            sort: The list's order, as Zillow's Sort menu: its own (Homes for You), the newest
+                listings first, the dearest or the cheapest first, the most bedrooms, bathrooms or
+                square feet first. Default: "relevance".
+            page: The page to start at, 41 homes a page; `next` goes on from it with `cursor`.
+                Zillow shows 20 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "zillow/homes/search",
+            _options(
+                {
+                    "location": location,
+                    "status": status,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "beds_min": beds_min,
+                    "beds_max": beds_max,
+                    "baths_min": baths_min,
+                    "home_types": home_types,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[ZillowHomesSearchRecord]", records)
+
+
 class _AsyncAirbnbHomesResource:
     """``airbnb/homes/...``"""
 
@@ -37350,11 +39588,13 @@ class _AsyncXTimelineResource:
 class _AsyncXTweetsResource:
     """``x/tweets/...``"""
 
+    delete: _AsyncXTweetsDeleteOperation
     get: _AsyncXTweetsGetOperation
     list: _AsyncXTweetsListOperation
     search: _AsyncXTweetsSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.delete = _AsyncXTweetsDeleteOperation(client)
         self.get = _AsyncXTweetsGetOperation(client)
         self.list = _AsyncXTweetsListOperation(client)
         self.search = _AsyncXTweetsSearchOperation(client)
@@ -37491,6 +39731,26 @@ class _AsyncYoutubeSource:
         self.videos = _AsyncYoutubeVideosResource(client)
 
 
+class _AsyncZillowHomesResource:
+    """``zillow/homes/...``"""
+
+    get: _AsyncZillowHomesGetOperation
+    search: _AsyncZillowHomesSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncZillowHomesGetOperation(client)
+        self.search = _AsyncZillowHomesSearchOperation(client)
+
+
+class _AsyncZillowSource:
+    """The operations on ``zillow``."""
+
+    homes: _AsyncZillowHomesResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.homes = _AsyncZillowHomesResource(client)
+
+
 class AsyncOperations:
     """The typed operations of ``AsyncLobstr``, one attribute per source."""
 
@@ -37517,6 +39777,7 @@ class AsyncOperations:
     x: _AsyncXSource
     yelp: _AsyncYelpSource
     youtube: _AsyncYoutubeSource
+    zillow: _AsyncZillowSource
 
     def _init_operations(self) -> None:
         client = cast("AsyncLobstr", self)
@@ -37543,3 +39804,4 @@ class AsyncOperations:
         self.x = _AsyncXSource(client)
         self.yelp = _AsyncYelpSource(client)
         self.youtube = _AsyncYoutubeSource(client)
+        self.zillow = _AsyncZillowSource(client)
