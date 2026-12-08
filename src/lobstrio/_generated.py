@@ -691,6 +691,50 @@ __all__ = [
     "PinterestPinsSearchRecordTopicsItem",
     "PinterestPinsSearchRecordVideo",
     "PinterestPinsSearchRecordVideoCaptionsItem",
+    "ProductHuntLaunchesGetOptions",
+    "ProductHuntLaunchesGetRecord",
+    "ProductHuntLaunchesGetRecordBadgesItem",
+    "ProductHuntLaunchesGetRecordGalleryItem",
+    "ProductHuntLaunchesGetRecordGalleryItemDemo",
+    "ProductHuntLaunchesGetRecordGalleryItemVideo",
+    "ProductHuntLaunchesGetRecordHunter",
+    "ProductHuntLaunchesGetRecordIds",
+    "ProductHuntLaunchesGetRecordLinksItem",
+    "ProductHuntLaunchesGetRecordMakersItem",
+    "ProductHuntLaunchesGetRecordProduct",
+    "ProductHuntLaunchesGetRecordProductFirstLaunch",
+    "ProductHuntLaunchesGetRecordProductRating",
+    "ProductHuntLaunchesGetRecordProductReviewTagsItem",
+    "ProductHuntLaunchesGetRecordPromo",
+    "ProductHuntLaunchesGetRecordRank",
+    "ProductHuntLaunchesGetRecordShoutoutsItem",
+    "ProductHuntLaunchesGetRecordShoutoutsItemProduct",
+    "ProductHuntLaunchesGetRecordTopicsItem",
+    "ProductHuntLaunchesListOptions",
+    "ProductHuntLaunchesListOptionsLaunches",
+    "ProductHuntLaunchesListOptionsPeriod",
+    "ProductHuntLaunchesListRecord",
+    "ProductHuntLaunchesListRecordContest",
+    "ProductHuntLaunchesListRecordFeaturedComment",
+    "ProductHuntLaunchesListRecordFeaturedCommentAuthor",
+    "ProductHuntLaunchesListRecordIds",
+    "ProductHuntLaunchesListRecordProduct",
+    "ProductHuntLaunchesListRecordRank",
+    "ProductHuntLaunchesListRecordTopicsItem",
+    "ProductHuntProductsGetOptions",
+    "ProductHuntProductsGetRecord",
+    "ProductHuntProductsGetRecordAlternativesItem",
+    "ProductHuntProductsGetRecordAlternativesItemCategoriesItem",
+    "ProductHuntProductsGetRecordAlternativesItemRating",
+    "ProductHuntProductsGetRecordCategoriesItem",
+    "ProductHuntProductsGetRecordIds",
+    "ProductHuntProductsGetRecordLaunchesItem",
+    "ProductHuntProductsGetRecordLaunchesItemBadgesItem",
+    "ProductHuntProductsGetRecordLaunchesItemGoldenKittyAwardsItem",
+    "ProductHuntProductsGetRecordLaunchesItemRank",
+    "ProductHuntProductsGetRecordLinksItem",
+    "ProductHuntProductsGetRecordRating",
+    "ProductHuntProductsGetRecordReviewTagsItem",
     "RealtorListingsGetOptions",
     "RealtorListingsGetRecord",
     "RealtorListingsGetRecordAddress",
@@ -1316,7 +1360,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (75), as ``source/resource/verb``.
+#: Every operation this module knows (78), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1357,6 +1401,9 @@ OPERATIONS: Tuple[str, ...] = (
     "linkedin/jobs/search",
     "pinterest/pins/get",
     "pinterest/pins/search",
+    "product_hunt/launches/get",
+    "product_hunt/launches/list",
+    "product_hunt/products/get",
     "realtor/listings/get",
     "realtor/listings/search",
     "sales_navigator/companies/get",
@@ -7965,7 +8012,7 @@ class GoogleShoppingProductsSearchRecord(TypedDict):
     """Returns as the card says it, in `language` ("30-day returns")."""
     nearby: Optional[str]
     """A store near the searcher has it, as the card says it, in `language` ("Nearby, 22 mi"). Near
-    the call's residential IP, somewhere in `country`, not a place you choose: a sign that the
+    where the call is made from, somewhere in `country`, not a place you choose: a sign that the
     product is sold in stores.
     """
     rating: Optional[GoogleShoppingProductsSearchRecordRating]
@@ -8567,7 +8614,7 @@ class IdealistaListingsGetRecord(TypedDict):
     """When the listing was last updated (UTC)."""
     ids: IdealistaListingsGetRecordIds
     source_url: str
-    """The app's API address the listing was asked of."""
+    """The listing's page on the site, as `url`."""
     observed_at: str
     """When lobstr.io read it (UTC)."""
 
@@ -9110,7 +9157,7 @@ class IdealistaListingsSearchRecord(TypedDict):
     """When the listing was first published (UTC); idealista gives it for rents and rooms."""
     ids: IdealistaListingsSearchRecordIds
     source_url: str
-    """The app's API address the page was asked of."""
+    """The listing's page on the site, as `url`."""
     observed_at: str
     """When lobstr.io read it (UTC)."""
 
@@ -9176,10 +9223,10 @@ class LacentraleListingsGetOptions(TypedDict):
 
     listing: str
     """A La Centrale listing reference (E120356577), numeric URL id (69120356577), or public
-    auto/moto/quad/scooter listing URL. Required; no default. Bare references and numeric ids
-    use the auto route, which also serves motorcycle ids; the returned URL uses the actual
-    vehicle family. Tracking query parameters are ignored. Examples: "E120356577",
-    "69120356577", "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html".
+    auto/moto/quad/scooter listing URL. Required; no default. References and numeric ids are
+    resolved across vehicle families; the returned URL uses the actual vehicle family. Tracking
+    query parameters are ignored. Examples: "E120356577", "69120356577",
+    "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html".
     """
 
 
@@ -9490,6 +9537,7 @@ class LacentraleListingsGetRecordMaintenanceBeforeItem(TypedDict):
     month: Optional[str]
     mileage_km: Optional[int]
     distance_since_due_km: Optional[int]
+    """Estimated distance in kilometres, rounded to the nearest whole kilometre."""
     months_since_due: Optional[float]
     is_next: Optional[bool]
     interval: Optional[int]
@@ -9540,6 +9588,7 @@ class LacentraleListingsGetRecordMaintenanceAfterItem(TypedDict):
     month: Optional[str]
     mileage_km: Optional[int]
     distance_since_due_km: Optional[int]
+    """Estimated distance in kilometres, rounded to the nearest whole kilometre."""
     months_since_due: Optional[float]
     is_next: Optional[bool]
     interval: Optional[int]
@@ -9847,8 +9896,8 @@ class _LacentraleListingsSearchOptionsRequired(TypedDict):
     sortBy=firstOnlineDateDesc (newest), priceAsc/Desc, mileageAsc/Desc,
     firstTrafficDateAsc/Desc or proximityAsc/Desc. Supports the site’s other typed /listing
     filters; unknown parameters are refused. Page is one-based and limited to 347: at most 7,981
-    results. Narrow filters to retrieve more. Ranking uses the French proxy’s location unless
-    continuing with next; it may differ from a personal browser with another location or seed.
+    results. Narrow filters to retrieve more. Ranking follows where the call is made from,
+    somewhere in France, unless continuing with next; it may differ from your own browser's.
     Examples: "https://www.lacentrale.fr/listing?energies=dies&sortBy=firstOnlineDateDesc",
     "https://www.lacentrale.fr/listing?makesModelsCommercialNames=RENAULT:CLIO&energies=ess&priceMax=20000".
     """
@@ -11968,6 +12017,703 @@ class PinterestPinsSearchRecord(TypedDict):
     """
     source_url: str
     """The search on pinterest.com these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- product_hunt/launches/get
+
+
+class ProductHuntLaunchesGetOptions(TypedDict):
+    """The options of ``product_hunt/launches/get``."""
+
+    launch: str
+    """The launch: its slug (agent-by-firecrawl, the end of its page's address), its numeric id
+    (1053246) or its page on Product Hunt
+    (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl, or
+    https://www.producthunt.com/posts/agent-by-firecrawl). A product's own page is not a launch:
+    a product launches several times, each launch with its own slug. Examples:
+    "agent-by-firecrawl",
+    "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+    """
+
+
+class ProductHuntLaunchesGetRecordRank(TypedDict):
+    """Its places in Product Hunt's ranking of its day and week as it stands today: votes removed
+    since can move them (`badges` keep the places it was given when the period closed). Null
+    when Product Hunt does not rank it.
+    """
+
+    daily: Optional[int]
+    """Its rank on its day's leaderboard (2)."""
+    weekly: Optional[int]
+    """Its rank on its week's leaderboard (4)."""
+
+
+class ProductHuntLaunchesGetRecordBadgesItem(TypedDict):
+    period: Optional[str]
+    """daily, weekly, monthly or yearly."""
+    position: Optional[int]
+    """1 for #1 Product of the Day."""
+    date: Optional[str]
+    """The day of the launch it was won for."""
+
+
+class ProductHuntLaunchesGetRecordPromo(TypedDict):
+    """The offer its makers made Product Hunt's members, shown on the launch; null for none."""
+
+    text: Optional[str]
+    """20% Discount."""
+    code: Optional[str]
+    """PH20."""
+
+
+class ProductHuntLaunchesGetRecordLinksItem(TypedDict):
+    type: Optional[str]
+    """website, twitter, linkedin, instagram, play_store, app_store, other."""
+    domain: Optional[str]
+    """Where it goes: www.firecrawl.dev, twitter.com."""
+    url: Optional[str]
+    """Product Hunt's own redirect to it, the address the page links to."""
+
+
+class ProductHuntLaunchesGetRecordGalleryItemVideo(TypedDict):
+    """A video only; null for an image."""
+
+    platform: Optional[str]
+    """youtube."""
+    id: Optional[str]
+    """The video's id on its platform (5g3PKDoTnIo)."""
+    url: Optional[str]
+
+
+class ProductHuntLaunchesGetRecordGalleryItemDemo(TypedDict):
+    """An interactive demo, as its maker made it."""
+
+    type: Optional[str]
+    id: Optional[str]
+
+
+class ProductHuntLaunchesGetRecordGalleryItem(TypedDict):
+    type: Optional[str]
+    """image or video."""
+    image_url: Optional[str]
+    """The image at full size; a video's preview image."""
+    width: Optional[int]
+    height: Optional[int]
+    video: Optional[ProductHuntLaunchesGetRecordGalleryItemVideo]
+    """A video only; null for an image."""
+    demo: Optional[ProductHuntLaunchesGetRecordGalleryItemDemo]
+    """An interactive demo, as its maker made it."""
+
+
+class ProductHuntLaunchesGetRecordHunter(TypedDict):
+    """The member who posted the launch: its hunter, often one of its makers."""
+
+    id: str
+    username: Optional[str]
+    """ericciarla."""
+    name: Optional[str]
+    headline: Optional[str]
+    """The member's own line: Co-Founder @ Firecrawl (YC S22)."""
+    url: Optional[str]
+    """The member's profile on Product Hunt."""
+    avatar_url: Optional[str]
+
+
+class ProductHuntLaunchesGetRecordMakersItem(TypedDict):
+    id: str
+    username: Optional[str]
+    """ericciarla."""
+    name: Optional[str]
+    headline: Optional[str]
+    """The member's own line: Co-Founder @ Firecrawl (YC S22)."""
+    url: Optional[str]
+    """The member's profile on Product Hunt."""
+    avatar_url: Optional[str]
+
+
+class ProductHuntLaunchesGetRecordTopicsItem(TypedDict):
+    id: str
+    name: Optional[str]
+    """Developer Tools."""
+    slug: Optional[str]
+    url: Optional[str]
+
+
+class ProductHuntLaunchesGetRecordShoutoutsItemProduct(TypedDict):
+    id: Optional[str]
+    slug: Optional[str]
+    name: Optional[str]
+    """Vercel."""
+    tagline: Optional[str]
+    url: Optional[str]
+    """The product's page on Product Hunt."""
+    logo_url: Optional[str]
+    is_no_longer_online: bool
+
+
+class ProductHuntLaunchesGetRecordShoutoutsItem(TypedDict):
+    product: ProductHuntLaunchesGetRecordShoutoutsItemProduct
+    note: Optional[str]
+    """What the makers wrote of it."""
+
+
+class ProductHuntLaunchesGetRecordProductRating(TypedDict):
+    value: Optional[float]
+    """Its members' rating; null with no review."""
+    scale: Literal[5]
+    count: Optional[int]
+    """How many members reviewed it."""
+
+
+class ProductHuntLaunchesGetRecordProductReviewTagsItem(TypedDict):
+    name: Optional[str]
+    """easy to use."""
+    sentiment: Optional[str]
+    """positive or negative."""
+    count: Optional[int]
+
+
+class ProductHuntLaunchesGetRecordProductFirstLaunch(TypedDict):
+    id: str
+    """Its first launch's id, a `launch` of this operation."""
+    launched_at: Optional[str]
+
+
+class ProductHuntLaunchesGetRecordProduct(TypedDict):
+    """The product it launches: its page on Product Hunt gathers all its launches and its reviews."""
+
+    id: str
+    slug: Optional[str]
+    """extract-by-firecrawl."""
+    name: Optional[str]
+    """Firecrawl."""
+    tagline: Optional[str]
+    url: Optional[str]
+    """The product's page on Product Hunt."""
+    website_url: Optional[str]
+    domain: Optional[str]
+    """firecrawl.dev."""
+    logo_url: Optional[str]
+    followers_count: Optional[int]
+    launches_count: Optional[int]
+    """Its launches on Product Hunt, this one included (13)."""
+    rating: ProductHuntLaunchesGetRecordProductRating
+    review_tags: List[ProductHuntLaunchesGetRecordProductReviewTagsItem]
+    """What its reviews say most, as Product Hunt sums them up, with how many reviews say it."""
+    first_launch: Optional[ProductHuntLaunchesGetRecordProductFirstLaunch]
+    is_claimed: bool
+    """Its makers manage its page."""
+    is_top_product: bool
+    """Among Product Hunt's top products."""
+    is_no_longer_online: bool
+    """Product Hunt marks it as no longer online."""
+
+
+class ProductHuntLaunchesGetRecordIds(TypedDict):
+    launch_id: str
+    product_id: Optional[str]
+    hunter_id: Optional[str]
+
+
+class ProductHuntLaunchesGetRecord(TypedDict):
+    """A record of ``product_hunt/launches/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["launch"]
+    """The kind of record: a launch on Product Hunt."""
+    id: str
+    """Product Hunt's id for the launch (1053246)."""
+    slug: Optional[str]
+    """The launch's slug, the end of its page's address (agent-by-firecrawl)."""
+    url: Optional[str]
+    """The launch's page on Product Hunt, as Product Hunt gives it. On its launch day, that is its
+    product's page, where the day's launch is shown first (08/12).
+    """
+    name: Optional[str]
+    """/agent by Firecrawl."""
+    tagline: Optional[str]
+    """The line under its name: Gather structured data wherever it lives on the web."""
+    description: Optional[str]
+    """The launch's description, whole, as text; null when the makers wrote none."""
+    launched_at: Optional[str]
+    """When it went live, UTC (most launches at 12:01 a.m. Pacific time)."""
+    launch_day: Optional[str]
+    """Its leaderboard's day, in Pacific time, as Product Hunt counts days (2025-12-23)."""
+    scheduled_at: Optional[str]
+    """When its makers scheduled it to go live, UTC."""
+    state: Optional[str]
+    """As Product Hunt says it: featured (on the day's featured leaderboard, the home page's) or
+    live (launched, not featured: on the day's full leaderboard only).
+    """
+    is_featured: bool
+    """Featured by Product Hunt on its day: about 1 launch in 25 in 2026."""
+    featured_at: Optional[str]
+    """When it was featured, UTC; null when it was not."""
+    is_archived: bool
+    """Its launch day is over; false on a launch of the day, still voted on."""
+    points: Optional[int]
+    """Its points today, the upvotes as Product Hunt counts them. They go on after the launch day,
+    and can fall below launch_day_points when Product Hunt removes votes (08/12: Dapple 315
+    today, 336 on its day).
+    """
+    launch_day_points: Optional[int]
+    """Its points at the end of its launch day, those its daily rank was won with (457); null when
+    Product Hunt kept none (it says 0 for some launches of 2020 to 2023, #1 of their day among
+    them).
+    """
+    points_hidden: bool
+    """Product Hunt hides its points on the page (a launch's first hours)."""
+    comments_count: Optional[int]
+    rank: ProductHuntLaunchesGetRecordRank
+    """Its places in Product Hunt's ranking of its day and week as it stands today: votes removed
+    since can move them (`badges` keep the places it was given when the period closed). Null
+    when Product Hunt does not rank it.
+    """
+    badges: List[ProductHuntLaunchesGetRecordBadgesItem]
+    """The badges it won when its day, week, month or year closed (Product of the Day, of the Week,
+    of the Month, of the Year), each with the place it was given then: its official finish. Its
+    Golden Kitty Awards are product_hunt/products/get's.
+    """
+    pricing: Optional[str]
+    """free, paid or free_options (free, with paid plans), as its makers set it; null when they set
+    none.
+    """
+    promo: Optional[ProductHuntLaunchesGetRecordPromo]
+    """The offer its makers made Product Hunt's members, shown on the launch; null for none."""
+    website_url: Optional[str]
+    """The link the Visit button opens: https://www.firecrawl.dev/agent."""
+    links: List[ProductHuntLaunchesGetRecordLinksItem]
+    """Every link of the launch, in its order: the website, the app stores, the social profiles."""
+    mcp_server_urls: List[str]
+    """The launch's MCP servers, as its makers listed them."""
+    thumbnail_url: Optional[str]
+    """The launch's icon, the square image beside its name."""
+    gallery: List[ProductHuntLaunchesGetRecordGalleryItem]
+    """Its gallery, in the order the page shows it (the first is what it opens with): images,
+    videos, interactive demos.
+    """
+    hunter: Optional[ProductHuntLaunchesGetRecordHunter]
+    """The member who posted the launch: its hunter, often one of its makers."""
+    makers: List[Optional[ProductHuntLaunchesGetRecordMakersItem]]
+    """Its makers, as the launch credits them."""
+    topics: List[ProductHuntLaunchesGetRecordTopicsItem]
+    """Its launch tags."""
+    shoutouts: List[ProductHuntLaunchesGetRecordShoutoutsItem]
+    """The products its makers shout out on the launch (the tools they built it with), each with
+    their note.
+    """
+    product: Optional[ProductHuntLaunchesGetRecordProduct]
+    """The product it launches: its page on Product Hunt gathers all its launches and its reviews."""
+    updated_at: Optional[str]
+    """When the launch last changed on Product Hunt, UTC."""
+    ids: ProductHuntLaunchesGetRecordIds
+    source_url: str
+    """The launch's page these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- product_hunt/launches/list
+
+
+ProductHuntLaunchesListOptionsPeriod = Literal["daily", "weekly", "monthly", "yearly"]
+
+
+ProductHuntLaunchesListOptionsLaunches = Literal["featured", "all"]
+
+
+class ProductHuntLaunchesListOptions(TypedDict, total=False):
+    """The options of ``product_hunt/launches/list``."""
+
+    period: ProductHuntLaunchesListOptionsPeriod
+    """The leaderboard, as Product Hunt's tabs name it. Default: "daily"."""
+    date: str
+    """A day of the period, in Pacific time, Product Hunt's (its days start at 12:01 a.m. there):
+    the day itself (daily), its week, Monday to Sunday (weekly), its month (monthly) or its year
+    (yearly). Without it, today in Pacific time. A day to come gives an empty page. Examples:
+    "2025-12-09".
+    """
+    launches: ProductHuntLaunchesListOptionsLaunches
+    """featured, the launches Product Hunt featured, by their rank (the leaderboard's own page);
+    all, every launch of the day, featured or not, in the order of the day's `/all` page: a
+    day's only (`period: daily`). Default: "featured".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the period, date
+    and launches it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class ProductHuntLaunchesListRecordRank(TypedDict):
+    """Its places among every launch of its day, week and month, featured or not, in Product Hunt's
+    ranking as it stands today (its criterion is its own, not points alone): votes removed since
+    can move them, as the badges of product_hunt/launches/get keep the places given when the
+    period closed.
+    """
+
+    daily: Optional[int]
+    """1 for #1 Product of the Day."""
+    weekly: Optional[int]
+    monthly: Optional[int]
+    """Null for a launch Product Hunt does not rank in its month."""
+
+
+class ProductHuntLaunchesListRecordTopicsItem(TypedDict):
+    id: str
+    name: Optional[str]
+    """Productivity."""
+    slug: Optional[str]
+    url: Optional[str]
+
+
+class ProductHuntLaunchesListRecordContest(TypedDict):
+    """The sponsored day it launched in, when it is part of one (Standard Capital Day, 08/12); null
+    otherwise.
+    """
+
+    slug: Optional[str]
+    """standard-capital-day."""
+    name: Optional[str]
+    """Standard Capital Day."""
+    sponsor: Optional[str]
+    """Standard Capital."""
+    description: Optional[str]
+
+
+class ProductHuntLaunchesListRecordFeaturedCommentAuthor(TypedDict):
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    avatar_url: Optional[str]
+
+
+class ProductHuntLaunchesListRecordFeaturedComment(TypedDict):
+    """The comment the leaderboard shows under the launch, when it shows one; null otherwise."""
+
+    id: str
+    text: Optional[str]
+    """The comment, whole."""
+    url: Optional[str]
+    is_pinned: bool
+    """Its makers pinned it on the launch."""
+    author: Optional[ProductHuntLaunchesListRecordFeaturedCommentAuthor]
+
+
+class ProductHuntLaunchesListRecordProduct(TypedDict):
+    """The product it launches."""
+
+    id: str
+    slug: Optional[str]
+    """dapple-smart-submission-management."""
+    url: Optional[str]
+    """The product's page on Product Hunt."""
+
+
+class ProductHuntLaunchesListRecordIds(TypedDict):
+    launch_id: str
+    product_id: Optional[str]
+
+
+class ProductHuntLaunchesListRecord(TypedDict):
+    """A record of ``product_hunt/launches/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["launch"]
+    """The kind of record: a launch on Product Hunt."""
+    position: int
+    """Its place in the leaderboard as the page lists it, from 1, page after page: Product Hunt's
+    own order, which does not follow points strictly (08/12: ClickUp 4.0 #1 of its week with 557
+    launch-day points, Incredible #2 with 562).
+    """
+    id: str
+    """Product Hunt's id for the launch (990357)."""
+    slug: Optional[str]
+    """The launch's slug, product_hunt/launches/get's `launch` (dapple-2)."""
+    url: Optional[str]
+    """The launch's page on Product Hunt."""
+    name: Optional[str]
+    """Dapple."""
+    tagline: Optional[str]
+    """A smart platform to manage awards, contests and applications."""
+    thumbnail_url: Optional[str]
+    """The launch's icon, the square image beside its name."""
+    launched_at: Optional[str]
+    """When it went live, UTC (most launches at 12:01 a.m. Pacific time)."""
+    launch_day: Optional[str]
+    """Its leaderboard's day, in Pacific time (2025-12-09)."""
+    scheduled_at: Optional[str]
+    """When its makers scheduled it to go live, UTC."""
+    is_featured: bool
+    """Featured by Product Hunt on its day."""
+    featured_at: Optional[str]
+    """When it was featured, UTC; null when it was not."""
+    points: Optional[int]
+    """Its points today, the upvotes as Product Hunt counts them. They go on after the launch day,
+    and can fall below launch_day_points when Product Hunt removes votes.
+    """
+    launch_day_points: Optional[int]
+    """Its points at the end of its launch day, those its daily rank was won with (336); null when
+    Product Hunt kept none (it says 0 for some launches of 2014 and of 2020 to 2023, #1 of their
+    day among them).
+    """
+    points_hidden: bool
+    """Product Hunt hides its points on the page (a launch's first hours)."""
+    comments_count: Optional[int]
+    rank: ProductHuntLaunchesListRecordRank
+    """Its places among every launch of its day, week and month, featured or not, in Product Hunt's
+    ranking as it stands today (its criterion is its own, not points alone): votes removed since
+    can move them, as the badges of product_hunt/launches/get keep the places given when the
+    period closed.
+    """
+    topics: List[ProductHuntLaunchesListRecordTopicsItem]
+    """Its launch tags."""
+    mcp_server_urls: List[str]
+    """The launch's MCP servers, as its makers listed them."""
+    contest: Optional[ProductHuntLaunchesListRecordContest]
+    """The sponsored day it launched in, when it is part of one (Standard Capital Day, 08/12); null
+    otherwise.
+    """
+    featured_comment: Optional[ProductHuntLaunchesListRecordFeaturedComment]
+    """The comment the leaderboard shows under the launch, when it shows one; null otherwise."""
+    product: Optional[ProductHuntLaunchesListRecordProduct]
+    """The product it launches."""
+    updated_at: Optional[str]
+    """When the launch last changed on Product Hunt, UTC."""
+    ids: ProductHuntLaunchesListRecordIds
+    source_url: str
+    """The leaderboard page these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- product_hunt/products/get
+
+
+class ProductHuntProductsGetOptions(TypedDict):
+    """The options of ``product_hunt/products/get``."""
+
+    product: str
+    """The product: its slug (extract-by-firecrawl, the end of its page's address), its numeric id
+    (894257) or its page on Product Hunt
+    (https://www.producthunt.com/products/extract-by-firecrawl, any of its tabs, or one of its
+    launches' pages). A launch's own slug is not a product's: a product launches several times.
+    Examples: "extract-by-firecrawl", "https://www.producthunt.com/products/supabase".
+    """
+
+
+class ProductHuntProductsGetRecordLinksItem(TypedDict):
+    type: Literal[
+        "github",
+        "twitter",
+        "linkedin",
+        "instagram",
+        "facebook",
+        "threads",
+        "medium",
+        "angellist",
+        "ios",
+        "android",
+    ]
+    url: str
+    """As its makers wrote it."""
+
+
+class ProductHuntProductsGetRecordCategoriesItem(TypedDict):
+    id: str
+    name: Optional[str]
+    """Browser Automation."""
+    slug: Optional[str]
+    url: Optional[str]
+    """The category's page on Product Hunt."""
+
+
+class ProductHuntProductsGetRecordRating(TypedDict):
+    value: Optional[float]
+    """Its average rating out of 5; null for a product without reviews."""
+    scale: Literal[5]
+    count: Optional[int]
+    """Its reviews."""
+
+
+class ProductHuntProductsGetRecordReviewTagsItem(TypedDict):
+    name: str
+    """extract api is next level."""
+    sentiment: Optional[str]
+    """positive or negative."""
+    count: Optional[int]
+
+
+class ProductHuntProductsGetRecordAlternativesItemRating(TypedDict):
+    value: Optional[float]
+    """Its average rating out of 5; null for a product without reviews."""
+    scale: Literal[5]
+    count: Optional[int]
+    """Its reviews."""
+
+
+class ProductHuntProductsGetRecordAlternativesItemCategoriesItem(TypedDict):
+    id: str
+    name: Optional[str]
+    """Browser Automation."""
+    slug: Optional[str]
+    url: Optional[str]
+    """The category's page on Product Hunt."""
+
+
+class ProductHuntProductsGetRecordAlternativesItem(TypedDict):
+    id: str
+    slug: Optional[str]
+    """This operation's `product` for the alternative."""
+    name: Optional[str]
+    """Context.dev."""
+    tagline: Optional[str]
+    url: Optional[str]
+    logo_url: Optional[str]
+    rating: ProductHuntProductsGetRecordAlternativesItemRating
+    categories: List[ProductHuntProductsGetRecordAlternativesItemCategoriesItem]
+
+
+class ProductHuntProductsGetRecordLaunchesItemRank(TypedDict):
+    """Its places among every launch of its day, week and month in Product Hunt's ranking as it
+    stands today: votes removed since can move them (Director: 3rd of its month today, its badge
+    of the month 4th). Null when Product Hunt does not rank it.
+    """
+
+    daily: Optional[int]
+    """1 for #1 Product of the Day."""
+    weekly: Optional[int]
+    monthly: Optional[int]
+
+
+class ProductHuntProductsGetRecordLaunchesItemBadgesItem(TypedDict):
+    period: Literal["daily", "weekly", "monthly", "yearly"]
+    position: Optional[int]
+    date: Optional[str]
+    """The day it won it for."""
+
+
+class ProductHuntProductsGetRecordLaunchesItemGoldenKittyAwardsItem(TypedDict):
+    category: Optional[str]
+    """Data & Data Security."""
+    position: Optional[int]
+    """1 for the winner of its category, 2 and 3 for its runners-up."""
+    year: Optional[int]
+    """The year of the awards (2024)."""
+
+
+class ProductHuntProductsGetRecordLaunchesItem(TypedDict):
+    id: str
+    """Product Hunt's id for the launch (1053246)."""
+    slug: Optional[str]
+    """The launch's slug, product_hunt/launches/get's `launch` (agent-by-firecrawl)."""
+    url: Optional[str]
+    """The launch's page on Product Hunt."""
+    name: Optional[str]
+    """/agent by Firecrawl. It can repeat across a product's launches (Supabase): the slug tells
+    them apart.
+    """
+    tagline: Optional[str]
+    thumbnail_url: Optional[str]
+    """The launch's icon."""
+    launched_at: Optional[str]
+    """When it went live, UTC."""
+    launch_day: Optional[str]
+    """Its leaderboard's day, in Pacific time (2025-12-23)."""
+    is_featured: bool
+    """Featured by Product Hunt on its day."""
+    featured_at: Optional[str]
+    """When it was featured, UTC; null when it was not."""
+    points: Optional[int]
+    """Its points today, the upvotes as Product Hunt counts them."""
+    launch_day_points: Optional[int]
+    """Its points at the end of its launch day, those its daily rank was won with; null when
+    Product Hunt kept none (it says 0 for some launches of 2020 to 2023, #1 of their day among
+    them).
+    """
+    comments_count: Optional[int]
+    rank: ProductHuntProductsGetRecordLaunchesItemRank
+    """Its places among every launch of its day, week and month in Product Hunt's ranking as it
+    stands today: votes removed since can move them (Director: 3rd of its month today, its badge
+    of the month 4th). Null when Product Hunt does not rank it.
+    """
+    badges: List[ProductHuntProductsGetRecordLaunchesItemBadgesItem]
+    """The badges it won when its day, week, month or year closed (#2 Product of the Day, #4
+    Product of the Week, #2 Product of the Year), each with the place it was given then: its
+    official finish, the one to quote for a best rank ever.
+    """
+    golden_kitty_awards: List[ProductHuntProductsGetRecordLaunchesItemGoldenKittyAwardsItem]
+    """Its places in the Golden Kitty Awards, Product Hunt's awards of the year voted by its
+    community: apart from the badge of the year's leaderboard (`badges`, period yearly), even in
+    their category Product of the Year.
+    """
+    updated_at: Optional[str]
+    """When the launch last changed on Product Hunt, UTC."""
+
+
+class ProductHuntProductsGetRecordIds(TypedDict):
+    product_id: str
+
+
+class ProductHuntProductsGetRecord(TypedDict):
+    """A record of ``product_hunt/products/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["product"]
+    """The kind of record: a product on Product Hunt."""
+    id: str
+    """Product Hunt's id for the product (894257)."""
+    slug: Optional[str]
+    """The product's slug, as Product Hunt gives it now (extract-by-firecrawl)."""
+    url: Optional[str]
+    """The product's page on Product Hunt."""
+    name: Optional[str]
+    """Firecrawl."""
+    tagline: Optional[str]
+    """Knowledge infrastructure to make your agents smarter."""
+    description: Optional[str]
+    """The product's description, whole."""
+    website_url: Optional[str]
+    logo_url: Optional[str]
+    links: List[ProductHuntProductsGetRecordLinksItem]
+    """The product's other links, those its makers filled in, in the page's order."""
+    mcp_server_urls: List[str]
+    """The product's MCP servers, as its makers listed them."""
+    categories: List[ProductHuntProductsGetRecordCategoriesItem]
+    """Product Hunt's categories for the product."""
+    followers_count: Optional[int]
+    """Its followers on Product Hunt (3244)."""
+    launches_count: Optional[int]
+    """Its launches on Product Hunt, all listed in `launches`."""
+    rating: ProductHuntProductsGetRecordRating
+    review_tags: List[ProductHuntProductsGetRecordReviewTagsItem]
+    """What its reviews say most, as Product Hunt sums them up: each tag with how many reviews say
+    it.
+    """
+    customers_count: Optional[int]
+    """The page's Customers: how many products' makers say they build with it (18)."""
+    built_with_count: Optional[int]
+    """The page's Built with: how many products its own makers say they build it with."""
+    alternatives: List[ProductHuntProductsGetRecordAlternativesItem]
+    """The alternatives Product Hunt suggests on the product's page, in its order (5)."""
+    is_top_product: bool
+    """Product Hunt marks it a top product (Supabase)."""
+    was_in_y_combinator: bool
+    """Its page says it was in Y Combinator."""
+    is_no_longer_online: bool
+    """Product Hunt says the product is no longer online."""
+    forum_url: Optional[str]
+    """The product's forum on Product Hunt (/p/extract-by-firecrawl)."""
+    launches: List[ProductHuntProductsGetRecordLaunchesItem]
+    """Every launch of the product, newest first, as its Launches tab lists them: all of them,
+    never cut, as many as `launches_count`, featured or not.
+    """
+    created_at: Optional[str]
+    """When the product's page was made on Product Hunt, UTC."""
+    updated_at: Optional[str]
+    """When the product last changed on Product Hunt, UTC."""
+    ids: ProductHuntProductsGetRecordIds
+    source_url: Optional[str]
+    """The product page these values were read from."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -18961,8 +19707,8 @@ class YelpBusinessesSearchOptions(_YelpBusinessesSearchOptionsRequired, total=Fa
     "west": -73.9522, "north": 40.6621, "east": -73.9266}.
     """
     page: int
-    """The page to start at, 10 businesses a page; `next` in an answer goes on from it with
-    `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the last. Default: 1.
+    """The page to start at, 20 businesses a page; `next` in an answer goes on from it with
+    `cursor`. Yelp lists 240 businesses at most for a search: page 12 is the last. Default: 1.
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
@@ -19100,7 +19846,9 @@ class YelpBusinessesSearchRecordHours(TypedDict):
 
 
 class YelpBusinessesSearchRecordSnippet(TypedDict):
-    """The excerpt Yelp shows under the business for this search; null when it shows none."""
+    """The review excerpt supplied with the mobile search card, for organic or sponsored results;
+    null when absent. It may differ from the excerpt displayed on the website.
+    """
 
     type: Optional[str]
     """Where the excerpt comes from: review."""
@@ -19206,8 +19954,8 @@ class YelpBusinessesSearchRecord(TypedDict):
     alternate_names: List[str]
     """Other names Yelp knows the business by, in other languages or scripts."""
     phone: Optional[str]
-    """E.164. Yelp's search says a sponsored result's phone, not a result's: null for those (the
-    business's page has it).
+    """E.164 when Yelp provides a phone, for organic and sponsored results alike; null when
+    unavailable.
     """
     categories: List[YelpBusinessesSearchRecordCategoriesItem]
     """Yelp's categories for the business, the main one first."""
@@ -19233,16 +19981,18 @@ class YelpBusinessesSearchRecord(TypedDict):
     time (03:00), midnight itself 24:00. Null when Yelp gives no hours.
     """
     snippet: Optional[YelpBusinessesSearchRecordSnippet]
-    """The excerpt Yelp shows under the business for this search; null when it shows none."""
+    """The review excerpt supplied with the mobile search card, for organic or sponsored results;
+    null when absent. It may differ from the excerpt displayed on the website.
+    """
     highlights: List[YelpBusinessesSearchRecordHighlightsItem]
-    """What the business chose to show about itself under its name: Established in 2009,
-    Consultations available.
+    """Highlights supplied with the mobile result: Established in 2009, Consultations available.
+    May be empty even when the website displays highlights.
     """
     tags: List[str]
     """The features of a filter the business has, as the page notes them under it: Pets allowed."""
     actions: List[YelpBusinessesSearchRecordActionsItem]
-    """The buttons the page shows with the business: order food through a delivery partner, request
-    a quote.
+    """Actions supplied with the mobile result, such as ordering food or requesting a quote.
+    Website-specific buttons may be absent; empty when the mobile response supplies none.
     """
     photo: Optional[YelpBusinessesSearchRecordPhoto]
     """The business's main photo on Yelp."""
@@ -19251,7 +20001,9 @@ class YelpBusinessesSearchRecord(TypedDict):
     photos_url: Optional[str]
     """The business's page of photos on Yelp."""
     portfolio_projects: List[YelpBusinessesSearchRecordPortfolioProjectsItem]
-    """The work a service business shows under its name (a car wrapped, a kitchen redone)."""
+    """Portfolio projects supplied with the result (a car wrapped, a kitchen redone). May be empty
+    because the mobile response omits projects shown on the website.
+    """
     verified_licenses: List[YelpBusinessesSearchRecordVerifiedLicensesItem]
     """The professional licenses Yelp verified for the business (a contractor, an electrician)."""
     container_business: Optional[YelpBusinessesSearchRecordContainerBusiness]
@@ -24803,11 +25555,10 @@ class _LacentraleListingsGetOperation:
 
         Args:
             listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
-                or public auto/moto/quad/scooter listing URL. Required; no default. Bare references
-                and numeric ids use the auto route, which also serves motorcycle ids; the returned
-                URL uses the actual vehicle family. Tracking query parameters are ignored. Examples:
-                "E120356577", "69120356577",
-                "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html".
+                or public auto/moto/quad/scooter listing URL. Required; no default. References and
+                numeric ids are resolved across vehicle families; the returned URL uses the actual
+                vehicle family. Tracking query parameters are ignored. Examples: "E120356577",
+                "69120356577", "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -24863,9 +25614,9 @@ class _LacentraleListingsSearchOperation:
                 sortBy=firstOnlineDateDesc (newest), priceAsc/Desc, mileageAsc/Desc,
                 firstTrafficDateAsc/Desc or proximityAsc/Desc. Supports the site’s other typed
                 /listing filters; unknown parameters are refused. Page is one-based and limited to
-                347: at most 7,981 results. Narrow filters to retrieve more. Ranking uses the French
-                proxy’s location unless continuing with next; it may differ from a personal browser
-                with another location or seed. Examples:
+                347: at most 7,981 results. Narrow filters to retrieve more. Ranking follows where
+                the call is made from, somewhere in France, unless continuing with next; it may
+                differ from your own browser's. Examples:
                 "https://www.lacentrale.fr/listing?energies=dies&sortBy=firstOnlineDateDesc",
                 "https://www.lacentrale.fr/listing?makesModelsCommercialNames=RENAULT:CLIO&energies=ess&priceMax=20000".
             cursor: Where to go on, from next in an answer, as it is: opaque, and only for the
@@ -24919,9 +25670,9 @@ class _LacentraleListingsSearchOperation:
                 sortBy=firstOnlineDateDesc (newest), priceAsc/Desc, mileageAsc/Desc,
                 firstTrafficDateAsc/Desc or proximityAsc/Desc. Supports the site’s other typed
                 /listing filters; unknown parameters are refused. Page is one-based and limited to
-                347: at most 7,981 results. Narrow filters to retrieve more. Ranking uses the French
-                proxy’s location unless continuing with next; it may differ from a personal browser
-                with another location or seed. Examples:
+                347: at most 7,981 results. Narrow filters to retrieve more. Ranking follows where
+                the call is made from, somewhere in France, unless continuing with next; it may
+                differ from your own browser's. Examples:
                 "https://www.lacentrale.fr/listing?energies=dies&sortBy=firstOnlineDateDesc",
                 "https://www.lacentrale.fr/listing?makesModelsCommercialNames=RENAULT:CLIO&energies=ess&priceMax=20000".
             cursor: Where to go on, from next in an answer, as it is: opaque, and only for the
@@ -25864,6 +26615,220 @@ class _PinterestPinsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[PinterestPinsSearchRecord]", records)
+
+
+class _ProductHuntLaunchesGetOperation:
+    """``product_hunt/launches/get``: One Product Hunt launch, whole, as its page shows it: its
+    points and ranks, badges, gallery and video, promo code, hunter and makers, launch tags and
+    links.
+    """
+
+    operation = "product_hunt/launches/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        launch: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ProductHuntLaunchesGetRecord]":
+        """One Product Hunt launch, whole, as its page shows it: its points and ranks, badges,
+        gallery and video, promo code, hunter and makers, launch tags and links.
+
+        Args:
+            launch: The launch: its slug (agent-by-firecrawl, the end of its page's address),
+                its numeric id (1053246) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl,
+                or https://www.producthunt.com/posts/agent-by-firecrawl). A product's own page is
+                not a launch: a product launches several times, each launch with its own slug.
+                Examples: "agent-by-firecrawl",
+                "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``ProductHuntLaunchesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/launches/get
+        """
+        run = self._client.run(
+            "product_hunt/launches/get",
+            _options({"launch": launch}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ProductHuntLaunchesGetRecord]", run)
+
+
+class _ProductHuntLaunchesListOperation:
+    """``product_hunt/launches/list``: One page of a Product Hunt leaderboard, 17 launches at a
+    time: a day's (its featured launches, or every launch of the day), a week's, a month's or a
+    year's, each launch with its points, ranks and launch tags.
+    """
+
+    operation = "product_hunt/launches/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        period: Optional[ProductHuntLaunchesListOptionsPeriod] = None,
+        date: Optional[str] = None,
+        launches: Optional[ProductHuntLaunchesListOptionsLaunches] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ProductHuntLaunchesListRecord]":
+        """One page of a Product Hunt leaderboard, 17 launches at a time: a day's (its featured
+        launches, or every launch of the day), a week's, a month's or a year's, each launch with
+        its points, ranks and launch tags.
+
+        Args:
+            period: The leaderboard, as Product Hunt's tabs name it. Default: "daily".
+            date: A day of the period, in Pacific time, Product Hunt's (its days start at 12:01
+                a.m. there): the day itself (daily), its week, Monday to Sunday (weekly), its month
+                (monthly) or its year (yearly). Without it, today in Pacific time. A day to come
+                gives an empty page. Examples: "2025-12-09".
+            launches: featured, the launches Product Hunt featured, by their rank (the
+                leaderboard's own page); all, every launch of the day, featured or not, in the order
+                of the day's `/all` page: a day's only (`period: daily`). Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                period, date and launches it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ProductHuntLaunchesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/launches/list
+        """
+        run = self._client.run(
+            "product_hunt/launches/list",
+            _options({"period": period, "date": date, "launches": launches, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ProductHuntLaunchesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        period: Optional[ProductHuntLaunchesListOptionsPeriod] = None,
+        date: Optional[str] = None,
+        launches: Optional[ProductHuntLaunchesListOptionsLaunches] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[ProductHuntLaunchesListRecord]":
+        """Every page's records of ``product_hunt/launches/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            period: The leaderboard, as Product Hunt's tabs name it. Default: "daily".
+            date: A day of the period, in Pacific time, Product Hunt's (its days start at 12:01
+                a.m. there): the day itself (daily), its week, Monday to Sunday (weekly), its month
+                (monthly) or its year (yearly). Without it, today in Pacific time. A day to come
+                gives an empty page. Examples: "2025-12-09".
+            launches: featured, the launches Product Hunt featured, by their rank (the
+                leaderboard's own page); all, every launch of the day, featured or not, in the order
+                of the day's `/all` page: a day's only (`period: daily`). Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                period, date and launches it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "product_hunt/launches/list",
+            _options({"period": period, "date": date, "launches": launches, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[ProductHuntLaunchesListRecord]", records)
+
+
+class _ProductHuntProductsGetOperation:
+    """``product_hunt/products/get``: One Product Hunt product, whole, with all its launches in one
+    call: its followers, rating and review tags, links, categories, alternatives, and each
+    launch's day, launch-day points, ranks, badges and Golden Kitty Awards.
+    """
+
+    operation = "product_hunt/products/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        product: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ProductHuntProductsGetRecord]":
+        """One Product Hunt product, whole, with all its launches in one call: its followers,
+        rating and review tags, links, categories, alternatives, and each launch's day,
+        launch-day points, ranks, badges and Golden Kitty Awards.
+
+        Args:
+            product: The product: its slug (extract-by-firecrawl, the end of its page's
+                address), its numeric id (894257) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl, any of its tabs, or one
+                of its launches' pages). A launch's own slug is not a product's: a product launches
+                several times. Examples: "extract-by-firecrawl",
+                "https://www.producthunt.com/products/supabase".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``ProductHuntProductsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/products/get
+        """
+        run = self._client.run(
+            "product_hunt/products/get",
+            _options({"product": product}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ProductHuntProductsGetRecord]", run)
 
 
 class _RealtorListingsGetOperation:
@@ -28378,9 +29343,9 @@ class _YelpBusinessesGetOperation:
 
 
 class _YelpBusinessesSearchOperation:
-    """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 10 at most,
+    """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 20 at most,
     and the sponsored ones it shows with them: each business with its Yelp rating, categories,
-    price, address, coordinates, this week's hours and a review's excerpt.
+    price, address, coordinates, this week's hours and available review excerpts.
     """
 
     operation = "yelp/businesses/search"
@@ -28405,9 +29370,9 @@ class _YelpBusinessesSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[YelpBusinessesSearchRecord]":
-        """One page of the businesses Yelp lists for a search, 10 at most, and the sponsored ones
+        """One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones
         it shows with them: each business with its Yelp rating, categories, price, address,
-        coordinates, this week's hours and a review's excerpt.
+        coordinates, this week's hours and available review excerpts.
 
         Args:
             query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
@@ -28435,8 +29400,8 @@ class _YelpBusinessesSearchOperation:
                 map moves" and its distances (walking, within 4 blocks) do; `location` still names
                 the place searched. In degrees: south and north latitudes, west and east longitudes.
                 Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
-            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
-                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+            page: The page to start at, 20 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 12 is the
                 last. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at
@@ -28524,8 +29489,8 @@ class _YelpBusinessesSearchOperation:
                 map moves" and its distances (walking, within 4 blocks) do; `location` still names
                 the place searched. In degrees: south and north latitudes, west and east longitudes.
                 Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
-            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
-                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+            page: The page to start at, 20 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 12 is the
                 last. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at
@@ -30255,6 +31220,37 @@ class _PinterestSource:
         self.pins = _PinterestPinsResource(client)
 
 
+class _ProductHuntLaunchesResource:
+    """``product_hunt/launches/...``"""
+
+    get: _ProductHuntLaunchesGetOperation
+    list: _ProductHuntLaunchesListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _ProductHuntLaunchesGetOperation(client)
+        self.list = _ProductHuntLaunchesListOperation(client)
+
+
+class _ProductHuntProductsResource:
+    """``product_hunt/products/...``"""
+
+    get: _ProductHuntProductsGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _ProductHuntProductsGetOperation(client)
+
+
+class _ProductHuntSource:
+    """The operations on ``product_hunt``."""
+
+    launches: _ProductHuntLaunchesResource
+    products: _ProductHuntProductsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.launches = _ProductHuntLaunchesResource(client)
+        self.products = _ProductHuntProductsResource(client)
+
+
 class _RealtorListingsResource:
     """``realtor/listings/...``"""
 
@@ -30621,6 +31617,7 @@ class SyncOperations:
     leboncoin: _LeboncoinSource
     linkedin: _LinkedinSource
     pinterest: _PinterestSource
+    product_hunt: _ProductHuntSource
     realtor: _RealtorSource
     sales_navigator: _SalesNavigatorSource
     seloger: _SelogerSource
@@ -30648,6 +31645,7 @@ class SyncOperations:
         self.leboncoin = _LeboncoinSource(client)
         self.linkedin = _LinkedinSource(client)
         self.pinterest = _PinterestSource(client)
+        self.product_hunt = _ProductHuntSource(client)
         self.realtor = _RealtorSource(client)
         self.sales_navigator = _SalesNavigatorSource(client)
         self.seloger = _SelogerSource(client)
@@ -33950,11 +34948,10 @@ class _AsyncLacentraleListingsGetOperation:
 
         Args:
             listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
-                or public auto/moto/quad/scooter listing URL. Required; no default. Bare references
-                and numeric ids use the auto route, which also serves motorcycle ids; the returned
-                URL uses the actual vehicle family. Tracking query parameters are ignored. Examples:
-                "E120356577", "69120356577",
-                "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html".
+                or public auto/moto/quad/scooter listing URL. Required; no default. References and
+                numeric ids are resolved across vehicle families; the returned URL uses the actual
+                vehicle family. Tracking query parameters are ignored. Examples: "E120356577",
+                "69120356577", "https://www.lacentrale.fr/moto-occasion-annonce-69120223417.html".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -34010,9 +35007,9 @@ class _AsyncLacentraleListingsSearchOperation:
                 sortBy=firstOnlineDateDesc (newest), priceAsc/Desc, mileageAsc/Desc,
                 firstTrafficDateAsc/Desc or proximityAsc/Desc. Supports the site’s other typed
                 /listing filters; unknown parameters are refused. Page is one-based and limited to
-                347: at most 7,981 results. Narrow filters to retrieve more. Ranking uses the French
-                proxy’s location unless continuing with next; it may differ from a personal browser
-                with another location or seed. Examples:
+                347: at most 7,981 results. Narrow filters to retrieve more. Ranking follows where
+                the call is made from, somewhere in France, unless continuing with next; it may
+                differ from your own browser's. Examples:
                 "https://www.lacentrale.fr/listing?energies=dies&sortBy=firstOnlineDateDesc",
                 "https://www.lacentrale.fr/listing?makesModelsCommercialNames=RENAULT:CLIO&energies=ess&priceMax=20000".
             cursor: Where to go on, from next in an answer, as it is: opaque, and only for the
@@ -34066,9 +35063,9 @@ class _AsyncLacentraleListingsSearchOperation:
                 sortBy=firstOnlineDateDesc (newest), priceAsc/Desc, mileageAsc/Desc,
                 firstTrafficDateAsc/Desc or proximityAsc/Desc. Supports the site’s other typed
                 /listing filters; unknown parameters are refused. Page is one-based and limited to
-                347: at most 7,981 results. Narrow filters to retrieve more. Ranking uses the French
-                proxy’s location unless continuing with next; it may differ from a personal browser
-                with another location or seed. Examples:
+                347: at most 7,981 results. Narrow filters to retrieve more. Ranking follows where
+                the call is made from, somewhere in France, unless continuing with next; it may
+                differ from your own browser's. Examples:
                 "https://www.lacentrale.fr/listing?energies=dies&sortBy=firstOnlineDateDesc",
                 "https://www.lacentrale.fr/listing?makesModelsCommercialNames=RENAULT:CLIO&energies=ess&priceMax=20000".
             cursor: Where to go on, from next in an answer, as it is: opaque, and only for the
@@ -35011,6 +36008,220 @@ class _AsyncPinterestPinsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[PinterestPinsSearchRecord]", records)
+
+
+class _AsyncProductHuntLaunchesGetOperation:
+    """``product_hunt/launches/get``: One Product Hunt launch, whole, as its page shows it: its
+    points and ranks, badges, gallery and video, promo code, hunter and makers, launch tags and
+    links.
+    """
+
+    operation = "product_hunt/launches/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        launch: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ProductHuntLaunchesGetRecord]":
+        """One Product Hunt launch, whole, as its page shows it: its points and ranks, badges,
+        gallery and video, promo code, hunter and makers, launch tags and links.
+
+        Args:
+            launch: The launch: its slug (agent-by-firecrawl, the end of its page's address),
+                its numeric id (1053246) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl,
+                or https://www.producthunt.com/posts/agent-by-firecrawl). A product's own page is
+                not a launch: a product launches several times, each launch with its own slug.
+                Examples: "agent-by-firecrawl",
+                "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``ProductHuntLaunchesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/launches/get
+        """
+        run = await self._client.run(
+            "product_hunt/launches/get",
+            _options({"launch": launch}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ProductHuntLaunchesGetRecord]", run)
+
+
+class _AsyncProductHuntLaunchesListOperation:
+    """``product_hunt/launches/list``: One page of a Product Hunt leaderboard, 17 launches at a
+    time: a day's (its featured launches, or every launch of the day), a week's, a month's or a
+    year's, each launch with its points, ranks and launch tags.
+    """
+
+    operation = "product_hunt/launches/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        period: Optional[ProductHuntLaunchesListOptionsPeriod] = None,
+        date: Optional[str] = None,
+        launches: Optional[ProductHuntLaunchesListOptionsLaunches] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ProductHuntLaunchesListRecord]":
+        """One page of a Product Hunt leaderboard, 17 launches at a time: a day's (its featured
+        launches, or every launch of the day), a week's, a month's or a year's, each launch with
+        its points, ranks and launch tags.
+
+        Args:
+            period: The leaderboard, as Product Hunt's tabs name it. Default: "daily".
+            date: A day of the period, in Pacific time, Product Hunt's (its days start at 12:01
+                a.m. there): the day itself (daily), its week, Monday to Sunday (weekly), its month
+                (monthly) or its year (yearly). Without it, today in Pacific time. A day to come
+                gives an empty page. Examples: "2025-12-09".
+            launches: featured, the launches Product Hunt featured, by their rank (the
+                leaderboard's own page); all, every launch of the day, featured or not, in the order
+                of the day's `/all` page: a day's only (`period: daily`). Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                period, date and launches it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ProductHuntLaunchesListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/launches/list
+        """
+        run = await self._client.run(
+            "product_hunt/launches/list",
+            _options({"period": period, "date": date, "launches": launches, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ProductHuntLaunchesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        period: Optional[ProductHuntLaunchesListOptionsPeriod] = None,
+        date: Optional[str] = None,
+        launches: Optional[ProductHuntLaunchesListOptionsLaunches] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[ProductHuntLaunchesListRecord]":
+        """Every page's records of ``product_hunt/launches/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            period: The leaderboard, as Product Hunt's tabs name it. Default: "daily".
+            date: A day of the period, in Pacific time, Product Hunt's (its days start at 12:01
+                a.m. there): the day itself (daily), its week, Monday to Sunday (weekly), its month
+                (monthly) or its year (yearly). Without it, today in Pacific time. A day to come
+                gives an empty page. Examples: "2025-12-09".
+            launches: featured, the launches Product Hunt featured, by their rank (the
+                leaderboard's own page); all, every launch of the day, featured or not, in the order
+                of the day's `/all` page: a day's only (`period: daily`). Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                period, date and launches it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "product_hunt/launches/list",
+            _options({"period": period, "date": date, "launches": launches, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[ProductHuntLaunchesListRecord]", records)
+
+
+class _AsyncProductHuntProductsGetOperation:
+    """``product_hunt/products/get``: One Product Hunt product, whole, with all its launches in one
+    call: its followers, rating and review tags, links, categories, alternatives, and each
+    launch's day, launch-day points, ranks, badges and Golden Kitty Awards.
+    """
+
+    operation = "product_hunt/products/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        product: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ProductHuntProductsGetRecord]":
+        """One Product Hunt product, whole, with all its launches in one call: its followers,
+        rating and review tags, links, categories, alternatives, and each launch's day,
+        launch-day points, ranks, badges and Golden Kitty Awards.
+
+        Args:
+            product: The product: its slug (extract-by-firecrawl, the end of its page's
+                address), its numeric id (894257) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl, any of its tabs, or one
+                of its launches' pages). A launch's own slug is not a product's: a product launches
+                several times. Examples: "extract-by-firecrawl",
+                "https://www.producthunt.com/products/supabase".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``ProductHuntProductsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/products/get
+        """
+        run = await self._client.run(
+            "product_hunt/products/get",
+            _options({"product": product}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ProductHuntProductsGetRecord]", run)
 
 
 class _AsyncRealtorListingsGetOperation:
@@ -37525,9 +38736,9 @@ class _AsyncYelpBusinessesGetOperation:
 
 
 class _AsyncYelpBusinessesSearchOperation:
-    """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 10 at most,
+    """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 20 at most,
     and the sponsored ones it shows with them: each business with its Yelp rating, categories,
-    price, address, coordinates, this week's hours and a review's excerpt.
+    price, address, coordinates, this week's hours and available review excerpts.
     """
 
     operation = "yelp/businesses/search"
@@ -37552,9 +38763,9 @@ class _AsyncYelpBusinessesSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[YelpBusinessesSearchRecord]":
-        """One page of the businesses Yelp lists for a search, 10 at most, and the sponsored ones
+        """One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones
         it shows with them: each business with its Yelp rating, categories, price, address,
-        coordinates, this week's hours and a review's excerpt.
+        coordinates, this week's hours and available review excerpts.
 
         Args:
             query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
@@ -37582,8 +38793,8 @@ class _AsyncYelpBusinessesSearchOperation:
                 map moves" and its distances (walking, within 4 blocks) do; `location` still names
                 the place searched. In degrees: south and north latitudes, west and east longitudes.
                 Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
-            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
-                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+            page: The page to start at, 20 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 12 is the
                 last. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at
@@ -37671,8 +38882,8 @@ class _AsyncYelpBusinessesSearchOperation:
                 map moves" and its distances (walking, within 4 blocks) do; `location` still names
                 the place searched. In degrees: south and north latitudes, west and east longitudes.
                 Examples: {"south": 40.6425, "west": -73.9522, "north": 40.6621, "east": -73.9266}.
-            page: The page to start at, 10 businesses a page; `next` in an answer goes on from
-                it with `cursor`. Yelp lists 240 businesses at most for a search: page 24 is the
+            page: The page to start at, 20 businesses a page; `next` in an answer goes on from
+                it with `cursor`. Yelp lists 240 businesses at most for a search: page 12 is the
                 last. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`). Leave it out to start at
@@ -39402,6 +40613,37 @@ class _AsyncPinterestSource:
         self.pins = _AsyncPinterestPinsResource(client)
 
 
+class _AsyncProductHuntLaunchesResource:
+    """``product_hunt/launches/...``"""
+
+    get: _AsyncProductHuntLaunchesGetOperation
+    list: _AsyncProductHuntLaunchesListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncProductHuntLaunchesGetOperation(client)
+        self.list = _AsyncProductHuntLaunchesListOperation(client)
+
+
+class _AsyncProductHuntProductsResource:
+    """``product_hunt/products/...``"""
+
+    get: _AsyncProductHuntProductsGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncProductHuntProductsGetOperation(client)
+
+
+class _AsyncProductHuntSource:
+    """The operations on ``product_hunt``."""
+
+    launches: _AsyncProductHuntLaunchesResource
+    products: _AsyncProductHuntProductsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.launches = _AsyncProductHuntLaunchesResource(client)
+        self.products = _AsyncProductHuntProductsResource(client)
+
+
 class _AsyncRealtorListingsResource:
     """``realtor/listings/...``"""
 
@@ -39768,6 +41010,7 @@ class AsyncOperations:
     leboncoin: _AsyncLeboncoinSource
     linkedin: _AsyncLinkedinSource
     pinterest: _AsyncPinterestSource
+    product_hunt: _AsyncProductHuntSource
     realtor: _AsyncRealtorSource
     sales_navigator: _AsyncSalesNavigatorSource
     seloger: _AsyncSelogerSource
@@ -39795,6 +41038,7 @@ class AsyncOperations:
         self.leboncoin = _AsyncLeboncoinSource(client)
         self.linkedin = _AsyncLinkedinSource(client)
         self.pinterest = _AsyncPinterestSource(client)
+        self.product_hunt = _AsyncProductHuntSource(client)
         self.realtor = _AsyncRealtorSource(client)
         self.sales_navigator = _AsyncSalesNavigatorSource(client)
         self.seloger = _AsyncSelogerSource(client)
