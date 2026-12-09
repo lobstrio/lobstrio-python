@@ -354,6 +354,7 @@ __all__ = [
     "GoogleMapsPlacesGetRecordIds",
     "GoogleMapsPlacesGetRecordInsideItem",
     "GoogleMapsPlacesGetRecordInsideItemLocation",
+    "GoogleMapsPlacesGetRecordLocatedIn",
     "GoogleMapsPlacesGetRecordLocation",
     "GoogleMapsPlacesGetRecordMoreHoursItem",
     "GoogleMapsPlacesGetRecordMoreHoursItemHoursItem",
@@ -1183,12 +1184,13 @@ __all__ = [
     "YelpBusinessesSearchOptionsMapArea",
     "YelpBusinessesSearchOptionsSort",
     "YelpBusinessesSearchRecord",
+    "YelpBusinessesSearchRecordAbout",
+    "YelpBusinessesSearchRecordAboutOwner",
     "YelpBusinessesSearchRecordActionsItem",
     "YelpBusinessesSearchRecordAd",
     "YelpBusinessesSearchRecordAdOffer",
     "YelpBusinessesSearchRecordAddress",
     "YelpBusinessesSearchRecordCategoriesItem",
-    "YelpBusinessesSearchRecordContainerBusiness",
     "YelpBusinessesSearchRecordHighlightsItem",
     "YelpBusinessesSearchRecordHours",
     "YelpBusinessesSearchRecordHoursFridayItem",
@@ -1201,11 +1203,9 @@ __all__ = [
     "YelpBusinessesSearchRecordIds",
     "YelpBusinessesSearchRecordLocation",
     "YelpBusinessesSearchRecordPhoto",
-    "YelpBusinessesSearchRecordPortfolioProjectsItem",
     "YelpBusinessesSearchRecordPrice",
     "YelpBusinessesSearchRecordRating",
     "YelpBusinessesSearchRecordSnippet",
-    "YelpBusinessesSearchRecordVerifiedLicensesItem",
     "YelpPhotosListOptions",
     "YelpPhotosListRecord",
     "YelpPhotosListRecordAuthor",
@@ -3650,7 +3650,7 @@ class BieniciListingsSearchRecord(TypedDict):
     ids: BieniciListingsSearchRecordIds
     """Every id Bien'ici gives with the listing."""
     source_url: str
-    """The call of Bien'ici's API these values were read from."""
+    """The listing's page on bienici.com, as `url`."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -6963,6 +6963,15 @@ class GoogleMapsPlacesGetRecordInsideItem(TypedDict):
     location: GoogleMapsPlacesGetRecordInsideItemLocation
 
 
+class GoogleMapsPlacesGetRecordLocatedIn(TypedDict):
+    """The place this one is in, as its page says it (Located in): a restaurant's hotel, a shop's
+    mall. Its feature_id is an id google_maps/places/get takes. Null when the page names none.
+    """
+
+    name: str
+    feature_id: str
+
+
 class GoogleMapsPlacesGetRecord(TypedDict):
     """A record of ``google_maps/places/get``. With ``fields``, only the fields asked come."""
 
@@ -7064,6 +7073,10 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     """
     inside: List[GoogleMapsPlacesGetRecordInsideItem]
     """The places inside this one: a shop in a museum, a stand in a market."""
+    located_in: Optional[GoogleMapsPlacesGetRecordLocatedIn]
+    """The place this one is in, as its page says it (Located in): a restaurant's hotel, a shop's
+    mall. Its feature_id is an id google_maps/places/get takes. Null when the page names none.
+    """
 
 
 # -- google_maps/places/search
@@ -10324,7 +10337,10 @@ class LeboncoinListingsCheckRecord(TypedDict):
     listings only).
     """
     source_url: str
-    """The page or address these values were read from."""
+    """The listing's page on leboncoin.fr: `url`, or, for a listing given by its id alone, its
+    short address (https://www.leboncoin.fr/vi/{id}.htm), which leboncoin.fr opens as the
+    listing.
+    """
     observed_at: str
     """When they were read, UTC."""
 
@@ -11203,7 +11219,7 @@ class LinkedinJobsGetRecord(TypedDict):
     benefits: Optional[LinkedinJobsGetRecordBenefits]
     """The benefits LinkedIn lists for the job ("Featured Benefits"); null when it lists none."""
     source_url: str
-    """The call the job was read from."""
+    """The job's page on LinkedIn, as `url`."""
     observed_at: str
 
 
@@ -11309,7 +11325,7 @@ class LinkedinJobsSearchRecord(TypedDict):
     when there is none.
     """
     source_url: str
-    """The call the job was read from."""
+    """The search on LinkedIn, where a person sees these jobs."""
     observed_at: str
 
 
@@ -19581,7 +19597,9 @@ class YelpBusinessesGetRecord(TypedDict):
     """The business's name in its page's address: yelp.com/biz/<alias>."""
     name: Optional[str]
     alternate_names: List[str]
-    """Other names Yelp knows the business by."""
+    """Other names Yelp knows the business by, in other scripts, each once: イチランシブヤテン, Ichiran
+    Shibuya.
+    """
     phone: Optional[str]
     """E.164, from the number Yelp shows and the business's country."""
     website_url: Optional[str]
@@ -19751,8 +19769,6 @@ class YelpBusinessesSearchRecordCategoriesItem(TypedDict):
     """The category's alias, as `category` takes it: pizza."""
     title: str
     """Its name on Yelp: Pizza."""
-    root: Optional[str]
-    """The family of categories it belongs to, by alias: restaurants, health, homeservices."""
 
 
 class YelpBusinessesSearchRecordPrice(TypedDict):
@@ -19789,7 +19805,10 @@ class YelpBusinessesSearchRecordAddress(TypedDict):
 
 
 class YelpBusinessesSearchRecordLocation(TypedDict):
-    """The business's point on Yelp's map."""
+    """The business's point on Yelp's map. Null for a business that shows no public address (most
+    of those that serve an area, a plumber, a mover: `service_area` says where they go), as
+    Yelp's app places it on no map.
+    """
 
     latitude: float
     longitude: float
@@ -19831,9 +19850,9 @@ class YelpBusinessesSearchRecordHoursSundayItem(TypedDict):
 
 
 class YelpBusinessesSearchRecordHours(TypedDict):
-    """This week's opening hours, in the business's time, a holiday's special hours included: each
-    day's openings, none on a day it is closed. A closing after midnight says the next day's
-    time (03:00), midnight itself 24:00. Null when Yelp gives no hours.
+    """Its opening hours over a week, in the business's time: each day's openings, none on a day it
+    is closed. A closing after midnight says the next day's time (03:00), midnight itself 24:00.
+    Null when Yelp gives no hours.
     """
 
     monday: List[YelpBusinessesSearchRecordHoursMondayItem]
@@ -19846,8 +19865,8 @@ class YelpBusinessesSearchRecordHours(TypedDict):
 
 
 class YelpBusinessesSearchRecordSnippet(TypedDict):
-    """The review excerpt supplied with the mobile search card, for organic or sponsored results;
-    null when absent. It may differ from the excerpt displayed on the website.
+    """The review excerpt Yelp shows with the result, organic or sponsored; null when absent. It
+    may differ from the excerpt yelp.com shows.
     """
 
     type: Optional[str]
@@ -19890,39 +19909,27 @@ class YelpBusinessesSearchRecordPhoto(TypedDict):
     url: Optional[str]
     """The photo, 1000 pixels wide."""
     caption: Optional[str]
-    author: Optional[str]
-    """Who posted it, as Yelp names them: Carmen H."""
-    keywords: List[str]
-    """What Yelp sees in it: pizza, food."""
     uploaded_at: Optional[str]
 
 
-class YelpBusinessesSearchRecordPortfolioProjectsItem(TypedDict):
-    id: Optional[str]
-    caption: Optional[str]
+class YelpBusinessesSearchRecordAboutOwner(TypedDict):
+    name: Optional[str]
+    """As Yelp shows it: Dean B."""
+    role: Optional[str]
+    """As Yelp codes it: business_owner, manager."""
+    bio: Optional[str]
     photo_url: Optional[str]
 
 
-class YelpBusinessesSearchRecordVerifiedLicensesItem(TypedDict):
-    trade: Optional[str]
-    licensee: Optional[str]
-    number: Optional[str]
-    authority: Optional[str]
-    """Who issued it."""
-    verified_on: Optional[str]
-    """When Yelp verified it, as Yelp says it."""
-    expires_on: Optional[str]
-    """When it expires (2027-01-31), where the search says it: on a sponsored result."""
-
-
-class YelpBusinessesSearchRecordContainerBusiness(TypedDict):
-    """The place the business is inside of, on Yelp (a shopping center, a food hall); null
-    otherwise.
+class YelpBusinessesSearchRecordAbout(TypedDict):
+    """ "From this business": what its owner says of it, as yelp/businesses/get's `about`; null when
+    the owner wrote nothing.
     """
 
-    id: Optional[str]
-    alias: Optional[str]
-    name: Optional[str]
+    history: Optional[str]
+    year_established: Optional[int]
+    specialties: Optional[str]
+    owner: Optional[YelpBusinessesSearchRecordAboutOwner]
 
 
 class YelpBusinessesSearchRecordIds(TypedDict):
@@ -19941,7 +19948,7 @@ class YelpBusinessesSearchRecord(TypedDict):
     alias: Optional[str]
     """The business's name in its page's address: yelp.com/biz/<alias>."""
     position: Optional[int]
-    """Its rank in the search's results, across pages and without sponsored results: 11 is the
+    """Its rank in the search's results, across pages and without sponsored results: 21 is the
     first of page 2. Null for a sponsored result.
     """
     sponsored: bool
@@ -19952,7 +19959,9 @@ class YelpBusinessesSearchRecord(TypedDict):
     """Where a sponsored result was shown and what it promotes; null for a result."""
     name: str
     alternate_names: List[str]
-    """Other names Yelp knows the business by, in other languages or scripts."""
+    """Other names Yelp knows the business by, in other scripts, each once: イチランシブヤテン, Ichiran
+    Shibuya.
+    """
     phone: Optional[str]
     """E.164 when Yelp provides a phone, for organic and sponsored results alike; null when
     unavailable.
@@ -19967,32 +19976,39 @@ class YelpBusinessesSearchRecord(TypedDict):
     """Where the business is, as Yelp lists it: the street address and the city (a search gives no
     postal code; its page does).
     """
-    service_area: Optional[str]
-    """For a business that comes to its customers (a plumber, a mover): the area it serves, as Yelp
-    names it. Null otherwise.
+    service_area: List[str]
+    """For a business that comes to its customers (a plumber, a mover): every area it serves, as
+    Yelp names them: Pasadena, CA. Empty otherwise.
     """
     location: Optional[YelpBusinessesSearchRecordLocation]
-    """The business's point on Yelp's map."""
+    """The business's point on Yelp's map. Null for a business that shows no public address (most
+    of those that serve an area, a plumber, a mover: `service_area` says where they go), as
+    Yelp's app places it on no map.
+    """
     timezone: Optional[str]
     """The business's time zone, its hours' own: America/New_York."""
     hours: Optional[YelpBusinessesSearchRecordHours]
-    """This week's opening hours, in the business's time, a holiday's special hours included: each
-    day's openings, none on a day it is closed. A closing after midnight says the next day's
-    time (03:00), midnight itself 24:00. Null when Yelp gives no hours.
+    """Its opening hours over a week, in the business's time: each day's openings, none on a day it
+    is closed. A closing after midnight says the next day's time (03:00), midnight itself 24:00.
+    Null when Yelp gives no hours.
     """
+    closed: bool
+    """Whether Yelp marks the business closed for good."""
+    temporarily_closed: bool
+    """Whether Yelp marks the business closed for a while."""
     snippet: Optional[YelpBusinessesSearchRecordSnippet]
-    """The review excerpt supplied with the mobile search card, for organic or sponsored results;
-    null when absent. It may differ from the excerpt displayed on the website.
+    """The review excerpt Yelp shows with the result, organic or sponsored; null when absent. It
+    may differ from the excerpt yelp.com shows.
     """
     highlights: List[YelpBusinessesSearchRecordHighlightsItem]
-    """Highlights supplied with the mobile result: Established in 2009, Consultations available.
-    May be empty even when the website displays highlights.
+    """The highlights Yelp shows with the result: Established in 2009, Consultations available. May
+    be empty even when yelp.com shows some.
     """
     tags: List[str]
     """The features of a filter the business has, as the page notes them under it: Pets allowed."""
     actions: List[YelpBusinessesSearchRecordActionsItem]
-    """Actions supplied with the mobile result, such as ordering food or requesting a quote.
-    Website-specific buttons may be absent; empty when the mobile response supplies none.
+    """The buttons Yelp shows with the result: ordering food, requesting a quote, a question to ask
+    about the business. Empty when there are none.
     """
     photo: Optional[YelpBusinessesSearchRecordPhoto]
     """The business's main photo on Yelp."""
@@ -20000,15 +20016,14 @@ class YelpBusinessesSearchRecord(TypedDict):
     """The photos the results list shows with the business."""
     photos_url: Optional[str]
     """The business's page of photos on Yelp."""
-    portfolio_projects: List[YelpBusinessesSearchRecordPortfolioProjectsItem]
-    """Portfolio projects supplied with the result (a car wrapped, a kitchen redone). May be empty
-    because the mobile response omits projects shown on the website.
+    about: Optional[YelpBusinessesSearchRecordAbout]
+    """"From this business": what its owner says of it, as yelp/businesses/get's `about`; null when
+    the owner wrote nothing.
     """
-    verified_licenses: List[YelpBusinessesSearchRecordVerifiedLicensesItem]
-    """The professional licenses Yelp verified for the business (a contractor, an electrician)."""
-    container_business: Optional[YelpBusinessesSearchRecordContainerBusiness]
-    """The place the business is inside of, on Yelp (a shopping center, a food hall); null
-    otherwise.
+    license_verified: bool
+    """Whether Yelp verified a professional license of the business (a plumber's, an
+    electrician's). The licenses themselves, their trade, number and authority:
+    yelp/businesses/get.
     """
     yelp_guaranteed: bool
     """Whether the business is in Yelp Guaranteed, Yelp's guarantee on a service business's work."""
@@ -22164,6 +22179,8 @@ class ZillowHomesSearchRecordBrokerage(TypedDict):
     logo_url: Optional[str]
     agent_line: Optional[str]
     """The agent and license some MLSs require on the card: Kyle Lancaster TREC #736711."""
+    mls_line: Optional[str]
+    """The credit some MLSs require on the card: Listing provided by My State MLS."""
 
 
 class ZillowHomesSearchRecordFlags(TypedDict):
@@ -29345,7 +29362,7 @@ class _YelpBusinessesGetOperation:
 class _YelpBusinessesSearchOperation:
     """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 20 at most,
     and the sponsored ones it shows with them: each business with its Yelp rating, categories,
-    price, address, coordinates, this week's hours and available review excerpts.
+    price, address, coordinates, opening hours and available review excerpts.
     """
 
     operation = "yelp/businesses/search"
@@ -29372,7 +29389,7 @@ class _YelpBusinessesSearchOperation:
     ) -> "Run[YelpBusinessesSearchRecord]":
         """One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones
         it shows with them: each business with its Yelp rating, categories, price, address,
-        coordinates, this week's hours and available review excerpts.
+        coordinates, opening hours and available review excerpts.
 
         Args:
             query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
@@ -38738,7 +38755,7 @@ class _AsyncYelpBusinessesGetOperation:
 class _AsyncYelpBusinessesSearchOperation:
     """``yelp/businesses/search``: One page of the businesses Yelp lists for a search, 20 at most,
     and the sponsored ones it shows with them: each business with its Yelp rating, categories,
-    price, address, coordinates, this week's hours and available review excerpts.
+    price, address, coordinates, opening hours and available review excerpts.
     """
 
     operation = "yelp/businesses/search"
@@ -38765,7 +38782,7 @@ class _AsyncYelpBusinessesSearchOperation:
     ) -> "AsyncRun[YelpBusinessesSearchRecord]":
         """One page of the businesses Yelp lists for a search, 20 at most, and the sponsored ones
         it shows with them: each business with its Yelp rating, categories, price, address,
-        coordinates, this week's hours and available review excerpts.
+        coordinates, opening hours and available review excerpts.
 
         Args:
             query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
