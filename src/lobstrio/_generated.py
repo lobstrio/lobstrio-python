@@ -651,6 +651,13 @@ __all__ = [
     "LinkedinJobsSearchRecordCompany",
     "LinkedinJobsSearchRecordHighlight",
     "LinkedinJobsSearchRecordIds",
+    "LinkedinProfilesSearchOptions",
+    "LinkedinProfilesSearchOptionsDegreesItem",
+    "LinkedinProfilesSearchOptionsProfileLanguagesItem",
+    "LinkedinProfilesSearchRecord",
+    "LinkedinProfilesSearchRecordButton",
+    "LinkedinProfilesSearchRecordIds",
+    "LinkedinProfilesSearchRecordMutualConnectionsItem",
     "PinterestPinsGetOptions",
     "PinterestPinsGetRecord",
     "PinterestPinsGetRecordAd",
@@ -692,6 +699,19 @@ __all__ = [
     "PinterestPinsSearchRecordTopicsItem",
     "PinterestPinsSearchRecordVideo",
     "PinterestPinsSearchRecordVideoCaptionsItem",
+    "ProductHuntCommentsListOptions",
+    "ProductHuntCommentsListOptionsSort",
+    "ProductHuntCommentsListRecord",
+    "ProductHuntCommentsListRecordAuthor",
+    "ProductHuntCommentsListRecordAuthorByline",
+    "ProductHuntCommentsListRecordAuthorBylineProduct",
+    "ProductHuntCommentsListRecordIds",
+    "ProductHuntCommentsListRecordLaunch",
+    "ProductHuntCommentsListRecordProduct",
+    "ProductHuntCommentsListRecordRepliesItem",
+    "ProductHuntCommentsListRecordRepliesItemAuthor",
+    "ProductHuntCommentsListRecordRepliesItemAuthorByline",
+    "ProductHuntCommentsListRecordRepliesItemAuthorBylineProduct",
     "ProductHuntLaunchesGetOptions",
     "ProductHuntLaunchesGetRecord",
     "ProductHuntLaunchesGetRecordBadgesItem",
@@ -996,6 +1016,7 @@ __all__ = [
     "TripadvisorReviewsListRecordReviewerHometown",
     "TripadvisorReviewsListRecordTranslation",
     "TripadvisorReviewsListRecordVisit",
+    "User",
     "WebsitesContactsGetOptions",
     "WebsitesContactsGetRecord",
     "WebsitesContactsGetRecordEmailsItem",
@@ -1206,6 +1227,8 @@ __all__ = [
     "YelpBusinessesSearchRecordPrice",
     "YelpBusinessesSearchRecordRating",
     "YelpBusinessesSearchRecordSnippet",
+    "YelpCategoriesListOptions",
+    "YelpCategoriesListRecord",
     "YelpPhotosListOptions",
     "YelpPhotosListRecord",
     "YelpPhotosListRecordAuthor",
@@ -1360,7 +1383,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (78), as ``source/resource/verb``.
+#: Every operation this module knows (81), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1399,8 +1422,10 @@ OPERATIONS: Tuple[str, ...] = (
     "leboncoin/phones/get",
     "linkedin/jobs/get",
     "linkedin/jobs/search",
+    "linkedin/profiles/search",
     "pinterest/pins/get",
     "pinterest/pins/search",
+    "product_hunt/comments/list",
     "product_hunt/launches/get",
     "product_hunt/launches/list",
     "product_hunt/products/get",
@@ -1428,6 +1453,7 @@ OPERATIONS: Tuple[str, ...] = (
     "x/tweets/search",
     "yelp/businesses/get",
     "yelp/businesses/search",
+    "yelp/categories/list",
     "yelp/photos/list",
     "yelp/questions/list",
     "yelp/reviews/list",
@@ -1457,7 +1483,7 @@ class _AccountRequired(TypedDict):
     object: Literal["account"]
     id: str
     """acc_..."""
-    site: Literal["facebook", "leboncoin", "pinterest", "sales_navigator", "x"]
+    site: Literal["facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"]
     name: str
     """The login as the site shows it."""
     status: Literal["ok", "paused", "expired"]
@@ -1525,7 +1551,7 @@ class Balance(_BalanceRequired, total=False):
 
 
 class _ConnectAccountParamsRequired(TypedDict):
-    site: Literal["facebook", "leboncoin", "pinterest", "sales_navigator", "x"]
+    site: Literal["facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"]
     cookies: Union[Dict[str, str], List[Dict[str, Any]]]
     """The site's cookies from a browser where you are logged in: {name: value}, or a cookie
     editor's export (a list of {name, value, domain}).
@@ -1605,6 +1631,14 @@ class RunLogList(TypedDict):
     next: Optional[str]
     """The following page's path, whole: call it as it is."""
     data: List[RunLog]
+
+
+class User(TypedDict):
+    object: Literal["user"]
+    id: str
+    """usr_...: the account's id in this API, the same on every call."""
+    email: str
+    """The account's email, as it signs in to app.lobstr.io."""
 
 
 class _FeedbackRequired(TypedDict):
@@ -2247,8 +2281,9 @@ class AirbnbHomesSearchRecordPrice(TypedDict, total=False):
 
 
 class AirbnbHomesSearchRecordStay(TypedDict, total=False):
-    """The stay the price is for: the search's dates and guests or, on a search without dates, the
-    ones Airbnb picked for this home (each home its own), without which the price says nothing.
+    """The stay the price is for, on a search without dates: the dates and guests Airbnb picks for
+    each home (each its own), without which the price says nothing. Null on a search with dates:
+    the price is for the stay searched.
     """
 
     checkin: Optional[str]
@@ -2306,14 +2341,9 @@ class AirbnbHomesSearchRecord(TypedDict):
     price: Optional[AirbnbHomesSearchRecordPrice]
     """The price Airbnb shows for the search's dates and guests, in `currency`."""
     stay: Optional[AirbnbHomesSearchRecordStay]
-    """The stay the price is for: the search's dates and guests or, on a search without dates, the
-    ones Airbnb picked for this home (each home its own), without which the price says nothing.
-    """
-    bookable_option: Optional[str]
-    """Airbnb's id of the option the price is for: for a home, a cancellation policy (its rate);
-    for a hotel, a room and a rate. Its link opens the home's page at it
-    (selected_bookable_option_id). It follows the stay searched: the same home, searched again
-    for the same stay, comes at the same option.
+    """The stay the price is for, on a search without dates: the dates and guests Airbnb picks for
+    each home (each its own), without which the price says nothing. Null on a search with dates:
+    the price is for the stay searched.
     """
     photos: List[AirbnbHomesSearchRecordPhotosItem]
     """The photos of the home's card, in Airbnb's order."""
@@ -5013,7 +5043,11 @@ class ExpediaReviewsListRecordReviewer(TypedDict, total=False):
     """
     country: Optional[str]
     """The reviewer's country, as an activity's review says it: United States. Null on a hotel's,
-    which does not say it.
+    which says it by a flag (country_code).
+    """
+    country_code: Optional[str]
+    """The reviewer's country as the flag beside a hotel review's name says it, two letters: US,
+    MX. Null where there is no flag (an activity's review, a hotel's before 10/12).
     """
 
 
@@ -5078,7 +5112,15 @@ class ExpediaReviewsListRecord(TypedDict):
     matched: List[str]
     """The words of `query` found in the text, as the panel marks them."""
     created_at: Optional[str]
-    """The day it was written."""
+    """The day it was written, as the review shows it. Null where Expedia no longer shows it: the
+    layout some visitors get since 10/12 says the stay instead (`visit`); `submitted_at` is
+    always there.
+    """
+    submitted_at: Optional[str]
+    """When the review was created, to the second, UTC, as its id says it. The same day as
+    `created_at` on most reviews; days to weeks before it on a review Expedia published later
+    (22 of 217 hotel reviews, 10/12).
+    """
     reviewer: ExpediaReviewsListRecordReviewer
     traveler: Optional[ExpediaReviewsListRecordTraveler]
     """Who traveled, as a hotel's review says it when the guest said it. Null on an activity's."""
@@ -5098,6 +5140,10 @@ class ExpediaReviewsListRecord(TypedDict):
     """The hotel's response, when there is one."""
     photos: List[str]
     """The review's photos, at the size Expedia serves them."""
+    helpful_votes: Optional[int]
+    """How many travelers found it helpful, as its Helpful button shows. Null on an activity's
+    review, which has no such button.
+    """
     verified: bool
     """A verified review, as Expedia says it: a hotel's review carries the mark (every one on
     29/11); an activity's panel says all its reviews are, written by travelers who booked it.
@@ -11329,6 +11375,195 @@ class LinkedinJobsSearchRecord(TypedDict):
     observed_at: str
 
 
+# -- linkedin/profiles/search
+
+
+LinkedinProfilesSearchOptionsDegreesItem = Literal[1, 2, 3]
+
+
+LinkedinProfilesSearchOptionsProfileLanguagesItem = Literal["en", "fr", "es", "de", "pt"]
+
+
+class LinkedinProfilesSearchOptions(TypedDict, total=False):
+    """The options of ``linkedin/profiles/search``."""
+
+    keywords: str
+    """The words of the search, as typed in LinkedIn's search box: a title, a skill, a company's
+    name, a person's name. Pass `keywords`, a filter, or both. Examples: "account executive".
+    """
+    locations: List[str]
+    """Where they are (LinkedIn's Locations filter): places as you would type them in its Locations
+    box, a country, a region, a metropolitan area or a city, each the first place LinkedIn
+    suggests for it (Paris is Paris, Île-de-France, France, suggested before Paris, Texas); or
+    LinkedIn's id of a place, digits, used as it is (103644278, the United States). Several
+    places are searched together. A place LinkedIn suggests nothing for is `filter_not_found`.
+    Default: []. Examples: ["United States"], ["San Francisco Bay Area", "Greater Seattle
+    Area"], ["103644278"].
+    """
+    current_companies: List[str]
+    """Where they work now (Current companies): companies as you would type them in its box, each
+    the first company LinkedIn suggests (Salesforce is Salesforce, before Salesforce Ventures);
+    or LinkedIn's id of a company, digits (3185, Salesforce: the `id` linkedin/companies/search
+    and linkedin/companies/get give). Default: []. Examples: ["Salesforce"], ["Salesforce",
+    "HubSpot"], ["3185"].
+    """
+    past_companies: List[str]
+    """Where they worked before (Past companies): companies as typed in its box, each the first
+    company LinkedIn suggests, or LinkedIn's id of a company, digits (1028, Oracle). Default:
+    []. Examples: ["Oracle"], ["1028"].
+    """
+    schools: List[str]
+    """Where they studied (Schools): schools as typed in its box, each the first school LinkedIn
+    suggests, or LinkedIn's id of a school, digits. Default: []. Examples: ["Stanford
+    University"].
+    """
+    industries: List[str]
+    """The industry of their work (Industries): industries as typed in its box, each the first
+    LinkedIn suggests (Software is Software Development), or LinkedIn's id of an industry,
+    digits (4, Software Development). Default: []. Examples: ["Software Development"], ["4"].
+    """
+    service_categories: List[str]
+    """The services they offer on LinkedIn (Service categories): categories as typed in its box,
+    each the first LinkedIn suggests (Marketing is Marketing Strategy), or LinkedIn's id of a
+    category, digits (296, Marketing Strategy). Default: []. Examples: ["Marketing Strategy"],
+    ["296"].
+    """
+    connections_of: str
+    """The connections of one of the account's own connections (Connections of): their name as you
+    would type it in its box, the first of the account's connections LinkedIn suggests for it,
+    or their profile id (ACoAA..., the `id` of this operation's records). Examples: "Jane Doe",
+    "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+    """
+    followers_of: str
+    """The followers of one person (Followers of): their name as typed in its box, the first person
+    LinkedIn suggests for it (Bill Gates is the chair of the Gates Foundation), or their profile
+    id (ACoAA...). Examples: "Bill Gates".
+    """
+    degrees: List[LinkedinProfilesSearchOptionsDegreesItem]
+    """How far they are from the account (LinkedIn's 1st, 2nd, 3rd+): 1 its connections, 2 their
+    connections, 3 everyone further. All when empty. Default: []. Examples: [2], [1, 2].
+    """
+    verified: bool
+    """Only the members LinkedIn shows as verified (true); everyone when false. Default: false."""
+    open_to_volunteering: bool
+    """Only the members who say they are open to volunteering (true); everyone when false. Default:
+    false.
+    """
+    profile_languages: List[LinkedinProfilesSearchOptionsProfileLanguagesItem]
+    """The languages their profile is written in, LinkedIn's Profile language: English, French,
+    Spanish, German, Portuguese. All when empty. Default: []. Examples: ["en"].
+    """
+    first_name: str
+    """Their first name, as LinkedIn's search reads it apart from the words. Examples: "Jane"."""
+    last_name: str
+    """Their last name, as LinkedIn's search reads it apart from the words. Examples: "Doe"."""
+    page: int
+    """The page to start at, 10 people a page; `next` goes on from there, to the search's last
+    page. Default: 1.
+    """
+    account: str
+    """The connected LinkedIn account to search with (GET /v2/accounts). Left out, the platform
+    takes the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). The names of a search are read on its first page;
+    the cursor keeps what LinkedIn read them as.
+    """
+
+
+class LinkedinProfilesSearchRecordIds(TypedDict):
+    profile_id: str
+    """The profile id, as `id`."""
+    member_id: Optional[str]
+    """The person's member id on LinkedIn, a number."""
+    public_id: Optional[str]
+    """The name in their profile's address (linkedin.com/in/jane-doe-1a2b3c/: jane-doe-1a2b3c);
+    null for a member out of the account's network, whose profile LinkedIn does not open.
+    """
+
+
+class LinkedinProfilesSearchRecordMutualConnectionsItem(TypedDict):
+    name: str
+    url: str
+    """The connection's profile on LinkedIn."""
+
+
+class LinkedinProfilesSearchRecordButton(TypedDict):
+    """A button of the person's own on the card, with its link: Book an appointment, View my
+    portfolio.
+    """
+
+    text: str
+    url: Optional[str]
+    """Where it goes, through LinkedIn's link check (linkedin.com/safety/go/)."""
+
+
+class LinkedinProfilesSearchRecord(TypedDict):
+    """A record of ``linkedin/profiles/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    position: int
+    """The person's rank in the search, across pages."""
+    id: str
+    """The person's profile id on LinkedIn (ACoAA...), the same in every request of LinkedIn's app:
+    `connections_of` and `followers_of` take it.
+    """
+    ids: LinkedinProfilesSearchRecordIds
+    url: Optional[str]
+    """Their profile on LinkedIn, as the card links it: linkedin.com/in/<public id>/, or
+    /in/<public id>/<language>/ for a profile its owner also wrote in a second language. Null
+    for a member out of the account's network.
+    """
+    full_name: Optional[str]
+    """As LinkedIn shows it (Jane Doe). For a member out of the account's network, the name
+    LinkedIn gives screen readers, or null when it gives none.
+    """
+    headline: Optional[str]
+    """What they say they do, under their name: Account Executive at Acme."""
+    location: Optional[str]
+    """Where they say they are, in the account's language: Austin, Texas, United States."""
+    degree: Optional[int]
+    """How far they are from the connected account: 1 (a connection), 2 (a connection's), 3 (3rd
+    and beyond). Null for a member out of the account's network.
+    """
+    badges: List[str]
+    """The badge LinkedIn puts beside their name, in the account's language: Verified, Premium."""
+    picture_url: Optional[str]
+    """Their picture at its largest size (800 pixels); LinkedIn's link expires. Null without one."""
+    followers: Optional[int]
+    """Their followers, when the card says them (1,481 followers)."""
+    mutual_connections: List[LinkedinProfilesSearchRecordMutualConnectionsItem]
+    """The account's connections who know them, those the card names (two at most), with their
+    profile.
+    """
+    mutual_connections_count: Optional[int]
+    """How many connections the account and they have in common: those named and the others the
+    card counts ("Jane Roe, John Doe & 41 other mutual connections" is 43). Null when the card
+    says none.
+    """
+    insight: Optional[str]
+    """The line under them as the card writes it, in the account's language: their connections in
+    common, their followers, or both (John Doe & 4 other mutual connections · 10,819 followers).
+    """
+    summary: Optional[str]
+    """The line LinkedIn writes about them for this search: a summary of their career ("Account
+    Executive at Acme since March 2023, after..."), or the position the search found ("Current:
+    Account Executive at Acme"), as LinkedIn chooses for the account. Null when it gives none.
+    """
+    button: Optional[LinkedinProfilesSearchRecordButton]
+    """A button of the person's own on the card, with its link: Book an appointment, View my
+    portfolio.
+    """
+    source_url: str
+    """The page of the search where a person sees them, on linkedin.com: each name given as the id
+    LinkedIn read it as (geoUrn=["103644278"] for United States), so that it opens the same
+    search.
+    """
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- pinterest/pins/get
 
 
@@ -12033,6 +12268,234 @@ class PinterestPinsSearchRecord(TypedDict):
     """
     source_url: str
     """The search on pinterest.com these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- product_hunt/comments/list
+
+
+ProductHuntCommentsListOptionsSort = Literal["best", "newest"]
+
+
+class _ProductHuntCommentsListOptionsRequired(TypedDict):
+    launch: str
+    """The launch: its slug (agent-by-firecrawl, the end of its page's address), its numeric id
+    (1053246) or its page on Product Hunt
+    (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl, or
+    https://www.producthunt.com/posts/agent-by-firecrawl). A slug is not the launch's name
+    ("/agent by Firecrawl"): each launch's `slug` comes in product_hunt/launches/list and
+    product_hunt/products/get. A product's own page is not a launch: a product launches several
+    times, each launch with its own comments. Examples: "agent-by-firecrawl",
+    "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+    """
+
+
+class ProductHuntCommentsListOptions(_ProductHuntCommentsListOptionsRequired, total=False):
+    """The options of ``product_hunt/comments/list``."""
+
+    sort: ProductHuntCommentsListOptionsSort
+    """best, Product Hunt's "Best": the most upvoted threads first; newest, the latest first. In
+    both, the comment the makers launched with is the first thread of the first page, one of its
+    7. Default: "best".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the launch and sort
+    it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class ProductHuntCommentsListRecordAuthorBylineProduct(TypedDict):
+    """The product the byline names, when it names one."""
+
+    id: str
+    slug: Optional[str]
+    """extract-by-firecrawl."""
+    name: Optional[str]
+    """Firecrawl."""
+    url: Optional[str]
+    logo_url: Optional[str]
+
+
+class ProductHuntCommentsListRecordAuthorByline(TypedDict):
+    """The line beside their name: the product they make (Firecrawl), or their own words; null when
+    they show none.
+    """
+
+    text: Optional[str]
+    """Firecrawl."""
+    product: Optional[ProductHuntCommentsListRecordAuthorBylineProduct]
+    """The product the byline names, when it names one."""
+
+
+class ProductHuntCommentsListRecordAuthor(TypedDict):
+    """Who wrote it, as the page shows them."""
+
+    id: str
+    """Product Hunt's id for the member (4391910)."""
+    username: Optional[str]
+    """ericciarla."""
+    name: Optional[str]
+    """Eric Ciarla."""
+    url: Optional[str]
+    """The member's profile on Product Hunt."""
+    avatar_url: Optional[str]
+    byline: Optional[ProductHuntCommentsListRecordAuthorByline]
+    """The line beside their name: the product they make (Firecrawl), or their own words; null when
+    they show none.
+    """
+    is_verified: bool
+    """Product Hunt verified the account."""
+
+
+class ProductHuntCommentsListRecordRepliesItemAuthorBylineProduct(TypedDict):
+    """The product the byline names, when it names one."""
+
+    id: str
+    slug: Optional[str]
+    """extract-by-firecrawl."""
+    name: Optional[str]
+    """Firecrawl."""
+    url: Optional[str]
+    logo_url: Optional[str]
+
+
+class ProductHuntCommentsListRecordRepliesItemAuthorByline(TypedDict):
+    """The line beside their name: the product they make (Firecrawl), or their own words; null when
+    they show none.
+    """
+
+    text: Optional[str]
+    """Firecrawl."""
+    product: Optional[ProductHuntCommentsListRecordRepliesItemAuthorBylineProduct]
+    """The product the byline names, when it names one."""
+
+
+class ProductHuntCommentsListRecordRepliesItemAuthor(TypedDict):
+    """Who wrote it, as the page shows them."""
+
+    id: str
+    """Product Hunt's id for the member (4391910)."""
+    username: Optional[str]
+    """ericciarla."""
+    name: Optional[str]
+    """Eric Ciarla."""
+    url: Optional[str]
+    """The member's profile on Product Hunt."""
+    avatar_url: Optional[str]
+    byline: Optional[ProductHuntCommentsListRecordRepliesItemAuthorByline]
+    """The line beside their name: the product they make (Firecrawl), or their own words; null when
+    they show none.
+    """
+    is_verified: bool
+    """Product Hunt verified the account."""
+
+
+class ProductHuntCommentsListRecordRepliesItem(TypedDict):
+    id: str
+    """Product Hunt's id for the reply."""
+    url: Optional[str]
+    """The reply on Product Hunt."""
+    text: Optional[str]
+    """The reply, whole; the members it answers as @username."""
+    links: List[str]
+    """The addresses it links to, once each."""
+    created_at: Optional[str]
+    """When it was written, UTC."""
+    votes_count: Optional[int]
+    """Its upvotes."""
+    badges: List[str]
+    """Its author's role on the launch, as the badge beside their name: maker, hunter; empty for
+    anyone else.
+    """
+    author: Optional[ProductHuntCommentsListRecordRepliesItemAuthor]
+    """Who wrote it, as the page shows them."""
+
+
+class ProductHuntCommentsListRecordLaunch(TypedDict):
+    """The launch it is under."""
+
+    id: str
+    """1053246."""
+    slug: Optional[str]
+    """product_hunt/launches/get's `launch` (agent-by-firecrawl)."""
+    url: Optional[str]
+    """The launch's page on Product Hunt."""
+    comments_count: Optional[int]
+    """Its comments as Product Hunt counts them, threads and replies together (34)."""
+    threads_count: Optional[int]
+    """Its threads, the records of this list, 7 a page (25: 4 pages)."""
+
+
+class ProductHuntCommentsListRecordProduct(TypedDict):
+    """The product the launch is of."""
+
+    id: str
+    slug: Optional[str]
+    """product_hunt/products/get's `product` (extract-by-firecrawl)."""
+    name: Optional[str]
+    """Firecrawl."""
+    url: Optional[str]
+
+
+class ProductHuntCommentsListRecordIds(TypedDict):
+    comment_id: str
+    launch_id: str
+    product_id: Optional[str]
+
+
+class ProductHuntCommentsListRecord(TypedDict):
+    """A record of ``product_hunt/comments/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["comment"]
+    """The kind of record: a comment thread under a Product Hunt launch."""
+    position: int
+    """Its place in the launch's comments, from 1, page after page."""
+    id: str
+    """Product Hunt's id for the comment (5063308)."""
+    url: Optional[str]
+    """The comment on Product Hunt."""
+    text: Optional[str]
+    """The comment, whole, a line for each of its paragraphs; null for a comment without words (an
+    image alone).
+    """
+    links: List[str]
+    """The addresses it links to, once each, in its order; its mentions of members aside (the text
+    writes them @username). A link's words can hide its address: "Hoory AI" for
+    https://www.producthunt.com/posts/hoory-ai.
+    """
+    created_at: Optional[str]
+    """When it was written, UTC (makers can write theirs before the launch goes live)."""
+    votes_count: Optional[int]
+    """Its upvotes."""
+    badges: List[str]
+    """Its author's role on the launch, as the badge beside their name: maker, hunter; empty for
+    anyone else.
+    """
+    author: Optional[ProductHuntCommentsListRecordAuthor]
+    """Who wrote it, as the page shows them."""
+    is_sticky: bool
+    """The comment its makers launched with, which Product Hunt keeps at the top of the launch's
+    comments in both orders.
+    """
+    is_pinned: bool
+    """Its makers pinned it on the launch."""
+    replies_count: Optional[int]
+    """Its replies as Product Hunt counts them; `replies` holds those it shows, which can be one
+    fewer (55 counted, 54 shown on hoory-ai, 10/12).
+    """
+    replies: List[ProductHuntCommentsListRecordRepliesItem]
+    """Every reply posted under this comment, whole, oldest first, as the page shows them when
+    "show more replies" is clicked to the end. The other records are separate threads on the
+    launch, not replies to this one.
+    """
+    launch: ProductHuntCommentsListRecordLaunch
+    """The launch it is under."""
+    product: Optional[ProductHuntCommentsListRecordProduct]
+    """The product the launch is of."""
+    ids: ProductHuntCommentsListRecordIds
+    source_url: str
+    """The launch's page, at this page of its comments."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -19683,11 +20146,6 @@ class YelpBusinessesSearchOptionsMapArea(TypedDict):
 
 
 class _YelpBusinessesSearchOptionsRequired(TypedDict):
-    query: str
-    """What you would type in Yelp's search box: a kind of business (pizza, dentist, plumber), a
-    dish, or a business's name. Yelp always lists businesses near `location`: a search it cannot
-    match lists others nearby. Examples: "pizza", "dentist", "coffee shops".
-    """
     location: str
     """Where to search, as Yelp's location box takes it: a city with its state ("Brooklyn, NY"), a
     ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"), an address, or a city
@@ -19698,10 +20156,18 @@ class _YelpBusinessesSearchOptionsRequired(TypedDict):
 class YelpBusinessesSearchOptions(_YelpBusinessesSearchOptionsRequired, total=False):
     """The options of ``yelp/businesses/search``."""
 
+    query: str
+    """What you would type in Yelp's search box: a kind of business (pizza, dentist, plumber), a
+    dish, or a business's name. Yelp always lists businesses near `location`: a search it cannot
+    match lists others nearby. Required, unless `category` is given: then the category's
+    businesses alone, as Yelp lists them when its category is picked as the search. Examples:
+    "pizza", "dentist", "coffee shops".
+    """
     category: str
     """Only the businesses of one Yelp category, by its alias, as the page's Category filter does:
-    italian, pizza, coffee, generaldentistry, plumbing. A record's `categories` say each
-    category's alias. Examples: "italian", "generaldentistry".
+    italian, pizza, coffee, generaldentistry, plumbing, tex-mex. Every alias, with its name and
+    where it sits: yelp/categories/list. A record's `categories` say each category's alias.
+    Without `query`, the search is the category itself. Examples: "italian", "generaldentistry".
     """
     features: List[str]
     """Only the businesses with all these features, by Yelp's names for them, as the page's filters
@@ -20032,6 +20498,57 @@ class YelpBusinessesSearchRecord(TypedDict):
     """The business's page on Yelp."""
     source_url: str
     """The search's page on Yelp, at this page."""
+    observed_at: str
+
+
+# -- yelp/categories/list
+
+
+class YelpCategoriesListOptions(TypedDict, total=False):
+    """The options of ``yelp/categories/list``."""
+
+    country: str
+    """The country whose categories Yelp lists, by its two-letter code in upper case: US by
+    default, CA, GB. Default: "US". Examples: "US", "CA".
+    """
+    language: str
+    """The language of the categories' names (`title`), by its two-letter code in lower case: en by
+    default, fr, es. Default: "en". Examples: "en".
+    """
+
+
+class YelpCategoriesListRecord(TypedDict):
+    """A record of ``yelp/categories/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["category"]
+    """The kind of record: a category on Yelp."""
+    id: str
+    """Yelp's id for the category (22 characters)."""
+    alias: str
+    """The category's alias, as yelp/businesses/search's `category` takes it and Yelp's search page
+    filters on it: pizza, plumbing, generaldentistry. A category under several parents has the
+    same alias under each.
+    """
+    title: str
+    """Its name on Yelp, in `language`: Pizza, General Dentistry."""
+    parents: List[str]
+    """The aliases of the categories it sits directly under, in Yelp's order: [restaurants] for
+    Pizza, [arts, shopping] for Art Galleries. Empty for a category at the top alone; Real
+    Estate, at the top and under Home Services, says [homeservices].
+    """
+    children: List[str]
+    """The aliases of the categories directly under it, in Yelp's order: cosmeticdentists,
+    endodontists, generaldentistry... for Dentists. Empty for a category with none.
+    """
+    level: int
+    """Its depth in Yelp's tree: 1 at the top (Restaurants), 2 under it (Pizza), down to 4. A
+    category under several parents has the shallowest: Real Estate, at the top and under Home
+    Services, is 1.
+    """
+    url: str
+    """Yelp's search page filtered on the category: https://www.yelp.com/search?cflt=pizza."""
+    source_url: str
+    """The same page: where a person sees the category on Yelp."""
     observed_at: str
 
 
@@ -26463,6 +26980,288 @@ class _LinkedinJobsSearchOperation:
         return cast("Iterator[LinkedinJobsSearchRecord]", records)
 
 
+class _LinkedinProfilesSearchOperation:
+    """``linkedin/profiles/search``: One page of a LinkedIn people search by words and LinkedIn's
+    People filters (places, companies, schools, industries, connections...), 10 people, each as
+    the search shows them: their name, headline, place, picture, degree of connection to your
+    account, their badge, followers and connections in common, and the line LinkedIn writes
+    about them, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/profiles/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        current_companies: Optional[List[str]] = None,
+        past_companies: Optional[List[str]] = None,
+        schools: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        service_categories: Optional[List[str]] = None,
+        connections_of: Optional[str] = None,
+        followers_of: Optional[str] = None,
+        degrees: Optional[List[LinkedinProfilesSearchOptionsDegreesItem]] = None,
+        verified: Optional[bool] = None,
+        open_to_volunteering: Optional[bool] = None,
+        profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinProfilesSearchRecord]":
+        """One page of a LinkedIn people search by words and LinkedIn's People filters (places,
+        companies, schools, industries, connections...), 10 people, each as the search shows
+        them: their name, headline, place, picture, degree of connection to your account, their
+        badge, followers and connections in common, and the line LinkedIn writes about them,
+        read with your connected LinkedIn account.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name, a person's name. Pass `keywords`, a filter, or both.
+                Examples: "account executive".
+            locations: Where they are (LinkedIn's Locations filter): places as you would type
+                them in its Locations box, a country, a region, a metropolitan area or a city, each
+                the first place LinkedIn suggests for it (Paris is Paris, Île-de-France, France,
+                suggested before Paris, Texas); or LinkedIn's id of a place, digits, used as it is
+                (103644278, the United States). Several places are searched together. A place
+                LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples: ["United
+                States"], ["San Francisco Bay Area", "Greater Seattle Area"], ["103644278"].
+            current_companies: Where they work now (Current companies): companies as you would
+                type them in its box, each the first company LinkedIn suggests (Salesforce is
+                Salesforce, before Salesforce Ventures); or LinkedIn's id of a company, digits
+                (3185, Salesforce: the `id` linkedin/companies/search and linkedin/companies/get
+                give). Default: []. Examples: ["Salesforce"], ["Salesforce", "HubSpot"], ["3185"].
+            past_companies: Where they worked before (Past companies): companies as typed in its
+                box, each the first company LinkedIn suggests, or LinkedIn's id of a company, digits
+                (1028, Oracle). Default: []. Examples: ["Oracle"], ["1028"].
+            schools: Where they studied (Schools): schools as typed in its box, each the first
+                school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
+                Examples: ["Stanford University"].
+            industries: The industry of their work (Industries): industries as typed in its box,
+                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
+                id of an industry, digits (4, Software Development). Default: []. Examples:
+                ["Software Development"], ["4"].
+            service_categories: The services they offer on LinkedIn (Service categories):
+                categories as typed in its box, each the first LinkedIn suggests (Marketing is
+                Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
+                Strategy). Default: []. Examples: ["Marketing Strategy"], ["296"].
+            connections_of: The connections of one of the account's own connections (Connections
+                of): their name as you would type it in its box, the first of the account's
+                connections LinkedIn suggests for it, or their profile id (ACoAA..., the `id` of
+                this operation's records). Examples: "Jane Doe",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            followers_of: The followers of one person (Followers of): their name as typed in its
+                box, the first person LinkedIn suggests for it (Bill Gates is the chair of the Gates
+                Foundation), or their profile id (ACoAA...). Examples: "Bill Gates".
+            degrees: How far they are from the account (LinkedIn's 1st, 2nd, 3rd+): 1 its
+                connections, 2 their connections, 3 everyone further. All when empty. Default: [].
+                Examples: [2], [1, 2].
+            verified: Only the members LinkedIn shows as verified (true); everyone when false.
+                Default: false.
+            open_to_volunteering: Only the members who say they are open to volunteering (true);
+                everyone when false. Default: false.
+            profile_languages: The languages their profile is written in, LinkedIn's Profile
+                language: English, French, Spanish, German, Portuguese. All when empty. Default: [].
+                Examples: ["en"].
+            first_name: Their first name, as LinkedIn's search reads it apart from the words.
+                Examples: "Jane".
+            last_name: Their last name, as LinkedIn's search reads it apart from the words.
+                Examples: "Doe".
+            page: The page to start at, 10 people a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinProfilesSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/profiles/search
+        """
+        run = self._client.run(
+            "linkedin/profiles/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "current_companies": current_companies,
+                    "past_companies": past_companies,
+                    "schools": schools,
+                    "industries": industries,
+                    "service_categories": service_categories,
+                    "connections_of": connections_of,
+                    "followers_of": followers_of,
+                    "degrees": degrees,
+                    "verified": verified,
+                    "open_to_volunteering": open_to_volunteering,
+                    "profile_languages": profile_languages,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinProfilesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        current_companies: Optional[List[str]] = None,
+        past_companies: Optional[List[str]] = None,
+        schools: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        service_categories: Optional[List[str]] = None,
+        connections_of: Optional[str] = None,
+        followers_of: Optional[str] = None,
+        degrees: Optional[List[LinkedinProfilesSearchOptionsDegreesItem]] = None,
+        verified: Optional[bool] = None,
+        open_to_volunteering: Optional[bool] = None,
+        profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinProfilesSearchRecord]":
+        """Every page's records of ``linkedin/profiles/search``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name, a person's name. Pass `keywords`, a filter, or both.
+                Examples: "account executive".
+            locations: Where they are (LinkedIn's Locations filter): places as you would type
+                them in its Locations box, a country, a region, a metropolitan area or a city, each
+                the first place LinkedIn suggests for it (Paris is Paris, Île-de-France, France,
+                suggested before Paris, Texas); or LinkedIn's id of a place, digits, used as it is
+                (103644278, the United States). Several places are searched together. A place
+                LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples: ["United
+                States"], ["San Francisco Bay Area", "Greater Seattle Area"], ["103644278"].
+            current_companies: Where they work now (Current companies): companies as you would
+                type them in its box, each the first company LinkedIn suggests (Salesforce is
+                Salesforce, before Salesforce Ventures); or LinkedIn's id of a company, digits
+                (3185, Salesforce: the `id` linkedin/companies/search and linkedin/companies/get
+                give). Default: []. Examples: ["Salesforce"], ["Salesforce", "HubSpot"], ["3185"].
+            past_companies: Where they worked before (Past companies): companies as typed in its
+                box, each the first company LinkedIn suggests, or LinkedIn's id of a company, digits
+                (1028, Oracle). Default: []. Examples: ["Oracle"], ["1028"].
+            schools: Where they studied (Schools): schools as typed in its box, each the first
+                school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
+                Examples: ["Stanford University"].
+            industries: The industry of their work (Industries): industries as typed in its box,
+                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
+                id of an industry, digits (4, Software Development). Default: []. Examples:
+                ["Software Development"], ["4"].
+            service_categories: The services they offer on LinkedIn (Service categories):
+                categories as typed in its box, each the first LinkedIn suggests (Marketing is
+                Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
+                Strategy). Default: []. Examples: ["Marketing Strategy"], ["296"].
+            connections_of: The connections of one of the account's own connections (Connections
+                of): their name as you would type it in its box, the first of the account's
+                connections LinkedIn suggests for it, or their profile id (ACoAA..., the `id` of
+                this operation's records). Examples: "Jane Doe",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            followers_of: The followers of one person (Followers of): their name as typed in its
+                box, the first person LinkedIn suggests for it (Bill Gates is the chair of the Gates
+                Foundation), or their profile id (ACoAA...). Examples: "Bill Gates".
+            degrees: How far they are from the account (LinkedIn's 1st, 2nd, 3rd+): 1 its
+                connections, 2 their connections, 3 everyone further. All when empty. Default: [].
+                Examples: [2], [1, 2].
+            verified: Only the members LinkedIn shows as verified (true); everyone when false.
+                Default: false.
+            open_to_volunteering: Only the members who say they are open to volunteering (true);
+                everyone when false. Default: false.
+            profile_languages: The languages their profile is written in, LinkedIn's Profile
+                language: English, French, Spanish, German, Portuguese. All when empty. Default: [].
+                Examples: ["en"].
+            first_name: Their first name, as LinkedIn's search reads it apart from the words.
+                Examples: "Jane".
+            last_name: Their last name, as LinkedIn's search reads it apart from the words.
+                Examples: "Doe".
+            page: The page to start at, 10 people a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/profiles/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "current_companies": current_companies,
+                    "past_companies": past_companies,
+                    "schools": schools,
+                    "industries": industries,
+                    "service_categories": service_categories,
+                    "connections_of": connections_of,
+                    "followers_of": followers_of,
+                    "degrees": degrees,
+                    "verified": verified,
+                    "open_to_volunteering": open_to_volunteering,
+                    "profile_languages": profile_languages,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinProfilesSearchRecord]", records)
+
+
 class _PinterestPinsGetOperation:
     """``pinterest/pins/get``: One Pinterest pin whole, by its number or its address, with the page
     its image comes from and its saves.
@@ -26632,6 +27431,122 @@ class _PinterestPinsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[PinterestPinsSearchRecord]", records)
+
+
+class _ProductHuntCommentsListOperation:
+    """``product_hunt/comments/list``: One page of a Product Hunt launch's comments, 7 threads at a
+    time, best or newest first, each thread with every one of its replies, its author and their
+    role on the launch (maker, hunter), its upvotes and its date.
+    """
+
+    operation = "product_hunt/comments/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        launch: str,
+        sort: Optional[ProductHuntCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ProductHuntCommentsListRecord]":
+        """One page of a Product Hunt launch's comments, 7 threads at a time, best or newest first,
+        each thread with every one of its replies, its author and their role on the launch
+        (maker, hunter), its upvotes and its date.
+
+        Args:
+            launch: The launch: its slug (agent-by-firecrawl, the end of its page's address),
+                its numeric id (1053246) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl,
+                or https://www.producthunt.com/posts/agent-by-firecrawl). A slug is not the launch's
+                name ("/agent by Firecrawl"): each launch's `slug` comes in
+                product_hunt/launches/list and product_hunt/products/get. A product's own page is
+                not a launch: a product launches several times, each launch with its own comments.
+                Examples: "agent-by-firecrawl",
+                "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+            sort: best, Product Hunt's "Best": the most upvoted threads first; newest, the
+                latest first. In both, the comment the makers launched with is the first thread of
+                the first page, one of its 7. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                launch and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ProductHuntCommentsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/comments/list
+        """
+        run = self._client.run(
+            "product_hunt/comments/list",
+            _options({"launch": launch, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ProductHuntCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        launch: str,
+        sort: Optional[ProductHuntCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[ProductHuntCommentsListRecord]":
+        """Every page's records of ``product_hunt/comments/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            launch: The launch: its slug (agent-by-firecrawl, the end of its page's address),
+                its numeric id (1053246) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl,
+                or https://www.producthunt.com/posts/agent-by-firecrawl). A slug is not the launch's
+                name ("/agent by Firecrawl"): each launch's `slug` comes in
+                product_hunt/launches/list and product_hunt/products/get. A product's own page is
+                not a launch: a product launches several times, each launch with its own comments.
+                Examples: "agent-by-firecrawl",
+                "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+            sort: best, Product Hunt's "Best": the most upvoted threads first; newest, the
+                latest first. In both, the comment the makers launched with is the first thread of
+                the first page, one of its 7. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                launch and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "product_hunt/comments/list",
+            _options({"launch": launch, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[ProductHuntCommentsListRecord]", records)
 
 
 class _ProductHuntLaunchesGetOperation:
@@ -29373,8 +30288,8 @@ class _YelpBusinessesSearchOperation:
     def __call__(
         self,
         *,
-        query: str,
         location: str,
+        query: Optional[str] = None,
         category: Optional[str] = None,
         features: Optional[List[str]] = None,
         price: Optional[List[int]] = None,
@@ -29392,17 +30307,20 @@ class _YelpBusinessesSearchOperation:
         coordinates, opening hours and available review excerpts.
 
         Args:
-            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
-                plumber), a dish, or a business's name. Yelp always lists businesses near
-                `location`: a search it cannot match lists others nearby. Examples: "pizza",
-                "dentist", "coffee shops".
             location: Where to search, as Yelp's location box takes it: a city with its state
                 ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
                 an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
                 NY", "Austin, TX", "94103".
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Required, unless
+                `category` is given: then the category's businesses alone, as Yelp lists them when
+                its category is picked as the search. Examples: "pizza", "dentist", "coffee shops".
             category: Only the businesses of one Yelp category, by its alias, as the page's
-                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
-                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing, tex-mex.
+                Every alias, with its name and where it sits: yelp/categories/list. A record's
+                `categories` say each category's alias. Without `query`, the search is the category
+                itself. Examples: "italian", "generaldentistry".
             features: Only the businesses with all these features, by Yelp's names for them, as
                 the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
                 OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
@@ -29441,8 +30359,8 @@ class _YelpBusinessesSearchOperation:
             "yelp/businesses/search",
             _options(
                 {
-                    "query": query,
                     "location": location,
+                    "query": query,
                     "category": category,
                     "features": features,
                     "price": price,
@@ -29462,8 +30380,8 @@ class _YelpBusinessesSearchOperation:
     def iterate(
         self,
         *,
-        query: str,
         location: str,
+        query: Optional[str] = None,
         category: Optional[str] = None,
         features: Optional[List[str]] = None,
         price: Optional[List[int]] = None,
@@ -29481,17 +30399,20 @@ class _YelpBusinessesSearchOperation:
         or a cap is hit.
 
         Args:
-            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
-                plumber), a dish, or a business's name. Yelp always lists businesses near
-                `location`: a search it cannot match lists others nearby. Examples: "pizza",
-                "dentist", "coffee shops".
             location: Where to search, as Yelp's location box takes it: a city with its state
                 ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
                 an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
                 NY", "Austin, TX", "94103".
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Required, unless
+                `category` is given: then the category's businesses alone, as Yelp lists them when
+                its category is picked as the search. Examples: "pizza", "dentist", "coffee shops".
             category: Only the businesses of one Yelp category, by its alias, as the page's
-                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
-                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing, tex-mex.
+                Every alias, with its name and where it sits: yelp/categories/list. A record's
+                `categories` say each category's alias. Without `query`, the search is the category
+                itself. Examples: "italian", "generaldentistry".
             features: Only the businesses with all these features, by Yelp's names for them, as
                 the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
                 OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
@@ -29525,8 +30446,8 @@ class _YelpBusinessesSearchOperation:
             "yelp/businesses/search",
             _options(
                 {
-                    "query": query,
                     "location": location,
+                    "query": query,
                     "category": category,
                     "features": features,
                     "price": price,
@@ -29543,6 +30464,100 @@ class _YelpBusinessesSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[YelpBusinessesSearchRecord]", records)
+
+
+class _YelpCategoriesListOperation:
+    """``yelp/categories/list``: Every category Yelp lists in a country, in one call: each with its
+    alias (what yelp/businesses/search's `category` takes), its name, the categories it sits
+    under and those under it.
+    """
+
+    operation = "yelp/categories/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        country: Optional[str] = None,
+        language: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[YelpCategoriesListRecord]":
+        """Every category Yelp lists in a country, in one call: each with its alias (what
+        yelp/businesses/search's `category` takes), its name, the categories it sits under and
+        those under it.
+
+        Args:
+            country: The country whose categories Yelp lists, by its two-letter code in upper
+                case: US by default, CA, GB. Default: "US". Examples: "US", "CA".
+            language: The language of the categories' names (`title`), by its two-letter code in
+                lower case: en by default, fr, es. Default: "en". Examples: "en".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpCategoriesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/categories/list
+        """
+        run = self._client.run(
+            "yelp/categories/list",
+            _options({"country": country, "language": language}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[YelpCategoriesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        country: Optional[str] = None,
+        language: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[YelpCategoriesListRecord]":
+        """Every page's records of ``yelp/categories/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            country: The country whose categories Yelp lists, by its two-letter code in upper
+                case: US by default, CA, GB. Default: "US". Examples: "US", "CA".
+            language: The language of the categories' names (`title`), by its two-letter code in
+                lower case: en by default, fr, es. Default: "en". Examples: "en".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/categories/list",
+            _options({"country": country, "language": language}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[YelpCategoriesListRecord]", records)
 
 
 class _YelpPhotosListOperation:
@@ -31208,13 +32223,24 @@ class _LinkedinJobsResource:
         self.search = _LinkedinJobsSearchOperation(client)
 
 
+class _LinkedinProfilesResource:
+    """``linkedin/profiles/...``"""
+
+    search: _LinkedinProfilesSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.search = _LinkedinProfilesSearchOperation(client)
+
+
 class _LinkedinSource:
     """The operations on ``linkedin``."""
 
     jobs: _LinkedinJobsResource
+    profiles: _LinkedinProfilesResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.jobs = _LinkedinJobsResource(client)
+        self.profiles = _LinkedinProfilesResource(client)
 
 
 class _PinterestPinsResource:
@@ -31235,6 +32261,15 @@ class _PinterestSource:
 
     def __init__(self, client: "Lobstr") -> None:
         self.pins = _PinterestPinsResource(client)
+
+
+class _ProductHuntCommentsResource:
+    """``product_hunt/comments/...``"""
+
+    list: _ProductHuntCommentsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _ProductHuntCommentsListOperation(client)
 
 
 class _ProductHuntLaunchesResource:
@@ -31260,10 +32295,12 @@ class _ProductHuntProductsResource:
 class _ProductHuntSource:
     """The operations on ``product_hunt``."""
 
+    comments: _ProductHuntCommentsResource
     launches: _ProductHuntLaunchesResource
     products: _ProductHuntProductsResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.comments = _ProductHuntCommentsResource(client)
         self.launches = _ProductHuntLaunchesResource(client)
         self.products = _ProductHuntProductsResource(client)
 
@@ -31498,6 +32535,15 @@ class _YelpBusinessesResource:
         self.search = _YelpBusinessesSearchOperation(client)
 
 
+class _YelpCategoriesResource:
+    """``yelp/categories/...``"""
+
+    list: _YelpCategoriesListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _YelpCategoriesListOperation(client)
+
+
 class _YelpPhotosResource:
     """``yelp/photos/...``"""
 
@@ -31529,12 +32575,14 @@ class _YelpSource:
     """The operations on ``yelp``."""
 
     businesses: _YelpBusinessesResource
+    categories: _YelpCategoriesResource
     photos: _YelpPhotosResource
     questions: _YelpQuestionsResource
     reviews: _YelpReviewsResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.businesses = _YelpBusinessesResource(client)
+        self.categories = _YelpCategoriesResource(client)
         self.photos = _YelpPhotosResource(client)
         self.questions = _YelpQuestionsResource(client)
         self.reviews = _YelpReviewsResource(client)
@@ -35856,6 +36904,288 @@ class _AsyncLinkedinJobsSearchOperation:
         return cast("AsyncIterator[LinkedinJobsSearchRecord]", records)
 
 
+class _AsyncLinkedinProfilesSearchOperation:
+    """``linkedin/profiles/search``: One page of a LinkedIn people search by words and LinkedIn's
+    People filters (places, companies, schools, industries, connections...), 10 people, each as
+    the search shows them: their name, headline, place, picture, degree of connection to your
+    account, their badge, followers and connections in common, and the line LinkedIn writes
+    about them, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/profiles/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        current_companies: Optional[List[str]] = None,
+        past_companies: Optional[List[str]] = None,
+        schools: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        service_categories: Optional[List[str]] = None,
+        connections_of: Optional[str] = None,
+        followers_of: Optional[str] = None,
+        degrees: Optional[List[LinkedinProfilesSearchOptionsDegreesItem]] = None,
+        verified: Optional[bool] = None,
+        open_to_volunteering: Optional[bool] = None,
+        profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinProfilesSearchRecord]":
+        """One page of a LinkedIn people search by words and LinkedIn's People filters (places,
+        companies, schools, industries, connections...), 10 people, each as the search shows
+        them: their name, headline, place, picture, degree of connection to your account, their
+        badge, followers and connections in common, and the line LinkedIn writes about them,
+        read with your connected LinkedIn account.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name, a person's name. Pass `keywords`, a filter, or both.
+                Examples: "account executive".
+            locations: Where they are (LinkedIn's Locations filter): places as you would type
+                them in its Locations box, a country, a region, a metropolitan area or a city, each
+                the first place LinkedIn suggests for it (Paris is Paris, Île-de-France, France,
+                suggested before Paris, Texas); or LinkedIn's id of a place, digits, used as it is
+                (103644278, the United States). Several places are searched together. A place
+                LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples: ["United
+                States"], ["San Francisco Bay Area", "Greater Seattle Area"], ["103644278"].
+            current_companies: Where they work now (Current companies): companies as you would
+                type them in its box, each the first company LinkedIn suggests (Salesforce is
+                Salesforce, before Salesforce Ventures); or LinkedIn's id of a company, digits
+                (3185, Salesforce: the `id` linkedin/companies/search and linkedin/companies/get
+                give). Default: []. Examples: ["Salesforce"], ["Salesforce", "HubSpot"], ["3185"].
+            past_companies: Where they worked before (Past companies): companies as typed in its
+                box, each the first company LinkedIn suggests, or LinkedIn's id of a company, digits
+                (1028, Oracle). Default: []. Examples: ["Oracle"], ["1028"].
+            schools: Where they studied (Schools): schools as typed in its box, each the first
+                school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
+                Examples: ["Stanford University"].
+            industries: The industry of their work (Industries): industries as typed in its box,
+                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
+                id of an industry, digits (4, Software Development). Default: []. Examples:
+                ["Software Development"], ["4"].
+            service_categories: The services they offer on LinkedIn (Service categories):
+                categories as typed in its box, each the first LinkedIn suggests (Marketing is
+                Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
+                Strategy). Default: []. Examples: ["Marketing Strategy"], ["296"].
+            connections_of: The connections of one of the account's own connections (Connections
+                of): their name as you would type it in its box, the first of the account's
+                connections LinkedIn suggests for it, or their profile id (ACoAA..., the `id` of
+                this operation's records). Examples: "Jane Doe",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            followers_of: The followers of one person (Followers of): their name as typed in its
+                box, the first person LinkedIn suggests for it (Bill Gates is the chair of the Gates
+                Foundation), or their profile id (ACoAA...). Examples: "Bill Gates".
+            degrees: How far they are from the account (LinkedIn's 1st, 2nd, 3rd+): 1 its
+                connections, 2 their connections, 3 everyone further. All when empty. Default: [].
+                Examples: [2], [1, 2].
+            verified: Only the members LinkedIn shows as verified (true); everyone when false.
+                Default: false.
+            open_to_volunteering: Only the members who say they are open to volunteering (true);
+                everyone when false. Default: false.
+            profile_languages: The languages their profile is written in, LinkedIn's Profile
+                language: English, French, Spanish, German, Portuguese. All when empty. Default: [].
+                Examples: ["en"].
+            first_name: Their first name, as LinkedIn's search reads it apart from the words.
+                Examples: "Jane".
+            last_name: Their last name, as LinkedIn's search reads it apart from the words.
+                Examples: "Doe".
+            page: The page to start at, 10 people a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinProfilesSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/profiles/search
+        """
+        run = await self._client.run(
+            "linkedin/profiles/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "current_companies": current_companies,
+                    "past_companies": past_companies,
+                    "schools": schools,
+                    "industries": industries,
+                    "service_categories": service_categories,
+                    "connections_of": connections_of,
+                    "followers_of": followers_of,
+                    "degrees": degrees,
+                    "verified": verified,
+                    "open_to_volunteering": open_to_volunteering,
+                    "profile_languages": profile_languages,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinProfilesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        current_companies: Optional[List[str]] = None,
+        past_companies: Optional[List[str]] = None,
+        schools: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        service_categories: Optional[List[str]] = None,
+        connections_of: Optional[str] = None,
+        followers_of: Optional[str] = None,
+        degrees: Optional[List[LinkedinProfilesSearchOptionsDegreesItem]] = None,
+        verified: Optional[bool] = None,
+        open_to_volunteering: Optional[bool] = None,
+        profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinProfilesSearchRecord]":
+        """Every page's records of ``linkedin/profiles/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a title, a
+                skill, a company's name, a person's name. Pass `keywords`, a filter, or both.
+                Examples: "account executive".
+            locations: Where they are (LinkedIn's Locations filter): places as you would type
+                them in its Locations box, a country, a region, a metropolitan area or a city, each
+                the first place LinkedIn suggests for it (Paris is Paris, Île-de-France, France,
+                suggested before Paris, Texas); or LinkedIn's id of a place, digits, used as it is
+                (103644278, the United States). Several places are searched together. A place
+                LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples: ["United
+                States"], ["San Francisco Bay Area", "Greater Seattle Area"], ["103644278"].
+            current_companies: Where they work now (Current companies): companies as you would
+                type them in its box, each the first company LinkedIn suggests (Salesforce is
+                Salesforce, before Salesforce Ventures); or LinkedIn's id of a company, digits
+                (3185, Salesforce: the `id` linkedin/companies/search and linkedin/companies/get
+                give). Default: []. Examples: ["Salesforce"], ["Salesforce", "HubSpot"], ["3185"].
+            past_companies: Where they worked before (Past companies): companies as typed in its
+                box, each the first company LinkedIn suggests, or LinkedIn's id of a company, digits
+                (1028, Oracle). Default: []. Examples: ["Oracle"], ["1028"].
+            schools: Where they studied (Schools): schools as typed in its box, each the first
+                school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
+                Examples: ["Stanford University"].
+            industries: The industry of their work (Industries): industries as typed in its box,
+                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
+                id of an industry, digits (4, Software Development). Default: []. Examples:
+                ["Software Development"], ["4"].
+            service_categories: The services they offer on LinkedIn (Service categories):
+                categories as typed in its box, each the first LinkedIn suggests (Marketing is
+                Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
+                Strategy). Default: []. Examples: ["Marketing Strategy"], ["296"].
+            connections_of: The connections of one of the account's own connections (Connections
+                of): their name as you would type it in its box, the first of the account's
+                connections LinkedIn suggests for it, or their profile id (ACoAA..., the `id` of
+                this operation's records). Examples: "Jane Doe",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            followers_of: The followers of one person (Followers of): their name as typed in its
+                box, the first person LinkedIn suggests for it (Bill Gates is the chair of the Gates
+                Foundation), or their profile id (ACoAA...). Examples: "Bill Gates".
+            degrees: How far they are from the account (LinkedIn's 1st, 2nd, 3rd+): 1 its
+                connections, 2 their connections, 3 everyone further. All when empty. Default: [].
+                Examples: [2], [1, 2].
+            verified: Only the members LinkedIn shows as verified (true); everyone when false.
+                Default: false.
+            open_to_volunteering: Only the members who say they are open to volunteering (true);
+                everyone when false. Default: false.
+            profile_languages: The languages their profile is written in, LinkedIn's Profile
+                language: English, French, Spanish, German, Portuguese. All when empty. Default: [].
+                Examples: ["en"].
+            first_name: Their first name, as LinkedIn's search reads it apart from the words.
+                Examples: "Jane".
+            last_name: Their last name, as LinkedIn's search reads it apart from the words.
+                Examples: "Doe".
+            page: The page to start at, 10 people a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/profiles/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "current_companies": current_companies,
+                    "past_companies": past_companies,
+                    "schools": schools,
+                    "industries": industries,
+                    "service_categories": service_categories,
+                    "connections_of": connections_of,
+                    "followers_of": followers_of,
+                    "degrees": degrees,
+                    "verified": verified,
+                    "open_to_volunteering": open_to_volunteering,
+                    "profile_languages": profile_languages,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinProfilesSearchRecord]", records)
+
+
 class _AsyncPinterestPinsGetOperation:
     """``pinterest/pins/get``: One Pinterest pin whole, by its number or its address, with the page
     its image comes from and its saves.
@@ -36025,6 +37355,122 @@ class _AsyncPinterestPinsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[PinterestPinsSearchRecord]", records)
+
+
+class _AsyncProductHuntCommentsListOperation:
+    """``product_hunt/comments/list``: One page of a Product Hunt launch's comments, 7 threads at a
+    time, best or newest first, each thread with every one of its replies, its author and their
+    role on the launch (maker, hunter), its upvotes and its date.
+    """
+
+    operation = "product_hunt/comments/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        launch: str,
+        sort: Optional[ProductHuntCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ProductHuntCommentsListRecord]":
+        """One page of a Product Hunt launch's comments, 7 threads at a time, best or newest first,
+        each thread with every one of its replies, its author and their role on the launch
+        (maker, hunter), its upvotes and its date.
+
+        Args:
+            launch: The launch: its slug (agent-by-firecrawl, the end of its page's address),
+                its numeric id (1053246) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl,
+                or https://www.producthunt.com/posts/agent-by-firecrawl). A slug is not the launch's
+                name ("/agent by Firecrawl"): each launch's `slug` comes in
+                product_hunt/launches/list and product_hunt/products/get. A product's own page is
+                not a launch: a product launches several times, each launch with its own comments.
+                Examples: "agent-by-firecrawl",
+                "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+            sort: best, Product Hunt's "Best": the most upvoted threads first; newest, the
+                latest first. In both, the comment the makers launched with is the first thread of
+                the first page, one of its 7. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                launch and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ProductHuntCommentsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/product_hunt/comments/list
+        """
+        run = await self._client.run(
+            "product_hunt/comments/list",
+            _options({"launch": launch, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ProductHuntCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        launch: str,
+        sort: Optional[ProductHuntCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[ProductHuntCommentsListRecord]":
+        """Every page's records of ``product_hunt/comments/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            launch: The launch: its slug (agent-by-firecrawl, the end of its page's address),
+                its numeric id (1053246) or its page on Product Hunt
+                (https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl,
+                or https://www.producthunt.com/posts/agent-by-firecrawl). A slug is not the launch's
+                name ("/agent by Firecrawl"): each launch's `slug` comes in
+                product_hunt/launches/list and product_hunt/products/get. A product's own page is
+                not a launch: a product launches several times, each launch with its own comments.
+                Examples: "agent-by-firecrawl",
+                "https://www.producthunt.com/products/extract-by-firecrawl/launches/agent-by-firecrawl".
+            sort: best, Product Hunt's "Best": the most upvoted threads first; newest, the
+                latest first. In both, the comment the makers launched with is the first thread of
+                the first page, one of its 7. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                launch and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "product_hunt/comments/list",
+            _options({"launch": launch, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[ProductHuntCommentsListRecord]", records)
 
 
 class _AsyncProductHuntLaunchesGetOperation:
@@ -38766,8 +40212,8 @@ class _AsyncYelpBusinessesSearchOperation:
     async def __call__(
         self,
         *,
-        query: str,
         location: str,
+        query: Optional[str] = None,
         category: Optional[str] = None,
         features: Optional[List[str]] = None,
         price: Optional[List[int]] = None,
@@ -38785,17 +40231,20 @@ class _AsyncYelpBusinessesSearchOperation:
         coordinates, opening hours and available review excerpts.
 
         Args:
-            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
-                plumber), a dish, or a business's name. Yelp always lists businesses near
-                `location`: a search it cannot match lists others nearby. Examples: "pizza",
-                "dentist", "coffee shops".
             location: Where to search, as Yelp's location box takes it: a city with its state
                 ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
                 an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
                 NY", "Austin, TX", "94103".
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Required, unless
+                `category` is given: then the category's businesses alone, as Yelp lists them when
+                its category is picked as the search. Examples: "pizza", "dentist", "coffee shops".
             category: Only the businesses of one Yelp category, by its alias, as the page's
-                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
-                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing, tex-mex.
+                Every alias, with its name and where it sits: yelp/categories/list. A record's
+                `categories` say each category's alias. Without `query`, the search is the category
+                itself. Examples: "italian", "generaldentistry".
             features: Only the businesses with all these features, by Yelp's names for them, as
                 the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
                 OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
@@ -38834,8 +40283,8 @@ class _AsyncYelpBusinessesSearchOperation:
             "yelp/businesses/search",
             _options(
                 {
-                    "query": query,
                     "location": location,
+                    "query": query,
                     "category": category,
                     "features": features,
                     "price": price,
@@ -38855,8 +40304,8 @@ class _AsyncYelpBusinessesSearchOperation:
     def iterate(
         self,
         *,
-        query: str,
         location: str,
+        query: Optional[str] = None,
         category: Optional[str] = None,
         features: Optional[List[str]] = None,
         price: Optional[List[int]] = None,
@@ -38874,17 +40323,20 @@ class _AsyncYelpBusinessesSearchOperation:
         until it is null or a cap is hit.
 
         Args:
-            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
-                plumber), a dish, or a business's name. Yelp always lists businesses near
-                `location`: a search it cannot match lists others nearby. Examples: "pizza",
-                "dentist", "coffee shops".
             location: Where to search, as Yelp's location box takes it: a city with its state
                 ("Brooklyn, NY"), a ZIP code (78701), a neighborhood ("Park Slope, Brooklyn, NY"),
                 an address, or a city elsewhere ("Toronto, ON", "London, UK"). Examples: "Brooklyn,
                 NY", "Austin, TX", "94103".
+            query: What you would type in Yelp's search box: a kind of business (pizza, dentist,
+                plumber), a dish, or a business's name. Yelp always lists businesses near
+                `location`: a search it cannot match lists others nearby. Required, unless
+                `category` is given: then the category's businesses alone, as Yelp lists them when
+                its category is picked as the search. Examples: "pizza", "dentist", "coffee shops".
             category: Only the businesses of one Yelp category, by its alias, as the page's
-                Category filter does: italian, pizza, coffee, generaldentistry, plumbing. A record's
-                `categories` say each category's alias. Examples: "italian", "generaldentistry".
+                Category filter does: italian, pizza, coffee, generaldentistry, plumbing, tex-mex.
+                Every alias, with its name and where it sits: yelp/categories/list. A record's
+                `categories` say each category's alias. Without `query`, the search is the category
+                itself. Examples: "italian", "generaldentistry".
             features: Only the businesses with all these features, by Yelp's names for them, as
                 the page's filters do: RestaurantsDelivery (offers delivery), RestaurantsTakeOut,
                 OnlineReservations, OutdoorSeating, WiFi.free, DogsAllowed, GoodForKids,
@@ -38918,8 +40370,8 @@ class _AsyncYelpBusinessesSearchOperation:
             "yelp/businesses/search",
             _options(
                 {
-                    "query": query,
                     "location": location,
+                    "query": query,
                     "category": category,
                     "features": features,
                     "price": price,
@@ -38936,6 +40388,100 @@ class _AsyncYelpBusinessesSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[YelpBusinessesSearchRecord]", records)
+
+
+class _AsyncYelpCategoriesListOperation:
+    """``yelp/categories/list``: Every category Yelp lists in a country, in one call: each with its
+    alias (what yelp/businesses/search's `category` takes), its name, the categories it sits
+    under and those under it.
+    """
+
+    operation = "yelp/categories/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        country: Optional[str] = None,
+        language: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[YelpCategoriesListRecord]":
+        """Every category Yelp lists in a country, in one call: each with its alias (what
+        yelp/businesses/search's `category` takes), its name, the categories it sits under and
+        those under it.
+
+        Args:
+            country: The country whose categories Yelp lists, by its two-letter code in upper
+                case: US by default, CA, GB. Default: "US". Examples: "US", "CA".
+            language: The language of the categories' names (`title`), by its two-letter code in
+                lower case: en by default, fr, es. Default: "en". Examples: "en".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``YelpCategoriesListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/yelp/categories/list
+        """
+        run = await self._client.run(
+            "yelp/categories/list",
+            _options({"country": country, "language": language}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[YelpCategoriesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        country: Optional[str] = None,
+        language: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[YelpCategoriesListRecord]":
+        """Every page's records of ``yelp/categories/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            country: The country whose categories Yelp lists, by its two-letter code in upper
+                case: US by default, CA, GB. Default: "US". Examples: "US", "CA".
+            language: The language of the categories' names (`title`), by its two-letter code in
+                lower case: en by default, fr, es. Default: "en". Examples: "en".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "yelp/categories/list",
+            _options({"country": country, "language": language}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[YelpCategoriesListRecord]", records)
 
 
 class _AsyncYelpPhotosListOperation:
@@ -40601,13 +42147,24 @@ class _AsyncLinkedinJobsResource:
         self.search = _AsyncLinkedinJobsSearchOperation(client)
 
 
+class _AsyncLinkedinProfilesResource:
+    """``linkedin/profiles/...``"""
+
+    search: _AsyncLinkedinProfilesSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.search = _AsyncLinkedinProfilesSearchOperation(client)
+
+
 class _AsyncLinkedinSource:
     """The operations on ``linkedin``."""
 
     jobs: _AsyncLinkedinJobsResource
+    profiles: _AsyncLinkedinProfilesResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.jobs = _AsyncLinkedinJobsResource(client)
+        self.profiles = _AsyncLinkedinProfilesResource(client)
 
 
 class _AsyncPinterestPinsResource:
@@ -40628,6 +42185,15 @@ class _AsyncPinterestSource:
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.pins = _AsyncPinterestPinsResource(client)
+
+
+class _AsyncProductHuntCommentsResource:
+    """``product_hunt/comments/...``"""
+
+    list: _AsyncProductHuntCommentsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncProductHuntCommentsListOperation(client)
 
 
 class _AsyncProductHuntLaunchesResource:
@@ -40653,10 +42219,12 @@ class _AsyncProductHuntProductsResource:
 class _AsyncProductHuntSource:
     """The operations on ``product_hunt``."""
 
+    comments: _AsyncProductHuntCommentsResource
     launches: _AsyncProductHuntLaunchesResource
     products: _AsyncProductHuntProductsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.comments = _AsyncProductHuntCommentsResource(client)
         self.launches = _AsyncProductHuntLaunchesResource(client)
         self.products = _AsyncProductHuntProductsResource(client)
 
@@ -40891,6 +42459,15 @@ class _AsyncYelpBusinessesResource:
         self.search = _AsyncYelpBusinessesSearchOperation(client)
 
 
+class _AsyncYelpCategoriesResource:
+    """``yelp/categories/...``"""
+
+    list: _AsyncYelpCategoriesListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncYelpCategoriesListOperation(client)
+
+
 class _AsyncYelpPhotosResource:
     """``yelp/photos/...``"""
 
@@ -40922,12 +42499,14 @@ class _AsyncYelpSource:
     """The operations on ``yelp``."""
 
     businesses: _AsyncYelpBusinessesResource
+    categories: _AsyncYelpCategoriesResource
     photos: _AsyncYelpPhotosResource
     questions: _AsyncYelpQuestionsResource
     reviews: _AsyncYelpReviewsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.businesses = _AsyncYelpBusinessesResource(client)
+        self.categories = _AsyncYelpCategoriesResource(client)
         self.photos = _AsyncYelpPhotosResource(client)
         self.questions = _AsyncYelpQuestionsResource(client)
         self.reviews = _AsyncYelpReviewsResource(client)
