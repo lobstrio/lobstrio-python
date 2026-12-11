@@ -637,6 +637,30 @@ __all__ = [
     "LeboncoinPhonesGetOptions",
     "LeboncoinPhonesGetRecord",
     "LeboncoinPhonesGetRecordPhone",
+    "LinkedinCompaniesGetOptions",
+    "LinkedinCompaniesGetRecord",
+    "LinkedinCompaniesGetRecordAffiliatedPagesItem",
+    "LinkedinCompaniesGetRecordButton",
+    "LinkedinCompaniesGetRecordCommitmentsItem",
+    "LinkedinCompaniesGetRecordCommitmentsItemCertificationsItem",
+    "LinkedinCompaniesGetRecordCompanySize",
+    "LinkedinCompaniesGetRecordGrowthTrendsItem",
+    "LinkedinCompaniesGetRecordHeadcountHistoryItem",
+    "LinkedinCompaniesGetRecordHeadquarters",
+    "LinkedinCompaniesGetRecordIds",
+    "LinkedinCompaniesGetRecordLocationsItem",
+    "LinkedinCompaniesGetRecordLocationsItemLocation",
+    "LinkedinCompaniesGetRecordParentCompany",
+    "LinkedinCompaniesGetRecordPeopleHighlightsItem",
+    "LinkedinCompaniesGetRecordSimilarPagesItem",
+    "LinkedinCompaniesGetRecordWorkplace",
+    "LinkedinCompaniesSearchOptions",
+    "LinkedinCompaniesSearchOptionsSizesItem",
+    "LinkedinCompaniesSearchRecord",
+    "LinkedinCompaniesSearchRecordButton",
+    "LinkedinCompaniesSearchRecordIds",
+    "LinkedinCompaniesSearchRecordInsightsItem",
+    "LinkedinCompaniesSearchRecordSpellCheck",
     "LinkedinJobsGetOptions",
     "LinkedinJobsGetRecord",
     "LinkedinJobsGetRecordApplicants",
@@ -1383,7 +1407,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (81), as ``source/resource/verb``.
+#: Every operation this module knows (83), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1420,6 +1444,8 @@ OPERATIONS: Tuple[str, ...] = (
     "leboncoin/messages/list",
     "leboncoin/messages/send",
     "leboncoin/phones/get",
+    "linkedin/companies/get",
+    "linkedin/companies/search",
     "linkedin/jobs/get",
     "linkedin/jobs/search",
     "linkedin/profiles/search",
@@ -11139,6 +11165,487 @@ class LeboncoinPhonesGetRecord(TypedDict):
     """The page these values were read from."""
     observed_at: str
     """When they were read, UTC."""
+
+
+# -- linkedin/companies/get
+
+
+class _LinkedinCompaniesGetOptionsRequired(TypedDict):
+    company: Union[str, int]
+    """The company: the address of its LinkedIn page (https://www.linkedin.com/company/google/, or
+    any of its tabs, https://www.linkedin.com/company/microsoft/about/), its page by its id
+    (https://www.linkedin.com/company/1441/), the name in its page's address alone (google,
+    loréal; each record's `ids.universal_name`), or its id alone, a number. The call opens its
+    Home tab. Its page in Sales Navigator (https://www.linkedin.com/sales/company/1441) has the
+    same id and is taken too. A showcase page, a school or a person is refused with what to do
+    (`invalid_company`). Examples: "https://www.linkedin.com/company/google/", "google", "1441".
+    """
+
+
+class LinkedinCompaniesGetOptions(_LinkedinCompaniesGetOptionsRequired, total=False):
+    """The options of ``linkedin/companies/get``."""
+
+    account: str
+    """The connected LinkedIn account to read with (GET /v2/accounts). Left out, the platform takes
+    the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class LinkedinCompaniesGetRecordIds(TypedDict):
+    company_id: str
+    """The id, as `id`."""
+    universal_name: Optional[str]
+    """The name in its page's address, as a person reads it: loréal for
+    linkedin.com/company/lor%C3%A9al/.
+    """
+
+
+class LinkedinCompaniesGetRecordButton(TypedDict):
+    """The company's own button on its page, with its link (Visit website). Null when it shows
+    none.
+    """
+
+    text: str
+    url: Optional[str]
+
+
+class LinkedinCompaniesGetRecordCompanySize(TypedDict):
+    """Its size, the range of employees the company says: 10,001+ is {min: 10001, max: null}."""
+
+    min: Optional[int]
+    max: Optional[int]
+
+
+class LinkedinCompaniesGetRecordHeadquarters(TypedDict):
+    """Its headquarters, as its page gives them; null when it gives none."""
+
+    line1: Optional[str]
+    """The street: 41, Rue Martre."""
+    line2: Optional[str]
+    city: Optional[str]
+    area: Optional[str]
+    """The state, county or region: County Dublin."""
+    postal_code: Optional[str]
+    country: Optional[str]
+    """The country's code: FR."""
+    description: Optional[str]
+    """Its name, as the company wrote it: Global HQ."""
+
+
+class LinkedinCompaniesGetRecordLocationsItemLocation(TypedDict):
+    """The place's point on LinkedIn's map."""
+
+    latitude: float
+    longitude: float
+
+
+class LinkedinCompaniesGetRecordLocationsItem(TypedDict):
+    place: Optional[str]
+    """The place LinkedIn groups it under on its map: Dublin."""
+    is_headquarters: bool
+    description: Optional[str]
+    """Its name, as the company wrote it."""
+    line1: Optional[str]
+    line2: Optional[str]
+    city: Optional[str]
+    area: Optional[str]
+    postal_code: Optional[str]
+    country: Optional[str]
+    """The country's code: IE."""
+    location: Optional[LinkedinCompaniesGetRecordLocationsItemLocation]
+    """The place's point on LinkedIn's map."""
+
+
+class _LinkedinCompaniesGetRecordParentCompanyRequired(TypedDict):
+    id: str
+    """The page's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: Optional[str]
+    """Its page on LinkedIn: /company/... or /showcase/...."""
+    industry: Optional[str]
+    followers: Optional[int]
+    logo_url: Optional[str]
+
+
+class LinkedinCompaniesGetRecordParentCompany(
+    _LinkedinCompaniesGetRecordParentCompanyRequired, total=False
+):
+    relation: Literal["showcase", "subsidiary"]
+    """For an affiliated page: a showcase page of the company, or a subsidiary."""
+
+
+class _LinkedinCompaniesGetRecordAffiliatedPagesItemRequired(TypedDict):
+    id: str
+    """The page's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: Optional[str]
+    """Its page on LinkedIn: /company/... or /showcase/...."""
+    industry: Optional[str]
+    followers: Optional[int]
+    logo_url: Optional[str]
+
+
+class LinkedinCompaniesGetRecordAffiliatedPagesItem(
+    _LinkedinCompaniesGetRecordAffiliatedPagesItemRequired, total=False
+):
+    relation: Literal["showcase", "subsidiary"]
+    """For an affiliated page: a showcase page of the company, or a subsidiary."""
+
+
+class _LinkedinCompaniesGetRecordSimilarPagesItemRequired(TypedDict):
+    id: str
+    """The page's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: Optional[str]
+    """Its page on LinkedIn: /company/... or /showcase/...."""
+    industry: Optional[str]
+    followers: Optional[int]
+    logo_url: Optional[str]
+
+
+class LinkedinCompaniesGetRecordSimilarPagesItem(
+    _LinkedinCompaniesGetRecordSimilarPagesItemRequired, total=False
+):
+    relation: Literal["showcase", "subsidiary"]
+    """For an affiliated page: a showcase page of the company, or a subsidiary."""
+
+
+class LinkedinCompaniesGetRecordPeopleHighlightsItem(TypedDict):
+    kind: Optional[str]
+    """What it counts, in LinkedIn's word: geo_region, first_degree_connections."""
+    line: Optional[str]
+    """As LinkedIn writes it: 13,740 employees work in Greater Paris Metropolitan Region."""
+    count: Optional[int]
+
+
+class LinkedinCompaniesGetRecordHeadcountHistoryItem(TypedDict):
+    month: str
+    """YYYY-MM."""
+    employees: Optional[int]
+
+
+class LinkedinCompaniesGetRecordGrowthTrendsItem(TypedDict):
+    label: Optional[str]
+    percent: Optional[float]
+    trend: Optional[str]
+    """Which way it goes, in LinkedIn's word: increase."""
+
+
+class LinkedinCompaniesGetRecordWorkplace(TypedDict):
+    """Its workplace policy, as its page shows it; null for a company that gives none."""
+
+    title: Optional[str]
+    """Hybrid workplace."""
+    time_on_site: Optional[str]
+    """Its typical time on site: Flexible."""
+    description: Optional[str]
+    """As the company wrote it."""
+    benefits: List[str]
+    """Its featured benefits: Remote Working Options."""
+    article_url: Optional[str]
+    """The article the company links its policy to."""
+
+
+class LinkedinCompaniesGetRecordCommitmentsItemCertificationsItem(TypedDict):
+    name: str
+    url: Optional[str]
+
+
+class LinkedinCompaniesGetRecordCommitmentsItem(TypedDict):
+    type: Optional[str]
+    """In LinkedIn's word: career_growth_learning, work_life_balance."""
+    name: Optional[str]
+    """As the tab names it: Work-life balance."""
+    description: Optional[str]
+    programs: Optional[str]
+    """Its programs, as the company wrote them."""
+    links: List[str]
+    """The pages the company links it to."""
+    report_url: Optional[str]
+    """The report the company links it to."""
+    pledge_url: Optional[str]
+    """The pledge the company links it to."""
+    certifications: List[LinkedinCompaniesGetRecordCommitmentsItemCertificationsItem]
+    """Its certifications and pledges, with their link: Carbon Negative Pledge, BCorp."""
+    benefits: List[str]
+    """Paid maternity leave, Company Wellness Days."""
+
+
+class LinkedinCompaniesGetRecord(TypedDict):
+    """A record of ``linkedin/companies/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["company"]
+    id: str
+    """The company's id on LinkedIn, a number (1662), as in its page's address by id:
+    linkedin/jobs/search's `company_ids` takes it.
+    """
+    ids: LinkedinCompaniesGetRecordIds
+    url: Optional[str]
+    """Its page on LinkedIn, as LinkedIn writes it (https://www.linkedin.com/company/lor%C3%A9al/)."""
+    name: str
+    """As the company wrote it."""
+    tagline: Optional[str]
+    """The line under its name, as the company wrote it: Like and Subscribe."""
+    description: Optional[str]
+    """Its overview, as the company wrote it, in its own words and lines."""
+    website: Optional[str]
+    """Its website, as its page links it."""
+    button: Optional[LinkedinCompaniesGetRecordButton]
+    """The company's own button on its page, with its link (Visit website). Null when it shows
+    none.
+    """
+    industry: Optional[str]
+    """Its industry, as its page names it (Personal Care Product Manufacturing)."""
+    industry_id: Optional[str]
+    """The industry's id on LinkedIn, a number (18)."""
+    company_size: Optional[LinkedinCompaniesGetRecordCompanySize]
+    """Its size, the range of employees the company says: 10,001+ is {min: 10001, max: null}."""
+    founded_year: Optional[int]
+    """The year the company says it was founded (Founded 2025)."""
+    employee_count: Optional[int]
+    """Its associated members: the members of LinkedIn who say they work there or at its
+    subsidiaries (333,594 on Google's About tab, 08/12).
+    """
+    followers: Optional[int]
+    """Its page's followers."""
+    headquarters: Optional[LinkedinCompaniesGetRecordHeadquarters]
+    """Its headquarters, as its page gives them; null when it gives none."""
+    locations: List[LinkedinCompaniesGetRecordLocationsItem]
+    """Every location of the company, as its About tab lists them by place, the headquarters among
+    them (Google, 08/12: 41 places on its map, 48 addresses).
+    """
+    specialties: List[str]
+    """As the company lists them: Beauty, Cosmetics."""
+    hashtags: List[str]
+    """The hashtags the company put on its page: #weareloreal."""
+    logo_url: Optional[str]
+    """Its logo at its largest size (400 pixels square); LinkedIn's link expires."""
+    cover_url: Optional[str]
+    """The image across the top of its page, at its original size; LinkedIn's link expires."""
+    is_verified: bool
+    """Whether LinkedIn verified the page (its check mark)."""
+    verified_at: Optional[str]
+    """When LinkedIn verified the page, UTC (Verified page August 16, 2023 for
+    2023-08-15T22:38:13Z, in the account's time zone); null for a page not verified.
+    """
+    highlights: List[str]
+    """The highlights under its name: Ranked on LinkedIn Top Companies."""
+    parent_company: Optional[LinkedinCompaniesGetRecordParentCompany]
+    """Its parent, as its Affiliated pages name it: Google for YouTube. Null for a company without
+    one.
+    """
+    affiliated_pages: List[LinkedinCompaniesGetRecordAffiliatedPagesItem]
+    """Its Affiliated pages: its showcase pages, then its subsidiaries (the companies whose
+    employees and jobs LinkedIn counts with its own), each once.
+    """
+    similar_pages: List[LinkedinCompaniesGetRecordSimilarPagesItem]
+    """The Pages people also viewed its page shows beside it (3 on 08/12)."""
+    insight: Optional[str]
+    """The line about the account's connections who work there or follow it (François & 2 other
+    connections work here; Arielle & 106 other connections follow this page).
+    """
+    connections_count: Optional[int]
+    """How many of the account's connections work there."""
+    connections_url: Optional[str]
+    """The search of those connections on LinkedIn, as the line links it."""
+    people_highlights: List[LinkedinCompaniesGetRecordPeopleHighlightsItem]
+    """Its Home tab's People highlights, as LinkedIn chooses them for the account."""
+    headcount_history: List[LinkedinCompaniesGetRecordHeadcountHistoryItem]
+    """Its employees on LinkedIn month by month, as the Premium insights of its Home tab draw them
+    (13 months on 08/12). Empty when LinkedIn shows the account no such insights.
+    """
+    growth_trends: List[LinkedinCompaniesGetRecordGrowthTrendsItem]
+    """The growth the same insights say: Employee growth, 8 percent, increase."""
+    workplace: Optional[LinkedinCompaniesGetRecordWorkplace]
+    """Its workplace policy, as its page shows it; null for a company that gives none."""
+    commitments: List[LinkedinCompaniesGetRecordCommitmentsItem]
+    """The commitments its About tab lists, as the company wrote them, with the benefits it names."""
+    jobs_url: Optional[str]
+    """Its jobs, as the LinkedIn jobs search its page links to."""
+    source_url: str
+    """The page read: the address the call opened."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- linkedin/companies/search
+
+
+LinkedinCompaniesSearchOptionsSizesItem = Literal[
+    "1-10", "11-50", "51-200", "201-500", "501-1000", "1001-5000", "5001-10000", "10001+"
+]
+
+
+class LinkedinCompaniesSearchOptions(TypedDict, total=False):
+    """The options of ``linkedin/companies/search``."""
+
+    keywords: str
+    """The words of the search, as typed in LinkedIn's search box: a trade, a product, a company's
+    name. LinkedIn can correct them, as it does a person's (`spell_check` says it). Pass
+    `keywords`, a filter, or both. Examples: "cosmetics".
+    """
+    locations: List[str]
+    """Where they are (LinkedIn's Locations filter): the companies LinkedIn places there, by their
+    headquarters or another of their locations, so a record's place can be elsewhere (Paris
+    finds Scality, headquartered in San Francisco). Places as you would type them in its
+    Locations box, a country, a region, a metropolitan area or a city, each the first place
+    LinkedIn suggests for it (Paris is Paris, Île-de-France, France, suggested before Greater
+    Paris Metropolitan Region); or LinkedIn's id of a place, digits, used as it is (103644278,
+    the United States): the same ids as linkedin/profiles/search's `locations`, and each
+    record's `source_url` writes the ones LinkedIn read your names as. Several places are
+    searched together. A place LinkedIn suggests nothing for is `filter_not_found`. Default: [].
+    Examples: ["France"], ["Paris", "Lyon"], ["103644278"].
+    """
+    industries: List[str]
+    """Their industry (LinkedIn's Industry filter): industries as you would type them in its
+    Industry box, each the first LinkedIn suggests (Banking is Banking, before Investment
+    Banking); or LinkedIn's id of an industry, digits (4, Software Development; 41, Banking):
+    the same ids as linkedin/profiles/search's `industries`. Several industries are searched
+    together. An industry LinkedIn suggests nothing for is `filter_not_found`. Default: [].
+    Examples: ["Software Development"], ["Banking", "4"].
+    """
+    sizes: List[LinkedinCompaniesSearchOptionsSizesItem]
+    """How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200, 201-500,
+    501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all when empty.
+    Default: []. Examples: ["51-200", "201-500"].
+    """
+    has_jobs: bool
+    """Only the companies with job listings on LinkedIn (true); every company when false. Default:
+    false.
+    """
+    with_connections: bool
+    """Only the companies where the account's own connections (1st degree) work, LinkedIn's
+    Connections filter (true); every company when false. Default: false.
+    """
+    page: int
+    """The page to start at, 10 companies a page; `next` goes on from there, to the search's last
+    page. Default: 1.
+    """
+    account: str
+    """The connected LinkedIn account to search with (GET /v2/accounts). Left out, the platform
+    takes the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). The names of a search are read on its first page;
+    the cursor keeps what LinkedIn read them as.
+    """
+
+
+class LinkedinCompaniesSearchRecordIds(TypedDict):
+    company_id: str
+    """The company id, as `id`."""
+    public_id: Optional[str]
+    """The name in its page's address (linkedin.com/company/acme-beauty/: acme-beauty), as a person
+    reads it.
+    """
+
+
+class LinkedinCompaniesSearchRecordInsightsItem(TypedDict):
+    text: str
+    url: Optional[str]
+    """Where the line goes: the company's followers among the account's connections, or the page of
+    the company a showcase page belongs to. Null for a line without a link.
+    """
+    image_url: Optional[str]
+    """The picture beside the line, at its largest size: a connection's face, a school's or a
+    company's logo, an award's badge.
+    """
+
+
+class LinkedinCompaniesSearchRecordButton(TypedDict):
+    """A button of the company's own on the card, with its link: Learn more, Request services."""
+
+    text: str
+    url: Optional[str]
+    """Where it goes: the company's site through LinkedIn's link check (linkedin.com/safety/go/),
+    or its request for services on LinkedIn (linkedin.com/company/<public
+    id>/services/request-proposal/).
+    """
+
+
+class LinkedinCompaniesSearchRecordSpellCheck(TypedDict):
+    """LinkedIn's spell check of the search's words, as the page says it above the companies, the
+    same on each of them. Null when it says nothing of the words.
+    """
+
+    showing_results_for: Optional[str]
+    """The words LinkedIn searched instead of yours ("Showing results for covance" where cevance
+    was asked): the companies are not those of your words. Null when it searched yours.
+    """
+    search_instead: Optional[str]
+    """With it, the search of your words as they are ("Search instead for cevance"), on
+    linkedin.com:
+    https://www.linkedin.com/search/results/companies/?keywords=cevance&origin=SPELL_CHECK_REPLACE&spellCorrectionEnabled=false
+    """
+    did_you_mean: Optional[str]
+    """Words LinkedIn suggests while it shows the companies of yours ("Did you mean lobster io?"
+    where lobstr.io was asked). Null without one.
+    """
+
+
+class LinkedinCompaniesSearchRecord(TypedDict):
+    """A record of ``linkedin/companies/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["company"]
+    position: int
+    """The company's rank in the search, across pages."""
+    id: str
+    """The company's id on LinkedIn, a number, the same in Sales Navigator:
+    linkedin/profiles/search's `current_companies` and `past_companies` take it, and
+    sales_navigator/companies/get.
+    """
+    ids: LinkedinCompaniesSearchRecordIds
+    url: Optional[str]
+    """Its page on LinkedIn, as the card links it: linkedin.com/company/<public id>/,
+    linkedin.com/showcase/<public id>/ for a showcase page (a brand or a part of a company, with
+    a page of its own), or linkedin.com/school/<public id>/ for a school's page (Y Combinator).
+    """
+    name: Optional[str]
+    """As LinkedIn shows it: Acme Beauty."""
+    industry: Optional[str]
+    """Its industry, as LinkedIn names it, in the account's language: Personal Care Product
+    Manufacturing. Null when the card says none.
+    """
+    location: Optional[str]
+    """Where it says it is: Newport Beach, CA. Null when the card says no place."""
+    followers: Optional[int]
+    """Its followers on LinkedIn, as the card says them (142,579 followers). Null when the card
+    says none.
+    """
+    description: Optional[str]
+    """The words under its name, the company's own, cut by LinkedIn where the card stops (ending in
+    ...). Null when the company wrote none.
+    """
+    logo_url: Optional[str]
+    """Its logo at its largest size (400 pixels); LinkedIn's link expires. Null without one."""
+    badges: List[str]
+    """The badge LinkedIn puts beside its name, in the account's language: Verified organization,
+    or Premium organization (a company with both shows one or the other, as LinkedIn picks it
+    for a page).
+    """
+    following: Optional[bool]
+    """Whether the connected account follows it: its Follow button says Following."""
+    insights: List[LinkedinCompaniesSearchRecordInsightsItem]
+    """The lines under it, as the card writes them, in the account's language: its followers, the
+    account's connections who follow it ("Jane follows this page · 142,579 followers", "Jane & 1
+    other connection follow this page"), the people from the account's school it hired ("1
+    person from your school was hired here"), the company a showcase page belongs to ("Page by
+    Acme Group"), an award ("2024 AVA Digital Platinum Award").
+    """
+    button: Optional[LinkedinCompaniesSearchRecordButton]
+    """A button of the company's own on the card, with its link: Learn more, Request services."""
+    spell_check: Optional[LinkedinCompaniesSearchRecordSpellCheck]
+    """LinkedIn's spell check of the search's words, as the page says it above the companies, the
+    same on each of them. Null when it says nothing of the words.
+    """
+    source_url: str
+    """The page of the search where a person sees it, on linkedin.com: each name given as the id
+    LinkedIn read it as (companyHqGeo=["106383538"] for Paris), so that it opens the same
+    search.
+    """
+    observed_at: str
+    """When it was read, UTC."""
 
 
 # -- linkedin/jobs/get
@@ -26759,6 +27266,271 @@ class _LeboncoinPhonesGetOperation:
         return cast("Run[LeboncoinPhonesGetRecord]", run)
 
 
+class _LinkedinCompaniesGetOperation:
+    """``linkedin/companies/get``: One company's LinkedIn page whole, as its Home and About tabs
+    show it: its tagline, description, website, industry, size, year founded, employees and
+    followers, headquarters and every location with its address, specialties, parent, affiliated
+    and similar pages, its people highlights, its headcount month by month, its workplace policy
+    and its commitments, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/companies/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        company: Union[str, int],
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinCompaniesGetRecord]":
+        """One company's LinkedIn page whole, as its Home and About tabs show it: its tagline,
+        description, website, industry, size, year founded, employees and followers,
+        headquarters and every location with its address, specialties, parent, affiliated and
+        similar pages, its people highlights, its headcount month by month, its workplace policy
+        and its commitments, read with your connected LinkedIn account.
+
+        Args:
+            company: The company: the address of its LinkedIn page
+                (https://www.linkedin.com/company/google/, or any of its tabs,
+                https://www.linkedin.com/company/microsoft/about/), its page by its id
+                (https://www.linkedin.com/company/1441/), the name in its page's address alone
+                (google, loréal; each record's `ids.universal_name`), or its id alone, a number. The
+                call opens its Home tab. Its page in Sales Navigator
+                (https://www.linkedin.com/sales/company/1441) has the same id and is taken too. A
+                showcase page, a school or a person is refused with what to do (`invalid_company`).
+                Examples: "https://www.linkedin.com/company/google/", "google", "1441".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinCompaniesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/companies/get
+        """
+        run = self._client.run(
+            "linkedin/companies/get",
+            _options({"company": company, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinCompaniesGetRecord]", run)
+
+
+class _LinkedinCompaniesSearchOperation:
+    """``linkedin/companies/search``: One page of a LinkedIn company search by words and LinkedIn's
+    Companies filters (locations, industries, company size, job listings, the account's
+    connections), 10 companies, each as the search shows it: its name, industry, place, logo,
+    followers, badge, the words under its name and the lines LinkedIn adds, read with your
+    connected LinkedIn account.
+    """
+
+    operation = "linkedin/companies/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        sizes: Optional[List[LinkedinCompaniesSearchOptionsSizesItem]] = None,
+        has_jobs: Optional[bool] = None,
+        with_connections: Optional[bool] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinCompaniesSearchRecord]":
+        """One page of a LinkedIn company search by words and LinkedIn's Companies filters
+        (locations, industries, company size, job listings, the account's connections), 10
+        companies, each as the search shows it: its name, industry, place, logo, followers,
+        badge, the words under its name and the lines LinkedIn adds, read with your connected
+        LinkedIn account.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a trade, a
+                product, a company's name. LinkedIn can correct them, as it does a person's
+                (`spell_check` says it). Pass `keywords`, a filter, or both. Examples: "cosmetics".
+            locations: Where they are (LinkedIn's Locations filter): the companies LinkedIn
+                places there, by their headquarters or another of their locations, so a record's
+                place can be elsewhere (Paris finds Scality, headquartered in San Francisco). Places
+                as you would type them in its Locations box, a country, a region, a metropolitan
+                area or a city, each the first place LinkedIn suggests for it (Paris is Paris,
+                Île-de-France, France, suggested before Greater Paris Metropolitan Region); or
+                LinkedIn's id of a place, digits, used as it is (103644278, the United States): the
+                same ids as linkedin/profiles/search's `locations`, and each record's `source_url`
+                writes the ones LinkedIn read your names as. Several places are searched together. A
+                place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
+                ["France"], ["Paris", "Lyon"], ["103644278"].
+            industries: Their industry (LinkedIn's Industry filter): industries as you would
+                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
+                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
+                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
+                Several industries are searched together. An industry LinkedIn suggests nothing for
+                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
+                "4"].
+            sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            has_jobs: Only the companies with job listings on LinkedIn (true); every company
+                when false. Default: false.
+            with_connections: Only the companies where the account's own connections (1st
+                degree) work, LinkedIn's Connections filter (true); every company when false.
+                Default: false.
+            page: The page to start at, 10 companies a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinCompaniesSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/companies/search
+        """
+        run = self._client.run(
+            "linkedin/companies/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "industries": industries,
+                    "sizes": sizes,
+                    "has_jobs": has_jobs,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinCompaniesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        sizes: Optional[List[LinkedinCompaniesSearchOptionsSizesItem]] = None,
+        has_jobs: Optional[bool] = None,
+        with_connections: Optional[bool] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinCompaniesSearchRecord]":
+        """Every page's records of ``linkedin/companies/search``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a trade, a
+                product, a company's name. LinkedIn can correct them, as it does a person's
+                (`spell_check` says it). Pass `keywords`, a filter, or both. Examples: "cosmetics".
+            locations: Where they are (LinkedIn's Locations filter): the companies LinkedIn
+                places there, by their headquarters or another of their locations, so a record's
+                place can be elsewhere (Paris finds Scality, headquartered in San Francisco). Places
+                as you would type them in its Locations box, a country, a region, a metropolitan
+                area or a city, each the first place LinkedIn suggests for it (Paris is Paris,
+                Île-de-France, France, suggested before Greater Paris Metropolitan Region); or
+                LinkedIn's id of a place, digits, used as it is (103644278, the United States): the
+                same ids as linkedin/profiles/search's `locations`, and each record's `source_url`
+                writes the ones LinkedIn read your names as. Several places are searched together. A
+                place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
+                ["France"], ["Paris", "Lyon"], ["103644278"].
+            industries: Their industry (LinkedIn's Industry filter): industries as you would
+                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
+                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
+                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
+                Several industries are searched together. An industry LinkedIn suggests nothing for
+                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
+                "4"].
+            sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            has_jobs: Only the companies with job listings on LinkedIn (true); every company
+                when false. Default: false.
+            with_connections: Only the companies where the account's own connections (1st
+                degree) work, LinkedIn's Connections filter (true); every company when false.
+                Default: false.
+            page: The page to start at, 10 companies a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/companies/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "industries": industries,
+                    "sizes": sizes,
+                    "has_jobs": has_jobs,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinCompaniesSearchRecord]", records)
+
+
 class _LinkedinJobsGetOperation:
     """``linkedin/jobs/get``: One LinkedIn job whole: its description, the pay range its company
     gave, its applicant count, the seniority, employment type and industries, the benefits, and
@@ -32212,6 +32984,17 @@ class _LeboncoinSource:
         self.phones = _LeboncoinPhonesResource(client)
 
 
+class _LinkedinCompaniesResource:
+    """``linkedin/companies/...``"""
+
+    get: _LinkedinCompaniesGetOperation
+    search: _LinkedinCompaniesSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _LinkedinCompaniesGetOperation(client)
+        self.search = _LinkedinCompaniesSearchOperation(client)
+
+
 class _LinkedinJobsResource:
     """``linkedin/jobs/...``"""
 
@@ -32235,10 +33018,12 @@ class _LinkedinProfilesResource:
 class _LinkedinSource:
     """The operations on ``linkedin``."""
 
+    companies: _LinkedinCompaniesResource
     jobs: _LinkedinJobsResource
     profiles: _LinkedinProfilesResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.companies = _LinkedinCompaniesResource(client)
         self.jobs = _LinkedinJobsResource(client)
         self.profiles = _LinkedinProfilesResource(client)
 
@@ -36681,6 +37466,271 @@ class _AsyncLeboncoinPhonesGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("AsyncRun[LeboncoinPhonesGetRecord]", run)
+
+
+class _AsyncLinkedinCompaniesGetOperation:
+    """``linkedin/companies/get``: One company's LinkedIn page whole, as its Home and About tabs
+    show it: its tagline, description, website, industry, size, year founded, employees and
+    followers, headquarters and every location with its address, specialties, parent, affiliated
+    and similar pages, its people highlights, its headcount month by month, its workplace policy
+    and its commitments, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/companies/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        company: Union[str, int],
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinCompaniesGetRecord]":
+        """One company's LinkedIn page whole, as its Home and About tabs show it: its tagline,
+        description, website, industry, size, year founded, employees and followers,
+        headquarters and every location with its address, specialties, parent, affiliated and
+        similar pages, its people highlights, its headcount month by month, its workplace policy
+        and its commitments, read with your connected LinkedIn account.
+
+        Args:
+            company: The company: the address of its LinkedIn page
+                (https://www.linkedin.com/company/google/, or any of its tabs,
+                https://www.linkedin.com/company/microsoft/about/), its page by its id
+                (https://www.linkedin.com/company/1441/), the name in its page's address alone
+                (google, loréal; each record's `ids.universal_name`), or its id alone, a number. The
+                call opens its Home tab. Its page in Sales Navigator
+                (https://www.linkedin.com/sales/company/1441) has the same id and is taken too. A
+                showcase page, a school or a person is refused with what to do (`invalid_company`).
+                Examples: "https://www.linkedin.com/company/google/", "google", "1441".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinCompaniesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/companies/get
+        """
+        run = await self._client.run(
+            "linkedin/companies/get",
+            _options({"company": company, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinCompaniesGetRecord]", run)
+
+
+class _AsyncLinkedinCompaniesSearchOperation:
+    """``linkedin/companies/search``: One page of a LinkedIn company search by words and LinkedIn's
+    Companies filters (locations, industries, company size, job listings, the account's
+    connections), 10 companies, each as the search shows it: its name, industry, place, logo,
+    followers, badge, the words under its name and the lines LinkedIn adds, read with your
+    connected LinkedIn account.
+    """
+
+    operation = "linkedin/companies/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        sizes: Optional[List[LinkedinCompaniesSearchOptionsSizesItem]] = None,
+        has_jobs: Optional[bool] = None,
+        with_connections: Optional[bool] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinCompaniesSearchRecord]":
+        """One page of a LinkedIn company search by words and LinkedIn's Companies filters
+        (locations, industries, company size, job listings, the account's connections), 10
+        companies, each as the search shows it: its name, industry, place, logo, followers,
+        badge, the words under its name and the lines LinkedIn adds, read with your connected
+        LinkedIn account.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a trade, a
+                product, a company's name. LinkedIn can correct them, as it does a person's
+                (`spell_check` says it). Pass `keywords`, a filter, or both. Examples: "cosmetics".
+            locations: Where they are (LinkedIn's Locations filter): the companies LinkedIn
+                places there, by their headquarters or another of their locations, so a record's
+                place can be elsewhere (Paris finds Scality, headquartered in San Francisco). Places
+                as you would type them in its Locations box, a country, a region, a metropolitan
+                area or a city, each the first place LinkedIn suggests for it (Paris is Paris,
+                Île-de-France, France, suggested before Greater Paris Metropolitan Region); or
+                LinkedIn's id of a place, digits, used as it is (103644278, the United States): the
+                same ids as linkedin/profiles/search's `locations`, and each record's `source_url`
+                writes the ones LinkedIn read your names as. Several places are searched together. A
+                place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
+                ["France"], ["Paris", "Lyon"], ["103644278"].
+            industries: Their industry (LinkedIn's Industry filter): industries as you would
+                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
+                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
+                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
+                Several industries are searched together. An industry LinkedIn suggests nothing for
+                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
+                "4"].
+            sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            has_jobs: Only the companies with job listings on LinkedIn (true); every company
+                when false. Default: false.
+            with_connections: Only the companies where the account's own connections (1st
+                degree) work, LinkedIn's Connections filter (true); every company when false.
+                Default: false.
+            page: The page to start at, 10 companies a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinCompaniesSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/companies/search
+        """
+        run = await self._client.run(
+            "linkedin/companies/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "industries": industries,
+                    "sizes": sizes,
+                    "has_jobs": has_jobs,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinCompaniesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: Optional[str] = None,
+        locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        sizes: Optional[List[LinkedinCompaniesSearchOptionsSizesItem]] = None,
+        has_jobs: Optional[bool] = None,
+        with_connections: Optional[bool] = None,
+        page: Optional[int] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinCompaniesSearchRecord]":
+        """Every page's records of ``linkedin/companies/search`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: a trade, a
+                product, a company's name. LinkedIn can correct them, as it does a person's
+                (`spell_check` says it). Pass `keywords`, a filter, or both. Examples: "cosmetics".
+            locations: Where they are (LinkedIn's Locations filter): the companies LinkedIn
+                places there, by their headquarters or another of their locations, so a record's
+                place can be elsewhere (Paris finds Scality, headquartered in San Francisco). Places
+                as you would type them in its Locations box, a country, a region, a metropolitan
+                area or a city, each the first place LinkedIn suggests for it (Paris is Paris,
+                Île-de-France, France, suggested before Greater Paris Metropolitan Region); or
+                LinkedIn's id of a place, digits, used as it is (103644278, the United States): the
+                same ids as linkedin/profiles/search's `locations`, and each record's `source_url`
+                writes the ones LinkedIn read your names as. Several places are searched together. A
+                place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
+                ["France"], ["Paris", "Lyon"], ["103644278"].
+            industries: Their industry (LinkedIn's Industry filter): industries as you would
+                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
+                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
+                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
+                Several industries are searched together. An industry LinkedIn suggests nothing for
+                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
+                "4"].
+            sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            has_jobs: Only the companies with job listings on LinkedIn (true); every company
+                when false. Default: false.
+            with_connections: Only the companies where the account's own connections (1st
+                degree) work, LinkedIn's Connections filter (true); every company when false.
+                Default: false.
+            page: The page to start at, 10 companies a page; `next` goes on from there, to the
+                search's last page. Default: 1.
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/companies/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "locations": locations,
+                    "industries": industries,
+                    "sizes": sizes,
+                    "has_jobs": has_jobs,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinCompaniesSearchRecord]", records)
 
 
 class _AsyncLinkedinJobsGetOperation:
@@ -42136,6 +43186,17 @@ class _AsyncLeboncoinSource:
         self.phones = _AsyncLeboncoinPhonesResource(client)
 
 
+class _AsyncLinkedinCompaniesResource:
+    """``linkedin/companies/...``"""
+
+    get: _AsyncLinkedinCompaniesGetOperation
+    search: _AsyncLinkedinCompaniesSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncLinkedinCompaniesGetOperation(client)
+        self.search = _AsyncLinkedinCompaniesSearchOperation(client)
+
+
 class _AsyncLinkedinJobsResource:
     """``linkedin/jobs/...``"""
 
@@ -42159,10 +43220,12 @@ class _AsyncLinkedinProfilesResource:
 class _AsyncLinkedinSource:
     """The operations on ``linkedin``."""
 
+    companies: _AsyncLinkedinCompaniesResource
     jobs: _AsyncLinkedinJobsResource
     profiles: _AsyncLinkedinProfilesResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.companies = _AsyncLinkedinCompaniesResource(client)
         self.jobs = _AsyncLinkedinJobsResource(client)
         self.profiles = _AsyncLinkedinProfilesResource(client)
 
