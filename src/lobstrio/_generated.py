@@ -555,6 +555,7 @@ __all__ = [
     "LacentraleListingsGetRecordVehicleEmissions",
     "LacentraleListingsGetRecordVehicleEmissionsEcoBonusMalus",
     "LacentraleListingsGetRecordVehicleOriginalNewPrice",
+    "LacentraleListingsGetRecordVideosItem",
     "LacentraleListingsGetRecordWarranty",
     "LacentraleListingsGetRecordWarrantyCertification",
     "LacentraleListingsGetRecordWarrantyDetailsItem",
@@ -637,6 +638,17 @@ __all__ = [
     "LeboncoinPhonesGetOptions",
     "LeboncoinPhonesGetRecord",
     "LeboncoinPhonesGetRecordPhone",
+    "LinkedinCommentsListOptions",
+    "LinkedinCommentsListOptionsSort",
+    "LinkedinCommentsListRecord",
+    "LinkedinCommentsListRecordAuthor",
+    "LinkedinCommentsListRecordAuthorIds",
+    "LinkedinCommentsListRecordIds",
+    "LinkedinCommentsListRecordLinksItem",
+    "LinkedinCommentsListRecordPost",
+    "LinkedinCommentsListRecordPostAuthor",
+    "LinkedinCommentsListRecordPostAuthorIds",
+    "LinkedinCommentsListRecordReactions",
     "LinkedinCompaniesGetOptions",
     "LinkedinCompaniesGetRecord",
     "LinkedinCompaniesGetRecordAffiliatedPagesItem",
@@ -675,6 +687,74 @@ __all__ = [
     "LinkedinJobsSearchRecordCompany",
     "LinkedinJobsSearchRecordHighlight",
     "LinkedinJobsSearchRecordIds",
+    "LinkedinPostsListOptions",
+    "LinkedinPostsListOptionsSort",
+    "LinkedinPostsListOptionsType",
+    "LinkedinPostsListRecord",
+    "LinkedinPostsListRecordArticle",
+    "LinkedinPostsListRecordArticleNewsletter",
+    "LinkedinPostsListRecordAuthor",
+    "LinkedinPostsListRecordAuthorButton",
+    "LinkedinPostsListRecordDocument",
+    "LinkedinPostsListRecordEvent",
+    "LinkedinPostsListRecordGroup",
+    "LinkedinPostsListRecordIds",
+    "LinkedinPostsListRecordImagesItem",
+    "LinkedinPostsListRecordJob",
+    "LinkedinPostsListRecordMentionsItem",
+    "LinkedinPostsListRecordPoll",
+    "LinkedinPostsListRecordPollOptionsItem",
+    "LinkedinPostsListRecordReactionsByType",
+    "LinkedinPostsListRecordReshared",
+    "LinkedinPostsListRecordResharedArticle",
+    "LinkedinPostsListRecordResharedArticleNewsletter",
+    "LinkedinPostsListRecordResharedAuthor",
+    "LinkedinPostsListRecordResharedAuthorButton",
+    "LinkedinPostsListRecordResharedDocument",
+    "LinkedinPostsListRecordResharedEvent",
+    "LinkedinPostsListRecordResharedGroup",
+    "LinkedinPostsListRecordResharedIds",
+    "LinkedinPostsListRecordResharedImagesItem",
+    "LinkedinPostsListRecordResharedJob",
+    "LinkedinPostsListRecordResharedMentionsItem",
+    "LinkedinPostsListRecordResharedPoll",
+    "LinkedinPostsListRecordResharedPollOptionsItem",
+    "LinkedinPostsListRecordResharedVideo",
+    "LinkedinPostsListRecordVideo",
+    "LinkedinProfilesGetOptions",
+    "LinkedinProfilesGetRecord",
+    "LinkedinProfilesGetRecordCertificationsItem",
+    "LinkedinProfilesGetRecordCertificationsItemIssuer",
+    "LinkedinProfilesGetRecordContactInfo",
+    "LinkedinProfilesGetRecordContactInfoPhonesItem",
+    "LinkedinProfilesGetRecordContactInfoWebsitesItem",
+    "LinkedinProfilesGetRecordCurrentCompany",
+    "LinkedinProfilesGetRecordEducationItem",
+    "LinkedinProfilesGetRecordEducationItemSchool",
+    "LinkedinProfilesGetRecordExperienceItem",
+    "LinkedinProfilesGetRecordExperienceItemCompany",
+    "LinkedinProfilesGetRecordExperienceItemGroup",
+    "LinkedinProfilesGetRecordExperienceItemMediaItem",
+    "LinkedinProfilesGetRecordFeaturedItem",
+    "LinkedinProfilesGetRecordHighlightsItem",
+    "LinkedinProfilesGetRecordIds",
+    "LinkedinProfilesGetRecordInterests",
+    "LinkedinProfilesGetRecordInterestsCompaniesItem",
+    "LinkedinProfilesGetRecordInterestsGroupsItem",
+    "LinkedinProfilesGetRecordInterestsNewslettersItem",
+    "LinkedinProfilesGetRecordInterestsNewslettersItemAuthor",
+    "LinkedinProfilesGetRecordInterestsSchoolsItem",
+    "LinkedinProfilesGetRecordInterestsTopVoicesItem",
+    "LinkedinProfilesGetRecordLanguagesItem",
+    "LinkedinProfilesGetRecordMutualConnections",
+    "LinkedinProfilesGetRecordPartialItem",
+    "LinkedinProfilesGetRecordRecommendations",
+    "LinkedinProfilesGetRecordRecommendationsGivenItem",
+    "LinkedinProfilesGetRecordRecommendationsGivenItemAuthor",
+    "LinkedinProfilesGetRecordRecommendationsReceivedItem",
+    "LinkedinProfilesGetRecordRecommendationsReceivedItemAuthor",
+    "LinkedinProfilesGetRecordSchool",
+    "LinkedinProfilesGetRecordSkillsItem",
     "LinkedinProfilesSearchOptions",
     "LinkedinProfilesSearchOptionsDegreesItem",
     "LinkedinProfilesSearchOptionsProfileLanguagesItem",
@@ -682,6 +762,12 @@ __all__ = [
     "LinkedinProfilesSearchRecordButton",
     "LinkedinProfilesSearchRecordIds",
     "LinkedinProfilesSearchRecordMutualConnectionsItem",
+    "LinkedinReactionsListOptions",
+    "LinkedinReactionsListOptionsReaction",
+    "LinkedinReactionsListRecord",
+    "LinkedinReactionsListRecordPost",
+    "LinkedinReactionsListRecordPostAuthor",
+    "LinkedinReactionsListRecordReactor",
     "PinterestPinsGetOptions",
     "PinterestPinsGetRecord",
     "PinterestPinsGetRecordAd",
@@ -1407,7 +1493,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (83), as ``source/resource/verb``.
+#: Every operation this module knows (87), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1444,11 +1530,15 @@ OPERATIONS: Tuple[str, ...] = (
     "leboncoin/messages/list",
     "leboncoin/messages/send",
     "leboncoin/phones/get",
+    "linkedin/comments/list",
     "linkedin/companies/get",
     "linkedin/companies/search",
     "linkedin/jobs/get",
     "linkedin/jobs/search",
+    "linkedin/posts/list",
+    "linkedin/profiles/get",
     "linkedin/profiles/search",
+    "linkedin/reactions/list",
     "pinterest/pins/get",
     "pinterest/pins/search",
     "product_hunt/comments/list",
@@ -9737,12 +9827,20 @@ class LacentraleListingsGetRecordPhotosItem(TypedDict):
     mobile_url: Optional[str]
     original_url: Optional[str]
     mobile_original_url: Optional[str]
-    video_url: Optional[str]
     type: Optional[str]
     category: Optional[str]
     group_id: Optional[str]
     score: Optional[int]
     """Native gallery ordering/selection score, not vehicle quality."""
+
+
+class LacentraleListingsGetRecordVideosItem(TypedDict):
+    id: Optional[str]
+    url: Optional[str]
+    """The video: on La Centrale's player, or its page on YouTube."""
+    youtube_id: Optional[str]
+    """The video's id on YouTube, when the seller put it there."""
+    thumbnail_url: Optional[str]
 
 
 class LacentraleListingsGetRecordPhotoGroupsItem(TypedDict):
@@ -9952,11 +10050,13 @@ class LacentraleListingsGetRecord(TypedDict):
     lender calculator settings are excluded.
     """
     photos: List[LacentraleListingsGetRecordPhotosItem]
-    """Gallery entries in display order. Video entries have type video, a thumbnail URL and
-    video_url.
+    """The vehicle's photos in display order. The seller's videos are in `videos`."""
+    videos: List[LacentraleListingsGetRecordVideosItem]
+    """The seller's videos of the vehicle, in display order, as the listing's gallery shows them
+    before its photos.
     """
     photo_groups: List[LacentraleListingsGetRecordPhotoGroupsItem]
-    """Gallery categories; first_photo_index is zero-based in photos."""
+    """Groups of photos (outside, seats, trunk...); first_photo_index is zero-based in photos."""
     seller: LacentraleListingsGetRecordSeller
     location: LacentraleListingsGetRecordLocation
     valuation_url: Optional[str]
@@ -11167,6 +11267,228 @@ class LeboncoinPhonesGetRecord(TypedDict):
     """When they were read, UTC."""
 
 
+# -- linkedin/comments/list
+
+
+LinkedinCommentsListOptionsSort = Literal["relevant", "popular", "recent"]
+
+
+class LinkedinCommentsListOptions(TypedDict, total=False):
+    """The options of ``linkedin/comments/list``."""
+
+    post: str
+    """The post whose comments are listed: the address of its page on LinkedIn
+    (https://www.linkedin.com/feed/update/urn:li:activity:<id>/), its activity urn
+    (urn:li:activity:<id>) or the id alone, as a record's `post` gives them. A post's share link
+    (linkedin.com/posts/..., urn:li:share, urn:li:ugcPost) is refused with what to do
+    (`invalid_input`): open it, and pass the address of the post's page. Pass `post` or
+    `profile`, one of the two. Examples:
+    "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+    "urn:li:activity:7424756006410145792".
+    """
+    sort: LinkedinCommentsListOptionsSort
+    """The order of a post's comments, as LinkedIn's sort menu above them names it: relevant ("Most
+    relevant", LinkedIn's own order, the one its page opens with), popular ("Popular") or recent
+    ("Most recent", newest first). With `post` only: a person's comments (`profile`) come newest
+    first, and a `sort` given with them is refused with what to do (`invalid_input`). Default:
+    "relevant". Examples: "recent".
+    """
+    profile: str
+    """The person whose comments are listed, newest first, as their profile's Activity shows them:
+    the address of their profile (https://www.linkedin.com/in/<public id>/) or the public id in
+    it, as linkedin/profiles/search gives them (`url`, `ids.public_id`). A company page, a
+    profile id (ACoAA...) or another LinkedIn address is refused with what to do
+    (`invalid_input`). Pass `post` or `profile`, one of the two. Examples: "williamhgates",
+    "https://www.linkedin.com/in/williamhgates/".
+    """
+    account: str
+    """The connected LinkedIn account to read with (GET /v2/accounts). Left out, the platform takes
+    the first of your LinkedIn accounts with a free slot. A cursor goes on with the account that
+    started the list. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the post (and its
+    `sort`) or the profile it was given with (otherwise `invalid_cursor`). Leave it out to start
+    at the first comments.
+    """
+
+
+class LinkedinCommentsListRecordIds(TypedDict):
+    comment_id: str
+    """The comment id, as `id`."""
+    comment_urn: str
+    """urn:li:comment:(<thread>,<comment id>), as LinkedIn names it: its thread is the post's
+    activity (activity:<post id>) or, for some posts, the post's own id (ugcPost:<id>).
+    """
+    parent_id: Optional[str]
+    """For a reply, the id of the comment it answers; null for a comment."""
+    parent_urn: Optional[str]
+    """For a reply, the urn of the comment it answers; null for a comment."""
+
+
+class LinkedinCommentsListRecordLinksItem(TypedDict):
+    text: str
+    url: str
+
+
+class LinkedinCommentsListRecordReactions(TypedDict):
+    """Its reactions by type, as LinkedIn's menu names them; 0 for a type no one gave."""
+
+    like: int
+    celebrate: int
+    support: int
+    love: int
+    insightful: int
+    funny: int
+
+
+class LinkedinCommentsListRecordAuthorIds(TypedDict):
+    profile_id: Optional[str]
+    """Their profile id on LinkedIn (ACoAA...), the one linkedin/profiles/search gives; for your
+    account's own comment, the one its Reply button names. Null for a company.
+    """
+    member_id: Optional[str]
+    """Their member id on LinkedIn, a number; null for a company."""
+    public_id: Optional[str]
+    """The name in their profile or page address (linkedin.com/in/jane-doe-1a2b3c/:
+    jane-doe-1a2b3c; linkedin.com/company/acme/: acme).
+    """
+    company_id: Optional[str]
+    """A company page's id on LinkedIn, a number, as linkedin/companies/get takes it; null for a
+    person.
+    """
+
+
+class LinkedinCommentsListRecordAuthor(TypedDict):
+    type: Optional[Literal["person", "company"]]
+    """A member (their profile at linkedin.com/in/), or a company page commenting as itself
+    (linkedin.com/company/), by the profile or page their name opens.
+    """
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe, Acme."""
+    ids: LinkedinCommentsListRecordAuthorIds
+    url: Optional[str]
+    """Their profile or page on LinkedIn, the one their picture and name open."""
+    headline: Optional[str]
+    """What they say they do, under their name: Account Executive at Acme. Null for a company
+    (LinkedIn shows its followers there).
+    """
+    picture_url: Optional[str]
+    """Their picture at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far they are from the connected account: 1, 2, or 3 (3rd and beyond). Null where
+    LinkedIn shows none: the post's author ("Author" in its place), your account itself and a
+    company.
+    """
+    badges: List[str]
+    """The badge LinkedIn puts beside their name, as it says it in the account's language: Verified
+    Profile, Premium Profile.
+    """
+    is_post_author: bool
+    """They wrote the post (LinkedIn marks them "Author")."""
+    is_self: bool
+    """The comment is the connected account's own."""
+
+
+class LinkedinCommentsListRecordPostAuthorIds(TypedDict):
+    profile_id: Optional[str]
+    """A person's profile id on LinkedIn (ACoAA...); null for a company."""
+    public_id: Optional[str]
+    """The name in their profile or page address (jane-doe-1a2b3c, acme)."""
+
+
+class LinkedinCommentsListRecordPostAuthor(TypedDict):
+    type: Optional[Literal["person", "company"]]
+    """A member (linkedin.com/in/) or a company page (linkedin.com/company/), by the profile their
+    name opens.
+    """
+    name: Optional[str]
+    """As LinkedIn shows it above the post: Jane Doe, Acme."""
+    headline: Optional[str]
+    """What they say they do, under their name; null for a company."""
+    url: Optional[str]
+    """Their profile or page on LinkedIn, the one their name opens."""
+    ids: LinkedinCommentsListRecordPostAuthorIds
+
+
+class LinkedinCommentsListRecordPost(TypedDict):
+    """The post the comment is under, as LinkedIn shows it above the comment."""
+
+    id: str
+    """The post's activity id: it, its urn or its url, as `post`, lists its comments."""
+    urn: str
+    """urn:li:activity:<id>"""
+    url: str
+    """The post's page on LinkedIn."""
+    author: LinkedinCommentsListRecordPostAuthor
+    text: Optional[str]
+    """What the post says, whole, its line breaks kept; null for a post without text (a picture
+    alone).
+    """
+    posted_at: str
+    """When the post was published, UTC, to the second: the time LinkedIn keeps in its activity id
+    (its first 41 bits, in milliseconds).
+    """
+
+
+class LinkedinCommentsListRecord(TypedDict):
+    """A record of ``linkedin/comments/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["comment"]
+    position: int
+    """The record's rank in the list, across pages, replies included: in the order asked for a post
+    (`sort`, LinkedIn's "Most relevant" by default), each comment followed by its replies;
+    newest first for a profile.
+    """
+    id: str
+    """The comment's id on LinkedIn, a number (as `ids.comment_id`)."""
+    ids: LinkedinCommentsListRecordIds
+    url: str
+    """The comment on LinkedIn, as its menu's "Copy link to comment" gives it (its post's page,
+    ?dashCommentUrn=...). A reply's is the comment it answers.
+    """
+    is_reply: bool
+    """A reply to a comment (it follows the comment), not a comment of the post."""
+    text: Optional[str]
+    """What it says, its line breaks kept; the people it names are in it by their name, as shown,
+    and in `links`.
+    """
+    links: List[LinkedinCommentsListRecordLinksItem]
+    """The links in its text, in order: a person it names, to their profile; an address it gives,
+    as written.
+    """
+    published_at: str
+    """When it was written, UTC, to the second: the time LinkedIn keeps in the comment's id (its
+    first 41 bits, in milliseconds).
+    """
+    published_text: Optional[str]
+    """The time since, as LinkedIn shows it in the account's language: 10mo, 21m."""
+    reaction_count: Optional[int]
+    """Its reactions, all types."""
+    reactions: LinkedinCommentsListRecordReactions
+    """Its reactions by type, as LinkedIn's menu names them; 0 for a type no one gave."""
+    reply_count: Optional[int]
+    """How many replies it has (0 for a reply). Under `post`, they follow it, all of them, oldest
+    first: the latest, which LinkedIn shows under it, and the earlier ones it folds behind "See
+    previous replies" (unfolded up to 10 times a page).
+    """
+    post_author_reaction: Optional[
+        Literal["like", "celebrate", "support", "love", "insightful", "funny"]
+    ]
+    """The reaction of the post's author to it, when they reacted (the face LinkedIn shows beside
+    its counts, "Reacted to by the author"); null otherwise.
+    """
+    author: LinkedinCommentsListRecordAuthor
+    post: LinkedinCommentsListRecordPost
+    """The post the comment is under, as LinkedIn shows it above the comment."""
+    source_url: str
+    """Where a person reads the comment on LinkedIn: the post's page (`post`), or the person's
+    Comments tab (linkedin.com/in/<public id>/recent-activity/comments/, `profile`).
+    """
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- linkedin/companies/get
 
 
@@ -11882,6 +12204,1037 @@ class LinkedinJobsSearchRecord(TypedDict):
     observed_at: str
 
 
+# -- linkedin/posts/list
+
+
+LinkedinPostsListOptionsType = Literal["all", "images", "videos", "articles", "documents"]
+
+
+LinkedinPostsListOptionsSort = Literal["top", "recent"]
+
+
+class LinkedinPostsListOptions(TypedDict, total=False):
+    """The options of ``linkedin/posts/list``."""
+
+    profile: str
+    """The person whose posts to list: their profile's address
+    (https://www.linkedin.com/in/jane-doe/) or the name in it (jane-doe), as
+    linkedin/profiles/search gives them (`url`, `ids.public_id`). Not a profile id (ACoAA...).
+    Pass `profile` or `company`, one of the two. Examples: "williamhgates",
+    "https://www.linkedin.com/in/williamhgates/".
+    """
+    company: str
+    """The company whose posts to list: its page's address
+    (https://www.linkedin.com/company/microsoft/), the name in it (microsoft), or its id on
+    LinkedIn (1035). Pass `profile` or `company`, one of the two. Examples: "microsoft",
+    "https://www.linkedin.com/company/microsoft/".
+    """
+    type: LinkedinPostsListOptionsType
+    """Which posts, as LinkedIn names its filters and tabs: all of them, or those with images,
+    videos, articles or documents. A company's are its Posts tab filtered, each post whole, the
+    newest first. A profile's are their activity's tab of that name, which shows less than a
+    post: its ids, link and time, then its first image and how many more (images), its video's
+    cover and length, its text and its reactions (videos), or its document (documents); there,
+    its author, its other counts and its media's other parts are null. Not articles for a
+    profile: their Articles tab lists articles, not posts; their posts sharing one are in all,
+    with `article`. Default: "all". Examples: "videos", "documents".
+    """
+    sort: LinkedinPostsListOptionsSort
+    """The order of a company's posts, as its Posts tab's Sort by: top, LinkedIn's own and its
+    default, the order when `sort` is left out; or recent, the newest first. A company's images,
+    videos, articles or documents are always the newest first, LinkedIn offering no other order
+    there: top is refused with them. Not with `profile`: a profile's posts are the newest first,
+    as LinkedIn lists them. Examples: "recent".
+    """
+    account: str
+    """The connected LinkedIn account to read with (GET /v2/accounts). Left out, the platform takes
+    the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile or
+    company, `type` and `sort` it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class LinkedinPostsListRecordIds(TypedDict):
+    activity_urn: str
+    """The post as a LinkedIn activity: urn:li:activity:<id>."""
+    share_urn: Optional[str]
+    """The post's own urn, which its comments and reactions belong to: urn:li:share:<id> (a text or
+    an image), urn:li:ugcPost:<id> (a video, a document, several images),
+    urn:li:groupPost:<group id>-<id> (a post in a group). Null for a repost made without words
+    of its own: the urns are the reposted post's (`reshared`).
+    """
+
+
+class LinkedinPostsListRecordAuthorButton(TypedDict):
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+    text: str
+    """The label the author chose among LinkedIn's, in your account's language: Visit my website."""
+    url: Optional[str]
+    """Where it goes, without LinkedIn's link check."""
+
+
+class LinkedinPostsListRecordAuthor(TypedDict):
+    """Who posted it, as the post shows them. In a group, the post shows the group where another
+    shows its author, then the member's name only: their link and ids are null. A repost made
+    without words of its own names who reposted above the post it shares: their name, picture,
+    profile and ids only. Null in a profile's images, videos or documents, whose tab does not
+    show it: the profile's owner or a post they reposted.
+    """
+
+    type: Optional[Literal["person", "company"]]
+    """A person or a company page."""
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe, Microsoft."""
+    description: Optional[str]
+    """The line under their name, in the account's language: a person's headline (Account Executive
+    at Acme), a company's followers (12,345 followers).
+    """
+    url: Optional[str]
+    """Their profile or company page on LinkedIn."""
+    public_id: Optional[str]
+    """The name in that address: jane-doe, microsoft."""
+    profile_id: Optional[str]
+    """A person's profile id on LinkedIn (ACoAA...)."""
+    member_id: Optional[str]
+    """A person's member id on LinkedIn, a number."""
+    company_id: Optional[str]
+    """A company's id on LinkedIn, a number: 1035."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far a person is from the connected account: 1, 2, or 3 (3rd and beyond)."""
+    premium: Optional[bool]
+    """Whether LinkedIn's Premium icon is beside a person's name."""
+    button: Optional[LinkedinPostsListRecordAuthorButton]
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+
+class LinkedinPostsListRecordGroup(TypedDict):
+    """The LinkedIn group the post was posted in, when it was."""
+
+    id: str
+    """The group's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: str
+    """The group's page on LinkedIn."""
+
+
+class LinkedinPostsListRecordMentionsItem(TypedDict):
+    name: str
+    """As the text writes it."""
+    type: Literal["person", "company"]
+    url: Optional[str]
+    """Their profile or page on LinkedIn."""
+
+
+class LinkedinPostsListRecordImagesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class LinkedinPostsListRecordVideo(TypedDict):
+    """Its video: the file (MP4, at its largest size), its length, its cover, its captions and its
+    title; in a profile's videos, its cover and length only. LinkedIn's links expire.
+    """
+
+    url: Optional[str]
+    duration_s: Optional[int]
+    """Its length, in seconds."""
+    thumbnail_url: Optional[str]
+    captions_url: Optional[str]
+    """Its captions (WebVTT), when the player has them."""
+    title: Optional[str]
+    """The title its author gave it, when LinkedIn shows one."""
+
+
+class LinkedinPostsListRecordDocument(TypedDict):
+    """A document it shares (a PDF, slides), as LinkedIn shows it page by page."""
+
+    title: Optional[str]
+    url: Optional[str]
+    """The document's file as LinkedIn serves it (a PDF); its link expires."""
+    pages: Optional[int]
+    cover_url: Optional[str]
+    """Its first page, as an image."""
+
+
+class LinkedinPostsListRecordArticleNewsletter(TypedDict):
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+    id: Optional[str]
+    """The newsletter's id on LinkedIn, a number."""
+    name: Optional[str]
+    """Creating Your Ageless Career."""
+    url: Optional[str]
+    """The newsletter's page on LinkedIn."""
+    logo_url: Optional[str]
+
+
+class LinkedinPostsListRecordArticle(TypedDict):
+    """The preview of a link it shares (a page, a LinkedIn article): its address, title, site and
+    image.
+    """
+
+    url: Optional[str]
+    """The page, without LinkedIn's link check."""
+    title: Optional[str]
+    source: Optional[str]
+    """The site, as the preview names it (youtube.com); a LinkedIn article's author."""
+    image_url: Optional[str]
+    newsletter: Optional[LinkedinPostsListRecordArticleNewsletter]
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+
+class LinkedinPostsListRecordEvent(TypedDict):
+    """A LinkedIn event it shares, as its card shows it."""
+
+    id: Optional[str]
+    """The event's id on LinkedIn, a number."""
+    url: Optional[str]
+    """The event's page on LinkedIn."""
+    name: Optional[str]
+    when: Optional[str]
+    """As the card writes it, in the account's language and time zone: Thu, Nov 16, 2:30 PM - 3:30
+    PM.
+    """
+    place: Optional[str]
+    """As the card writes it: Online."""
+    attendance: Optional[str]
+    """As the card writes it: 13 registered."""
+    image_url: Optional[str]
+
+
+class LinkedinPostsListRecordJob(TypedDict):
+    """A LinkedIn job it shares, as its card shows it."""
+
+    id: Optional[str]
+    """The job's id on LinkedIn, a number: linkedin/jobs/get takes it."""
+    url: Optional[str]
+    """The job on LinkedIn."""
+    title: Optional[str]
+    """Marketing Intern."""
+    company: Optional[str]
+    place: Optional[str]
+    """As the card writes it: Austin, TX (On-site)."""
+    logo_url: Optional[str]
+    """The company's logo."""
+
+
+class LinkedinPostsListRecordPollOptionsItem(TypedDict):
+    id: Optional[str]
+    """The option's id on LinkedIn, a number."""
+    text: Optional[str]
+    """Finding a job/layoffs."""
+    votes: Optional[int]
+    """The votes it got: 1530."""
+    voted: Optional[bool]
+    """Whether your account voted for it."""
+
+
+class LinkedinPostsListRecordPoll(TypedDict):
+    """A poll it holds, as LinkedIn gives it to your account whether it voted or not: its question,
+    each option with its votes, its votes in all, whether it is closed and the time left to
+    vote. Null in a profile's images, videos or documents.
+    """
+
+    id: Optional[str]
+    """The poll's id on LinkedIn, a number."""
+    question: Optional[str]
+    """Your #1 career concern for 2027 is:"""
+    options: List[LinkedinPostsListRecordPollOptionsItem]
+    """Its options, in their order."""
+    votes: Optional[int]
+    """Its votes in all: 2055."""
+    closed: Optional[bool]
+    """Whether it is closed. Null on a profile's post your account voted on: its card shows the
+    results either way.
+    """
+    time_left: Optional[str]
+    """The time left to vote, as LinkedIn writes it in your account's language: 2d left, 23h left;
+    null once closed.
+    """
+
+
+class LinkedinPostsListRecordResharedIds(TypedDict):
+    """Its urns: both for a post reposted as it is; its share or ugcPost for one reposted with
+    words, when the repost links it (null when it links the event the post shares instead).
+    """
+
+    activity_urn: Optional[str]
+    share_urn: Optional[str]
+
+
+class LinkedinPostsListRecordResharedAuthorButton(TypedDict):
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+    text: str
+    """The label the author chose among LinkedIn's, in your account's language: Visit my website."""
+    url: Optional[str]
+    """Where it goes, without LinkedIn's link check."""
+
+
+class LinkedinPostsListRecordResharedAuthor(TypedDict):
+    """Its author, with the record's `author` fields."""
+
+    type: Optional[Literal["person", "company"]]
+    """A person or a company page."""
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe, Microsoft."""
+    description: Optional[str]
+    """The line under their name, in the account's language: a person's headline (Account Executive
+    at Acme), a company's followers (12,345 followers).
+    """
+    url: Optional[str]
+    """Their profile or company page on LinkedIn."""
+    public_id: Optional[str]
+    """The name in that address: jane-doe, microsoft."""
+    profile_id: Optional[str]
+    """A person's profile id on LinkedIn (ACoAA...)."""
+    member_id: Optional[str]
+    """A person's member id on LinkedIn, a number."""
+    company_id: Optional[str]
+    """A company's id on LinkedIn, a number: 1035."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far a person is from the connected account: 1, 2, or 3 (3rd and beyond)."""
+    premium: Optional[bool]
+    """Whether LinkedIn's Premium icon is beside a person's name."""
+    button: Optional[LinkedinPostsListRecordResharedAuthorButton]
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+
+class LinkedinPostsListRecordResharedGroup(TypedDict):
+    """Its group, as the record's `group`."""
+
+    id: str
+    """The group's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: str
+    """The group's page on LinkedIn."""
+
+
+class LinkedinPostsListRecordResharedMentionsItem(TypedDict):
+    name: str
+    """As the text writes it."""
+    type: Literal["person", "company"]
+    url: Optional[str]
+    """Their profile or page on LinkedIn."""
+
+
+class LinkedinPostsListRecordResharedImagesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class LinkedinPostsListRecordResharedVideo(TypedDict):
+    """As the record's `video`."""
+
+    url: Optional[str]
+    duration_s: Optional[int]
+    """Its length, in seconds."""
+    thumbnail_url: Optional[str]
+    captions_url: Optional[str]
+    """Its captions (WebVTT), when the player has them."""
+    title: Optional[str]
+    """The title its author gave it, when LinkedIn shows one."""
+
+
+class LinkedinPostsListRecordResharedDocument(TypedDict):
+    """As the record's `document`."""
+
+    title: Optional[str]
+    url: Optional[str]
+    """The document's file as LinkedIn serves it (a PDF); its link expires."""
+    pages: Optional[int]
+    cover_url: Optional[str]
+    """Its first page, as an image."""
+
+
+class LinkedinPostsListRecordResharedArticleNewsletter(TypedDict):
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+    id: Optional[str]
+    """The newsletter's id on LinkedIn, a number."""
+    name: Optional[str]
+    """Creating Your Ageless Career."""
+    url: Optional[str]
+    """The newsletter's page on LinkedIn."""
+    logo_url: Optional[str]
+
+
+class LinkedinPostsListRecordResharedArticle(TypedDict):
+    """As the record's `article`."""
+
+    url: Optional[str]
+    """The page, without LinkedIn's link check."""
+    title: Optional[str]
+    source: Optional[str]
+    """The site, as the preview names it (youtube.com); a LinkedIn article's author."""
+    image_url: Optional[str]
+    newsletter: Optional[LinkedinPostsListRecordResharedArticleNewsletter]
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+
+class LinkedinPostsListRecordResharedEvent(TypedDict):
+    """As the record's `event`."""
+
+    id: Optional[str]
+    """The event's id on LinkedIn, a number."""
+    url: Optional[str]
+    """The event's page on LinkedIn."""
+    name: Optional[str]
+    when: Optional[str]
+    """As the card writes it, in the account's language and time zone: Thu, Nov 16, 2:30 PM - 3:30
+    PM.
+    """
+    place: Optional[str]
+    """As the card writes it: Online."""
+    attendance: Optional[str]
+    """As the card writes it: 13 registered."""
+    image_url: Optional[str]
+
+
+class LinkedinPostsListRecordResharedJob(TypedDict):
+    """As the record's `job`."""
+
+    id: Optional[str]
+    """The job's id on LinkedIn, a number: linkedin/jobs/get takes it."""
+    url: Optional[str]
+    """The job on LinkedIn."""
+    title: Optional[str]
+    """Marketing Intern."""
+    company: Optional[str]
+    place: Optional[str]
+    """As the card writes it: Austin, TX (On-site)."""
+    logo_url: Optional[str]
+    """The company's logo."""
+
+
+class LinkedinPostsListRecordResharedPollOptionsItem(TypedDict):
+    id: Optional[str]
+    """The option's id on LinkedIn, a number."""
+    text: Optional[str]
+    """Finding a job/layoffs."""
+    votes: Optional[int]
+    """The votes it got: 1530."""
+    voted: Optional[bool]
+    """Whether your account voted for it."""
+
+
+class LinkedinPostsListRecordResharedPoll(TypedDict):
+    """As the record's `poll`."""
+
+    id: Optional[str]
+    """The poll's id on LinkedIn, a number."""
+    question: Optional[str]
+    """Your #1 career concern for 2027 is:"""
+    options: List[LinkedinPostsListRecordResharedPollOptionsItem]
+    """Its options, in their order."""
+    votes: Optional[int]
+    """Its votes in all: 2055."""
+    closed: Optional[bool]
+    """Whether it is closed. Null on a profile's post your account voted on: its card shows the
+    results either way.
+    """
+    time_left: Optional[str]
+    """The time left to vote, as LinkedIn writes it in your account's language: 2d left, 23h left;
+    null once closed.
+    """
+
+
+class LinkedinPostsListRecordReshared(TypedDict):
+    """The post a repost shares, as the repost shows it: with the words of the person who reposts
+    above it, or alone (reposted as it is: its counts are then the record's). Null for a post of
+    the author's own.
+    """
+
+    ids: LinkedinPostsListRecordResharedIds
+    """Its urns: both for a post reposted as it is; its share or ugcPost for one reposted with
+    words, when the repost links it (null when it links the event the post shares instead).
+    """
+    url: Optional[str]
+    """The post on LinkedIn, by its urn."""
+    author: LinkedinPostsListRecordResharedAuthor
+    """Its author, with the record's `author` fields."""
+    group: Optional[LinkedinPostsListRecordResharedGroup]
+    """Its group, as the record's `group`."""
+    text: Optional[str]
+    hashtags: List[str]
+    mentions: List[LinkedinPostsListRecordResharedMentionsItem]
+    """As the record's `mentions`."""
+    links: List[str]
+    posted_at: Optional[str]
+    """When it was posted, UTC: the time in its urn."""
+    edited: bool
+    images: List[LinkedinPostsListRecordResharedImagesItem]
+    """As the record's `images`."""
+    more_images: int
+    video: Optional[LinkedinPostsListRecordResharedVideo]
+    """As the record's `video`."""
+    document: Optional[LinkedinPostsListRecordResharedDocument]
+    """As the record's `document`."""
+    article: Optional[LinkedinPostsListRecordResharedArticle]
+    """As the record's `article`."""
+    event: Optional[LinkedinPostsListRecordResharedEvent]
+    """As the record's `event`."""
+    job: Optional[LinkedinPostsListRecordResharedJob]
+    """As the record's `job`."""
+    poll: Optional[LinkedinPostsListRecordResharedPoll]
+    """As the record's `poll`."""
+
+
+class LinkedinPostsListRecordReactionsByType(TypedDict):
+    """Its reactions by kind, as LinkedIn names its buttons; null in a profile's images, videos or
+    documents.
+    """
+
+    like: int
+    celebrate: int
+    support: int
+    love: int
+    insightful: int
+    funny: int
+
+
+class LinkedinPostsListRecord(TypedDict):
+    """A record of ``linkedin/posts/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    position: int
+    """The post's rank in the list, across pages, the newest first."""
+    id: str
+    """The post's activity id on LinkedIn, a number in a string: its address is
+    linkedin.com/feed/update/urn:li:activity:<id>/.
+    """
+    ids: LinkedinPostsListRecordIds
+    url: str
+    """The post on LinkedIn: linkedin.com/feed/update/urn:li:activity:<id>/."""
+    author: Optional[LinkedinPostsListRecordAuthor]
+    """Who posted it, as the post shows them. In a group, the post shows the group where another
+    shows its author, then the member's name only: their link and ids are null. A repost made
+    without words of its own names who reposted above the post it shares: their name, picture,
+    profile and ids only. Null in a profile's images, videos or documents, whose tab does not
+    show it: the profile's owner or a post they reposted.
+    """
+    group: Optional[LinkedinPostsListRecordGroup]
+    """The LinkedIn group the post was posted in, when it was."""
+    text: Optional[str]
+    """The post's text as its author wrote it, its line breaks and empty lines kept, its hashtags,
+    mentions and links as they read. Null for a post without text, and in a profile's images or
+    documents, whose tab does not show it.
+    """
+    hashtags: List[str]
+    """The hashtags the text links, as written, without #: B2BSales."""
+    mentions: List[LinkedinPostsListRecordMentionsItem]
+    """The people and companies the text names, with their page."""
+    links: List[str]
+    """The other addresses the text links (a LinkedIn short link, lnkd.in/..., as written), without
+    LinkedIn's link check.
+    """
+    posted_at: str
+    """When it was posted, UTC, to the second: the time in its activity id (the page says 1mo, 3d)."""
+    edited: Optional[bool]
+    """Whether LinkedIn says it was edited after it was posted; null in a profile's images, videos
+    or documents.
+    """
+    images: List[LinkedinPostsListRecordImagesItem]
+    """Its images at their largest size (in a profile's images, the first one); LinkedIn's links
+    expire.
+    """
+    more_images: int
+    """The images LinkedIn's grid does not show and the post holds (+2 on the fourth image): 0 when
+    it shows them all.
+    """
+    video: Optional[LinkedinPostsListRecordVideo]
+    """Its video: the file (MP4, at its largest size), its length, its cover, its captions and its
+    title; in a profile's videos, its cover and length only. LinkedIn's links expire.
+    """
+    document: Optional[LinkedinPostsListRecordDocument]
+    """A document it shares (a PDF, slides), as LinkedIn shows it page by page."""
+    article: Optional[LinkedinPostsListRecordArticle]
+    """The preview of a link it shares (a page, a LinkedIn article): its address, title, site and
+    image.
+    """
+    event: Optional[LinkedinPostsListRecordEvent]
+    """A LinkedIn event it shares, as its card shows it."""
+    job: Optional[LinkedinPostsListRecordJob]
+    """A LinkedIn job it shares, as its card shows it."""
+    poll: Optional[LinkedinPostsListRecordPoll]
+    """A poll it holds, as LinkedIn gives it to your account whether it voted or not: its question,
+    each option with its votes, its votes in all, whether it is closed and the time left to
+    vote. Null in a profile's images, videos or documents.
+    """
+    reshared: Optional[LinkedinPostsListRecordReshared]
+    """The post a repost shares, as the repost shows it: with the words of the person who reposts
+    above it, or alone (reposted as it is: its counts are then the record's). Null for a post of
+    the author's own.
+    """
+    reactions: Optional[int]
+    """Its reactions, of every kind; in a profile's images or documents, null: their tab does not
+    show them.
+    """
+    reactions_by_type: Optional[LinkedinPostsListRecordReactionsByType]
+    """Its reactions by kind, as LinkedIn names its buttons; null in a profile's images, videos or
+    documents.
+    """
+    comments: Optional[int]
+    """Its comments; null in a profile's images, videos or documents."""
+    reposts: Optional[int]
+    """How many times it was reposted; null in a profile's images, videos or documents."""
+    source_url: str
+    """The page where a person sees the list: the profile's activity or its tab
+    (recent-activity/videos/), the company's Posts tab (?feedView=all, or the type it shows:
+    ?feedView=videos).
+    """
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- linkedin/profiles/get
+
+
+class _LinkedinProfilesGetOptionsRequired(TypedDict):
+    profile: str
+    """The profile, as LinkedIn writes it: its address, copied from the browser
+    (https://www.linkedin.com/in/jane-doe/), its public id alone (jane-doe), or the person's
+    profile id (ACoAA...), alone or as an address (https://www.linkedin.com/in/ACoAA.../): the
+    `url` or the `id` of a person from linkedin/profiles/search as it is. A language after it
+    (/in/jane-doe/fr/) is left out: the profile is read in its main language. A company's page
+    or a Sales Navigator lead is refused with what to do (`invalid_profile`). Examples:
+    "https://www.linkedin.com/in/williamhgates/", "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+    """
+
+
+class LinkedinProfilesGetOptions(_LinkedinProfilesGetOptionsRequired, total=False):
+    """The options of ``linkedin/profiles/get``."""
+
+    account: str
+    """The connected LinkedIn account to read with (GET /v2/accounts). Left out, the platform takes
+    the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class LinkedinProfilesGetRecordIds(TypedDict):
+    profile_id: str
+    """The profile id, as `id`."""
+    member_id: Optional[str]
+    """The person's member id on LinkedIn, a number."""
+    public_id: str
+    """The name in their profile address (linkedin.com/in/jane-doe/: jane-doe)."""
+
+
+class LinkedinProfilesGetRecordMutualConnections(TypedDict):
+    """The connections the account and they have in common, as the top card says them; null when it
+    says none.
+    """
+
+    text: str
+    """The line: Saidgani and Arnaud are mutual connections; Wayne, Alberto and 1 other mutual
+    connection.
+    """
+    names: List[str]
+    """The names it shows."""
+    url: Optional[str]
+    """The people search of all of them, on LinkedIn."""
+
+
+class LinkedinProfilesGetRecordCurrentCompany(TypedDict):
+    """The company their top card names beside their headline (their current position), with its
+    logo.
+    """
+
+    name: Optional[str]
+    logo_url: Optional[str]
+
+
+class LinkedinProfilesGetRecordSchool(TypedDict):
+    """The school their top card names, with its logo."""
+
+    name: Optional[str]
+    logo_url: Optional[str]
+
+
+class LinkedinProfilesGetRecordContactInfoWebsitesItem(TypedDict):
+    url: str
+    """The address, as they wrote it: www.acme.com."""
+    label: Optional[str]
+    """What it is, in the account's language: Company, Blog, Personal, Portfolio."""
+
+
+class LinkedinProfilesGetRecordContactInfoPhonesItem(TypedDict):
+    number: str
+    """The number, as they wrote it: +15125550123."""
+    kind: Optional[str]
+    """In the account's language: Work, Mobile, Home."""
+
+
+class LinkedinProfilesGetRecordContactInfo(TypedDict):
+    """What their Contact info shows the account: their websites and phone numbers, each with its
+    label. Null when the profile has no Contact info.
+    """
+
+    websites: List[LinkedinProfilesGetRecordContactInfoWebsitesItem]
+    phones: List[LinkedinProfilesGetRecordContactInfoPhonesItem]
+
+
+class LinkedinProfilesGetRecordHighlightsItem(TypedDict):
+    heading: str
+    """Key signals, People who can introduce you."""
+    type: str
+    """LinkedIn's name for the line: key-signals-job-change, connection-paths-mutual-connections..."""
+    text: str
+    url: Optional[str]
+    """Where the line links on LinkedIn."""
+
+
+class LinkedinProfilesGetRecordFeaturedItem(TypedDict):
+    kind: str
+    """What it is, in the account's language: Post."""
+    url: str
+    """Its page on LinkedIn."""
+    text: Optional[str]
+    """Its text, as the card shows it."""
+    image_url: Optional[str]
+    title: Optional[str]
+    """The title of the link it shares."""
+    subtitle: Optional[str]
+    """The site of the link it shares."""
+    counts: Optional[str]
+    """Its reactions, comments and reposts, as the card writes them: 24 · 1 repost."""
+
+
+class LinkedinProfilesGetRecordExperienceItemMediaItem(TypedDict):
+    title: Optional[str]
+    description: Optional[str]
+    image_url: Optional[str]
+    url: Optional[str]
+    """Its page on LinkedIn."""
+
+
+class LinkedinProfilesGetRecordExperienceItemCompany(TypedDict):
+    name: Optional[str]
+    """Its name, as the profile shows it."""
+    id: Optional[str]
+    """Its id on LinkedIn (a company's or a school's page), null for one without a page."""
+    url: Optional[str]
+    """Its page on LinkedIn (/company/1662/, /school/400138/), null for one without a page."""
+    logo_url: Optional[str]
+    """Its logo; LinkedIn's link expires. Null when LinkedIn draws one from its name."""
+
+
+class LinkedinProfilesGetRecordExperienceItemGroup(TypedDict):
+    """The company that lists several of their positions: its employment type, how long in all, its
+    place.
+    """
+
+    employment_type: Optional[str]
+    duration: Optional[str]
+    """How long in all: 11 yrs 1 mo."""
+    location: Optional[str]
+
+
+class LinkedinProfilesGetRecordExperienceItem(TypedDict):
+    id: Optional[str]
+    """LinkedIn's id of the position, when the page links one of its overlays."""
+    title: Optional[str]
+    employment_type: Optional[str]
+    """In the account's language: Full-time, Internship, Temps plein."""
+    dates: Optional[str]
+    """As the page writes them: Jan 2016 - Mar 2024, janv. 2024 - aujourd’hui, 2021 – 2022."""
+    duration: Optional[str]
+    """As the page writes it: 8 yrs 3 mos."""
+    started_on: Optional[str]
+    """The start, as year-month (2016-01) or year (2021)."""
+    ended_on: Optional[str]
+    """The end, as year-month or year; null for a current position."""
+    current: bool
+    """The page marks it Present."""
+    location: Optional[str]
+    workplace_type: Optional[str]
+    """On-site, Hybrid or Remote, in the account's language."""
+    description: Optional[str]
+    """Its description, its line breaks kept."""
+    skills: Optional[str]
+    """The skills the page names for it, as it writes them: Market Knowledge, Strategic Planning
+    and +3 skills.
+    """
+    media: List[LinkedinProfilesGetRecordExperienceItemMediaItem]
+    """The media attached to it: a link, a document, a picture."""
+    company: LinkedinProfilesGetRecordExperienceItemCompany
+    group: Optional[LinkedinProfilesGetRecordExperienceItemGroup]
+    """The company that lists several of their positions: its employment type, how long in all, its
+    place.
+    """
+
+
+class LinkedinProfilesGetRecordEducationItemSchool(TypedDict):
+    name: Optional[str]
+    """Its name, as the profile shows it."""
+    id: Optional[str]
+    """Its id on LinkedIn (a company's or a school's page), null for one without a page."""
+    url: Optional[str]
+    """Its page on LinkedIn (/company/1662/, /school/400138/), null for one without a page."""
+    logo_url: Optional[str]
+    """Its logo; LinkedIn's link expires. Null when LinkedIn draws one from its name."""
+
+
+class LinkedinProfilesGetRecordEducationItem(TypedDict):
+    school: LinkedinProfilesGetRecordEducationItemSchool
+    degree: Optional[str]
+    """The degree and the field, as they wrote them: Master's degree, Journalism."""
+
+
+class LinkedinProfilesGetRecordCertificationsItemIssuer(TypedDict):
+    name: Optional[str]
+    """Its name, as the profile shows it."""
+    id: Optional[str]
+    """Its id on LinkedIn (a company's or a school's page), null for one without a page."""
+    url: Optional[str]
+    """Its page on LinkedIn (/company/1662/, /school/400138/), null for one without a page."""
+    logo_url: Optional[str]
+    """Its logo; LinkedIn's link expires. Null when LinkedIn draws one from its name."""
+
+
+class LinkedinProfilesGetRecordCertificationsItem(TypedDict):
+    name: str
+    issuer: LinkedinProfilesGetRecordCertificationsItemIssuer
+
+
+class LinkedinProfilesGetRecordSkillsItem(TypedDict):
+    name: Optional[str]
+    id: str
+    """LinkedIn's id of the skill on this profile."""
+    endorsements: Optional[int]
+    """How many endorsed it, as the page says; null where it says none."""
+
+
+class LinkedinProfilesGetRecordRecommendationsReceivedItemAuthor(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    """Their profile on LinkedIn."""
+    headline: Optional[str]
+    degree: Optional[int]
+    """Their degree of connection to the account: 1, 2 or 3."""
+    badges: List[str]
+    """The badge beside their name: Premium, Executive Top Voice."""
+    picture_url: Optional[str]
+
+
+class LinkedinProfilesGetRecordRecommendationsReceivedItem(TypedDict):
+    author: LinkedinProfilesGetRecordRecommendationsReceivedItemAuthor
+    relationship: Optional[str]
+    """When and how they worked together, as the card writes it: September 23, 2024, Greg was
+    Jane’s client.
+    """
+    text: Optional[str]
+
+
+class LinkedinProfilesGetRecordRecommendationsGivenItemAuthor(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    """Their profile on LinkedIn."""
+    headline: Optional[str]
+    degree: Optional[int]
+    """Their degree of connection to the account: 1, 2 or 3."""
+    badges: List[str]
+    """The badge beside their name: Premium, Executive Top Voice."""
+    picture_url: Optional[str]
+
+
+class LinkedinProfilesGetRecordRecommendationsGivenItem(TypedDict):
+    author: LinkedinProfilesGetRecordRecommendationsGivenItemAuthor
+    relationship: Optional[str]
+    """When and how they worked together, as the card writes it: September 23, 2024, Greg was
+    Jane’s client.
+    """
+    text: Optional[str]
+
+
+class LinkedinProfilesGetRecordRecommendations(TypedDict):
+    """Every recommendation on the profile, received and given, each in its order."""
+
+    received: List[LinkedinProfilesGetRecordRecommendationsReceivedItem]
+    given: List[LinkedinProfilesGetRecordRecommendationsGivenItem]
+
+
+class LinkedinProfilesGetRecordLanguagesItem(TypedDict):
+    name: str
+    proficiency: Optional[str]
+    """In the account's language: Full professional proficiency."""
+
+
+class LinkedinProfilesGetRecordInterestsTopVoicesItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    picture_url: Optional[str]
+    headline: Optional[str]
+    degree: Optional[int]
+    badges: List[str]
+    followers: Optional[int]
+
+
+class LinkedinProfilesGetRecordInterestsCompaniesItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    picture_url: Optional[str]
+    followers: Optional[int]
+
+
+class LinkedinProfilesGetRecordInterestsSchoolsItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    picture_url: Optional[str]
+    followers: Optional[int]
+
+
+class LinkedinProfilesGetRecordInterestsGroupsItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    picture_url: Optional[str]
+    members: Optional[int]
+
+
+class LinkedinProfilesGetRecordInterestsNewslettersItemAuthor(TypedDict):
+    name: str
+    url: Optional[str]
+
+
+class LinkedinProfilesGetRecordInterestsNewslettersItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    picture_url: Optional[str]
+    description: Optional[str]
+    frequency: Optional[str]
+    """As the card writes it: Published monthly."""
+    author: Optional[LinkedinProfilesGetRecordInterestsNewslettersItemAuthor]
+
+
+class LinkedinProfilesGetRecordInterests(TypedDict):
+    """What they follow, by tab, each in its order: the first ten of each (`partial` says a tab
+    with more).
+    """
+
+    top_voices: List[LinkedinProfilesGetRecordInterestsTopVoicesItem]
+    companies: List[LinkedinProfilesGetRecordInterestsCompaniesItem]
+    schools: List[LinkedinProfilesGetRecordInterestsSchoolsItem]
+    groups: List[LinkedinProfilesGetRecordInterestsGroupsItem]
+    newsletters: List[LinkedinProfilesGetRecordInterestsNewslettersItem]
+
+
+class LinkedinProfilesGetRecordPartialItem(TypedDict):
+    section: str
+    shown: int
+    total: Optional[int]
+
+
+class LinkedinProfilesGetRecord(TypedDict):
+    """A record of ``linkedin/profiles/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    id: str
+    """The person's profile id on LinkedIn (ACoAA...), as linkedin/profiles/search gives it."""
+    ids: LinkedinProfilesGetRecordIds
+    url: str
+    """Their profile on LinkedIn: linkedin.com/in/<public id>/, whichever you passed."""
+    full_name: Optional[str]
+    """As the profile shows it (Jane Doe)."""
+    first_name: Optional[str]
+    """Their first name, as LinkedIn keeps it apart."""
+    last_name: Optional[str]
+    """Their last name, as LinkedIn keeps it apart."""
+    headline: Optional[str]
+    """What they say they do, under their name."""
+    location: Optional[str]
+    """Where they say they are, in the account's language: Austin, Texas, United States."""
+    picture_url: Optional[str]
+    """Their picture at its largest size (800 pixels); LinkedIn's link expires. Null without one."""
+    banner_url: Optional[str]
+    """The banner above their picture, at its largest size. Null for LinkedIn's own."""
+    premium: bool
+    """The Premium badge beside their name."""
+    verified: bool
+    """The verification badge beside their name (LinkedIn's "View verifications")."""
+    degree: Optional[int]
+    """How far they are from the connected account: 1 (a connection), 2 (a connection's), 3. Null
+    when the profile shows none (a member out of the account's network, or the account's own
+    profile).
+    """
+    followers: Optional[int]
+    """Their followers, when the top card says them (2,777 followers)."""
+    connections: Optional[int]
+    """Their connections, as a number: 500 for LinkedIn's "500+". Null when the profile does not
+    say them.
+    """
+    connections_text: Optional[str]
+    """As the top card writes them, in the account's language: 500+ connections, 443 connections."""
+    mutual_connections: Optional[LinkedinProfilesGetRecordMutualConnections]
+    """The connections the account and they have in common, as the top card says them; null when it
+    says none.
+    """
+    current_company: Optional[LinkedinProfilesGetRecordCurrentCompany]
+    """The company their top card names beside their headline (their current position), with its
+    logo.
+    """
+    more_current_companies: Optional[int]
+    """How many other current positions the top card counts ("Acme + 2 more" is 2)."""
+    school: Optional[LinkedinProfilesGetRecordSchool]
+    """The school their top card names, with its logo."""
+    contact_info: Optional[LinkedinProfilesGetRecordContactInfo]
+    """What their Contact info shows the account: their websites and phone numbers, each with its
+    label. Null when the profile has no Contact info.
+    """
+    about: Optional[str]
+    """Their About text, its line breaks kept."""
+    top_skills: List[str]
+    """The skills their About card puts on top ("Top skills")."""
+    highlights: List[LinkedinProfilesGetRecordHighlightsItem]
+    """What LinkedIn's Sales Insights card tells the account about them, each line under its
+    heading: a key signal (Recently hired by MailBeast, posted in the past 30 days), the people
+    who can introduce the account.
+    """
+    featured: List[LinkedinProfilesGetRecordFeaturedItem]
+    """What they put forward in Featured, as the card shows each."""
+    experience: List[LinkedinProfilesGetRecordExperienceItem]
+    """Every position on the profile, in its order, each with its company: the whole list, the
+    oldest included. Positions at one company are listed under it (`group`).
+    """
+    education: List[LinkedinProfilesGetRecordEducationItem]
+    """Every school on the profile, in its order, with the degree: the whole list."""
+    certifications: List[LinkedinProfilesGetRecordCertificationsItem]
+    """Every license and certification on the profile, in its order."""
+    skills: List[LinkedinProfilesGetRecordSkillsItem]
+    """Every skill on the profile, from its skills page, in its order."""
+    skills_count: int
+    """How many skills the profile has, as its Skills card counts them."""
+    recommendations: LinkedinProfilesGetRecordRecommendations
+    """Every recommendation on the profile, received and given, each in its order."""
+    languages: List[LinkedinProfilesGetRecordLanguagesItem]
+    """Every language on the profile, in its order."""
+    interests: LinkedinProfilesGetRecordInterests
+    """What they follow, by tab, each in its order: the first ten of each (`partial` says a tab
+    with more).
+    """
+    causes: List[str]
+    """The causes they care about, in the account's language: Education, Health."""
+    partial: List[LinkedinProfilesGetRecordPartialItem]
+    """The lists that come in part, each with how many the record holds and how many there are when
+    LinkedIn says it (`total`): interests.<tab> for a tab of interests with more than ten
+    (interests.companies), and any list LinkedIn did not show whole (certifications, languages,
+    recommendations.received, recommendations.given, experience, education, skills). Empty when
+    every list is whole.
+    """
+    source_url: str
+    """The profile page read."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- linkedin/profiles/search
 
 
@@ -11964,6 +13317,18 @@ class LinkedinProfilesSearchOptions(TypedDict, total=False):
     """Their first name, as LinkedIn's search reads it apart from the words. Examples: "Jane"."""
     last_name: str
     """Their last name, as LinkedIn's search reads it apart from the words. Examples: "Doe"."""
+    title: str
+    """Words of their title, as LinkedIn's search reads them apart from the words. Examples: "Chief
+    Revenue Officer".
+    """
+    company: str
+    """A company's name, as text, as LinkedIn's search reads it apart from the words, where
+    `current_companies` and `past_companies` take a company of LinkedIn. Examples: "Doctolib".
+    """
+    school: str
+    """A school's name, as text, as LinkedIn's search reads it apart from the words, where
+    `schools` takes a school of LinkedIn. Examples: "HEC Paris".
+    """
     page: int
     """The page to start at, 10 people a page; `next` goes on from there, to the search's last
     page. Default: 1.
@@ -11986,7 +13351,7 @@ class LinkedinProfilesSearchRecordIds(TypedDict):
     """The person's member id on LinkedIn, a number."""
     public_id: Optional[str]
     """The name in their profile's address (linkedin.com/in/jane-doe-1a2b3c/: jane-doe-1a2b3c);
-    null for a member out of the account's network, whose profile LinkedIn does not open.
+    null for a member out of the account's network, whose card LinkedIn does not link.
     """
 
 
@@ -12014,13 +13379,14 @@ class LinkedinProfilesSearchRecord(TypedDict):
     """The person's rank in the search, across pages."""
     id: str
     """The person's profile id on LinkedIn (ACoAA...), the same in every request of LinkedIn's app:
-    `connections_of` and `followers_of` take it.
+    `connections_of` and `followers_of` take it, and linkedin/profiles/get, for a member out of
+    the account's network too.
     """
     ids: LinkedinProfilesSearchRecordIds
     url: Optional[str]
     """Their profile on LinkedIn, as the card links it: linkedin.com/in/<public id>/, or
-    /in/<public id>/<language>/ for a profile its owner also wrote in a second language. Null
-    for a member out of the account's network.
+    /in/<public id>/<language>/ for a profile its owner also wrote in a second language;
+    linkedin/profiles/get takes it as it is. Null for a member out of the account's network.
     """
     full_name: Optional[str]
     """As LinkedIn shows it (Jane Doe). For a member out of the account's network, the name
@@ -12071,6 +13437,148 @@ class LinkedinProfilesSearchRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- linkedin/reactions/list
+
+
+LinkedinReactionsListOptionsReaction = Literal[
+    "all", "like", "celebrate", "support", "love", "insightful", "funny", "super_like"
+]
+
+
+class LinkedinReactionsListOptions(TypedDict, total=False):
+    """The options of ``linkedin/reactions/list``."""
+
+    post: str
+    """The post whose reactions to list: the address of its page on LinkedIn
+    (https://www.linkedin.com/feed/update/urn:li:activity:<id>/, what a click on the post's date
+    opens), its urn (urn:li:activity:<id>) or its id. A /posts/ address names the post's share,
+    not the post, and is refused with what to do (`invalid_input`). Pass `post` or `profile`,
+    one of the two. Examples:
+    "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+    "urn:li:activity:7424756006410145792".
+    """
+    profile: str
+    """The person whose reactions to list, as their profile's Activity > Reactions tab shows them:
+    their profile's address (https://www.linkedin.com/in/jane-doe/) or the name in it
+    (jane-doe), as linkedin/profiles/search gives them (`url`, `ids.public_id`). Refused with
+    what to do (`invalid_input`): a profile id (ACoAA...), a company page (LinkedIn lists a
+    person's reactions, not a page's), a Sales Navigator address. Pass `post` or `profile`, one
+    of the two. Examples: "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+    """
+    reaction: LinkedinReactionsListOptionsReaction
+    """One kind of a post's reactions only, as a tab of LinkedIn's window of reactions: like,
+    celebrate, support, love, insightful, funny or super_like; all of them by default. A kind
+    the post has none of is an empty answer. With `profile`, all only: a person's Reactions tab
+    lists every kind, with no filter (another kind is refused, `invalid_input`). Default: "all".
+    """
+    account: str
+    """The connected LinkedIn account to read with (GET /v2/accounts). Left out, the platform takes
+    the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the post or profile
+    (and kind) it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+    first reactions.
+    """
+
+
+class LinkedinReactionsListRecordReactor(TypedDict):
+    """The person who reacted. A post's list shows each person whole; a person's tab is the person
+    you passed, named by their name, headline, profile and picture: their degree, member id and
+    `followed` are null there, the tab does not show them.
+    """
+
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe."""
+    headline: Optional[str]
+    """What they say they do, under their name: Account Executive at Acme."""
+    degree: Optional[int]
+    """How far they are from the connected account: 1 (a connection), 2 (a connection's), 3 (3rd
+    and beyond). A post's reactions only.
+    """
+    member_id: Optional[str]
+    """Their member id on LinkedIn, a number. A post's reactions only."""
+    public_id: Optional[str]
+    """The name in their profile's address (linkedin.com/in/jane-doe-1a2b3c/: jane-doe-1a2b3c)."""
+    url: Optional[str]
+    """Their profile on LinkedIn: linkedin.com/in/<public id>/."""
+    picture_url: Optional[str]
+    """Their picture at its largest size (800 pixels); LinkedIn's link expires. Null without one."""
+    followed: Optional[bool]
+    """Whether your connected account follows them: LinkedIn's button beside them says Following
+    (true) or Follow (false). A post's reactions only.
+    """
+
+
+class LinkedinReactionsListRecordPostAuthor(TypedDict):
+    """Who posted it, as the post shows them: a person or a company page."""
+
+    type: Optional[Literal["person", "company"]]
+    """A person or a company page."""
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe, Acme."""
+    public_id: Optional[str]
+    """The name in their profile's or page's address (linkedin.com/company/acme/: acme)."""
+    url: Optional[str]
+    """Their profile or company page on LinkedIn."""
+
+
+class LinkedinReactionsListRecordPost(TypedDict):
+    """The post reacted to; the post a comment is under, when `target` is comment."""
+
+    urn: str
+    """The post as LinkedIn names it in its address: urn:li:activity:<id>, or urn:li:ugcPost:<id>
+    (a video, a document, several images: a person's reactions name some posts so).
+    """
+    url: str
+    """The post's page on LinkedIn: linkedin.com/feed/update/<urn>/."""
+    author: Optional[LinkedinReactionsListRecordPostAuthor]
+    """Who posted it, as the post shows them: a person or a company page."""
+    text: Optional[str]
+    """The post's own text, with its line breaks; for a repost with words, those words. Null for a
+    post without text.
+    """
+    posted_at: str
+    """When the post was published, UTC."""
+
+
+class LinkedinReactionsListRecord(TypedDict):
+    """A record of ``linkedin/reactions/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["reaction"]
+    position: int
+    """The reaction's rank in the list, across pages: 11 is the first of a post's page 2."""
+    reaction: Optional[
+        Literal["like", "celebrate", "support", "love", "insightful", "funny", "super_like"]
+    ]
+    """The kind of reaction: like, celebrate, support, love, insightful, funny or super_like. A
+    post's reactions, as the icon on the person's picture shows it; a person's, as the line
+    above the post says it (Jane Doe likes this). Null for an icon or words LinkedIn did not use
+    before; a person's reactions read with an account that reads LinkedIn in another language
+    than English give null for now.
+    """
+    target: Optional[Literal["post", "comment"]]
+    """What was reacted to: the post, or one of its comments (a person's reaction to a comment
+    under the post, as their tab says it: Jane Doe liked a comment on this; the comment is not
+    named). Always post for a post's reactions. Null when `reaction` is.
+    """
+    reacted_at: Optional[str]
+    """When the reaction was made, UTC: given for a person's reactions, their list the newest
+    first; null for a post's, whose list says no time.
+    """
+    reactor: LinkedinReactionsListRecordReactor
+    """The person who reacted. A post's list shows each person whole; a person's tab is the person
+    you passed, named by their name, headline, profile and picture: their degree, member id and
+    `followed` are null there, the tab does not show them.
+    """
+    post: LinkedinReactionsListRecordPost
+    """The post reacted to; the post a comment is under, when `target` is comment."""
+    source_url: str
+    """The page a person opens to see the reaction: the post's page, or the person's Reactions tab."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- pinterest/pins/get
 
 
@@ -12081,8 +13589,8 @@ class PinterestPinsGetOptions(TypedDict):
     """The pin: its number (1109855901966859324), an ad's id (AQ..., from pinterest/pins/search
     with an account), or its address as the browser shows it, on any of Pinterest's domains
     (pinterest.com/pin/1109855901966859324/, pinterest.fr/pin/...). A pin.it short link is not
-    taken: open it and copy the page's address. The id a search signed out gives (e1_...) opens
-    no pin (`invalid_pin`). Examples: "1109855901966859324",
+    taken: open it and copy the page's address. The id Pinterest gives some pins of a search
+    signed out (e1_...) opens no pin (`invalid_pin`). Examples: "1109855901966859324",
     "https://www.pinterest.com/pin/1109855901966859324/".
     """
 
@@ -12368,11 +13876,11 @@ class PinterestPinsSearchOptions(_PinterestPinsSearchOptionsRequired, total=Fals
 
     account: str
     """A connected Pinterest account to read with, connected with POST /v2/accounts {"site":
-    "pinterest", "cookies": ...} (GET /v2/accounts lists yours). With it, each pin also has
+    "pinterest", "cookies": ...} (GET /v2/accounts lists yours). With it, every pin has
     Pinterest's number and its page (`url`), the account Pinterest credits it to (`creator`),
     and the search's ads come with its pins. Left out, the call goes out signed out, as a
-    visitor's browser: each pin whole but for those. Never an account taken in silence.
-    Examples: "acc_7Hq2Kd9mX4pL".
+    visitor's browser: each pin whole but for those, most with their number and page all the
+    same. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
     """
     less_ai: bool
     """Pinterest's Less AI filter: fewer images made or changed by AI, for photos of real things
@@ -12670,6 +14178,11 @@ class PinterestPinsSearchRecordIds(TypedDict):
     """The image's signature, the same for an image signed out and signed in, and in every pin of
     it.
     """
+    signed_out_id: Optional[str]
+    """The id Pinterest gives the pin to a visitor signed out (e1_...), the same from one search to
+    the next, kept when `id` is the pin's number; null with an `account`, where Pinterest gives
+    none.
+    """
 
 
 class PinterestPinsSearchRecord(TypedDict):
@@ -12677,10 +14190,11 @@ class PinterestPinsSearchRecord(TypedDict):
 
     object: Literal["pin"]
     id: str
-    """Pinterest's id of the pin. With an `account`, its number (an ad's: an opaque id, AQ...),
-    which its page opens (pinterest.com/pin/<id>/); signed out, Pinterest gives an id of its own
-    instead (e1_...), the same for a pin from one search to the next, which opens no page. The
-    same image in both ways is `ids.image_signature`.
+    """Pinterest's id of the pin: its number (an ad's: an opaque id, AQ...), which its page opens
+    (pinterest.com/pin/<id>/). With an `account`, every pin's; signed out, most pins', the
+    others keeping an id Pinterest gives a visitor instead (e1_...), the same for a pin from one
+    search to the next, which opens no page (`ids.signed_out_id` keeps it for every pin read
+    signed out). The same image either way is `ids.image_signature`.
     """
     position: int
     """Its rank in the search as Pinterest shows it, the pages before and the ads included."""
@@ -12691,8 +14205,9 @@ class PinterestPinsSearchRecord(TypedDict):
     nothing of them.
     """
     url: Optional[str]
-    """The pin's page on Pinterest, with an `account` only: null signed out, where Pinterest's id
-    of a pin (e1_...) opens no page. The image's source page is `link`, signed out too.
+    """The pin's page on Pinterest, which pinterest/pins/get opens too. With an `account`, every
+    pin's; signed out, most pins': null for a pin whose id is Pinterest's e1_... one, which
+    opens no page. The image's source page is `link`.
     """
     title: Optional[str]
     """Its title, as its pinner wrote it; null when there is none."""
@@ -26575,7 +28090,8 @@ class _LacentraleListingsCheckOperation:
 
 class _LacentraleListingsGetOperation:
     """``lacentrale/listings/get``: One complete La Centrale vehicle listing: description,
-    specifications, equipment, photos, history preview, warranties and public seller details.
+    specifications, equipment, photos and videos, history preview, warranties and public seller
+    details.
     """
 
     operation = "lacentrale/listings/get"
@@ -26591,8 +28107,8 @@ class _LacentraleListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[LacentraleListingsGetRecord]":
-        """One complete La Centrale vehicle listing: description, specifications, equipment,
-        photos, history preview, warranties and public seller details.
+        """One complete La Centrale vehicle listing: description, specifications, equipment, photos
+        and videos, history preview, warranties and public seller details.
 
         Args:
             listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
@@ -27266,6 +28782,170 @@ class _LeboncoinPhonesGetOperation:
         return cast("Run[LeboncoinPhonesGetRecord]", run)
 
 
+class _LinkedinCommentsListOperation:
+    """``linkedin/comments/list``: One page of LinkedIn comments, the ones under a post (in the
+    order you pick, each followed by all its replies) or the ones a person wrote, each with its
+    author (name, headline, profile, degree of connection), its text, its date, its reactions by
+    type and the post it is under (its author, text and date), read with your connected LinkedIn
+    account.
+    """
+
+    operation = "linkedin/comments/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        post: Optional[str] = None,
+        sort: Optional[LinkedinCommentsListOptionsSort] = None,
+        profile: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinCommentsListRecord]":
+        """One page of LinkedIn comments, the ones under a post (in the order you pick, each
+        followed by all its replies) or the ones a person wrote, each with its author (name,
+        headline, profile, degree of connection), its text, its date, its reactions by type and
+        the post it is under (its author, text and date), read with your connected LinkedIn
+        account.
+
+        Args:
+            post: The post whose comments are listed: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/), its activity urn
+                (urn:li:activity:<id>) or the id alone, as a record's `post` gives them. A post's
+                share link (linkedin.com/posts/..., urn:li:share, urn:li:ugcPost) is refused with
+                what to do (`invalid_input`): open it, and pass the address of the post's page. Pass
+                `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            sort: The order of a post's comments, as LinkedIn's sort menu above them names it:
+                relevant ("Most relevant", LinkedIn's own order, the one its page opens with),
+                popular ("Popular") or recent ("Most recent", newest first). With `post` only: a
+                person's comments (`profile`) come newest first, and a `sort` given with them is
+                refused with what to do (`invalid_input`). Default: "relevant". Examples: "recent".
+            profile: The person whose comments are listed, newest first, as their profile's
+                Activity shows them: the address of their profile
+                (https://www.linkedin.com/in/<public id>/) or the public id in it, as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). A company page, a
+                profile id (ACoAA...) or another LinkedIn address is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. A cursor
+                goes on with the account that started the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post (and its `sort`) or the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first comments.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinCommentsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/comments/list
+        """
+        run = self._client.run(
+            "linkedin/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "sort": sort,
+                    "profile": profile,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: Optional[str] = None,
+        sort: Optional[LinkedinCommentsListOptionsSort] = None,
+        profile: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinCommentsListRecord]":
+        """Every page's records of ``linkedin/comments/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            post: The post whose comments are listed: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/), its activity urn
+                (urn:li:activity:<id>) or the id alone, as a record's `post` gives them. A post's
+                share link (linkedin.com/posts/..., urn:li:share, urn:li:ugcPost) is refused with
+                what to do (`invalid_input`): open it, and pass the address of the post's page. Pass
+                `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            sort: The order of a post's comments, as LinkedIn's sort menu above them names it:
+                relevant ("Most relevant", LinkedIn's own order, the one its page opens with),
+                popular ("Popular") or recent ("Most recent", newest first). With `post` only: a
+                person's comments (`profile`) come newest first, and a `sort` given with them is
+                refused with what to do (`invalid_input`). Default: "relevant". Examples: "recent".
+            profile: The person whose comments are listed, newest first, as their profile's
+                Activity shows them: the address of their profile
+                (https://www.linkedin.com/in/<public id>/) or the public id in it, as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). A company page, a
+                profile id (ACoAA...) or another LinkedIn address is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. A cursor
+                goes on with the account that started the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post (and its `sort`) or the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first comments.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "sort": sort,
+                    "profile": profile,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinCommentsListRecord]", records)
+
+
 class _LinkedinCompaniesGetOperation:
     """``linkedin/companies/get``: One company's LinkedIn page whole, as its Home and About tabs
     show it: its tagline, description, website, industry, size, year founded, employees and
@@ -27752,6 +29432,245 @@ class _LinkedinJobsSearchOperation:
         return cast("Iterator[LinkedinJobsSearchRecord]", records)
 
 
+class _LinkedinPostsListOperation:
+    """``linkedin/posts/list``: The posts of a LinkedIn profile or of a company page, a page at a
+    time, all of them or those with images, videos, articles or documents, each with its author,
+    text, hashtags and mentions, images, video, document, link preview, event, job or poll, the
+    post it reposts, when it was posted, and its reactions by kind, comments and reposts, read
+    with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/posts/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: Optional[str] = None,
+        company: Optional[str] = None,
+        type: Optional[LinkedinPostsListOptionsType] = None,
+        sort: Optional[LinkedinPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinPostsListRecord]":
+        """The posts of a LinkedIn profile or of a company page, a page at a time, all of them or
+        those with images, videos, articles or documents, each with its author, text, hashtags
+        and mentions, images, video, document, link preview, event, job or poll, the post it
+        reposts, when it was posted, and its reactions by kind, comments and reposts, read with
+        your connected LinkedIn account.
+
+        Args:
+            profile: The person whose posts to list: their profile's address
+                (https://www.linkedin.com/in/jane-doe/) or the name in it (jane-doe), as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). Not a profile id
+                (ACoAA...). Pass `profile` or `company`, one of the two. Examples: "williamhgates",
+                "https://www.linkedin.com/in/williamhgates/".
+            company: The company whose posts to list: its page's address
+                (https://www.linkedin.com/company/microsoft/), the name in it (microsoft), or its id
+                on LinkedIn (1035). Pass `profile` or `company`, one of the two. Examples:
+                "microsoft", "https://www.linkedin.com/company/microsoft/".
+            type: Which posts, as LinkedIn names its filters and tabs: all of them, or those
+                with images, videos, articles or documents. A company's are its Posts tab filtered,
+                each post whole, the newest first. A profile's are their activity's tab of that
+                name, which shows less than a post: its ids, link and time, then its first image and
+                how many more (images), its video's cover and length, its text and its reactions
+                (videos), or its document (documents); there, its author, its other counts and its
+                media's other parts are null. Not articles for a profile: their Articles tab lists
+                articles, not posts; their posts sharing one are in all, with `article`. Default:
+                "all". Examples: "videos", "documents".
+            sort: The order of a company's posts, as its Posts tab's Sort by: top, LinkedIn's
+                own and its default, the order when `sort` is left out; or recent, the newest first.
+                A company's images, videos, articles or documents are always the newest first,
+                LinkedIn offering no other order there: top is refused with them. Not with
+                `profile`: a profile's posts are the newest first, as LinkedIn lists them. Examples:
+                "recent".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile or company, `type` and `sort` it was given with (otherwise
+                `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinPostsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/posts/list
+        """
+        run = self._client.run(
+            "linkedin/posts/list",
+            _options(
+                {
+                    "profile": profile,
+                    "company": company,
+                    "type": type,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: Optional[str] = None,
+        company: Optional[str] = None,
+        type: Optional[LinkedinPostsListOptionsType] = None,
+        sort: Optional[LinkedinPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinPostsListRecord]":
+        """Every page's records of ``linkedin/posts/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            profile: The person whose posts to list: their profile's address
+                (https://www.linkedin.com/in/jane-doe/) or the name in it (jane-doe), as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). Not a profile id
+                (ACoAA...). Pass `profile` or `company`, one of the two. Examples: "williamhgates",
+                "https://www.linkedin.com/in/williamhgates/".
+            company: The company whose posts to list: its page's address
+                (https://www.linkedin.com/company/microsoft/), the name in it (microsoft), or its id
+                on LinkedIn (1035). Pass `profile` or `company`, one of the two. Examples:
+                "microsoft", "https://www.linkedin.com/company/microsoft/".
+            type: Which posts, as LinkedIn names its filters and tabs: all of them, or those
+                with images, videos, articles or documents. A company's are its Posts tab filtered,
+                each post whole, the newest first. A profile's are their activity's tab of that
+                name, which shows less than a post: its ids, link and time, then its first image and
+                how many more (images), its video's cover and length, its text and its reactions
+                (videos), or its document (documents); there, its author, its other counts and its
+                media's other parts are null. Not articles for a profile: their Articles tab lists
+                articles, not posts; their posts sharing one are in all, with `article`. Default:
+                "all". Examples: "videos", "documents".
+            sort: The order of a company's posts, as its Posts tab's Sort by: top, LinkedIn's
+                own and its default, the order when `sort` is left out; or recent, the newest first.
+                A company's images, videos, articles or documents are always the newest first,
+                LinkedIn offering no other order there: top is refused with them. Not with
+                `profile`: a profile's posts are the newest first, as LinkedIn lists them. Examples:
+                "recent".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile or company, `type` and `sort` it was given with (otherwise
+                `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/posts/list",
+            _options(
+                {
+                    "profile": profile,
+                    "company": company,
+                    "type": type,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinPostsListRecord]", records)
+
+
+class _LinkedinProfilesGetOperation:
+    """``linkedin/profiles/get``: One LinkedIn profile, whole: name, headline, place, pictures,
+    badges, followers and connections, contact info (websites, phone numbers), about, their
+    whole work history (every position with its dates, place and description), every school,
+    every certification, every skill with its endorsements, every language, every
+    recommendation, interests and causes, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/profiles/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinProfilesGetRecord]":
+        """One LinkedIn profile, whole: name, headline, place, pictures, badges, followers and
+        connections, contact info (websites, phone numbers), about, their whole work history
+        (every position with its dates, place and description), every school, every
+        certification, every skill with its endorsements, every language, every recommendation,
+        interests and causes, read with your connected LinkedIn account.
+
+        Args:
+            profile: The profile, as LinkedIn writes it: its address, copied from the browser
+                (https://www.linkedin.com/in/jane-doe/), its public id alone (jane-doe), or the
+                person's profile id (ACoAA...), alone or as an address
+                (https://www.linkedin.com/in/ACoAA.../): the `url` or the `id` of a person from
+                linkedin/profiles/search as it is. A language after it (/in/jane-doe/fr/) is left
+                out: the profile is read in its main language. A company's page or a Sales Navigator
+                lead is refused with what to do (`invalid_profile`). Examples:
+                "https://www.linkedin.com/in/williamhgates/",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinProfilesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/profiles/get
+        """
+        run = self._client.run(
+            "linkedin/profiles/get",
+            _options({"profile": profile, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinProfilesGetRecord]", run)
+
+
 class _LinkedinProfilesSearchOperation:
     """``linkedin/profiles/search``: One page of a LinkedIn people search by words and LinkedIn's
     People filters (places, companies, schools, industries, connections...), 10 people, each as
@@ -27783,6 +29702,9 @@ class _LinkedinProfilesSearchOperation:
         profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
         first_name: Optional[str] = None,
         last_name: Optional[str] = None,
+        title: Optional[str] = None,
+        company: Optional[str] = None,
+        school: Optional[str] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -27849,6 +29771,13 @@ class _LinkedinProfilesSearchOperation:
                 Examples: "Jane".
             last_name: Their last name, as LinkedIn's search reads it apart from the words.
                 Examples: "Doe".
+            title: Words of their title, as LinkedIn's search reads them apart from the words.
+                Examples: "Chief Revenue Officer".
+            company: A company's name, as text, as LinkedIn's search reads it apart from the
+                words, where `current_companies` and `past_companies` take a company of LinkedIn.
+                Examples: "Doctolib".
+            school: A school's name, as text, as LinkedIn's search reads it apart from the
+                words, where `schools` takes a school of LinkedIn. Examples: "HEC Paris".
             page: The page to start at, 10 people a page; `next` goes on from there, to the
                 search's last page. Default: 1.
             account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
@@ -27890,6 +29819,9 @@ class _LinkedinProfilesSearchOperation:
                     "profile_languages": profile_languages,
                     "first_name": first_name,
                     "last_name": last_name,
+                    "title": title,
+                    "company": company,
+                    "school": school,
                     "page": page,
                     "account": account,
                     "cursor": cursor,
@@ -27920,6 +29852,9 @@ class _LinkedinProfilesSearchOperation:
         profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
         first_name: Optional[str] = None,
         last_name: Optional[str] = None,
+        title: Optional[str] = None,
+        company: Optional[str] = None,
+        school: Optional[str] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -27984,6 +29919,13 @@ class _LinkedinProfilesSearchOperation:
                 Examples: "Jane".
             last_name: Their last name, as LinkedIn's search reads it apart from the words.
                 Examples: "Doe".
+            title: Words of their title, as LinkedIn's search reads them apart from the words.
+                Examples: "Chief Revenue Officer".
+            company: A company's name, as text, as LinkedIn's search reads it apart from the
+                words, where `current_companies` and `past_companies` take a company of LinkedIn.
+                Examples: "Doctolib".
+            school: A school's name, as text, as LinkedIn's search reads it apart from the
+                words, where `schools` takes a school of LinkedIn. Examples: "HEC Paris".
             page: The page to start at, 10 people a page; `next` goes on from there, to the
                 search's last page. Default: 1.
             account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
@@ -28020,6 +29962,9 @@ class _LinkedinProfilesSearchOperation:
                     "profile_languages": profile_languages,
                     "first_name": first_name,
                     "last_name": last_name,
+                    "title": title,
+                    "company": company,
+                    "school": school,
                     "page": page,
                     "account": account,
                     "cursor": cursor,
@@ -28032,6 +29977,164 @@ class _LinkedinProfilesSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[LinkedinProfilesSearchRecord]", records)
+
+
+class _LinkedinReactionsListOperation:
+    """``linkedin/reactions/list``: LinkedIn reactions, a page at a time: who reacted to a post, or
+    what a person reacted to, each with its kind (Like, Celebrate, Love...), the person who
+    reacted and the post, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/reactions/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        post: Optional[str] = None,
+        profile: Optional[str] = None,
+        reaction: Optional[LinkedinReactionsListOptionsReaction] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinReactionsListRecord]":
+        """LinkedIn reactions, a page at a time: who reacted to a post, or what a person reacted
+        to, each with its kind (Like, Celebrate, Love...), the person who reacted and the post,
+        read with your connected LinkedIn account.
+
+        Args:
+            post: The post whose reactions to list: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/, what a click on the
+                post's date opens), its urn (urn:li:activity:<id>) or its id. A /posts/ address
+                names the post's share, not the post, and is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            profile: The person whose reactions to list, as their profile's Activity > Reactions
+                tab shows them: their profile's address (https://www.linkedin.com/in/jane-doe/) or
+                the name in it (jane-doe), as linkedin/profiles/search gives them (`url`,
+                `ids.public_id`). Refused with what to do (`invalid_input`): a profile id
+                (ACoAA...), a company page (LinkedIn lists a person's reactions, not a page's), a
+                Sales Navigator address. Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            reaction: One kind of a post's reactions only, as a tab of LinkedIn's window of
+                reactions: like, celebrate, support, love, insightful, funny or super_like; all of
+                them by default. A kind the post has none of is an empty answer. With `profile`, all
+                only: a person's Reactions tab lists every kind, with no filter (another kind is
+                refused, `invalid_input`). Default: "all".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post or profile (and kind) it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first reactions.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinReactionsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/reactions/list
+        """
+        run = self._client.run(
+            "linkedin/reactions/list",
+            _options(
+                {
+                    "post": post,
+                    "profile": profile,
+                    "reaction": reaction,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinReactionsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: Optional[str] = None,
+        profile: Optional[str] = None,
+        reaction: Optional[LinkedinReactionsListOptionsReaction] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinReactionsListRecord]":
+        """Every page's records of ``linkedin/reactions/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            post: The post whose reactions to list: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/, what a click on the
+                post's date opens), its urn (urn:li:activity:<id>) or its id. A /posts/ address
+                names the post's share, not the post, and is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            profile: The person whose reactions to list, as their profile's Activity > Reactions
+                tab shows them: their profile's address (https://www.linkedin.com/in/jane-doe/) or
+                the name in it (jane-doe), as linkedin/profiles/search gives them (`url`,
+                `ids.public_id`). Refused with what to do (`invalid_input`): a profile id
+                (ACoAA...), a company page (LinkedIn lists a person's reactions, not a page's), a
+                Sales Navigator address. Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            reaction: One kind of a post's reactions only, as a tab of LinkedIn's window of
+                reactions: like, celebrate, support, love, insightful, funny or super_like; all of
+                them by default. A kind the post has none of is an empty answer. With `profile`, all
+                only: a person's Reactions tab lists every kind, with no filter (another kind is
+                refused, `invalid_input`). Default: "all".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post or profile (and kind) it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first reactions.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/reactions/list",
+            _options(
+                {
+                    "post": post,
+                    "profile": profile,
+                    "reaction": reaction,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinReactionsListRecord]", records)
 
 
 class _PinterestPinsGetOperation:
@@ -28060,8 +30163,8 @@ class _PinterestPinsGetOperation:
                 pinterest/pins/search with an account), or its address as the browser shows it, on
                 any of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
                 pinterest.fr/pin/...). A pin.it short link is not taken: open it and copy the page's
-                address. The id a search signed out gives (e1_...) opens no pin (`invalid_pin`).
-                Examples: "1109855901966859324",
+                address. The id Pinterest gives some pins of a search signed out (e1_...) opens no
+                pin (`invalid_pin`). Examples: "1109855901966859324",
                 "https://www.pinterest.com/pin/1109855901966859324/".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -28116,10 +30219,11 @@ class _PinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin also has Pinterest's number and its page (`url`), the account
+                With it, every pin has Pinterest's number and its page (`url`), the account
                 Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
                 out, the call goes out signed out, as a visitor's browser: each pin whole but for
-                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                those, most with their number and page all the same. Never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
                 of real things (an article's illustrations). With or without an `account`. Pinterest
                 applies it only to the searches it offers it on: not to one it treats as sensitive
@@ -28173,10 +30277,11 @@ class _PinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin also has Pinterest's number and its page (`url`), the account
+                With it, every pin has Pinterest's number and its page (`url`), the account
                 Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
                 out, the call goes out signed out, as a visitor's browser: each pin whole but for
-                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                those, most with their number and page all the same. Never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
                 of real things (an article's illustrations). With or without an `account`. Pinterest
                 applies it only to the searches it offers it on: not to one it treats as sensitive
@@ -32984,6 +35089,15 @@ class _LeboncoinSource:
         self.phones = _LeboncoinPhonesResource(client)
 
 
+class _LinkedinCommentsResource:
+    """``linkedin/comments/...``"""
+
+    list: _LinkedinCommentsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LinkedinCommentsListOperation(client)
+
+
 class _LinkedinCompaniesResource:
     """``linkedin/companies/...``"""
 
@@ -33006,26 +35120,52 @@ class _LinkedinJobsResource:
         self.search = _LinkedinJobsSearchOperation(client)
 
 
+class _LinkedinPostsResource:
+    """``linkedin/posts/...``"""
+
+    list: _LinkedinPostsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LinkedinPostsListOperation(client)
+
+
 class _LinkedinProfilesResource:
     """``linkedin/profiles/...``"""
 
+    get: _LinkedinProfilesGetOperation
     search: _LinkedinProfilesSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
+        self.get = _LinkedinProfilesGetOperation(client)
         self.search = _LinkedinProfilesSearchOperation(client)
+
+
+class _LinkedinReactionsResource:
+    """``linkedin/reactions/...``"""
+
+    list: _LinkedinReactionsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LinkedinReactionsListOperation(client)
 
 
 class _LinkedinSource:
     """The operations on ``linkedin``."""
 
+    comments: _LinkedinCommentsResource
     companies: _LinkedinCompaniesResource
     jobs: _LinkedinJobsResource
+    posts: _LinkedinPostsResource
     profiles: _LinkedinProfilesResource
+    reactions: _LinkedinReactionsResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.comments = _LinkedinCommentsResource(client)
         self.companies = _LinkedinCompaniesResource(client)
         self.jobs = _LinkedinJobsResource(client)
+        self.posts = _LinkedinPostsResource(client)
         self.profiles = _LinkedinProfilesResource(client)
+        self.reactions = _LinkedinReactionsResource(client)
 
 
 class _PinterestPinsResource:
@@ -36777,7 +38917,8 @@ class _AsyncLacentraleListingsCheckOperation:
 
 class _AsyncLacentraleListingsGetOperation:
     """``lacentrale/listings/get``: One complete La Centrale vehicle listing: description,
-    specifications, equipment, photos, history preview, warranties and public seller details.
+    specifications, equipment, photos and videos, history preview, warranties and public seller
+    details.
     """
 
     operation = "lacentrale/listings/get"
@@ -36793,8 +38934,8 @@ class _AsyncLacentraleListingsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[LacentraleListingsGetRecord]":
-        """One complete La Centrale vehicle listing: description, specifications, equipment,
-        photos, history preview, warranties and public seller details.
+        """One complete La Centrale vehicle listing: description, specifications, equipment, photos
+        and videos, history preview, warranties and public seller details.
 
         Args:
             listing: A La Centrale listing reference (E120356577), numeric URL id (69120356577),
@@ -37468,6 +39609,170 @@ class _AsyncLeboncoinPhonesGetOperation:
         return cast("AsyncRun[LeboncoinPhonesGetRecord]", run)
 
 
+class _AsyncLinkedinCommentsListOperation:
+    """``linkedin/comments/list``: One page of LinkedIn comments, the ones under a post (in the
+    order you pick, each followed by all its replies) or the ones a person wrote, each with its
+    author (name, headline, profile, degree of connection), its text, its date, its reactions by
+    type and the post it is under (its author, text and date), read with your connected LinkedIn
+    account.
+    """
+
+    operation = "linkedin/comments/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        post: Optional[str] = None,
+        sort: Optional[LinkedinCommentsListOptionsSort] = None,
+        profile: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinCommentsListRecord]":
+        """One page of LinkedIn comments, the ones under a post (in the order you pick, each
+        followed by all its replies) or the ones a person wrote, each with its author (name,
+        headline, profile, degree of connection), its text, its date, its reactions by type and
+        the post it is under (its author, text and date), read with your connected LinkedIn
+        account.
+
+        Args:
+            post: The post whose comments are listed: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/), its activity urn
+                (urn:li:activity:<id>) or the id alone, as a record's `post` gives them. A post's
+                share link (linkedin.com/posts/..., urn:li:share, urn:li:ugcPost) is refused with
+                what to do (`invalid_input`): open it, and pass the address of the post's page. Pass
+                `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            sort: The order of a post's comments, as LinkedIn's sort menu above them names it:
+                relevant ("Most relevant", LinkedIn's own order, the one its page opens with),
+                popular ("Popular") or recent ("Most recent", newest first). With `post` only: a
+                person's comments (`profile`) come newest first, and a `sort` given with them is
+                refused with what to do (`invalid_input`). Default: "relevant". Examples: "recent".
+            profile: The person whose comments are listed, newest first, as their profile's
+                Activity shows them: the address of their profile
+                (https://www.linkedin.com/in/<public id>/) or the public id in it, as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). A company page, a
+                profile id (ACoAA...) or another LinkedIn address is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. A cursor
+                goes on with the account that started the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post (and its `sort`) or the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first comments.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinCommentsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/comments/list
+        """
+        run = await self._client.run(
+            "linkedin/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "sort": sort,
+                    "profile": profile,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: Optional[str] = None,
+        sort: Optional[LinkedinCommentsListOptionsSort] = None,
+        profile: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinCommentsListRecord]":
+        """Every page's records of ``linkedin/comments/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            post: The post whose comments are listed: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/), its activity urn
+                (urn:li:activity:<id>) or the id alone, as a record's `post` gives them. A post's
+                share link (linkedin.com/posts/..., urn:li:share, urn:li:ugcPost) is refused with
+                what to do (`invalid_input`): open it, and pass the address of the post's page. Pass
+                `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            sort: The order of a post's comments, as LinkedIn's sort menu above them names it:
+                relevant ("Most relevant", LinkedIn's own order, the one its page opens with),
+                popular ("Popular") or recent ("Most recent", newest first). With `post` only: a
+                person's comments (`profile`) come newest first, and a `sort` given with them is
+                refused with what to do (`invalid_input`). Default: "relevant". Examples: "recent".
+            profile: The person whose comments are listed, newest first, as their profile's
+                Activity shows them: the address of their profile
+                (https://www.linkedin.com/in/<public id>/) or the public id in it, as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). A company page, a
+                profile id (ACoAA...) or another LinkedIn address is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. A cursor
+                goes on with the account that started the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post (and its `sort`) or the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first comments.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "sort": sort,
+                    "profile": profile,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinCommentsListRecord]", records)
+
+
 class _AsyncLinkedinCompaniesGetOperation:
     """``linkedin/companies/get``: One company's LinkedIn page whole, as its Home and About tabs
     show it: its tagline, description, website, industry, size, year founded, employees and
@@ -37954,6 +40259,245 @@ class _AsyncLinkedinJobsSearchOperation:
         return cast("AsyncIterator[LinkedinJobsSearchRecord]", records)
 
 
+class _AsyncLinkedinPostsListOperation:
+    """``linkedin/posts/list``: The posts of a LinkedIn profile or of a company page, a page at a
+    time, all of them or those with images, videos, articles or documents, each with its author,
+    text, hashtags and mentions, images, video, document, link preview, event, job or poll, the
+    post it reposts, when it was posted, and its reactions by kind, comments and reposts, read
+    with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/posts/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: Optional[str] = None,
+        company: Optional[str] = None,
+        type: Optional[LinkedinPostsListOptionsType] = None,
+        sort: Optional[LinkedinPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinPostsListRecord]":
+        """The posts of a LinkedIn profile or of a company page, a page at a time, all of them or
+        those with images, videos, articles or documents, each with its author, text, hashtags
+        and mentions, images, video, document, link preview, event, job or poll, the post it
+        reposts, when it was posted, and its reactions by kind, comments and reposts, read with
+        your connected LinkedIn account.
+
+        Args:
+            profile: The person whose posts to list: their profile's address
+                (https://www.linkedin.com/in/jane-doe/) or the name in it (jane-doe), as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). Not a profile id
+                (ACoAA...). Pass `profile` or `company`, one of the two. Examples: "williamhgates",
+                "https://www.linkedin.com/in/williamhgates/".
+            company: The company whose posts to list: its page's address
+                (https://www.linkedin.com/company/microsoft/), the name in it (microsoft), or its id
+                on LinkedIn (1035). Pass `profile` or `company`, one of the two. Examples:
+                "microsoft", "https://www.linkedin.com/company/microsoft/".
+            type: Which posts, as LinkedIn names its filters and tabs: all of them, or those
+                with images, videos, articles or documents. A company's are its Posts tab filtered,
+                each post whole, the newest first. A profile's are their activity's tab of that
+                name, which shows less than a post: its ids, link and time, then its first image and
+                how many more (images), its video's cover and length, its text and its reactions
+                (videos), or its document (documents); there, its author, its other counts and its
+                media's other parts are null. Not articles for a profile: their Articles tab lists
+                articles, not posts; their posts sharing one are in all, with `article`. Default:
+                "all". Examples: "videos", "documents".
+            sort: The order of a company's posts, as its Posts tab's Sort by: top, LinkedIn's
+                own and its default, the order when `sort` is left out; or recent, the newest first.
+                A company's images, videos, articles or documents are always the newest first,
+                LinkedIn offering no other order there: top is refused with them. Not with
+                `profile`: a profile's posts are the newest first, as LinkedIn lists them. Examples:
+                "recent".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile or company, `type` and `sort` it was given with (otherwise
+                `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinPostsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/posts/list
+        """
+        run = await self._client.run(
+            "linkedin/posts/list",
+            _options(
+                {
+                    "profile": profile,
+                    "company": company,
+                    "type": type,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: Optional[str] = None,
+        company: Optional[str] = None,
+        type: Optional[LinkedinPostsListOptionsType] = None,
+        sort: Optional[LinkedinPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinPostsListRecord]":
+        """Every page's records of ``linkedin/posts/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            profile: The person whose posts to list: their profile's address
+                (https://www.linkedin.com/in/jane-doe/) or the name in it (jane-doe), as
+                linkedin/profiles/search gives them (`url`, `ids.public_id`). Not a profile id
+                (ACoAA...). Pass `profile` or `company`, one of the two. Examples: "williamhgates",
+                "https://www.linkedin.com/in/williamhgates/".
+            company: The company whose posts to list: its page's address
+                (https://www.linkedin.com/company/microsoft/), the name in it (microsoft), or its id
+                on LinkedIn (1035). Pass `profile` or `company`, one of the two. Examples:
+                "microsoft", "https://www.linkedin.com/company/microsoft/".
+            type: Which posts, as LinkedIn names its filters and tabs: all of them, or those
+                with images, videos, articles or documents. A company's are its Posts tab filtered,
+                each post whole, the newest first. A profile's are their activity's tab of that
+                name, which shows less than a post: its ids, link and time, then its first image and
+                how many more (images), its video's cover and length, its text and its reactions
+                (videos), or its document (documents); there, its author, its other counts and its
+                media's other parts are null. Not articles for a profile: their Articles tab lists
+                articles, not posts; their posts sharing one are in all, with `article`. Default:
+                "all". Examples: "videos", "documents".
+            sort: The order of a company's posts, as its Posts tab's Sort by: top, LinkedIn's
+                own and its default, the order when `sort` is left out; or recent, the newest first.
+                A company's images, videos, articles or documents are always the newest first,
+                LinkedIn offering no other order there: top is refused with them. Not with
+                `profile`: a profile's posts are the newest first, as LinkedIn lists them. Examples:
+                "recent".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile or company, `type` and `sort` it was given with (otherwise
+                `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/posts/list",
+            _options(
+                {
+                    "profile": profile,
+                    "company": company,
+                    "type": type,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinPostsListRecord]", records)
+
+
+class _AsyncLinkedinProfilesGetOperation:
+    """``linkedin/profiles/get``: One LinkedIn profile, whole: name, headline, place, pictures,
+    badges, followers and connections, contact info (websites, phone numbers), about, their
+    whole work history (every position with its dates, place and description), every school,
+    every certification, every skill with its endorsements, every language, every
+    recommendation, interests and causes, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/profiles/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinProfilesGetRecord]":
+        """One LinkedIn profile, whole: name, headline, place, pictures, badges, followers and
+        connections, contact info (websites, phone numbers), about, their whole work history
+        (every position with its dates, place and description), every school, every
+        certification, every skill with its endorsements, every language, every recommendation,
+        interests and causes, read with your connected LinkedIn account.
+
+        Args:
+            profile: The profile, as LinkedIn writes it: its address, copied from the browser
+                (https://www.linkedin.com/in/jane-doe/), its public id alone (jane-doe), or the
+                person's profile id (ACoAA...), alone or as an address
+                (https://www.linkedin.com/in/ACoAA.../): the `url` or the `id` of a person from
+                linkedin/profiles/search as it is. A language after it (/in/jane-doe/fr/) is left
+                out: the profile is read in its main language. A company's page or a Sales Navigator
+                lead is refused with what to do (`invalid_profile`). Examples:
+                "https://www.linkedin.com/in/williamhgates/",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinProfilesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/profiles/get
+        """
+        run = await self._client.run(
+            "linkedin/profiles/get",
+            _options({"profile": profile, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinProfilesGetRecord]", run)
+
+
 class _AsyncLinkedinProfilesSearchOperation:
     """``linkedin/profiles/search``: One page of a LinkedIn people search by words and LinkedIn's
     People filters (places, companies, schools, industries, connections...), 10 people, each as
@@ -37985,6 +40529,9 @@ class _AsyncLinkedinProfilesSearchOperation:
         profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
         first_name: Optional[str] = None,
         last_name: Optional[str] = None,
+        title: Optional[str] = None,
+        company: Optional[str] = None,
+        school: Optional[str] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -38051,6 +40598,13 @@ class _AsyncLinkedinProfilesSearchOperation:
                 Examples: "Jane".
             last_name: Their last name, as LinkedIn's search reads it apart from the words.
                 Examples: "Doe".
+            title: Words of their title, as LinkedIn's search reads them apart from the words.
+                Examples: "Chief Revenue Officer".
+            company: A company's name, as text, as LinkedIn's search reads it apart from the
+                words, where `current_companies` and `past_companies` take a company of LinkedIn.
+                Examples: "Doctolib".
+            school: A school's name, as text, as LinkedIn's search reads it apart from the
+                words, where `schools` takes a school of LinkedIn. Examples: "HEC Paris".
             page: The page to start at, 10 people a page; `next` goes on from there, to the
                 search's last page. Default: 1.
             account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
@@ -38092,6 +40646,9 @@ class _AsyncLinkedinProfilesSearchOperation:
                     "profile_languages": profile_languages,
                     "first_name": first_name,
                     "last_name": last_name,
+                    "title": title,
+                    "company": company,
+                    "school": school,
                     "page": page,
                     "account": account,
                     "cursor": cursor,
@@ -38122,6 +40679,9 @@ class _AsyncLinkedinProfilesSearchOperation:
         profile_languages: Optional[List[LinkedinProfilesSearchOptionsProfileLanguagesItem]] = None,
         first_name: Optional[str] = None,
         last_name: Optional[str] = None,
+        title: Optional[str] = None,
+        company: Optional[str] = None,
+        school: Optional[str] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -38186,6 +40746,13 @@ class _AsyncLinkedinProfilesSearchOperation:
                 Examples: "Jane".
             last_name: Their last name, as LinkedIn's search reads it apart from the words.
                 Examples: "Doe".
+            title: Words of their title, as LinkedIn's search reads them apart from the words.
+                Examples: "Chief Revenue Officer".
+            company: A company's name, as text, as LinkedIn's search reads it apart from the
+                words, where `current_companies` and `past_companies` take a company of LinkedIn.
+                Examples: "Doctolib".
+            school: A school's name, as text, as LinkedIn's search reads it apart from the
+                words, where `schools` takes a school of LinkedIn. Examples: "HEC Paris".
             page: The page to start at, 10 people a page; `next` goes on from there, to the
                 search's last page. Default: 1.
             account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
@@ -38222,6 +40789,9 @@ class _AsyncLinkedinProfilesSearchOperation:
                     "profile_languages": profile_languages,
                     "first_name": first_name,
                     "last_name": last_name,
+                    "title": title,
+                    "company": company,
+                    "school": school,
                     "page": page,
                     "account": account,
                     "cursor": cursor,
@@ -38234,6 +40804,164 @@ class _AsyncLinkedinProfilesSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[LinkedinProfilesSearchRecord]", records)
+
+
+class _AsyncLinkedinReactionsListOperation:
+    """``linkedin/reactions/list``: LinkedIn reactions, a page at a time: who reacted to a post, or
+    what a person reacted to, each with its kind (Like, Celebrate, Love...), the person who
+    reacted and the post, read with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/reactions/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        post: Optional[str] = None,
+        profile: Optional[str] = None,
+        reaction: Optional[LinkedinReactionsListOptionsReaction] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinReactionsListRecord]":
+        """LinkedIn reactions, a page at a time: who reacted to a post, or what a person reacted
+        to, each with its kind (Like, Celebrate, Love...), the person who reacted and the post,
+        read with your connected LinkedIn account.
+
+        Args:
+            post: The post whose reactions to list: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/, what a click on the
+                post's date opens), its urn (urn:li:activity:<id>) or its id. A /posts/ address
+                names the post's share, not the post, and is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            profile: The person whose reactions to list, as their profile's Activity > Reactions
+                tab shows them: their profile's address (https://www.linkedin.com/in/jane-doe/) or
+                the name in it (jane-doe), as linkedin/profiles/search gives them (`url`,
+                `ids.public_id`). Refused with what to do (`invalid_input`): a profile id
+                (ACoAA...), a company page (LinkedIn lists a person's reactions, not a page's), a
+                Sales Navigator address. Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            reaction: One kind of a post's reactions only, as a tab of LinkedIn's window of
+                reactions: like, celebrate, support, love, insightful, funny or super_like; all of
+                them by default. A kind the post has none of is an empty answer. With `profile`, all
+                only: a person's Reactions tab lists every kind, with no filter (another kind is
+                refused, `invalid_input`). Default: "all".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post or profile (and kind) it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first reactions.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinReactionsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/reactions/list
+        """
+        run = await self._client.run(
+            "linkedin/reactions/list",
+            _options(
+                {
+                    "post": post,
+                    "profile": profile,
+                    "reaction": reaction,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinReactionsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: Optional[str] = None,
+        profile: Optional[str] = None,
+        reaction: Optional[LinkedinReactionsListOptionsReaction] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinReactionsListRecord]":
+        """Every page's records of ``linkedin/reactions/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            post: The post whose reactions to list: the address of its page on LinkedIn
+                (https://www.linkedin.com/feed/update/urn:li:activity:<id>/, what a click on the
+                post's date opens), its urn (urn:li:activity:<id>) or its id. A /posts/ address
+                names the post's share, not the post, and is refused with what to do
+                (`invalid_input`). Pass `post` or `profile`, one of the two. Examples:
+                "https://www.linkedin.com/feed/update/urn:li:activity:7424756006410145792/",
+                "urn:li:activity:7424756006410145792".
+            profile: The person whose reactions to list, as their profile's Activity > Reactions
+                tab shows them: their profile's address (https://www.linkedin.com/in/jane-doe/) or
+                the name in it (jane-doe), as linkedin/profiles/search gives them (`url`,
+                `ids.public_id`). Refused with what to do (`invalid_input`): a profile id
+                (ACoAA...), a company page (LinkedIn lists a person's reactions, not a page's), a
+                Sales Navigator address. Pass `post` or `profile`, one of the two. Examples:
+                "williamhgates", "https://www.linkedin.com/in/williamhgates/".
+            reaction: One kind of a post's reactions only, as a tab of LinkedIn's window of
+                reactions: like, celebrate, support, love, insightful, funny or super_like; all of
+                them by default. A kind the post has none of is an empty answer. With `profile`, all
+                only: a person's Reactions tab lists every kind, with no filter (another kind is
+                refused, `invalid_input`). Default: "all".
+            account: The connected LinkedIn account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post or profile (and kind) it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first reactions.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/reactions/list",
+            _options(
+                {
+                    "post": post,
+                    "profile": profile,
+                    "reaction": reaction,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinReactionsListRecord]", records)
 
 
 class _AsyncPinterestPinsGetOperation:
@@ -38262,8 +40990,8 @@ class _AsyncPinterestPinsGetOperation:
                 pinterest/pins/search with an account), or its address as the browser shows it, on
                 any of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
                 pinterest.fr/pin/...). A pin.it short link is not taken: open it and copy the page's
-                address. The id a search signed out gives (e1_...) opens no pin (`invalid_pin`).
-                Examples: "1109855901966859324",
+                address. The id Pinterest gives some pins of a search signed out (e1_...) opens no
+                pin (`invalid_pin`). Examples: "1109855901966859324",
                 "https://www.pinterest.com/pin/1109855901966859324/".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
@@ -38318,10 +41046,11 @@ class _AsyncPinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin also has Pinterest's number and its page (`url`), the account
+                With it, every pin has Pinterest's number and its page (`url`), the account
                 Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
                 out, the call goes out signed out, as a visitor's browser: each pin whole but for
-                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                those, most with their number and page all the same. Never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
                 of real things (an article's illustrations). With or without an `account`. Pinterest
                 applies it only to the searches it offers it on: not to one it treats as sensitive
@@ -38375,10 +41104,11 @@ class _AsyncPinterestPinsSearchOperation:
                 "scandinavian living room", "salon scandinave", "japandi bedroom ideas".
             account: A connected Pinterest account to read with, connected with POST
                 /v2/accounts {"site": "pinterest", "cookies": ...} (GET /v2/accounts lists yours).
-                With it, each pin also has Pinterest's number and its page (`url`), the account
+                With it, every pin has Pinterest's number and its page (`url`), the account
                 Pinterest credits it to (`creator`), and the search's ads come with its pins. Left
                 out, the call goes out signed out, as a visitor's browser: each pin whole but for
-                those. Never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                those, most with their number and page all the same. Never an account taken in
+                silence. Examples: "acc_7Hq2Kd9mX4pL".
             less_ai: Pinterest's Less AI filter: fewer images made or changed by AI, for photos
                 of real things (an article's illustrations). With or without an `account`. Pinterest
                 applies it only to the searches it offers it on: not to one it treats as sensitive
@@ -43186,6 +45916,15 @@ class _AsyncLeboncoinSource:
         self.phones = _AsyncLeboncoinPhonesResource(client)
 
 
+class _AsyncLinkedinCommentsResource:
+    """``linkedin/comments/...``"""
+
+    list: _AsyncLinkedinCommentsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLinkedinCommentsListOperation(client)
+
+
 class _AsyncLinkedinCompaniesResource:
     """``linkedin/companies/...``"""
 
@@ -43208,26 +45947,52 @@ class _AsyncLinkedinJobsResource:
         self.search = _AsyncLinkedinJobsSearchOperation(client)
 
 
+class _AsyncLinkedinPostsResource:
+    """``linkedin/posts/...``"""
+
+    list: _AsyncLinkedinPostsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLinkedinPostsListOperation(client)
+
+
 class _AsyncLinkedinProfilesResource:
     """``linkedin/profiles/...``"""
 
+    get: _AsyncLinkedinProfilesGetOperation
     search: _AsyncLinkedinProfilesSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncLinkedinProfilesGetOperation(client)
         self.search = _AsyncLinkedinProfilesSearchOperation(client)
+
+
+class _AsyncLinkedinReactionsResource:
+    """``linkedin/reactions/...``"""
+
+    list: _AsyncLinkedinReactionsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLinkedinReactionsListOperation(client)
 
 
 class _AsyncLinkedinSource:
     """The operations on ``linkedin``."""
 
+    comments: _AsyncLinkedinCommentsResource
     companies: _AsyncLinkedinCompaniesResource
     jobs: _AsyncLinkedinJobsResource
+    posts: _AsyncLinkedinPostsResource
     profiles: _AsyncLinkedinProfilesResource
+    reactions: _AsyncLinkedinReactionsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.comments = _AsyncLinkedinCommentsResource(client)
         self.companies = _AsyncLinkedinCompaniesResource(client)
         self.jobs = _AsyncLinkedinJobsResource(client)
+        self.posts = _AsyncLinkedinPostsResource(client)
         self.profiles = _AsyncLinkedinProfilesResource(client)
+        self.reactions = _AsyncLinkedinReactionsResource(client)
 
 
 class _AsyncPinterestPinsResource:
