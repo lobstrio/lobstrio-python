@@ -4,6 +4,20 @@ All notable changes to `lobstrio`, the Python SDK and CLI of lobstr.io's API v2,
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.15.0] - 2026-12-14
+
+### Added
+
+- `linkedin/conversations/list`: its typed method, options and record.
+- `linkedin/invitations/send`: its typed method, options and record.
+- `linkedin/messages/list`: its typed method, options and record.
+- `linkedin/messages/send`: its typed method, options and record.
+- `vinted/items/get`: its typed method, options and record.
+- `vinted/items/list`: its typed method, options and record.
+- `vinted/items/search`: its typed method, options and record.
+- `vinted/members/get`: its typed method, options and record.
+- `vinted/reviews/list`: its typed method, options and record.
+
 ## [1.14.0] - 2026-12-13
 
 ### Added
@@ -184,6 +198,7 @@ The SDK of the API v2. It replaces the archived v1 CLI published as `lobstrio` 0
 - `scripts/generate.py`, which writes `src/lobstrio/_generated.py` from the OpenAPI, joining back the
   descriptions the OpenAPI cuts at a comma.
 
+[1.15.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.15.0
 [1.14.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.14.0
 [1.13.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.13.0
 [1.12.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.12.0

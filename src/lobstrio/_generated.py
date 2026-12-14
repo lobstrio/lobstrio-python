@@ -673,6 +673,22 @@ __all__ = [
     "LinkedinCompaniesSearchRecordIds",
     "LinkedinCompaniesSearchRecordInsightsItem",
     "LinkedinCompaniesSearchRecordSpellCheck",
+    "LinkedinConversationsListOptions",
+    "LinkedinConversationsListRecord",
+    "LinkedinConversationsListRecordLastMessage",
+    "LinkedinConversationsListRecordLastMessageFilesItem",
+    "LinkedinConversationsListRecordLastMessageLinksItem",
+    "LinkedinConversationsListRecordLastMessagePost",
+    "LinkedinConversationsListRecordLastMessageReactionsItem",
+    "LinkedinConversationsListRecordLastMessageSender",
+    "LinkedinConversationsListRecordLastMessageSenderIds",
+    "LinkedinConversationsListRecordParticipantsItem",
+    "LinkedinConversationsListRecordParticipantsItemIds",
+    "LinkedinConversationsListRecordStartedBy",
+    "LinkedinConversationsListRecordStartedByIds",
+    "LinkedinInvitationsSendOptions",
+    "LinkedinInvitationsSendRecord",
+    "LinkedinInvitationsSendRecordIds",
     "LinkedinJobsGetOptions",
     "LinkedinJobsGetRecord",
     "LinkedinJobsGetRecordApplicants",
@@ -687,6 +703,18 @@ __all__ = [
     "LinkedinJobsSearchRecordCompany",
     "LinkedinJobsSearchRecordHighlight",
     "LinkedinJobsSearchRecordIds",
+    "LinkedinMessagesListOptions",
+    "LinkedinMessagesListRecord",
+    "LinkedinMessagesListRecordFilesItem",
+    "LinkedinMessagesListRecordLinksItem",
+    "LinkedinMessagesListRecordPost",
+    "LinkedinMessagesListRecordReactionsItem",
+    "LinkedinMessagesListRecordSender",
+    "LinkedinMessagesListRecordSenderIds",
+    "LinkedinMessagesSendOptions",
+    "LinkedinMessagesSendRecord",
+    "LinkedinMessagesSendRecordTo",
+    "LinkedinMessagesSendRecordToIds",
     "LinkedinPostsListOptions",
     "LinkedinPostsListOptionsSort",
     "LinkedinPostsListOptionsType",
@@ -1127,6 +1155,77 @@ __all__ = [
     "TripadvisorReviewsListRecordTranslation",
     "TripadvisorReviewsListRecordVisit",
     "User",
+    "VintedItemsGetOptions",
+    "VintedItemsGetOptionsCountry",
+    "VintedItemsGetRecord",
+    "VintedItemsGetRecordBuyerProtectionDiscount",
+    "VintedItemsGetRecordBuyerProtectionDiscountFeeBeforeDiscount",
+    "VintedItemsGetRecordBuyerProtectionDiscountLowestFee30Days",
+    "VintedItemsGetRecordBuyerProtectionFee",
+    "VintedItemsGetRecordCategory",
+    "VintedItemsGetRecordConvertedPrice",
+    "VintedItemsGetRecordIds",
+    "VintedItemsGetRecordPhoto",
+    "VintedItemsGetRecordPhotosItem",
+    "VintedItemsGetRecordPrice",
+    "VintedItemsGetRecordSeller",
+    "VintedItemsGetRecordSellerBusiness",
+    "VintedItemsGetRecordSellerLocation",
+    "VintedItemsGetRecordSellerPhoto",
+    "VintedItemsGetRecordSellerRating",
+    "VintedItemsGetRecordShipping",
+    "VintedItemsGetRecordShippingPrice",
+    "VintedItemsGetRecordShippingPriceBeforeDiscount",
+    "VintedItemsGetRecordTotalPrice",
+    "VintedItemsListOptions",
+    "VintedItemsListOptionsCountry",
+    "VintedItemsListOptionsSort",
+    "VintedItemsListRecord",
+    "VintedItemsListRecordBuyerProtectionFee",
+    "VintedItemsListRecordIds",
+    "VintedItemsListRecordPhoto",
+    "VintedItemsListRecordPhotosItem",
+    "VintedItemsListRecordPrice",
+    "VintedItemsListRecordSeller",
+    "VintedItemsListRecordSellerPhoto",
+    "VintedItemsListRecordTotalPrice",
+    "VintedItemsSearchOptions",
+    "VintedItemsSearchOptionsColorsItem",
+    "VintedItemsSearchOptionsConditionsItem",
+    "VintedItemsSearchOptionsCountry",
+    "VintedItemsSearchOptionsMaterialsItem",
+    "VintedItemsSearchOptionsSort",
+    "VintedItemsSearchRecord",
+    "VintedItemsSearchRecordBuyerProtectionFee",
+    "VintedItemsSearchRecordIds",
+    "VintedItemsSearchRecordPhoto",
+    "VintedItemsSearchRecordPrice",
+    "VintedItemsSearchRecordSeller",
+    "VintedItemsSearchRecordTotalPrice",
+    "VintedMembersGetOptions",
+    "VintedMembersGetOptionsCountry",
+    "VintedMembersGetRecord",
+    "VintedMembersGetRecordBundleDiscountsItem",
+    "VintedMembersGetRecordBusiness",
+    "VintedMembersGetRecordBusinessAddress",
+    "VintedMembersGetRecordIds",
+    "VintedMembersGetRecordLocation",
+    "VintedMembersGetRecordPhoto",
+    "VintedMembersGetRecordRating",
+    "VintedMembersGetRecordRatingAutomatic",
+    "VintedMembersGetRecordRatingFromMembers",
+    "VintedReviewsListOptions",
+    "VintedReviewsListOptionsCountry",
+    "VintedReviewsListOptionsFrom",
+    "VintedReviewsListRecord",
+    "VintedReviewsListRecordAuthor",
+    "VintedReviewsListRecordAuthorPhoto",
+    "VintedReviewsListRecordIds",
+    "VintedReviewsListRecordItem",
+    "VintedReviewsListRecordMember",
+    "VintedReviewsListRecordMemberPhoto",
+    "VintedReviewsListRecordRating",
+    "VintedReviewsListRecordReply",
     "WebsitesContactsGetOptions",
     "WebsitesContactsGetRecord",
     "WebsitesContactsGetRecordEmailsItem",
@@ -1493,7 +1592,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (87), as ``source/resource/verb``.
+#: Every operation this module knows (96), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1533,8 +1632,12 @@ OPERATIONS: Tuple[str, ...] = (
     "linkedin/comments/list",
     "linkedin/companies/get",
     "linkedin/companies/search",
+    "linkedin/conversations/list",
+    "linkedin/invitations/send",
     "linkedin/jobs/get",
     "linkedin/jobs/search",
+    "linkedin/messages/list",
+    "linkedin/messages/send",
     "linkedin/posts/list",
     "linkedin/profiles/get",
     "linkedin/profiles/search",
@@ -1556,6 +1659,11 @@ OPERATIONS: Tuple[str, ...] = (
     "stackoverflow/questions/get",
     "stackoverflow/questions/search",
     "tripadvisor/reviews/list",
+    "vinted/items/get",
+    "vinted/items/list",
+    "vinted/items/search",
+    "vinted/members/get",
+    "vinted/reviews/list",
     "websites/contacts/get",
     "x/bookmarks/list",
     "x/followers/list",
@@ -11970,6 +12078,405 @@ class LinkedinCompaniesSearchRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- linkedin/conversations/list
+
+
+class LinkedinConversationsListOptions(TypedDict, total=False):
+    """The options of ``linkedin/conversations/list``."""
+
+    account: str
+    """The connected LinkedIn account whose inbox is read (GET /v2/accounts). Left out, the
+    platform takes the first of your LinkedIn accounts with a free slot, and the answer's
+    `options` says which. A cursor goes on with the account that started the list. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the account it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the most recent
+    conversations.
+    """
+
+
+class LinkedinConversationsListRecordParticipantsItemIds(TypedDict):
+    profile_id: Optional[str]
+    """A member's profile id, as `id`; null for a company."""
+    member_id: Optional[str]
+    """A member's id on LinkedIn, a number; null for a company."""
+    public_id: Optional[str]
+    """A company page's name in its address (linkedin.com/company/acme/: acme). Null for a member:
+    LinkedIn's messaging names members by their profile id only (linkedin/profiles/get gives
+    their public id).
+    """
+    company_id: Optional[str]
+    """A company page's id, a number, as linkedin/companies/get takes it; null for a member."""
+
+
+class LinkedinConversationsListRecordParticipantsItem(TypedDict):
+    type: Literal["person", "company"]
+    """A LinkedIn member, or a company page (the sender of a sponsored message)."""
+    id: str
+    """A member's profile id on LinkedIn (ACoAA...), as linkedin/profiles/get takes it and
+    linkedin/profiles/search gives it; a company page's id, a number.
+    """
+    ids: LinkedinConversationsListRecordParticipantsItemIds
+    url: Optional[str]
+    """Their profile on LinkedIn by their profile id (linkedin.com/in/ACoAA..., which opens their
+    profile), or the company's page. Null for a closed account (LinkedIn shows "LinkedIn
+    Member").
+    """
+    full_name: Optional[str]
+    """Their name, as LinkedIn shows it: Jane Doe, Acme."""
+    first_name: Optional[str]
+    """A member's first name, as LinkedIn keeps it apart; null for a company."""
+    last_name: Optional[str]
+    """A member's last name, as LinkedIn keeps it apart; null for a company."""
+    headline: Optional[str]
+    """What they say they do, under their name (Account Executive at Acme); a company's tagline."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far they are from your account: 1 (a connection), 2, or 3 (3rd and beyond). Null for
+    your account itself and a company.
+    """
+    badge: Optional[Literal["premium", "verified"]]
+    """The badge LinkedIn shows beside their name: Premium, or a verified profile; null for none."""
+    pronouns: Optional[str]
+    """The pronouns they show on their profile: He/Him, She/Her."""
+    picture_frame: Optional[Literal["open_to_work", "hiring"]]
+    """The frame on their picture: #OpenToWork, or #Hiring."""
+
+
+class LinkedinConversationsListRecordStartedByIds(TypedDict):
+    profile_id: Optional[str]
+    """A member's profile id, as `id`; null for a company."""
+    member_id: Optional[str]
+    """A member's id on LinkedIn, a number; null for a company."""
+    public_id: Optional[str]
+    """A company page's name in its address (linkedin.com/company/acme/: acme). Null for a member:
+    LinkedIn's messaging names members by their profile id only (linkedin/profiles/get gives
+    their public id).
+    """
+    company_id: Optional[str]
+    """A company page's id, a number, as linkedin/companies/get takes it; null for a member."""
+
+
+class LinkedinConversationsListRecordStartedBy(TypedDict):
+    """Who started the conversation, as LinkedIn says it, in the shape of `last_message.sender`:
+    your account (`is_self`), the other person (an InMail or a message to you), or a company
+    page.
+    """
+
+    type: Literal["person", "company"]
+    """A LinkedIn member, or a company page (the sender of a sponsored message)."""
+    id: str
+    """A member's profile id on LinkedIn (ACoAA...), as linkedin/profiles/get takes it and
+    linkedin/profiles/search gives it; a company page's id, a number.
+    """
+    ids: LinkedinConversationsListRecordStartedByIds
+    url: Optional[str]
+    """Their profile on LinkedIn by their profile id (linkedin.com/in/ACoAA..., which opens their
+    profile), or the company's page. Null for a closed account (LinkedIn shows "LinkedIn
+    Member").
+    """
+    full_name: Optional[str]
+    """Their name, as LinkedIn shows it: Jane Doe, Acme."""
+    first_name: Optional[str]
+    """A member's first name, as LinkedIn keeps it apart; null for a company."""
+    last_name: Optional[str]
+    """A member's last name, as LinkedIn keeps it apart; null for a company."""
+    headline: Optional[str]
+    """What they say they do, under their name (Account Executive at Acme); a company's tagline."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far they are from your account: 1 (a connection), 2, or 3 (3rd and beyond). Null for
+    your account itself and a company.
+    """
+    badge: Optional[Literal["premium", "verified"]]
+    """The badge LinkedIn shows beside their name: Premium, or a verified profile; null for none."""
+    pronouns: Optional[str]
+    """The pronouns they show on their profile: He/Him, She/Her."""
+    picture_frame: Optional[Literal["open_to_work", "hiring"]]
+    """The frame on their picture: #OpenToWork, or #Hiring."""
+    is_self: bool
+    """Your own account started it."""
+
+
+class LinkedinConversationsListRecordLastMessageSenderIds(TypedDict):
+    profile_id: Optional[str]
+    """A member's profile id, as `id`; null for a company."""
+    member_id: Optional[str]
+    """A member's id on LinkedIn, a number; null for a company."""
+    public_id: Optional[str]
+    """A company page's name in its address (linkedin.com/company/acme/: acme). Null for a member:
+    LinkedIn's messaging names members by their profile id only (linkedin/profiles/get gives
+    their public id).
+    """
+    company_id: Optional[str]
+    """A company page's id, a number, as linkedin/companies/get takes it; null for a member."""
+
+
+class LinkedinConversationsListRecordLastMessageSender(TypedDict):
+    """Who wrote it, as LinkedIn shows them in the conversation: your account (`is_self`), the
+    other person, or a company page (the sender of a sponsored message).
+    """
+
+    type: Literal["person", "company"]
+    """A LinkedIn member, or a company page (the sender of a sponsored message)."""
+    id: str
+    """A member's profile id on LinkedIn (ACoAA...), as linkedin/profiles/get takes it and
+    linkedin/profiles/search gives it; a company page's id, a number.
+    """
+    ids: LinkedinConversationsListRecordLastMessageSenderIds
+    url: Optional[str]
+    """Their profile on LinkedIn by their profile id (linkedin.com/in/ACoAA..., which opens their
+    profile), or the company's page. Null for a closed account (LinkedIn shows "LinkedIn
+    Member").
+    """
+    full_name: Optional[str]
+    """Their name, as LinkedIn shows it: Jane Doe, Acme."""
+    first_name: Optional[str]
+    """A member's first name, as LinkedIn keeps it apart; null for a company."""
+    last_name: Optional[str]
+    """A member's last name, as LinkedIn keeps it apart; null for a company."""
+    headline: Optional[str]
+    """What they say they do, under their name (Account Executive at Acme); a company's tagline."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far they are from your account: 1 (a connection), 2, or 3 (3rd and beyond). Null for
+    your account itself and a company.
+    """
+    badge: Optional[Literal["premium", "verified"]]
+    """The badge LinkedIn shows beside their name: Premium, or a verified profile; null for none."""
+    pronouns: Optional[str]
+    """The pronouns they show on their profile: He/Him, She/Her."""
+    picture_frame: Optional[Literal["open_to_work", "hiring"]]
+    """The frame on their picture: #OpenToWork, or #Hiring."""
+    is_self: bool
+    """The message is your own account's."""
+
+
+class LinkedinConversationsListRecordLastMessageLinksItem(TypedDict):
+    text: Optional[str]
+    url: str
+
+
+class LinkedinConversationsListRecordLastMessageFilesItem(TypedDict):
+    name: Optional[str]
+    """As it was sent: resume.pdf."""
+    media_type: Optional[str]
+    """application/pdf."""
+    size_bytes: Optional[int]
+    url: Optional[str]
+
+
+class LinkedinConversationsListRecordLastMessagePost(TypedDict):
+    """A LinkedIn post it shares; linkedin/comments/list reads its comments."""
+
+    id: str
+    """The post's activity id."""
+    url: str
+    """The post's page (linkedin.com/feed/update/urn:li:activity:<id>/)."""
+
+
+class LinkedinConversationsListRecordLastMessageReactionsItem(TypedDict):
+    emoji: str
+    count: Optional[int]
+    """How many people reacted with it."""
+    first_reacted_at: Optional[str]
+    """When the first of them reacted, UTC."""
+    has_your_reaction: bool
+    """Your account is among those who gave it."""
+
+
+class LinkedinConversationsListRecordLastMessage(TypedDict):
+    """The last message of the conversation, as the inbox shows it under the name:
+    linkedin/messages/list's record of that message but its place in a list (`object`,
+    `position`), its conversation's address (`url`, `source_url`) and `observed_at`.
+    `sender.is_self` false: the other side wrote last.
+    """
+
+    id: str
+    """The message's id on LinkedIn (2-...), as linkedin/messages/send answers it."""
+    conversation_id: str
+    """The conversation's id (2-...), as `id`: linkedin/messages/send's `conversation_id`."""
+    text: Optional[str]
+    """What it says, as written: its line breaks kept, an address written in it as it was written.
+    Null for a message without text (a shared post alone).
+    """
+    subject: Optional[str]
+    """An InMail's subject line; null for a message without one."""
+    sent_at: str
+    """When LinkedIn delivered it to the conversation, UTC."""
+    sender: LinkedinConversationsListRecordLastMessageSender
+    """Who wrote it, as LinkedIn shows them in the conversation: your account (`is_self`), the
+    other person, or a company page (the sender of a sponsored message).
+    """
+    links: List[LinkedinConversationsListRecordLastMessageLinksItem]
+    """The links LinkedIn marks in its text, in order, each with the words it is on (a sponsored
+    message's "Learn more"). An address merely written in the text stays in `text`: LinkedIn
+    marks none of those.
+    """
+    images: List[str]
+    """The images it carries: their addresses open in a browser signed in to your account."""
+    files: List[LinkedinConversationsListRecordLastMessageFilesItem]
+    """The files it carries: their addresses open in a browser signed in to your account."""
+    post: Optional[LinkedinConversationsListRecordLastMessagePost]
+    """A LinkedIn post it shares; linkedin/comments/list reads its comments."""
+    inmail_type: Optional[Literal["premium", "sales_navigator", "recruiter"]]
+    """When the message is an InMail (with its `subject`), what it was sent with: LinkedIn Premium,
+    Sales Navigator, or Recruiter. Null for a message between connections, or an answer to an
+    InMail.
+    """
+    is_edited: bool
+    """Its sender edited it after sending it (LinkedIn shows it Edited)."""
+    is_deleted: bool
+    """Its sender deleted it (LinkedIn shows it as a deleted message)."""
+    is_system: bool
+    """LinkedIn's own line in the conversation, not a person's message."""
+    reactions: List[LinkedinConversationsListRecordLastMessageReactionsItem]
+    """Its reactions, an emoji each, as LinkedIn sums them under the message; empty when none."""
+
+
+class LinkedinConversationsListRecord(TypedDict):
+    """A record of ``linkedin/conversations/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["conversation"]
+    position: int
+    """Its rank in the inbox, across pages, the most recently active first: 20 is the last of page
+    1.
+    """
+    id: str
+    """The conversation's id on LinkedIn (2-...), the one in its `url`: the `conversation_id`
+    linkedin/messages/send answers with for a message to the same person.
+    """
+    url: str
+    """The conversation on LinkedIn (linkedin.com/messaging/thread/<id>/), for your account."""
+    participants: List[LinkedinConversationsListRecordParticipantsItem]
+    """The people in the conversation but your account, as LinkedIn's messaging shows them, in the
+    shape of `last_message.sender` (linkedin/messages/list's) without `is_self`: one for a
+    conversation between two, a company page for a sponsored message.
+    """
+    started_by: Optional[LinkedinConversationsListRecordStartedBy]
+    """Who started the conversation, as LinkedIn says it, in the shape of `last_message.sender`:
+    your account (`is_self`), the other person (an InMail or a message to you), or a company
+    page.
+    """
+    last_message: Optional[LinkedinConversationsListRecordLastMessage]
+    """The last message of the conversation, as the inbox shows it under the name:
+    linkedin/messages/list's record of that message but its place in a list (`object`,
+    `position`), its conversation's address (`url`, `source_url`) and `observed_at`.
+    `sender.is_self` false: the other side wrote last.
+    """
+    unread_count: Optional[int]
+    """How many of its messages your account has not read (0 when all are read)."""
+    is_read: bool
+    """Your account has read it (false: unread, or marked unread)."""
+    tab: Optional[Literal["focused", "other"]]
+    """The tab of the inbox LinkedIn sorts it into: Focused, or Other."""
+    is_inmail: bool
+    """An InMail conversation: someone outside your connections wrote first with Premium, Sales
+    Navigator or Recruiter.
+    """
+    label: Optional[str]
+    """The label LinkedIn shows beside it, in your account's language: InMail, LinkedIn Offer (a
+    sponsored message).
+    """
+    request_status: Optional[Literal["pending", "accepted", "declined"]]
+    """Your answer to an InMail or a message request: pending (not answered yet), accepted (you
+    replied or accepted it), declined. Null for a conversation that asks none (between
+    connections).
+    """
+    is_sponsored: bool
+    """A sponsored message: an advertiser's, from a company page."""
+    is_muted: bool
+    """You muted it: LinkedIn does not notify you of its new messages."""
+    created_at: Optional[str]
+    """When the conversation started, UTC."""
+    last_activity_at: Optional[str]
+    """When it was last active (its last message, mostly), UTC: the order of the inbox."""
+    last_read_at: Optional[str]
+    """When your account last read it, UTC; null when it never opened it."""
+    source_url: str
+    """Where a person reads it on LinkedIn: the conversation."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- linkedin/invitations/send
+
+
+class _LinkedinInvitationsSendOptionsRequired(TypedDict):
+    profile: str
+    """The person to invite, as LinkedIn writes their profile: its address, copied from the browser
+    (https://www.linkedin.com/in/jane-doe/), its public id alone (jane-doe), or their profile id
+    (ACoAA...), alone or as an address: the `url` or the `id` of a person from
+    linkedin/profiles/search as it is. A company's page or a Sales Navigator lead is refused
+    with what to do (`invalid_profile`). Examples:
+    "https://www.linkedin.com/in/jane-doe-1a2b3c/", "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+    """
+    account: str
+    """The connected LinkedIn account that sends the invitation (GET /v2/accounts). Always given:
+    an invitation is never sent from an account you did not name. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class LinkedinInvitationsSendOptions(_LinkedinInvitationsSendOptionsRequired, total=False):
+    """The options of ``linkedin/invitations/send``."""
+
+    note: str
+    """A note sent with the invitation, as you write it (the spaces around it left out): 300
+    characters at most, as LinkedIn's note box takes them on an account with Premium (an emoji
+    counts as two). LinkedIn may allow fewer characters, or a few notes a month, to an account
+    without Premium: the call then fails with LinkedIn's words, nothing sent, free. Left out:
+    the invitation goes without a note. Examples: "Hi Jane, I enjoyed your talk on data
+    pipelines. I would be glad to stay in touch.".
+    """
+
+
+class LinkedinInvitationsSendRecordIds(TypedDict):
+    profile_id: str
+    """Their profile id, as `id`."""
+    member_id: str
+    """Their member id on LinkedIn, a number."""
+    public_id: str
+    """The name in their profile address (linkedin.com/in/jane-doe/)."""
+
+
+class LinkedinInvitationsSendRecord(TypedDict):
+    """A record of ``linkedin/invitations/send``. With ``fields``, only the fields asked come."""
+
+    object: Literal["invitation"]
+    id: str
+    """The invited person's profile id on LinkedIn (ACoAA...), as linkedin/profiles/get and
+    linkedin/profiles/search give it: an account has one invitation at a time to a person.
+    """
+    ids: LinkedinInvitationsSendRecordIds
+    url: str
+    """Their profile on LinkedIn: linkedin.com/in/<public id>/, whichever you passed."""
+    full_name: str
+    """Their name, as their profile shows it (Jane Doe)."""
+    first_name: str
+    """Their first name, as LinkedIn keeps it apart."""
+    last_name: str
+    """Their last name, as LinkedIn keeps it apart."""
+    status: Literal["pending"]
+    """LinkedIn shows the invitation pending: sent, not accepted yet."""
+    note: Optional[str]
+    """The note sent with the invitation, as sent (the spaces around it left out); null for an
+    invitation without a note.
+    """
+    following: bool
+    """Whether your account follows them now, as LinkedIn says once the invitation is sent:
+    LinkedIn makes the account that invites someone follow them.
+    """
+    source_url: str
+    """Their profile page, where the invitation was sent from."""
+    observed_at: str
+    """When LinkedIn said the invitation was sent, UTC."""
+
+
 # -- linkedin/jobs/get
 
 
@@ -12202,6 +12709,257 @@ class LinkedinJobsSearchRecord(TypedDict):
     source_url: str
     """The search on LinkedIn, where a person sees these jobs."""
     observed_at: str
+
+
+# -- linkedin/messages/list
+
+
+class _LinkedinMessagesListOptionsRequired(TypedDict):
+    conversation: str
+    """The conversation whose messages are listed: its id (2-...) or its address on LinkedIn
+    (https://www.linkedin.com/messaging/thread/<id>/), as linkedin/messages/send gives them in
+    `conversation_id` and `url`. Another address is refused with what to do (`invalid_input`).
+    Examples: "2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==",
+    "https://www.linkedin.com/messaging/thread/2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==/".
+    """
+
+
+class LinkedinMessagesListOptions(_LinkedinMessagesListOptionsRequired, total=False):
+    """The options of ``linkedin/messages/list``."""
+
+    account: str
+    """The connected LinkedIn account the conversation is in (GET /v2/accounts). Left out, the
+    platform takes the first of your LinkedIn accounts with a free slot: with several, name the
+    one the conversation is in. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the conversation it
+    was given with (otherwise `invalid_cursor`). Leave it out to start at the newest messages.
+    """
+
+
+class LinkedinMessagesListRecordSenderIds(TypedDict):
+    profile_id: Optional[str]
+    """A member's profile id, as `id`; null for a company."""
+    member_id: Optional[str]
+    """A member's id on LinkedIn, a number; null for a company."""
+    public_id: Optional[str]
+    """A company page's name in its address (linkedin.com/company/acme/: acme). Null for a member:
+    LinkedIn's messaging names members by their profile id only (linkedin/profiles/get gives
+    their public id).
+    """
+    company_id: Optional[str]
+    """A company page's id, a number, as linkedin/companies/get takes it; null for a member."""
+
+
+class LinkedinMessagesListRecordSender(TypedDict):
+    """Who wrote it, as LinkedIn shows them in the conversation: your account (`is_self`), the
+    other person, or a company page (the sender of a sponsored message).
+    """
+
+    type: Literal["person", "company"]
+    """A LinkedIn member, or a company page (the sender of a sponsored message)."""
+    id: str
+    """A member's profile id on LinkedIn (ACoAA...), as linkedin/profiles/get takes it and
+    linkedin/profiles/search gives it; a company page's id, a number.
+    """
+    ids: LinkedinMessagesListRecordSenderIds
+    url: Optional[str]
+    """Their profile on LinkedIn by their profile id (linkedin.com/in/ACoAA..., which opens their
+    profile), or the company's page. Null for a closed account (LinkedIn shows "LinkedIn
+    Member").
+    """
+    full_name: Optional[str]
+    """Their name, as LinkedIn shows it: Jane Doe, Acme."""
+    first_name: Optional[str]
+    """A member's first name, as LinkedIn keeps it apart; null for a company."""
+    last_name: Optional[str]
+    """A member's last name, as LinkedIn keeps it apart; null for a company."""
+    headline: Optional[str]
+    """What they say they do, under their name (Account Executive at Acme); a company's tagline."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far they are from your account: 1 (a connection), 2, or 3 (3rd and beyond). Null for
+    your account itself and a company.
+    """
+    badge: Optional[Literal["premium", "verified"]]
+    """The badge LinkedIn shows beside their name: Premium, or a verified profile; null for none."""
+    pronouns: Optional[str]
+    """The pronouns they show on their profile: He/Him, She/Her."""
+    picture_frame: Optional[Literal["open_to_work", "hiring"]]
+    """The frame on their picture: #OpenToWork, or #Hiring."""
+    is_self: bool
+    """The message is your own account's."""
+
+
+class LinkedinMessagesListRecordLinksItem(TypedDict):
+    text: Optional[str]
+    url: str
+
+
+class LinkedinMessagesListRecordFilesItem(TypedDict):
+    name: Optional[str]
+    """As it was sent: resume.pdf."""
+    media_type: Optional[str]
+    """application/pdf."""
+    size_bytes: Optional[int]
+    url: Optional[str]
+
+
+class LinkedinMessagesListRecordPost(TypedDict):
+    """A LinkedIn post it shares; linkedin/comments/list reads its comments."""
+
+    id: str
+    """The post's activity id."""
+    url: str
+    """The post's page (linkedin.com/feed/update/urn:li:activity:<id>/)."""
+
+
+class LinkedinMessagesListRecordReactionsItem(TypedDict):
+    emoji: str
+    count: Optional[int]
+    """How many people reacted with it."""
+    first_reacted_at: Optional[str]
+    """When the first of them reacted, UTC."""
+    has_your_reaction: bool
+    """Your account is among those who gave it."""
+
+
+class LinkedinMessagesListRecord(TypedDict):
+    """A record of ``linkedin/messages/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["message"]
+    position: int
+    """Its rank from the newest, across pages: 1 is the last message of the conversation."""
+    id: str
+    """The message's id on LinkedIn (2-...), as linkedin/messages/send answers it."""
+    conversation_id: str
+    """The conversation's id (2-...), the one asked: linkedin/messages/send's `conversation_id`."""
+    text: Optional[str]
+    """What it says, as written: its line breaks kept, an address written in it as it was written.
+    Null for a message without text (a shared post alone).
+    """
+    subject: Optional[str]
+    """An InMail's subject line; null for a message without one."""
+    sent_at: str
+    """When LinkedIn delivered it to the conversation, UTC."""
+    sender: LinkedinMessagesListRecordSender
+    """Who wrote it, as LinkedIn shows them in the conversation: your account (`is_self`), the
+    other person, or a company page (the sender of a sponsored message).
+    """
+    links: List[LinkedinMessagesListRecordLinksItem]
+    """The links LinkedIn marks in its text, in order, each with the words it is on (a sponsored
+    message's "Learn more"). An address merely written in the text stays in `text`: LinkedIn
+    marks none of those.
+    """
+    images: List[str]
+    """The images it carries: their addresses open in a browser signed in to your account."""
+    files: List[LinkedinMessagesListRecordFilesItem]
+    """The files it carries: their addresses open in a browser signed in to your account."""
+    post: Optional[LinkedinMessagesListRecordPost]
+    """A LinkedIn post it shares; linkedin/comments/list reads its comments."""
+    inmail_type: Optional[Literal["premium", "sales_navigator", "recruiter"]]
+    """When the message is an InMail (with its `subject`), what it was sent with: LinkedIn Premium,
+    Sales Navigator, or Recruiter. Null for a message between connections, or an answer to an
+    InMail.
+    """
+    is_edited: bool
+    """Its sender edited it after sending it (LinkedIn shows it Edited)."""
+    is_deleted: bool
+    """Its sender deleted it (LinkedIn shows it as a deleted message)."""
+    is_system: bool
+    """LinkedIn's own line in the conversation, not a person's message."""
+    reactions: List[LinkedinMessagesListRecordReactionsItem]
+    """Its reactions, an emoji each, as LinkedIn sums them under the message; empty when none."""
+    url: str
+    """The conversation on LinkedIn (linkedin.com/messaging/thread/<conversation_id>/), for your
+    account.
+    """
+    source_url: str
+    """The conversation on LinkedIn, where the message is read."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- linkedin/messages/send
+
+
+class LinkedinMessagesSendOptions(TypedDict):
+    """The options of ``linkedin/messages/send``."""
+
+    profile: str
+    """The connection to write to, as LinkedIn writes their profile: its address, copied from the
+    browser (https://www.linkedin.com/in/jane-doe/), its public id alone (jane-doe), or their
+    profile id (ACoAA...), alone or as an address: the `url` or the `id` of a person from
+    linkedin/profiles/search as it is. A company's page or a Sales Navigator lead is refused
+    with what to do (`invalid_profile`). Examples:
+    "https://www.linkedin.com/in/jane-doe-1a2b3c/", "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+    """
+    text: str
+    """The message, as the person reading it will see it: plain text, line breaks kept, the spaces
+    around it left out. Fewer than 8,000 characters (7,999 at most, an emoji counts as two), as
+    LinkedIn's message box takes it. Examples: "Hi Jane, thanks for connecting! Would you have
+    15 minutes this week to talk about your data pipelines?".
+    """
+    account: str
+    """The connected LinkedIn account that writes, the one the person is a connection of (GET
+    /v2/accounts). Always given: a message is never sent from an account you did not name.
+    Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class LinkedinMessagesSendRecordToIds(TypedDict):
+    profile_id: str
+    """Their profile id, as `id`."""
+    member_id: str
+    """Their member id on LinkedIn, a number."""
+    public_id: str
+    """The name in their profile address (linkedin.com/in/jane-doe/)."""
+
+
+class LinkedinMessagesSendRecordTo(TypedDict):
+    """The connection the message was sent to, as linkedin/profiles/get names them."""
+
+    id: str
+    """Their profile id on LinkedIn (ACoAA...), as linkedin/profiles/get and
+    linkedin/profiles/search give it.
+    """
+    ids: LinkedinMessagesSendRecordToIds
+    url: str
+    """Their profile on LinkedIn: linkedin.com/in/<public id>/, whichever you passed."""
+    full_name: str
+    """Their name, as their profile shows it (Jane Doe)."""
+    first_name: str
+    """Their first name, as LinkedIn keeps it apart."""
+    last_name: str
+    """Their last name, as LinkedIn keeps it apart."""
+
+
+class LinkedinMessagesSendRecord(TypedDict):
+    """A record of ``linkedin/messages/send``. With ``fields``, only the fields asked come."""
+
+    object: Literal["message"]
+    id: str
+    """The message's id on LinkedIn (2-...), as its conversation keeps it."""
+    conversation_id: str
+    """The id of the conversation the message is in (2-...), the one in its `url`: the same for
+    every message to the same person, the first one included.
+    """
+    to: LinkedinMessagesSendRecordTo
+    """The connection the message was sent to, as linkedin/profiles/get names them."""
+    text: str
+    """The message as sent (the spaces around it left out)."""
+    sent_at: str
+    """When LinkedIn delivered it to the conversation, UTC."""
+    url: str
+    """The conversation on LinkedIn (linkedin.com/messaging/thread/<conversation_id>/), for your
+    account.
+    """
+    source_url: str
+    """Their profile page, where the message was sent from."""
+    observed_at: str
+    """When LinkedIn said the message was sent, UTC."""
 
 
 # -- linkedin/posts/list
@@ -13587,11 +14345,12 @@ class PinterestPinsGetOptions(TypedDict):
 
     pin: str
     """The pin: its number (1109855901966859324), an ad's id (AQ..., from pinterest/pins/search
-    with an account), or its address as the browser shows it, on any of Pinterest's domains
-    (pinterest.com/pin/1109855901966859324/, pinterest.fr/pin/...). A pin.it short link is not
-    taken: open it and copy the page's address. The id Pinterest gives some pins of a search
-    signed out (e1_...) opens no pin (`invalid_pin`). Examples: "1109855901966859324",
-    "https://www.pinterest.com/pin/1109855901966859324/".
+    with an account), its address as the browser shows it, on any of Pinterest's domains
+    (pinterest.com/pin/1109855901966859324/, pinterest.fr/pin/...), or the short link
+    Pinterest's app shares (pin.it/2qT5W5nNc). A pin.it link that leads to a board or a profile
+    is no pin's (`invalid_pin`). The id Pinterest gives some pins of a search signed out
+    (e1_...) opens no pin (`invalid_pin`). Examples: "1109855901966859324",
+    "https://www.pinterest.com/pin/1109855901966859324/", "https://pin.it/2qT5W5nNc".
     """
 
 
@@ -19099,6 +19858,1394 @@ class TripadvisorReviewsListRecord(TypedDict):
     """The place's page on Tripadvisor."""
     observed_at: str
     """When it was read, UTC."""
+
+
+# -- vinted/items/get
+
+
+VintedItemsGetOptionsCountry = Literal[
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "PL",
+    "PT",
+    "AT",
+    "LU",
+    "IE",
+    "LT",
+    "LV",
+    "EE",
+    "FI",
+    "SE",
+    "DK",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "HR",
+    "SI",
+    "GR",
+    "BG",
+    "AU",
+    "US",
+]
+
+
+class _VintedItemsGetOptionsRequired(TypedDict):
+    item: Union[str, int]
+    """The item: its id (vinted/items/search's `id`, 11203510085) or the link of its page on any
+    Vinted site, as the browser shows it (https://www.vinted.fr/items/11196025326-robe-zara). It
+    is read on the site `country` names, whatever site its link is on: an item is one across
+    Vinted's sites. Examples: "11203510085",
+    "https://www.vinted.co.uk/items/11210213915-nike-air-max-97".
+    """
+
+
+class VintedItemsGetOptions(_VintedItemsGetOptionsRequired, total=False):
+    """The options of ``vinted/items/get``."""
+
+    country: VintedItemsGetOptionsCountry
+    """The Vinted site to read the item on, by its country (ISO 3166-1): GB is vinted.co.uk, FR
+    vinted.fr, US vinted.com. The site sets the currency of the Buyer Protection fee, the total
+    and the postage, and the system of the size (a trainer's 8 on vinted.co.uk is 42 on
+    vinted.fr); the price stays the seller's. Default: "GB".
+    """
+
+
+class VintedItemsGetRecordCategory(TypedDict):
+    """Its category in Vinted's catalogue."""
+
+    id: Optional[str]
+    """Vinted's id for it (1242), which vinted/items/search's `categories` takes."""
+    title: Optional[str]
+    """Its name, in English (Trainers)."""
+    path: List[str]
+    """The categories it is under, from the top, itself last ([Men, Shoes, Trainers])."""
+    url: Optional[str]
+    """Its page on the site read (https://www.vinted.co.uk/catalog/1242-trainers)."""
+
+
+class VintedItemsGetRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The seller's price (28.00)."""
+    currency: Optional[str]
+    """ISO 4217, the seller's own currency (GBP for a seller on vinted.co.uk), whatever the site
+    read.
+    """
+
+
+class VintedItemsGetRecordConvertedPrice(TypedDict):
+    """The price in the site's currency, for an item its seller sells in another (33.93 EUR for a
+    28.00 GBP item read on vinted.fr): what `total_price` adds the fee to; null when the
+    seller's currency is the site's.
+    """
+
+    amount: Optional[float]
+    currency: Optional[str]
+    """ISO 4217, the site's own currency."""
+
+
+class VintedItemsGetRecordBuyerProtectionFee(TypedDict):
+    amount: Optional[float]
+    """Vinted's Buyer Protection fee a buyer pays on top of the price, for this item on the site
+    read (2.10 on a 28.00 GBP item).
+    """
+    currency: Optional[str]
+    """ISO 4217, the site's own currency."""
+
+
+class VintedItemsGetRecordBuyerProtectionDiscountFeeBeforeDiscount(TypedDict):
+    """The fee without the discount (3.40 EUR)."""
+
+    amount: Optional[float]
+    currency: Optional[str]
+
+
+class VintedItemsGetRecordBuyerProtectionDiscountLowestFee30Days(TypedDict):
+    """The lowest fee of the last 30 days, as the law of the EU asks a discount to say (3.40 EUR)."""
+
+    amount: Optional[float]
+    currency: Optional[str]
+
+
+class VintedItemsGetRecordBuyerProtectionDiscount(TypedDict):
+    """Vinted's discount on the Buyer Protection fee, when one runs on the site read (vinted.de,
+    14/12: from 1 July 2025 to 1 January 2027); null when none does.
+    """
+
+    percent: Optional[float]
+    """How much it takes off this item's fee, in percent (0 for an item it does not cover)."""
+    is_free: bool
+    """It waives the fee for this item."""
+    fee_before_discount: Optional[VintedItemsGetRecordBuyerProtectionDiscountFeeBeforeDiscount]
+    """The fee without the discount (3.40 EUR)."""
+    lowest_fee_30_days: Optional[VintedItemsGetRecordBuyerProtectionDiscountLowestFee30Days]
+    """The lowest fee of the last 30 days, as the law of the EU asks a discount to say (3.40 EUR)."""
+    starts_at: Optional[str]
+    """When the discount started, UTC (2025-07-01T14:00:00Z)."""
+    ends_at: Optional[str]
+    """When it ends, UTC (2027-01-01T00:00:00Z)."""
+    url: Optional[str]
+    """Vinted's page on the discount, on the site read
+    (https://www.vinted.de/available_discounts?id[]=...).
+    """
+
+
+class VintedItemsGetRecordTotalPrice(TypedDict):
+    """What a buyer pays for it before postage, in the site's currency: on another country's site,
+    not `price`'s (36.33 EUR for a 28.00 GBP item read on vinted.fr).
+    """
+
+    amount: Optional[float]
+    """The price (`converted_price` when there is one) and the Buyer Protection fee added up,
+    postage aside (30.10 for a 28.00 GBP item).
+    """
+    currency: Optional[str]
+    """ISO 4217, the site's own currency."""
+
+
+class VintedItemsGetRecordShippingPrice(TypedDict):
+    """The lowest postage a buyer pays for it, Vinted's discounts on postage applied (0.00 GBP on
+    vinted.co.uk, 14/12, from 2.29 before them).
+    """
+
+    amount: Optional[float]
+    currency: Optional[str]
+    """ISO 4217, the site's own currency."""
+
+
+class VintedItemsGetRecordShippingPriceBeforeDiscount(TypedDict):
+    """The lowest postage before those discounts (2.29 GBP)."""
+
+    amount: Optional[float]
+    currency: Optional[str]
+
+
+class VintedItemsGetRecordShipping(TypedDict):
+    """Its postage to a buyer of the site read; null when Vinted gives none there (a UK item read
+    on vinted.fr, 14/12).
+    """
+
+    price: Optional[VintedItemsGetRecordShippingPrice]
+    """The lowest postage a buyer pays for it, Vinted's discounts on postage applied (0.00 GBP on
+    vinted.co.uk, 14/12, from 2.29 before them).
+    """
+    price_before_discount: Optional[VintedItemsGetRecordShippingPriceBeforeDiscount]
+    """The lowest postage before those discounts (2.29 GBP)."""
+    discount_percent: Optional[float]
+    """The discount on that postage, in percent (100 on vinted.co.uk, 14/12; 0 for none)."""
+    max_discount_percent: Optional[float]
+    """The most Vinted's postage discount takes off any of the item's postage options, in percent
+    (Up to 100% off postage).
+    """
+    is_free: bool
+    """Its postage is free, whatever option the buyer picks."""
+    has_options: bool
+    """A buyer picks among several postage options (carriers, home or pick-up point)."""
+    delivery: Optional[str]
+    """Where it can be sent: home (the buyer's address), pickup_point (a pick-up point or a
+    locker), home_or_pickup_point (either, as the buyer picks); null when Vinted does not say
+    (vinted.de, 14/12).
+    """
+
+
+class VintedItemsGetRecordPhoto(TypedDict):
+    """The item's main photo, the first of `photos`; null for an item without one."""
+
+    url: str
+    """The photo, 800 pixels on its longest side at most."""
+    width: Optional[int]
+    """The width of the photo at its full size, in pixels (1594)."""
+    height: Optional[int]
+    """Its height at its full size, in pixels."""
+
+
+class VintedItemsGetRecordPhotosItem(TypedDict):
+    url: str
+    """The photo, 800 pixels on its longest side at most."""
+    width: Optional[int]
+    """Its width at its full size, in pixels."""
+    height: Optional[int]
+    """Its height at its full size, in pixels."""
+
+
+class VintedItemsGetRecordSellerPhoto(TypedDict):
+    """Their profile photo; null when they have none."""
+
+    url: str
+    """The photo, 800 pixels on its longest side at most."""
+
+
+class VintedItemsGetRecordSellerRating(TypedDict):
+    """Their reviews' rating, as buyers and sellers left them; null for a member nobody reviewed
+    yet.
+    """
+
+    value: Optional[float]
+    """Out of 5, to one decimal, as their stars say it (4.9)."""
+    scale: Literal[5]
+    """The best possible value: ratings from other sites compare once divided by it."""
+    count: int
+    """How many reviews they have (787)."""
+
+
+class VintedItemsGetRecordSellerLocation(TypedDict):
+    """Where a business seller says it is (Newcastle upon Tyne, United Kingdom); null for a seller
+    who sells as a person.
+    """
+
+    city: Optional[str]
+    """The town (Newcastle upon Tyne)."""
+    country: Optional[str]
+    """The country's name, in English (United Kingdom)."""
+    country_code: Optional[str]
+    """ISO 3166-1, upper case (GB); null for a country without a Vinted site."""
+
+
+class VintedItemsGetRecordSellerBusiness(TypedDict):
+    """A business seller's details, in vinted/members/get's `business` shape (which adds its
+    registrar, phone and address); null for a seller who sells as a person.
+    """
+
+    id: Optional[str]
+    """Vinted's id for the business account (9586528)."""
+    name: Optional[str]
+    """The name it sells under, its profile's title (TheShoeSpot)."""
+    legal_name: Optional[str]
+    """Its registered name (DS STOCKED LTD)."""
+    type: Optional[str]
+    """As Vinted files it: legal_business (a company) or sole_trader (a person trading in their own
+    name).
+    """
+    registration_number: Optional[str]
+    """Its company number (17132408, a UK company's at Companies House)."""
+    country_code: Optional[str]
+    """The country it is registered in, ISO 3166-1 (GB)."""
+    email: Optional[str]
+    """The business's email (hello@acme-vintage.example)."""
+
+
+class VintedItemsGetRecordSeller(TypedDict):
+    id: str
+    """Vinted's id for the member who sells it (306759104), the same on every site;
+    vinted/members/get takes it.
+    """
+    login: Optional[str]
+    """Their login (diyard71); null for a business seller (Pro), whom the item names only by its
+    business's name: `business.name` (TheShoeSpot).
+    """
+    is_business: bool
+    """They sell as a business (Pro on Vinted)."""
+    url: str
+    """Their profile on the site read (https://www.vinted.co.uk/member/306759104)."""
+    photo: Optional[VintedItemsGetRecordSellerPhoto]
+    """Their profile photo; null when they have none."""
+    rating: Optional[VintedItemsGetRecordSellerRating]
+    """Their reviews' rating, as buyers and sellers left them; null for a member nobody reviewed
+    yet.
+    """
+    badges: List[str]
+    """Their badges, each as a code, as vinted/members/get writes them: frequent_uploads (Frequent
+    uploads), quick_replier (Quick replier), speedy_shipping (Speedy shipping); [] for none.
+    """
+    location: Optional[VintedItemsGetRecordSellerLocation]
+    """Where a business seller says it is (Newcastle upon Tyne, United Kingdom); null for a seller
+    who sells as a person.
+    """
+    last_seen_ago: Optional[str]
+    """How long ago they were last on Vinted, in English words, at `observed_at` (13 min ago, 3
+    hours ago).
+    """
+    business: Optional[VintedItemsGetRecordSellerBusiness]
+    """A business seller's details, in vinted/members/get's `business` shape (which adds its
+    registrar, phone and address); null for a seller who sells as a person.
+    """
+
+
+class VintedItemsGetRecordIds(TypedDict):
+    item_id: str
+    """The item's id again."""
+    seller_id: Optional[str]
+    """The seller's id again."""
+
+
+class VintedItemsGetRecord(TypedDict):
+    """A record of ``vinted/items/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["item"]
+    """The kind of record: an item on Vinted."""
+    id: str
+    """Vinted's id for the item (11203510085), the same on every site."""
+    url: str
+    """The item's page on the site read
+    (https://www.vinted.co.uk/items/11210213915-nike-air-max-97).
+    """
+    title: Optional[str]
+    """The title, as its seller wrote it (Nike Air Max 97)."""
+    description: Optional[str]
+    """The description, as its seller wrote it, its line breaks kept (Size 8, worn twice)."""
+    brand: Optional[str]
+    """The brand the seller gave (Nike, Levi's); null when they gave none (a lamp, a homemade
+    dress).
+    """
+    brand_id: Optional[str]
+    """Vinted's id for the brand (53 for Nike), which vinted/items/search's `brands` takes; null
+    without a brand.
+    """
+    brand_wikidata_url: Optional[str]
+    """The brand's page on Wikidata, as Vinted links it (https://www.wikidata.org/wiki/Q483915 for
+    Nike); null for a brand Vinted links to none, an item without a brand, and a sold item.
+    """
+    size: Optional[str]
+    """The size the seller gave, as the site read writes it, in that site's own system and without
+    it named: 8 on vinted.co.uk is a UK 8, the same trainer reads 42 on vinted.fr (M, W33, S);
+    null for an item without one (a lamp, a book).
+    """
+    condition: Optional[str]
+    """The condition its seller picked among Vinted's five, as a code: new_with_tags (New with
+    tags), new_without_tags (New without tags), very_good (Very good), good (Good), satisfactory
+    (Satisfactory).
+    """
+    colors: List[str]
+    """Its colours, as codes of vinted/items/search's `colors` (green, black, light_blue), in its
+    seller's order; [] for none.
+    """
+    materials: List[str]
+    """Its materials, as codes of vinted/items/search's `materials` (cotton, polyester,
+    faux_leather); [] when its seller gave none.
+    """
+    category: Optional[VintedItemsGetRecordCategory]
+    """Its category in Vinted's catalogue."""
+    price: Optional[VintedItemsGetRecordPrice]
+    converted_price: Optional[VintedItemsGetRecordConvertedPrice]
+    """The price in the site's currency, for an item its seller sells in another (33.93 EUR for a
+    28.00 GBP item read on vinted.fr): what `total_price` adds the fee to; null when the
+    seller's currency is the site's.
+    """
+    buyer_protection_fee: Optional[VintedItemsGetRecordBuyerProtectionFee]
+    buyer_protection_discount: Optional[VintedItemsGetRecordBuyerProtectionDiscount]
+    """Vinted's discount on the Buyer Protection fee, when one runs on the site read (vinted.de,
+    14/12: from 1 July 2025 to 1 January 2027); null when none does.
+    """
+    total_price: Optional[VintedItemsGetRecordTotalPrice]
+    """What a buyer pays for it before postage, in the site's currency: on another country's site,
+    not `price`'s (36.33 EUR for a 28.00 GBP item read on vinted.fr).
+    """
+    shipping: Optional[VintedItemsGetRecordShipping]
+    """Its postage to a buyer of the site read; null when Vinted gives none there (a UK item read
+    on vinted.fr, 14/12).
+    """
+    is_pickup_only: bool
+    """Its buyer collects it in person from its seller: it is not shipped (Pick up at Manchester,
+    or No shipping).
+    """
+    favourite_count: Optional[int]
+    """How many members saved it to their favourites (52)."""
+    is_sold: bool
+    """It is sold (Sold): no one can buy it any more."""
+    is_reserved: bool
+    """Its seller reserved it for one buyer: no one else can buy it while it is (Reserved)."""
+    is_buyable: bool
+    """Vinted takes an order for it now: false once it is sold or reserved."""
+    uploaded_ago: Optional[str]
+    """How long ago its seller uploaded it, in English words, at `observed_at` (5 hours ago, 3
+    weeks ago).
+    """
+    photo: Optional[VintedItemsGetRecordPhoto]
+    """The item's main photo, the first of `photos`; null for an item without one."""
+    photos: List[VintedItemsGetRecordPhotosItem]
+    """Every photo of the item, in its seller's order, the main one first (1 to 10 on the items
+    read, 14/12); [] for none.
+    """
+    seller: Optional[VintedItemsGetRecordSeller]
+    ids: VintedItemsGetRecordIds
+    source_url: str
+    """The item's page these values were read from, on the site read."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- vinted/items/list
+
+
+VintedItemsListOptionsCountry = Literal[
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "PL",
+    "PT",
+    "AT",
+    "LU",
+    "IE",
+    "LT",
+    "LV",
+    "EE",
+    "FI",
+    "SE",
+    "DK",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "HR",
+    "SI",
+    "GR",
+    "BG",
+    "AU",
+    "US",
+]
+
+
+VintedItemsListOptionsSort = Literal["relevance", "newest", "price_low", "price_high"]
+
+
+class _VintedItemsListOptionsRequired(TypedDict):
+    member: Union[str, int]
+    """The member, however you know them: their id (3220765010: an item's `seller.id`), the link of
+    their profile on any Vinted site (https://www.vinted.com/member/3220765010-chris_terrones),
+    or their login (chris_terrones, with or without its @), looked up in the member search of
+    the site `country` names, its case aside. A link's site does not set `country`: give it too
+    (vinted.co.uk: GB, vinted.com: US). A login of digits alone is read as an id. A login the
+    search does not find answers `member_not_found` (free); an id Vinted does not know answers
+    an empty list, as a member with nothing for sale does. Examples: "3220765010",
+    "https://www.vinted.com/member/3220765010-chris_terrones", "chris_terrones".
+    """
+
+
+class VintedItemsListOptions(_VintedItemsListOptionsRequired, total=False):
+    """The options of ``vinted/items/list``."""
+
+    country: VintedItemsListOptionsCountry
+    """The Vinted site to read the items on, by its country (ISO 3166-1): GB vinted.co.uk, US
+    vinted.com, FR vinted.fr, DE vinted.de... A member's items are the same on every site. The
+    site sets each item's `url`, the system of its `size` (a UK 8 trainer is 42 on vinted.fr)
+    and the currency of its `buyer_protection_fee` and `total_price`, while `price` stays in the
+    member's own currency: give the country of the member's own site (the one of their profile's
+    link) for all three in one currency. Read on another site, an item of a UK member is a price
+    of 28.00 GBP, a fee of 2.40 EUR and a total of 30.40 EUR, the two numbers added up as Vinted
+    gives them. A login is looked up on this site. Vinted's labels are read in English on every
+    site; what sellers write stays as they wrote it. Default: "GB".
+    """
+    sort: VintedItemsListOptionsSort
+    """The list's order, among the four Vinted offers for a member's items: relevance (the default,
+    Vinted's own), newest (the latest listed first), price_low (cheapest first, on `price`),
+    price_high (dearest first). Items of the same price come in Vinted's own order, not by date.
+    Default: "relevance".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the member and
+    order it was given with (otherwise `invalid_cursor`). Leave it out to start at the first
+    item.
+    """
+
+
+class VintedItemsListRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The seller's price."""
+    currency: Optional[str]
+    """ISO 4217, the member's own currency (USD, GBP, EUR...), whatever the site read."""
+
+
+class VintedItemsListRecordBuyerProtectionFee(TypedDict):
+    amount: Optional[float]
+    """Vinted's Buyer Protection fee a buyer pays on top of the price, for this item on the site
+    read: on vinted.co.uk and vinted.com mostly 0.70 and 5% of the price (2.10 on a 28.00 item),
+    less on some items (0.46 on a 2.00 GBP item, where others of that price have 0.80).
+    """
+    currency: Optional[str]
+    """ISO 4217, the site's own currency."""
+
+
+class VintedItemsListRecordTotalPrice(TypedDict):
+    amount: Optional[float]
+    """The price and the Buyer Protection fee added up, shipping aside (21.70 for a 20.00 USD
+    item).
+    """
+    currency: Optional[str]
+    """ISO 4217, the fee's: the site's own currency."""
+
+
+class VintedItemsListRecordPhoto(TypedDict):
+    """The item's main photo, the first of `photos`."""
+
+    url: str
+    """The photo, 800 pixels on its longest side at most."""
+    full_size_url: Optional[str]
+    """The same photo at its full size."""
+    width: Optional[int]
+    """The width of `url`'s image, in pixels."""
+    height: Optional[int]
+    """Its height, in pixels."""
+    dominant_color: Optional[str]
+    """Its dominant colour, in hex (#817667)."""
+
+
+class VintedItemsListRecordPhotosItem(TypedDict):
+    url: str
+    full_size_url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+    dominant_color: Optional[str]
+
+
+class VintedItemsListRecordSellerPhoto(TypedDict):
+    """Their profile photo; null when they have none."""
+
+    url: str
+    """The photo, 800 pixels on its longest side at most."""
+    full_size_url: Optional[str]
+    """The same photo at its full size."""
+    width: Optional[int]
+    """The width of `url`'s image, in pixels."""
+    height: Optional[int]
+    """Its height, in pixels."""
+
+
+class VintedItemsListRecordSeller(TypedDict):
+    id: str
+    """Vinted's id for the member who sells it, the same on every site."""
+    login: Optional[str]
+    """Their login (chris_terrones)."""
+    is_business: bool
+    """They sell as a business (Pro on Vinted)."""
+    url: str
+    """Their profile on the Vinted site read."""
+    photo: Optional[VintedItemsListRecordSellerPhoto]
+    """Their profile photo; null when they have none."""
+
+
+class VintedItemsListRecordIds(TypedDict):
+    item_id: str
+    """The item's id again."""
+    seller_id: Optional[str]
+    """The seller's id again."""
+
+
+class VintedItemsListRecord(TypedDict):
+    """A record of ``vinted/items/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["item"]
+    """The kind of record: an item for sale on Vinted."""
+    id: str
+    """Vinted's id for the item (10997587177)."""
+    position: int
+    """Its place in the list, across pages (page 2 starts at 97)."""
+    title: Optional[str]
+    """The title, as its seller wrote it."""
+    url: Optional[str]
+    """The item's page on the Vinted site read."""
+    brand: Optional[str]
+    """The brand the seller gave (Nike, Levi's); null when they gave none (a lamp, a homemade
+    dress).
+    """
+    size: Optional[str]
+    """The size the seller gave, in the site's own systems for it (W33, S / UK 8-10, M / 38 / 10; a
+    trainer's 8 on vinted.co.uk is 42 on vinted.fr); null for an item without one (a book, a
+    lamp).
+    """
+    condition: Optional[str]
+    """The condition its seller picked among Vinted's five, as a code: new_with_tags (New with
+    tags), new_without_tags (New without tags), very_good (Very good), good (Good), satisfactory
+    (Satisfactory). A title can say other words (Excellent); this is the item's condition on
+    Vinted.
+    """
+    price: Optional[VintedItemsListRecordPrice]
+    buyer_protection_fee: Optional[VintedItemsListRecordBuyerProtectionFee]
+    total_price: Optional[VintedItemsListRecordTotalPrice]
+    favourite_count: Optional[int]
+    """How many members saved it to their favourites."""
+    is_reserved: bool
+    """Its seller reserved it for one buyer: no one else can buy it while it is (Reserved)."""
+    is_buyable: bool
+    """Vinted takes an order for it now."""
+    is_heavy_bulky: bool
+    """Vinted files it as heavy or bulky (a sofa, a bicycle), shipped with its options for large
+    items.
+    """
+    photo: Optional[VintedItemsListRecordPhoto]
+    """The item's main photo, the first of `photos`."""
+    photos: List[VintedItemsListRecordPhotosItem]
+    """Every photo of the item, in its seller's order, the main one first (1 to 20 on the items
+    read); [] for none.
+    """
+    seller: Optional[VintedItemsListRecordSeller]
+    ids: VintedItemsListRecordIds
+    source_url: str
+    """The member's profile these items were read from, on the Vinted site read."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- vinted/items/search
+
+
+VintedItemsSearchOptionsCountry = Literal[
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "PL",
+    "PT",
+    "AT",
+    "LU",
+    "IE",
+    "LT",
+    "LV",
+    "EE",
+    "FI",
+    "SE",
+    "DK",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "HR",
+    "SI",
+    "GR",
+    "BG",
+    "AU",
+    "US",
+]
+
+
+VintedItemsSearchOptionsConditionsItem = Literal[
+    "new_with_tags", "new_without_tags", "very_good", "good", "satisfactory"
+]
+
+
+VintedItemsSearchOptionsColorsItem = Literal[
+    "black",
+    "grey",
+    "white",
+    "cream",
+    "beige",
+    "apricot",
+    "orange",
+    "coral",
+    "red",
+    "burgundy",
+    "pink",
+    "rose",
+    "purple",
+    "lilac",
+    "light_blue",
+    "blue",
+    "navy",
+    "turquoise",
+    "mint",
+    "green",
+    "dark_green",
+    "khaki",
+    "brown",
+    "mustard",
+    "yellow",
+    "silver",
+    "gold",
+    "multi",
+    "clear",
+]
+
+
+VintedItemsSearchOptionsMaterialsItem = Literal[
+    "acrylic",
+    "alpaca",
+    "bamboo",
+    "canvas",
+    "cardboard",
+    "cashmere",
+    "ceramic",
+    "chiffon",
+    "corduroy",
+    "cotton",
+    "denim",
+    "down",
+    "elastane",
+    "faux_fur",
+    "faux_leather",
+    "felt",
+    "flannel",
+    "fleece",
+    "foam",
+    "glass",
+    "gold",
+    "jute",
+    "lace",
+    "latex",
+    "leather",
+    "linen",
+    "merino",
+    "mesh",
+    "metal",
+    "mohair",
+    "neoprene",
+    "nylon",
+    "paper",
+    "patent_leather",
+    "plastic",
+    "polyester",
+    "porcelain",
+    "rattan",
+    "rubber",
+    "satin",
+    "sequin",
+    "silicone",
+    "silk",
+    "silver",
+    "steel",
+    "stone",
+    "straw",
+    "suede",
+    "tulle",
+    "tweed",
+    "velour",
+    "velvet",
+    "viscose",
+    "wood",
+    "wool",
+]
+
+
+VintedItemsSearchOptionsSort = Literal["relevance", "newest", "price_low", "price_high"]
+
+
+class VintedItemsSearchOptions(TypedDict, total=False):
+    """The options of ``vinted/items/search``."""
+
+    query: str
+    """The words to search, as Vinted's search box takes them (nike air max, levis 501, harry
+    potter book). Leave it out to list a category or a brand whole. Examples: "nike air max",
+    "levis 501".
+    """
+    country: VintedItemsSearchOptionsCountry
+    """The Vinted site to search, by its country (ISO 3166-1): GB vinted.co.uk, US vinted.com, FR
+    vinted.fr, DE vinted.de... Each site has its own items and currency (GBP, USD, EUR, PLN...).
+    Vinted's labels (a condition, a size) are in English on every site; what sellers write stays
+    as they wrote it. Default: "GB".
+    """
+    categories: List[Union[str, int]]
+    """Only these categories of Vinted's catalogue, each by its name, its path, its id or its link.
+    A name takes every category of that name (Jeans: women's, men's, girls' and boys' jeans); a
+    path takes those under the categories it names, in order (Men > Jeans, Kids > Trainers); an
+    id or a link takes that one (257, or https://www.vinted.co.uk/catalog/257-jeans). Names are
+    in English, as Vinted's menu writes them on vinted.co.uk; the top ones are Women, Men,
+    Designer, Kids, Home, Electronics, Books & Media, Hobbies & collectables and Sports.
+    `category_not_found` names the closest ones when a name is not in the catalogue. Examples:
+    ["Jeans"], ["Trainers"], ["Men > Trainers"].
+    """
+    brands: List[Union[str, int]]
+    """Only these brands, by name or by Vinted's id: a name is the brand Vinted's Brand filter
+    finds first for it (levis: Levi's; nike: Nike), an id is taken as it is (53: Nike).
+    `brand_not_found` when the filter finds none. Examples: ["Nike"], ["Levi's", "Wrangler"].
+    """
+    sizes: List[Union[str, int]]
+    """Only items of these sizes, by name as Vinted's Size filter writes them on the site read, a
+    string ('M', 'W32', '8') or by Vinted's id, a number (784). A name takes every size of that
+    name the filter offers the search (M: women's, men's and kids' M), so set `categories` to
+    narrow it (Men > Trainers with 8: men's shoe size 8); a path takes those under the groups it
+    names (Men's shoes > 8). `size_not_found` names the sizes the filter offers when a name is
+    not one of them. Examples: ["M", "L"], ["8"], ["Men's shoes > 8"].
+    """
+    conditions: List[VintedItemsSearchOptionsConditionsItem]
+    """Only items in these conditions, as Vinted's Condition filter names them. Examples:
+    ["new_with_tags", "new_without_tags"].
+    """
+    colors: List[VintedItemsSearchOptionsColorsItem]
+    """Only items of these colours, as Vinted's Colour filter names them. Examples: ["black",
+    "white"].
+    """
+    materials: List[VintedItemsSearchOptionsMaterialsItem]
+    """Only items of these materials, as Vinted's Material filter names them. Examples: ["cotton"],
+    ["leather", "suede"].
+    """
+    price_min: float
+    """The lowest price, in the site's currency (GBP on vinted.co.uk), on `price` (before the Buyer
+    Protection fee), itself included. Examples: 10.
+    """
+    price_max: float
+    """The highest price, in the site's currency, on `price` (before the Buyer Protection fee),
+    itself included: 40 keeps an item at 40.00. Examples: 40.
+    """
+    sort: VintedItemsSearchOptionsSort
+    """The list's order, as Vinted's Sort menu: its own (Relevance), newest first, cheapest first,
+    dearest first. Default: "relevance".
+    """
+    page: int
+    """The page to start at, 96 items a page; `next` goes on from it with `cursor`. Vinted shows 10
+    pages of a search. Default: 1.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at `page`.
+    """
+
+
+class VintedItemsSearchRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The seller's price."""
+    currency: Optional[str]
+    """ISO 4217, the site's own (GBP, EUR, PLN...)."""
+
+
+class VintedItemsSearchRecordBuyerProtectionFee(TypedDict):
+    amount: Optional[float]
+    """Vinted's Buyer Protection fee a buyer pays on top of the price."""
+    currency: Optional[str]
+
+
+class VintedItemsSearchRecordTotalPrice(TypedDict):
+    amount: Optional[float]
+    """The price with the Buyer Protection fee, shipping aside (the card's "incl.")."""
+    currency: Optional[str]
+
+
+class VintedItemsSearchRecordPhoto(TypedDict):
+    url: str
+    """The main photo, at the size the list shows it."""
+    full_size_url: Optional[str]
+    """The same photo at its full size."""
+    width: Optional[int]
+    """The width of `url`'s image, in pixels."""
+    height: Optional[int]
+    """Its height, in pixels."""
+    dominant_color: Optional[str]
+    """Its dominant colour, in hex (#817667)."""
+
+
+class VintedItemsSearchRecordSeller(TypedDict):
+    id: str
+    """Vinted's id for the member who sells it."""
+    login: Optional[str]
+    """Their login, as their profile shows it."""
+    is_business: bool
+    """They sell as a business (Pro on Vinted)."""
+    url: str
+    """Their profile on the Vinted site searched."""
+
+
+class VintedItemsSearchRecordIds(TypedDict):
+    item_id: str
+    """The item's id again."""
+    seller_id: Optional[str]
+    """The seller's id again."""
+
+
+class VintedItemsSearchRecord(TypedDict):
+    """A record of ``vinted/items/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["item"]
+    """The kind of record: an item for sale on Vinted."""
+    id: str
+    """Vinted's id for the item (11210200345)."""
+    position: int
+    """Its place in the search, across pages (page 2 starts at 97)."""
+    title: Optional[str]
+    """The title, as its seller wrote it."""
+    url: Optional[str]
+    """The item's page on the Vinted site searched."""
+    brand: Optional[str]
+    """The brand, as the item's card names it (Nike, Levi's); null when the seller gave none."""
+    size: Optional[str]
+    """The size, as the card writes it, in the item's own system (M, 8, 32, 4 junior | EU 37, 10
+    years / 140 cm); null for an item without one (a book, a lamp).
+    """
+    condition: Optional[str]
+    """The item's condition: new_with_tags, new_without_tags, very_good, good or satisfactory."""
+    price: Optional[VintedItemsSearchRecordPrice]
+    buyer_protection_fee: Optional[VintedItemsSearchRecordBuyerProtectionFee]
+    total_price: Optional[VintedItemsSearchRecordTotalPrice]
+    favourite_count: Optional[int]
+    """How many members saved it to their favourites."""
+    is_promoted: bool
+    """Its seller paid to show it higher in searches (Bumped, on its card)."""
+    photo: Optional[VintedItemsSearchRecordPhoto]
+    seller: Optional[VintedItemsSearchRecordSeller]
+    ids: VintedItemsSearchRecordIds
+    source_url: str
+    """The search these values were read from, on Vinted's own catalogue page, its page included."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- vinted/members/get
+
+
+VintedMembersGetOptionsCountry = Literal[
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "PL",
+    "PT",
+    "AT",
+    "LU",
+    "IE",
+    "LT",
+    "LV",
+    "EE",
+    "FI",
+    "SE",
+    "DK",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "HR",
+    "SI",
+    "GR",
+    "BG",
+    "AU",
+    "US",
+]
+
+
+class _VintedMembersGetOptionsRequired(TypedDict):
+    member: Union[str, int]
+    """The member, however you know them: their id (306759104: an item's `seller.id`), the link of
+    their profile as the browser shows it on any Vinted site
+    (https://www.vinted.co.uk/member/306759104-stylestudi0), or their login (stylestudi0, with
+    or without its @), looked up in the member search of the site `country` names, its case
+    aside. A login of digits alone is read as an id. A login the search does not find answers
+    `member_not_found` (free): give their id or link, or the `country` of their site. Examples:
+    "306759104", "https://www.vinted.co.uk/member/306759104-stylestudi0", "stylestudi0".
+    """
+
+
+class VintedMembersGetOptions(_VintedMembersGetOptionsRequired, total=False):
+    """The options of ``vinted/members/get``."""
+
+    country: VintedMembersGetOptionsCountry
+    """The Vinted site to read the member on, by its country (ISO 3166-1): GB vinted.co.uk, US
+    vinted.com, FR vinted.fr, DE vinted.de... A member is one on every site: their id opens on
+    any of them, with the same profile, counts, reviews and currency (a UK member read on
+    vinted.fr is in GBP). The site sets their `url` and where a login is looked up. Vinted's
+    labels are read in English on every site; what members write stays as they wrote it.
+    Default: "GB".
+    """
+
+
+class VintedMembersGetRecordPhoto(TypedDict):
+    """Their profile photo; null when they have none."""
+
+    url: str
+    """The photo, at the size the profile shows it."""
+    full_size_url: Optional[str]
+    """The same photo at its full size."""
+    width: Optional[int]
+    """The width of the full-size photo, in pixels."""
+    height: Optional[int]
+    """Its height, in pixels."""
+
+
+class VintedMembersGetRecordBusinessAddress(TypedDict):
+    """The business's address, a company's or a sole trader's."""
+
+    addressee_name: Optional[str]
+    """The name the address is written to, often its owner's (Jane Doe)."""
+    line1: Optional[str]
+    """The street address (1 Example Street)."""
+    postal_code: Optional[str]
+    """The postcode (AB1 2CD)."""
+    city: Optional[str]
+    country: Optional[str]
+    """The country's name, in English."""
+    country_code: Optional[str]
+    """ISO 3166-1."""
+
+
+class VintedMembersGetRecordBusiness(TypedDict):
+    """A business seller's details, as Vinted gives them; null for a member who does not sell as
+    one.
+    """
+
+    id: Optional[str]
+    """Vinted's id for the business account."""
+    name: Optional[str]
+    """The name it sells under, the title of its profile (Acme Vintage)."""
+    legal_name: Optional[str]
+    """Its registered name (ACME VINTAGE LTD)."""
+    type: Optional[str]
+    """As Vinted files it: legal_business (a company) or sole_trader (a person trading in their own
+    name).
+    """
+    registration_number: Optional[str]
+    """Its company number, in the register `registrar` names (a UK company's at Companies House)."""
+    registrar: Optional[str]
+    """The register that number is in (Companies House)."""
+    country_code: Optional[str]
+    """The country it is registered in, ISO 3166-1."""
+    email: Optional[str]
+    """The business's email."""
+    phone: Optional[str]
+    """Its phone number, as the business gave it."""
+    address: Optional[VintedMembersGetRecordBusinessAddress]
+    """The business's address, a company's or a sole trader's."""
+    is_identity_verified: bool
+    """Its profile's Verified info says Business identity: Vinted checked who the business is."""
+
+
+class VintedMembersGetRecordLocation(TypedDict):
+    """Where they say they are, as their profile shows it."""
+
+    city: Optional[str]
+    """Their town; null when they keep it to themselves."""
+    country: Optional[str]
+    """Their country's name, in English (United States, United Kingdom)."""
+    country_code: Optional[str]
+    """ISO 3166-1, upper case."""
+
+
+class VintedMembersGetRecordRatingFromMembers(TypedDict):
+    """The reviews members wrote (the From members tab)."""
+
+    value: Optional[float]
+    """Their rating out of 5; null when there are none."""
+    count: int
+
+
+class VintedMembersGetRecordRatingAutomatic(TypedDict):
+    """The reviews Vinted left itself on their orders (the Automatic tab): most of them 5 stars for
+    a sale completed without a review from the buyer (Auto-feedback: Sale completed
+    successfully), some lower (an average of 4.3 for a member read on 14/12).
+    """
+
+    value: Optional[float]
+    """Their rating out of 5; null when there are none."""
+    count: int
+
+
+class VintedMembersGetRecordRating(TypedDict):
+    """Their reviews' rating, as buyers and sellers left them; null for a member nobody reviewed
+    yet. vinted/reviews/list lists the reviews.
+    """
+
+    value: Optional[float]
+    """Out of 5, to one decimal, as their profile's stars say it (4.9)."""
+    scale: Literal[5]
+    """The best possible value: ratings from other sites compare once divided by it."""
+    count: int
+    """How many reviews they have."""
+    positive_count: Optional[int]
+    """How many of all their reviews, the automatic ones included, Vinted counts as positive."""
+    neutral_count: Optional[int]
+    """As neutral."""
+    negative_count: Optional[int]
+    """As negative; the three add up to count."""
+    from_members: Optional[VintedMembersGetRecordRatingFromMembers]
+    """The reviews members wrote (the From members tab)."""
+    automatic: Optional[VintedMembersGetRecordRatingAutomatic]
+    """The reviews Vinted left itself on their orders (the Automatic tab): most of them 5 stars for
+    a sale completed without a review from the buyer (Auto-feedback: Sale completed
+    successfully), some lower (an average of 4.3 for a member read on 14/12).
+    """
+
+
+class VintedMembersGetRecordBundleDiscountsItem(TypedDict):
+    min_item_count: Optional[int]
+    """From this many items."""
+    discount_percent: Optional[float]
+    """Percent off their price (5 for 5%)."""
+
+
+class VintedMembersGetRecordIds(TypedDict):
+    member_id: str
+    """The member's id again."""
+    business_account_id: Optional[str]
+    """Their business account's id (business.id); null for a member who does not sell as a
+    business.
+    """
+
+
+class VintedMembersGetRecord(TypedDict):
+    """A record of ``vinted/members/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["member"]
+    """The kind of record: a member of Vinted, who sells, buys or both."""
+    id: str
+    """Vinted's id for the member (306759104), the same on every site."""
+    login: Optional[str]
+    """Their login, as their profile writes it after an @."""
+    url: str
+    """Their profile on the Vinted site read (`country`)."""
+    about: Optional[str]
+    """What they wrote in their profile's About, as they wrote it; null when they wrote nothing."""
+    photo: Optional[VintedMembersGetRecordPhoto]
+    """Their profile photo; null when they have none."""
+    is_business: bool
+    """They sell as a business (Pro on Vinted)."""
+    business: Optional[VintedMembersGetRecordBusiness]
+    """A business seller's details, as Vinted gives them; null for a member who does not sell as
+    one.
+    """
+    location: VintedMembersGetRecordLocation
+    """Where they say they are, as their profile shows it."""
+    language: Optional[str]
+    """The language they use Vinted in, ISO 639-1 (en, fr)."""
+    currency: Optional[str]
+    """The currency they sell in, ISO 4217 (USD, GBP, EUR): their own, on every site."""
+    rating: Optional[VintedMembersGetRecordRating]
+    """Their reviews' rating, as buyers and sellers left them; null for a member nobody reviewed
+    yet. vinted/reviews/list lists the reviews.
+    """
+    item_count: Optional[int]
+    """How many items they list for sale now (their wardrobe)."""
+    sold_item_count: Optional[int]
+    """How many items they sold on Vinted since they joined."""
+    bought_item_count: Optional[int]
+    """How many items they bought on Vinted since they joined."""
+    follower_count: Optional[int]
+    """How many members follow them."""
+    following_count: Optional[int]
+    """How many members they follow."""
+    following_brand_count: Optional[int]
+    """How many brands they follow."""
+    badges: List[str]
+    """The badges their profile shows, each as a code: frequent_uploads (Frequent uploads: they
+    list items often), quick_replier (Quick replier), speedy_shipping (Speedy shipping: they
+    ship fast), the three Vinted gives (14/12); [] for none.
+    """
+    bundle_discounts: Optional[List[VintedMembersGetRecordBundleDiscountsItem]]
+    """What they take off when a buyer takes several of their items in one order, as they set it;
+    null when they offer none.
+    """
+    is_bundling_allowed: bool
+    """Their items can be bought several at a time, in one order (a bundle)."""
+    is_direct_messaging_allowed: bool
+    """Members can message them directly."""
+    is_email_verified: bool
+    """Their email is verified (Verified info, on their profile)."""
+    is_google_verified: bool
+    """Their Google account is linked and verified."""
+    google_verified_at: Optional[str]
+    """When they verified it, UTC; null when they did not."""
+    is_facebook_verified: bool
+    """Their Facebook account is linked and verified."""
+    is_online: bool
+    """They are on Vinted now."""
+    is_on_holiday: bool
+    """They turned on holiday mode: their items cannot be bought until they turn it off."""
+    last_seen_at: Optional[str]
+    """When they were last on Vinted, UTC (their profile's Last seen)."""
+    ids: VintedMembersGetRecordIds
+    source_url: str
+    """The profile these values were read from, their page on the Vinted site read."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- vinted/reviews/list
+
+
+VintedReviewsListOptionsCountry = Literal[
+    "GB",
+    "FR",
+    "DE",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "PL",
+    "PT",
+    "AT",
+    "LU",
+    "IE",
+    "LT",
+    "LV",
+    "EE",
+    "FI",
+    "SE",
+    "DK",
+    "CZ",
+    "SK",
+    "HU",
+    "RO",
+    "HR",
+    "SI",
+    "GR",
+    "BG",
+    "AU",
+    "US",
+]
+
+
+VintedReviewsListOptionsFrom = Literal["all", "members", "automatic"]
+
+
+_VintedReviewsListOptionsRequired = TypedDict(
+    "_VintedReviewsListOptionsRequired",
+    {
+        "member": str,  # The member: their id (306759104, the number in their profile's link; a listing's `seller.id` in vinted/items/search), or the link of their profile as it is, on any Vinted site (https://www.vinted.co.uk/member/306759104-stylestudi0). A login alone is not taken: open the profile and copy its link. A link's site does not change `country`: the reviews are the same on every site. Examples: "306759104", "https://www.vinted.co.uk/member/306759104-stylestudi0".
+    },
+)
+_VintedReviewsListOptionsOptional = TypedDict(
+    "_VintedReviewsListOptionsOptional",
+    {
+        "country": VintedReviewsListOptionsCountry,  # The Vinted site the records link to, by its country (ISO 3166-1): GB vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's reviews are the same on every site, whichever site the member and their buyers use: `country` only says where `url`, `source_url` and the members' and items' links open. Default: "GB".
+        "from": VintedReviewsListOptionsFrom,  # Which reviews: `all`, every one, the members' and Vinted's automatic ones together (787 for member 306759104); `members`, only those written by the members the member sold to or bought from (405 of them: what people said, for a summary of them); `automatic`, only those Vinted left itself on a transaction's outcome ("Auto-feedback: Sale completed successfully", 5 stars; a buyer who cancelled, 1 star; the other 382). Default: "all".
+        "cursor": str,  # Where to continue, from `next` in an answer, as it is: opaque, and only for the member and the `from` it was given with (otherwise `invalid_cursor`).
+    },
+    total=False,
+)
+
+
+class VintedReviewsListOptions(
+    _VintedReviewsListOptionsRequired, _VintedReviewsListOptionsOptional
+):
+    """The options of ``vinted/reviews/list``."""
+
+
+class VintedReviewsListRecordMemberPhoto(TypedDict):
+    """Their profile photo; null for a member without one."""
+
+    url: str
+    """The photo, 800 pixels at most a side (`f800` in its link)."""
+    full_size_url: Optional[str]
+    """The same photo at its full size."""
+    width: Optional[int]
+    """The width of `url`'s image, in pixels."""
+    height: Optional[int]
+    """Its height, in pixels."""
+    stored_at: Optional[str]
+    """When Vinted's image server stored it, UTC."""
+
+
+class VintedReviewsListRecordMember(TypedDict):
+    """The member reviewed, as each review names them, so reviews of several members can be told
+    apart.
+    """
+
+    id: str
+    """Their id, as `member` named them."""
+    login: Optional[str]
+    """Their login (stylestudi0)."""
+    photo: Optional[VintedReviewsListRecordMemberPhoto]
+    """Their profile photo; null for a member without one."""
+    url: str
+    """Their profile, on the site `country` names."""
+
+
+class VintedReviewsListRecordRating(TypedDict):
+    value: int
+    """The stars given."""
+    scale: Literal[5]
+    """The best possible value."""
+
+
+class VintedReviewsListRecordAuthorPhoto(TypedDict):
+    """The author's profile photo; null for a member without one."""
+
+    url: str
+    """The photo, 800 pixels at most a side (`f800` in its link)."""
+    full_size_url: Optional[str]
+    """The same photo at its full size."""
+    width: Optional[int]
+    """The width of `url`'s image, in pixels."""
+    height: Optional[int]
+    """Its height, in pixels."""
+    stored_at: Optional[str]
+    """When Vinted's image server stored it, UTC."""
+
+
+class VintedReviewsListRecordAuthor(TypedDict):
+    """The member who left it. For an automatic review, the other member of the transaction Vinted
+    left it for (the buyer of a sale). `login`, `photo` and `url` are null when Vinted gives the
+    author's id alone (an account closed since).
+    """
+
+    id: Optional[str]
+    """The author's Vinted id."""
+    login: Optional[str]
+    """The author's login (luelle4)."""
+    photo: Optional[VintedReviewsListRecordAuthorPhoto]
+    """The author's profile photo; null for a member without one."""
+    url: Optional[str]
+    """Their profile, on the site `country` names."""
+
+
+class VintedReviewsListRecordItem(TypedDict):
+    """The item of the transaction the review is about; null when Vinted no longer names it (some
+    older reviews).
+    """
+
+    id: str
+    """Vinted's id of the item."""
+    url: str
+    """Its page on the site `country` names (it may be sold or gone since)."""
+
+
+class VintedReviewsListRecordReply(TypedDict):
+    """The reviewed member's answer, when they wrote one (Vinted gives no date for it)."""
+
+    text: str
+
+
+class VintedReviewsListRecordIds(TypedDict):
+    review_id: str
+    """The review's id again."""
+    member_id: str
+    """The reviewed member's id."""
+    author_id: Optional[str]
+    """The author's id."""
+    item_id: Optional[str]
+    """The item's id."""
+
+
+class VintedReviewsListRecord(TypedDict):
+    """A record of ``vinted/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    """The kind of record: a review, whichever site it comes from."""
+    id: str
+    """Vinted's id of the review (4890297946)."""
+    position: int
+    """Its place in the list, newest first, across pages: 21 is the first of page 2."""
+    member: VintedReviewsListRecordMember
+    """The member reviewed, as each review names them, so reviews of several members can be told
+    apart.
+    """
+    rating: VintedReviewsListRecordRating
+    text: Optional[str]
+    """What the author wrote, whole, in their own words and language, line breaks as \\n: Vinted
+    does not translate it. An automatic review's is Vinted's own sentence, the same on every
+    site ("Auto-feedback: Sale completed successfully").
+    """
+    is_automatic: bool
+    """true for a review Vinted left itself on a transaction's outcome ("Auto-feedback: Sale
+    completed successfully"), false for one a member wrote.
+    """
+    published_at: str
+    """When it was left, UTC."""
+    author: VintedReviewsListRecordAuthor
+    """The member who left it. For an automatic review, the other member of the transaction Vinted
+    left it for (the buyer of a sale). `login`, `photo` and `url` are null when Vinted gives the
+    author's id alone (an account closed since).
+    """
+    item: Optional[VintedReviewsListRecordItem]
+    """The item of the transaction the review is about; null when Vinted no longer names it (some
+    older reviews).
+    """
+    reply: Optional[VintedReviewsListRecordReply]
+    """The reviewed member's answer, when they wrote one (Vinted gives no date for it)."""
+    url: str
+    """The review's own page on Vinted."""
+    ids: VintedReviewsListRecordIds
+    source_url: str
+    """The member's Reviews tab these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
 
 
 # -- websites/contacts/get
@@ -29211,6 +31358,170 @@ class _LinkedinCompaniesSearchOperation:
         return cast("Iterator[LinkedinCompaniesSearchRecord]", records)
 
 
+class _LinkedinConversationsListOperation:
+    """``linkedin/conversations/list``: Your connected LinkedIn account's inbox, a page at a time,
+    newest first: each conversation with the people in it, its unread count, its last message
+    and who wrote it. Nothing is marked read.
+    """
+
+    operation = "linkedin/conversations/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinConversationsListRecord]":
+        """Your connected LinkedIn account's inbox, a page at a time, newest first: each
+        conversation with the people in it, its unread count, its last message and who wrote it.
+        Nothing is marked read.
+
+        Args:
+            account: The connected LinkedIn account whose inbox is read (GET /v2/accounts). Left
+                out, the platform takes the first of your LinkedIn accounts with a free slot, and
+                the answer's `options` says which. A cursor goes on with the account that started
+                the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                account it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                most recent conversations.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinConversationsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/conversations/list
+        """
+        run = self._client.run(
+            "linkedin/conversations/list",
+            _options({"account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinConversationsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinConversationsListRecord]":
+        """Every page's records of ``linkedin/conversations/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            account: The connected LinkedIn account whose inbox is read (GET /v2/accounts). Left
+                out, the platform takes the first of your LinkedIn accounts with a free slot, and
+                the answer's `options` says which. A cursor goes on with the account that started
+                the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                account it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                most recent conversations.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/conversations/list",
+            _options({"account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinConversationsListRecord]", records)
+
+
+class _LinkedinInvitationsSendOperation:
+    """``linkedin/invitations/send``: Sends a LinkedIn invitation to connect, with a note of yours
+    or without one, from your connected LinkedIn account to one person, by their profile's
+    address or id, as the Connect button on their profile.
+    """
+
+    operation = "linkedin/invitations/send"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        account: str,
+        note: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinInvitationsSendRecord]":
+        """Sends a LinkedIn invitation to connect, with a note of yours or without one, from your
+        connected LinkedIn account to one person, by their profile's address or id, as the
+        Connect button on their profile.
+
+        Args:
+            profile: The person to invite, as LinkedIn writes their profile: its address, copied
+                from the browser (https://www.linkedin.com/in/jane-doe/), its public id alone
+                (jane-doe), or their profile id (ACoAA...), alone or as an address: the `url` or the
+                `id` of a person from linkedin/profiles/search as it is. A company's page or a Sales
+                Navigator lead is refused with what to do (`invalid_profile`). Examples:
+                "https://www.linkedin.com/in/jane-doe-1a2b3c/",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            account: The connected LinkedIn account that sends the invitation (GET
+                /v2/accounts). Always given: an invitation is never sent from an account you did not
+                name. Examples: "acc_7Hq2Kd9mX4pL".
+            note: A note sent with the invitation, as you write it (the spaces around it left
+                out): 300 characters at most, as LinkedIn's note box takes them on an account with
+                Premium (an emoji counts as two). LinkedIn may allow fewer characters, or a few
+                notes a month, to an account without Premium: the call then fails with LinkedIn's
+                words, nothing sent, free. Left out: the invitation goes without a note. Examples:
+                "Hi Jane, I enjoyed your talk on data pipelines. I would be glad to stay in touch.".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinInvitationsSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/invitations/send
+        """
+        run = self._client.run(
+            "linkedin/invitations/send",
+            _options({"profile": profile, "account": account, "note": note}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinInvitationsSendRecord]", run)
+
+
 class _LinkedinJobsGetOperation:
     """``linkedin/jobs/get``: One LinkedIn job whole: its description, the pay range its company
     gave, its applicant count, the seniority, employment type and industries, the benefits, and
@@ -29430,6 +31741,186 @@ class _LinkedinJobsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[LinkedinJobsSearchRecord]", records)
+
+
+class _LinkedinMessagesListOperation:
+    """``linkedin/messages/list``: The messages of one conversation of your connected LinkedIn
+    account, the newest first and page after page back to the first: who wrote each (you, the
+    other person or a company page, with their profile), what, when, its links, images, files
+    and shared post, and its reactions. Reading leaves the conversation as it was: unread if it
+    was, and no read receipt for the other person.
+    """
+
+    operation = "linkedin/messages/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinMessagesListRecord]":
+        """The messages of one conversation of your connected LinkedIn account, the newest first
+        and page after page back to the first: who wrote each (you, the other person or a
+        company page, with their profile), what, when, its links, images, files and shared post,
+        and its reactions. Reading leaves the conversation as it was: unread if it was, and no
+        read receipt for the other person.
+
+        Args:
+            conversation: The conversation whose messages are listed: its id (2-...) or its
+                address on LinkedIn (https://www.linkedin.com/messaging/thread/<id>/), as
+                linkedin/messages/send gives them in `conversation_id` and `url`. Another address is
+                refused with what to do (`invalid_input`). Examples:
+                "2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==",
+                "https://www.linkedin.com/messaging/thread/2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==/".
+            account: The connected LinkedIn account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your LinkedIn accounts with a free slot:
+                with several, name the one the conversation is in. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                conversation it was given with (otherwise `invalid_cursor`). Leave it out to start
+                at the newest messages.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinMessagesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/messages/list
+        """
+        run = self._client.run(
+            "linkedin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinMessagesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinMessagesListRecord]":
+        """Every page's records of ``linkedin/messages/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            conversation: The conversation whose messages are listed: its id (2-...) or its
+                address on LinkedIn (https://www.linkedin.com/messaging/thread/<id>/), as
+                linkedin/messages/send gives them in `conversation_id` and `url`. Another address is
+                refused with what to do (`invalid_input`). Examples:
+                "2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==",
+                "https://www.linkedin.com/messaging/thread/2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==/".
+            account: The connected LinkedIn account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your LinkedIn accounts with a free slot:
+                with several, name the one the conversation is in. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                conversation it was given with (otherwise `invalid_cursor`). Leave it out to start
+                at the newest messages.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinMessagesListRecord]", records)
+
+
+class _LinkedinMessagesSendOperation:
+    """``linkedin/messages/send``: Sends a LinkedIn message from your connected LinkedIn account to
+    one of your connections, by their profile's address or id, as the Message button on their
+    profile: in your conversation with them, or a new one. Answers the message with its
+    conversation.
+    """
+
+    operation = "linkedin/messages/send"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        text: str,
+        account: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinMessagesSendRecord]":
+        """Sends a LinkedIn message from your connected LinkedIn account to one of your
+        connections, by their profile's address or id, as the Message button on their profile:
+        in your conversation with them, or a new one. Answers the message with its conversation.
+
+        Args:
+            profile: The connection to write to, as LinkedIn writes their profile: its address,
+                copied from the browser (https://www.linkedin.com/in/jane-doe/), its public id alone
+                (jane-doe), or their profile id (ACoAA...), alone or as an address: the `url` or the
+                `id` of a person from linkedin/profiles/search as it is. A company's page or a Sales
+                Navigator lead is refused with what to do (`invalid_profile`). Examples:
+                "https://www.linkedin.com/in/jane-doe-1a2b3c/",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            text: The message, as the person reading it will see it: plain text, line breaks
+                kept, the spaces around it left out. Fewer than 8,000 characters (7,999 at most, an
+                emoji counts as two), as LinkedIn's message box takes it. Examples: "Hi Jane, thanks
+                for connecting! Would you have 15 minutes this week to talk about your data
+                pipelines?".
+            account: The connected LinkedIn account that writes, the one the person is a
+                connection of (GET /v2/accounts). Always given: a message is never sent from an
+                account you did not name. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinMessagesSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/messages/send
+        """
+        run = self._client.run(
+            "linkedin/messages/send",
+            _options({"profile": profile, "text": text, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinMessagesSendRecord]", run)
 
 
 class _LinkedinPostsListOperation:
@@ -30160,12 +32651,13 @@ class _PinterestPinsGetOperation:
 
         Args:
             pin: The pin: its number (1109855901966859324), an ad's id (AQ..., from
-                pinterest/pins/search with an account), or its address as the browser shows it, on
-                any of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
-                pinterest.fr/pin/...). A pin.it short link is not taken: open it and copy the page's
-                address. The id Pinterest gives some pins of a search signed out (e1_...) opens no
-                pin (`invalid_pin`). Examples: "1109855901966859324",
-                "https://www.pinterest.com/pin/1109855901966859324/".
+                pinterest/pins/search with an account), its address as the browser shows it, on any
+                of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
+                pinterest.fr/pin/...), or the short link Pinterest's app shares (pin.it/2qT5W5nNc).
+                A pin.it link that leads to a board or a profile is no pin's (`invalid_pin`). The id
+                Pinterest gives some pins of a search signed out (e1_...) opens no pin
+                (`invalid_pin`). Examples: "1109855901966859324",
+                "https://www.pinterest.com/pin/1109855901966859324/", "https://pin.it/2qT5W5nNc".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -32124,6 +34616,614 @@ class _TripadvisorReviewsListOperation:
         return cast("Iterator[TripadvisorReviewsListRecord]", records)
 
 
+class _VintedItemsGetOperation:
+    """``vinted/items/get``: One Vinted item whole, by its id or its link, with its description,
+    details, photos, prices, postage, status and seller.
+    """
+
+    operation = "vinted/items/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        item: Union[str, int],
+        country: Optional[VintedItemsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[VintedItemsGetRecord]":
+        """One Vinted item whole, by its id or its link, with its description, details, photos,
+        prices, postage, status and seller.
+
+        Args:
+            item: The item: its id (vinted/items/search's `id`, 11203510085) or the link of its
+                page on any Vinted site, as the browser shows it
+                (https://www.vinted.fr/items/11196025326-robe-zara). It is read on the site
+                `country` names, whatever site its link is on: an item is one across Vinted's sites.
+                Examples: "11203510085",
+                "https://www.vinted.co.uk/items/11210213915-nike-air-max-97".
+            country: The Vinted site to read the item on, by its country (ISO 3166-1): GB is
+                vinted.co.uk, FR vinted.fr, US vinted.com. The site sets the currency of the Buyer
+                Protection fee, the total and the postage, and the system of the size (a trainer's 8
+                on vinted.co.uk is 42 on vinted.fr); the price stays the seller's. Default: "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``VintedItemsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/items/get
+        """
+        run = self._client.run(
+            "vinted/items/get",
+            _options({"item": item, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[VintedItemsGetRecord]", run)
+
+
+class _VintedItemsListOperation:
+    """``vinted/items/list``: One page of the items a Vinted member has for sale, 96 at a time,
+    with their price, brand, size, condition, photos and seller.
+    """
+
+    operation = "vinted/items/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        member: Union[str, int],
+        country: Optional[VintedItemsListOptionsCountry] = None,
+        sort: Optional[VintedItemsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[VintedItemsListRecord]":
+        """One page of the items a Vinted member has for sale, 96 at a time, with their price,
+        brand, size, condition, photos and seller.
+
+        Args:
+            member: The member, however you know them: their id (3220765010: an item's
+                `seller.id`), the link of their profile on any Vinted site
+                (https://www.vinted.com/member/3220765010-chris_terrones), or their login
+                (chris_terrones, with or without its @), looked up in the member search of the site
+                `country` names, its case aside. A link's site does not set `country`: give it too
+                (vinted.co.uk: GB, vinted.com: US). A login of digits alone is read as an id. A
+                login the search does not find answers `member_not_found` (free); an id Vinted does
+                not know answers an empty list, as a member with nothing for sale does. Examples:
+                "3220765010", "https://www.vinted.com/member/3220765010-chris_terrones",
+                "chris_terrones".
+            country: The Vinted site to read the items on, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's items are the
+                same on every site. The site sets each item's `url`, the system of its `size` (a UK
+                8 trainer is 42 on vinted.fr) and the currency of its `buyer_protection_fee` and
+                `total_price`, while `price` stays in the member's own currency: give the country of
+                the member's own site (the one of their profile's link) for all three in one
+                currency. Read on another site, an item of a UK member is a price of 28.00 GBP, a
+                fee of 2.40 EUR and a total of 30.40 EUR, the two numbers added up as Vinted gives
+                them. A login is looked up on this site. Vinted's labels are read in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            sort: The list's order, among the four Vinted offers for a member's items: relevance
+                (the default, Vinted's own), newest (the latest listed first), price_low (cheapest
+                first, on `price`), price_high (dearest first). Items of the same price come in
+                Vinted's own order, not by date. Default: "relevance".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                member and order it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first item.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``VintedItemsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/items/list
+        """
+        run = self._client.run(
+            "vinted/items/list",
+            _options({"member": member, "country": country, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[VintedItemsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        member: Union[str, int],
+        country: Optional[VintedItemsListOptionsCountry] = None,
+        sort: Optional[VintedItemsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[VintedItemsListRecord]":
+        """Every page's records of ``vinted/items/list``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            member: The member, however you know them: their id (3220765010: an item's
+                `seller.id`), the link of their profile on any Vinted site
+                (https://www.vinted.com/member/3220765010-chris_terrones), or their login
+                (chris_terrones, with or without its @), looked up in the member search of the site
+                `country` names, its case aside. A link's site does not set `country`: give it too
+                (vinted.co.uk: GB, vinted.com: US). A login of digits alone is read as an id. A
+                login the search does not find answers `member_not_found` (free); an id Vinted does
+                not know answers an empty list, as a member with nothing for sale does. Examples:
+                "3220765010", "https://www.vinted.com/member/3220765010-chris_terrones",
+                "chris_terrones".
+            country: The Vinted site to read the items on, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's items are the
+                same on every site. The site sets each item's `url`, the system of its `size` (a UK
+                8 trainer is 42 on vinted.fr) and the currency of its `buyer_protection_fee` and
+                `total_price`, while `price` stays in the member's own currency: give the country of
+                the member's own site (the one of their profile's link) for all three in one
+                currency. Read on another site, an item of a UK member is a price of 28.00 GBP, a
+                fee of 2.40 EUR and a total of 30.40 EUR, the two numbers added up as Vinted gives
+                them. A login is looked up on this site. Vinted's labels are read in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            sort: The list's order, among the four Vinted offers for a member's items: relevance
+                (the default, Vinted's own), newest (the latest listed first), price_low (cheapest
+                first, on `price`), price_high (dearest first). Items of the same price come in
+                Vinted's own order, not by date. Default: "relevance".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                member and order it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first item.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "vinted/items/list",
+            _options({"member": member, "country": country, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[VintedItemsListRecord]", records)
+
+
+class _VintedItemsSearchOperation:
+    """``vinted/items/search``: One page of a Vinted search, 96 items for sale, with their price,
+    brand, size, condition and seller.
+    """
+
+    operation = "vinted/items/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        country: Optional[VintedItemsSearchOptionsCountry] = None,
+        categories: Optional[List[Union[str, int]]] = None,
+        brands: Optional[List[Union[str, int]]] = None,
+        sizes: Optional[List[Union[str, int]]] = None,
+        conditions: Optional[List[VintedItemsSearchOptionsConditionsItem]] = None,
+        colors: Optional[List[VintedItemsSearchOptionsColorsItem]] = None,
+        materials: Optional[List[VintedItemsSearchOptionsMaterialsItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        sort: Optional[VintedItemsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[VintedItemsSearchRecord]":
+        """One page of a Vinted search, 96 items for sale, with their price, brand, size, condition
+        and seller.
+
+        Args:
+            query: The words to search, as Vinted's search box takes them (nike air max, levis
+                501, harry potter book). Leave it out to list a category or a brand whole. Examples:
+                "nike air max", "levis 501".
+            country: The Vinted site to search, by its country (ISO 3166-1): GB vinted.co.uk, US
+                vinted.com, FR vinted.fr, DE vinted.de... Each site has its own items and currency
+                (GBP, USD, EUR, PLN...). Vinted's labels (a condition, a size) are in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            categories: Only these categories of Vinted's catalogue, each by its name, its path,
+                its id or its link. A name takes every category of that name (Jeans: women's, men's,
+                girls' and boys' jeans); a path takes those under the categories it names, in order
+                (Men > Jeans, Kids > Trainers); an id or a link takes that one (257, or
+                https://www.vinted.co.uk/catalog/257-jeans). Names are in English, as Vinted's menu
+                writes them on vinted.co.uk; the top ones are Women, Men, Designer, Kids, Home,
+                Electronics, Books & Media, Hobbies & collectables and Sports. `category_not_found`
+                names the closest ones when a name is not in the catalogue. Examples: ["Jeans"],
+                ["Trainers"], ["Men > Trainers"].
+            brands: Only these brands, by name or by Vinted's id: a name is the brand Vinted's
+                Brand filter finds first for it (levis: Levi's; nike: Nike), an id is taken as it is
+                (53: Nike). `brand_not_found` when the filter finds none. Examples: ["Nike"],
+                ["Levi's", "Wrangler"].
+            sizes: Only items of these sizes, by name as Vinted's Size filter writes them on the
+                site read, a string ('M', 'W32', '8') or by Vinted's id, a number (784). A name
+                takes every size of that name the filter offers the search (M: women's, men's and
+                kids' M), so set `categories` to narrow it (Men > Trainers with 8: men's shoe size
+                8); a path takes those under the groups it names (Men's shoes > 8). `size_not_found`
+                names the sizes the filter offers when a name is not one of them. Examples: ["M",
+                "L"], ["8"], ["Men's shoes > 8"].
+            conditions: Only items in these conditions, as Vinted's Condition filter names them.
+                Examples: ["new_with_tags", "new_without_tags"].
+            colors: Only items of these colours, as Vinted's Colour filter names them. Examples:
+                ["black", "white"].
+            materials: Only items of these materials, as Vinted's Material filter names them.
+                Examples: ["cotton"], ["leather", "suede"].
+            price_min: The lowest price, in the site's currency (GBP on vinted.co.uk), on
+                `price` (before the Buyer Protection fee), itself included. Examples: 10.
+            price_max: The highest price, in the site's currency, on `price` (before the Buyer
+                Protection fee), itself included: 40 keeps an item at 40.00. Examples: 40.
+            sort: The list's order, as Vinted's Sort menu: its own (Relevance), newest first,
+                cheapest first, dearest first. Default: "relevance".
+            page: The page to start at, 96 items a page; `next` goes on from it with `cursor`.
+                Vinted shows 10 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``VintedItemsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/items/search
+        """
+        run = self._client.run(
+            "vinted/items/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "categories": categories,
+                    "brands": brands,
+                    "sizes": sizes,
+                    "conditions": conditions,
+                    "colors": colors,
+                    "materials": materials,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[VintedItemsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        country: Optional[VintedItemsSearchOptionsCountry] = None,
+        categories: Optional[List[Union[str, int]]] = None,
+        brands: Optional[List[Union[str, int]]] = None,
+        sizes: Optional[List[Union[str, int]]] = None,
+        conditions: Optional[List[VintedItemsSearchOptionsConditionsItem]] = None,
+        colors: Optional[List[VintedItemsSearchOptionsColorsItem]] = None,
+        materials: Optional[List[VintedItemsSearchOptionsMaterialsItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        sort: Optional[VintedItemsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[VintedItemsSearchRecord]":
+        """Every page's records of ``vinted/items/search``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            query: The words to search, as Vinted's search box takes them (nike air max, levis
+                501, harry potter book). Leave it out to list a category or a brand whole. Examples:
+                "nike air max", "levis 501".
+            country: The Vinted site to search, by its country (ISO 3166-1): GB vinted.co.uk, US
+                vinted.com, FR vinted.fr, DE vinted.de... Each site has its own items and currency
+                (GBP, USD, EUR, PLN...). Vinted's labels (a condition, a size) are in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            categories: Only these categories of Vinted's catalogue, each by its name, its path,
+                its id or its link. A name takes every category of that name (Jeans: women's, men's,
+                girls' and boys' jeans); a path takes those under the categories it names, in order
+                (Men > Jeans, Kids > Trainers); an id or a link takes that one (257, or
+                https://www.vinted.co.uk/catalog/257-jeans). Names are in English, as Vinted's menu
+                writes them on vinted.co.uk; the top ones are Women, Men, Designer, Kids, Home,
+                Electronics, Books & Media, Hobbies & collectables and Sports. `category_not_found`
+                names the closest ones when a name is not in the catalogue. Examples: ["Jeans"],
+                ["Trainers"], ["Men > Trainers"].
+            brands: Only these brands, by name or by Vinted's id: a name is the brand Vinted's
+                Brand filter finds first for it (levis: Levi's; nike: Nike), an id is taken as it is
+                (53: Nike). `brand_not_found` when the filter finds none. Examples: ["Nike"],
+                ["Levi's", "Wrangler"].
+            sizes: Only items of these sizes, by name as Vinted's Size filter writes them on the
+                site read, a string ('M', 'W32', '8') or by Vinted's id, a number (784). A name
+                takes every size of that name the filter offers the search (M: women's, men's and
+                kids' M), so set `categories` to narrow it (Men > Trainers with 8: men's shoe size
+                8); a path takes those under the groups it names (Men's shoes > 8). `size_not_found`
+                names the sizes the filter offers when a name is not one of them. Examples: ["M",
+                "L"], ["8"], ["Men's shoes > 8"].
+            conditions: Only items in these conditions, as Vinted's Condition filter names them.
+                Examples: ["new_with_tags", "new_without_tags"].
+            colors: Only items of these colours, as Vinted's Colour filter names them. Examples:
+                ["black", "white"].
+            materials: Only items of these materials, as Vinted's Material filter names them.
+                Examples: ["cotton"], ["leather", "suede"].
+            price_min: The lowest price, in the site's currency (GBP on vinted.co.uk), on
+                `price` (before the Buyer Protection fee), itself included. Examples: 10.
+            price_max: The highest price, in the site's currency, on `price` (before the Buyer
+                Protection fee), itself included: 40 keeps an item at 40.00. Examples: 40.
+            sort: The list's order, as Vinted's Sort menu: its own (Relevance), newest first,
+                cheapest first, dearest first. Default: "relevance".
+            page: The page to start at, 96 items a page; `next` goes on from it with `cursor`.
+                Vinted shows 10 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "vinted/items/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "categories": categories,
+                    "brands": brands,
+                    "sizes": sizes,
+                    "conditions": conditions,
+                    "colors": colors,
+                    "materials": materials,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[VintedItemsSearchRecord]", records)
+
+
+class _VintedMembersGetOperation:
+    """``vinted/members/get``: One Vinted member's profile, by their id, their profile's link or
+    their login, with their rating, sales, followers and business details.
+    """
+
+    operation = "vinted/members/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        member: Union[str, int],
+        country: Optional[VintedMembersGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[VintedMembersGetRecord]":
+        """One Vinted member's profile, by their id, their profile's link or their login, with
+        their rating, sales, followers and business details.
+
+        Args:
+            member: The member, however you know them: their id (306759104: an item's
+                `seller.id`), the link of their profile as the browser shows it on any Vinted site
+                (https://www.vinted.co.uk/member/306759104-stylestudi0), or their login
+                (stylestudi0, with or without its @), looked up in the member search of the site
+                `country` names, its case aside. A login of digits alone is read as an id. A login
+                the search does not find answers `member_not_found` (free): give their id or link,
+                or the `country` of their site. Examples: "306759104",
+                "https://www.vinted.co.uk/member/306759104-stylestudi0", "stylestudi0".
+            country: The Vinted site to read the member on, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member is one on every
+                site: their id opens on any of them, with the same profile, counts, reviews and
+                currency (a UK member read on vinted.fr is in GBP). The site sets their `url` and
+                where a login is looked up. Vinted's labels are read in English on every site; what
+                members write stays as they wrote it. Default: "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``VintedMembersGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/members/get
+        """
+        run = self._client.run(
+            "vinted/members/get",
+            _options({"member": member, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[VintedMembersGetRecord]", run)
+
+
+class _VintedReviewsListOperation:
+    """``vinted/reviews/list``: One page of a Vinted member's reviews, 20 at most, newest first,
+    with their rating, text, author, item and the member's reply.
+    """
+
+    operation = "vinted/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        member: str,
+        country: Optional[VintedReviewsListOptionsCountry] = None,
+        from_: Optional[VintedReviewsListOptionsFrom] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[VintedReviewsListRecord]":
+        """One page of a Vinted member's reviews, 20 at most, newest first, with their rating,
+        text, author, item and the member's reply.
+
+        Args:
+            member: The member: their id (306759104, the number in their profile's link; a
+                listing's `seller.id` in vinted/items/search), or the link of their profile as it
+                is, on any Vinted site (https://www.vinted.co.uk/member/306759104-stylestudi0). A
+                login alone is not taken: open the profile and copy its link. A link's site does not
+                change `country`: the reviews are the same on every site. Examples: "306759104",
+                "https://www.vinted.co.uk/member/306759104-stylestudi0".
+            country: The Vinted site the records link to, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's reviews are
+                the same on every site, whichever site the member and their buyers use: `country`
+                only says where `url`, `source_url` and the members' and items' links open. Default:
+                "GB".
+            from_: The option ``from``. Which reviews: `all`, every one, the members' and
+                Vinted's automatic ones together (787 for member 306759104); `members`, only those
+                written by the members the member sold to or bought from (405 of them: what people
+                said, for a summary of them); `automatic`, only those Vinted left itself on a
+                transaction's outcome ("Auto-feedback: Sale completed successfully", 5 stars; a
+                buyer who cancelled, 1 star; the other 382). Default: "all".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the member and the `from` it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``VintedReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/reviews/list
+        """
+        run = self._client.run(
+            "vinted/reviews/list",
+            _options({"member": member, "country": country, "from": from_, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[VintedReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        member: str,
+        country: Optional[VintedReviewsListOptionsCountry] = None,
+        from_: Optional[VintedReviewsListOptionsFrom] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[VintedReviewsListRecord]":
+        """Every page's records of ``vinted/reviews/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            member: The member: their id (306759104, the number in their profile's link; a
+                listing's `seller.id` in vinted/items/search), or the link of their profile as it
+                is, on any Vinted site (https://www.vinted.co.uk/member/306759104-stylestudi0). A
+                login alone is not taken: open the profile and copy its link. A link's site does not
+                change `country`: the reviews are the same on every site. Examples: "306759104",
+                "https://www.vinted.co.uk/member/306759104-stylestudi0".
+            country: The Vinted site the records link to, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's reviews are
+                the same on every site, whichever site the member and their buyers use: `country`
+                only says where `url`, `source_url` and the members' and items' links open. Default:
+                "GB".
+            from_: The option ``from``. Which reviews: `all`, every one, the members' and
+                Vinted's automatic ones together (787 for member 306759104); `members`, only those
+                written by the members the member sold to or bought from (405 of them: what people
+                said, for a summary of them); `automatic`, only those Vinted left itself on a
+                transaction's outcome ("Auto-feedback: Sale completed successfully", 5 stars; a
+                buyer who cancelled, 1 star; the other 382). Default: "all".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the member and the `from` it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "vinted/reviews/list",
+            _options({"member": member, "country": country, "from": from_, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[VintedReviewsListRecord]", records)
+
+
 class _WebsitesContactsGetOperation:
     """``websites/contacts/get``: The emails, phone numbers and profiles (social networks,
     directories) a company's website shows, each with its page.
@@ -32494,8 +35594,9 @@ class _XFollowingListOperation:
 
 
 class _XProfilesGetOperation:
-    """``x/profiles/get``: A profile on X (Twitter) by its handle: its name, bio, links, follower
-    and tweet counts, verification, affiliation and images. No X account needed.
+    """``x/profiles/get``: A profile on X (Twitter) by its handle: its name, bio, website and
+    links, follower and tweet counts, whether it is verified, its affiliation and images. No X
+    account needed.
     """
 
     operation = "x/profiles/get"
@@ -32512,8 +35613,8 @@ class _XProfilesGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[XProfilesGetRecord]":
-        """A profile on X (Twitter) by its handle: its name, bio, links, follower and tweet counts,
-        verification, affiliation and images. No X account needed.
+        """A profile on X (Twitter) by its handle: its name, bio, website and links, follower and
+        tweet counts, whether it is verified, its affiliation and images. No X account needed.
 
         Args:
             profile: The profile: its handle, with or without the @ (nasa, @nasa), or its
@@ -35109,6 +38210,24 @@ class _LinkedinCompaniesResource:
         self.search = _LinkedinCompaniesSearchOperation(client)
 
 
+class _LinkedinConversationsResource:
+    """``linkedin/conversations/...``"""
+
+    list: _LinkedinConversationsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LinkedinConversationsListOperation(client)
+
+
+class _LinkedinInvitationsResource:
+    """``linkedin/invitations/...``"""
+
+    send: _LinkedinInvitationsSendOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.send = _LinkedinInvitationsSendOperation(client)
+
+
 class _LinkedinJobsResource:
     """``linkedin/jobs/...``"""
 
@@ -35118,6 +38237,17 @@ class _LinkedinJobsResource:
     def __init__(self, client: "Lobstr") -> None:
         self.get = _LinkedinJobsGetOperation(client)
         self.search = _LinkedinJobsSearchOperation(client)
+
+
+class _LinkedinMessagesResource:
+    """``linkedin/messages/...``"""
+
+    list: _LinkedinMessagesListOperation
+    send: _LinkedinMessagesSendOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _LinkedinMessagesListOperation(client)
+        self.send = _LinkedinMessagesSendOperation(client)
 
 
 class _LinkedinPostsResource:
@@ -35154,7 +38284,10 @@ class _LinkedinSource:
 
     comments: _LinkedinCommentsResource
     companies: _LinkedinCompaniesResource
+    conversations: _LinkedinConversationsResource
+    invitations: _LinkedinInvitationsResource
     jobs: _LinkedinJobsResource
+    messages: _LinkedinMessagesResource
     posts: _LinkedinPostsResource
     profiles: _LinkedinProfilesResource
     reactions: _LinkedinReactionsResource
@@ -35162,7 +38295,10 @@ class _LinkedinSource:
     def __init__(self, client: "Lobstr") -> None:
         self.comments = _LinkedinCommentsResource(client)
         self.companies = _LinkedinCompaniesResource(client)
+        self.conversations = _LinkedinConversationsResource(client)
+        self.invitations = _LinkedinInvitationsResource(client)
         self.jobs = _LinkedinJobsResource(client)
+        self.messages = _LinkedinMessagesResource(client)
         self.posts = _LinkedinPostsResource(client)
         self.profiles = _LinkedinProfilesResource(client)
         self.reactions = _LinkedinReactionsResource(client)
@@ -35339,6 +38475,50 @@ class _TripadvisorSource:
 
     def __init__(self, client: "Lobstr") -> None:
         self.reviews = _TripadvisorReviewsResource(client)
+
+
+class _VintedItemsResource:
+    """``vinted/items/...``"""
+
+    get: _VintedItemsGetOperation
+    list: _VintedItemsListOperation
+    search: _VintedItemsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _VintedItemsGetOperation(client)
+        self.list = _VintedItemsListOperation(client)
+        self.search = _VintedItemsSearchOperation(client)
+
+
+class _VintedMembersResource:
+    """``vinted/members/...``"""
+
+    get: _VintedMembersGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _VintedMembersGetOperation(client)
+
+
+class _VintedReviewsResource:
+    """``vinted/reviews/...``"""
+
+    list: _VintedReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _VintedReviewsListOperation(client)
+
+
+class _VintedSource:
+    """The operations on ``vinted``."""
+
+    items: _VintedItemsResource
+    members: _VintedMembersResource
+    reviews: _VintedReviewsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.items = _VintedItemsResource(client)
+        self.members = _VintedMembersResource(client)
+        self.reviews = _VintedReviewsResource(client)
 
 
 class _WebsitesContactsResource:
@@ -35613,6 +38793,7 @@ class SyncOperations:
     seloger: _SelogerSource
     stackoverflow: _StackoverflowSource
     tripadvisor: _TripadvisorSource
+    vinted: _VintedSource
     websites: _WebsitesSource
     x: _XSource
     yelp: _YelpSource
@@ -35641,6 +38822,7 @@ class SyncOperations:
         self.seloger = _SelogerSource(client)
         self.stackoverflow = _StackoverflowSource(client)
         self.tripadvisor = _TripadvisorSource(client)
+        self.vinted = _VintedSource(client)
         self.websites = _WebsitesSource(client)
         self.x = _XSource(client)
         self.yelp = _YelpSource(client)
@@ -40038,6 +43220,170 @@ class _AsyncLinkedinCompaniesSearchOperation:
         return cast("AsyncIterator[LinkedinCompaniesSearchRecord]", records)
 
 
+class _AsyncLinkedinConversationsListOperation:
+    """``linkedin/conversations/list``: Your connected LinkedIn account's inbox, a page at a time,
+    newest first: each conversation with the people in it, its unread count, its last message
+    and who wrote it. Nothing is marked read.
+    """
+
+    operation = "linkedin/conversations/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinConversationsListRecord]":
+        """Your connected LinkedIn account's inbox, a page at a time, newest first: each
+        conversation with the people in it, its unread count, its last message and who wrote it.
+        Nothing is marked read.
+
+        Args:
+            account: The connected LinkedIn account whose inbox is read (GET /v2/accounts). Left
+                out, the platform takes the first of your LinkedIn accounts with a free slot, and
+                the answer's `options` says which. A cursor goes on with the account that started
+                the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                account it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                most recent conversations.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinConversationsListRecord``) in ``results``.
+                ``await run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/conversations/list
+        """
+        run = await self._client.run(
+            "linkedin/conversations/list",
+            _options({"account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinConversationsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinConversationsListRecord]":
+        """Every page's records of ``linkedin/conversations/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            account: The connected LinkedIn account whose inbox is read (GET /v2/accounts). Left
+                out, the platform takes the first of your LinkedIn accounts with a free slot, and
+                the answer's `options` says which. A cursor goes on with the account that started
+                the list. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                account it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                most recent conversations.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/conversations/list",
+            _options({"account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinConversationsListRecord]", records)
+
+
+class _AsyncLinkedinInvitationsSendOperation:
+    """``linkedin/invitations/send``: Sends a LinkedIn invitation to connect, with a note of yours
+    or without one, from your connected LinkedIn account to one person, by their profile's
+    address or id, as the Connect button on their profile.
+    """
+
+    operation = "linkedin/invitations/send"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        account: str,
+        note: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinInvitationsSendRecord]":
+        """Sends a LinkedIn invitation to connect, with a note of yours or without one, from your
+        connected LinkedIn account to one person, by their profile's address or id, as the
+        Connect button on their profile.
+
+        Args:
+            profile: The person to invite, as LinkedIn writes their profile: its address, copied
+                from the browser (https://www.linkedin.com/in/jane-doe/), its public id alone
+                (jane-doe), or their profile id (ACoAA...), alone or as an address: the `url` or the
+                `id` of a person from linkedin/profiles/search as it is. A company's page or a Sales
+                Navigator lead is refused with what to do (`invalid_profile`). Examples:
+                "https://www.linkedin.com/in/jane-doe-1a2b3c/",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            account: The connected LinkedIn account that sends the invitation (GET
+                /v2/accounts). Always given: an invitation is never sent from an account you did not
+                name. Examples: "acc_7Hq2Kd9mX4pL".
+            note: A note sent with the invitation, as you write it (the spaces around it left
+                out): 300 characters at most, as LinkedIn's note box takes them on an account with
+                Premium (an emoji counts as two). LinkedIn may allow fewer characters, or a few
+                notes a month, to an account without Premium: the call then fails with LinkedIn's
+                words, nothing sent, free. Left out: the invitation goes without a note. Examples:
+                "Hi Jane, I enjoyed your talk on data pipelines. I would be glad to stay in touch.".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinInvitationsSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/invitations/send
+        """
+        run = await self._client.run(
+            "linkedin/invitations/send",
+            _options({"profile": profile, "account": account, "note": note}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinInvitationsSendRecord]", run)
+
+
 class _AsyncLinkedinJobsGetOperation:
     """``linkedin/jobs/get``: One LinkedIn job whole: its description, the pay range its company
     gave, its applicant count, the seniority, employment type and industries, the benefits, and
@@ -40257,6 +43603,186 @@ class _AsyncLinkedinJobsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[LinkedinJobsSearchRecord]", records)
+
+
+class _AsyncLinkedinMessagesListOperation:
+    """``linkedin/messages/list``: The messages of one conversation of your connected LinkedIn
+    account, the newest first and page after page back to the first: who wrote each (you, the
+    other person or a company page, with their profile), what, when, its links, images, files
+    and shared post, and its reactions. Reading leaves the conversation as it was: unread if it
+    was, and no read receipt for the other person.
+    """
+
+    operation = "linkedin/messages/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinMessagesListRecord]":
+        """The messages of one conversation of your connected LinkedIn account, the newest first
+        and page after page back to the first: who wrote each (you, the other person or a
+        company page, with their profile), what, when, its links, images, files and shared post,
+        and its reactions. Reading leaves the conversation as it was: unread if it was, and no
+        read receipt for the other person.
+
+        Args:
+            conversation: The conversation whose messages are listed: its id (2-...) or its
+                address on LinkedIn (https://www.linkedin.com/messaging/thread/<id>/), as
+                linkedin/messages/send gives them in `conversation_id` and `url`. Another address is
+                refused with what to do (`invalid_input`). Examples:
+                "2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==",
+                "https://www.linkedin.com/messaging/thread/2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==/".
+            account: The connected LinkedIn account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your LinkedIn accounts with a free slot:
+                with several, name the one the conversation is in. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                conversation it was given with (otherwise `invalid_cursor`). Leave it out to start
+                at the newest messages.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinMessagesListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/messages/list
+        """
+        run = await self._client.run(
+            "linkedin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinMessagesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        conversation: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinMessagesListRecord]":
+        """Every page's records of ``linkedin/messages/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            conversation: The conversation whose messages are listed: its id (2-...) or its
+                address on LinkedIn (https://www.linkedin.com/messaging/thread/<id>/), as
+                linkedin/messages/send gives them in `conversation_id` and `url`. Another address is
+                refused with what to do (`invalid_input`). Examples:
+                "2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==",
+                "https://www.linkedin.com/messaging/thread/2-ZjRkM2MyYjEtYTBlOS00YjhjLTk3ZDYtNTQzMjEwZmVkY2JhXzIwMA==/".
+            account: The connected LinkedIn account the conversation is in (GET /v2/accounts).
+                Left out, the platform takes the first of your LinkedIn accounts with a free slot:
+                with several, name the one the conversation is in. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                conversation it was given with (otherwise `invalid_cursor`). Leave it out to start
+                at the newest messages.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/messages/list",
+            _options({"conversation": conversation, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinMessagesListRecord]", records)
+
+
+class _AsyncLinkedinMessagesSendOperation:
+    """``linkedin/messages/send``: Sends a LinkedIn message from your connected LinkedIn account to
+    one of your connections, by their profile's address or id, as the Message button on their
+    profile: in your conversation with them, or a new one. Answers the message with its
+    conversation.
+    """
+
+    operation = "linkedin/messages/send"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        text: str,
+        account: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinMessagesSendRecord]":
+        """Sends a LinkedIn message from your connected LinkedIn account to one of your
+        connections, by their profile's address or id, as the Message button on their profile:
+        in your conversation with them, or a new one. Answers the message with its conversation.
+
+        Args:
+            profile: The connection to write to, as LinkedIn writes their profile: its address,
+                copied from the browser (https://www.linkedin.com/in/jane-doe/), its public id alone
+                (jane-doe), or their profile id (ACoAA...), alone or as an address: the `url` or the
+                `id` of a person from linkedin/profiles/search as it is. A company's page or a Sales
+                Navigator lead is refused with what to do (`invalid_profile`). Examples:
+                "https://www.linkedin.com/in/jane-doe-1a2b3c/",
+                "ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5".
+            text: The message, as the person reading it will see it: plain text, line breaks
+                kept, the spaces around it left out. Fewer than 8,000 characters (7,999 at most, an
+                emoji counts as two), as LinkedIn's message box takes it. Examples: "Hi Jane, thanks
+                for connecting! Would you have 15 minutes this week to talk about your data
+                pipelines?".
+            account: The connected LinkedIn account that writes, the one the person is a
+                connection of (GET /v2/accounts). Always given: a message is never sent from an
+                account you did not name. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``LinkedinMessagesSendRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/messages/send
+        """
+        run = await self._client.run(
+            "linkedin/messages/send",
+            _options({"profile": profile, "text": text, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinMessagesSendRecord]", run)
 
 
 class _AsyncLinkedinPostsListOperation:
@@ -40987,12 +44513,13 @@ class _AsyncPinterestPinsGetOperation:
 
         Args:
             pin: The pin: its number (1109855901966859324), an ad's id (AQ..., from
-                pinterest/pins/search with an account), or its address as the browser shows it, on
-                any of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
-                pinterest.fr/pin/...). A pin.it short link is not taken: open it and copy the page's
-                address. The id Pinterest gives some pins of a search signed out (e1_...) opens no
-                pin (`invalid_pin`). Examples: "1109855901966859324",
-                "https://www.pinterest.com/pin/1109855901966859324/".
+                pinterest/pins/search with an account), its address as the browser shows it, on any
+                of Pinterest's domains (pinterest.com/pin/1109855901966859324/,
+                pinterest.fr/pin/...), or the short link Pinterest's app shares (pin.it/2qT5W5nNc).
+                A pin.it link that leads to a board or a profile is no pin's (`invalid_pin`). The id
+                Pinterest gives some pins of a search signed out (e1_...) opens no pin
+                (`invalid_pin`). Examples: "1109855901966859324",
+                "https://www.pinterest.com/pin/1109855901966859324/", "https://pin.it/2qT5W5nNc".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             timeout_s: The most seconds the API waits for the site, up to the operation's
@@ -42951,6 +46478,614 @@ class _AsyncTripadvisorReviewsListOperation:
         return cast("AsyncIterator[TripadvisorReviewsListRecord]", records)
 
 
+class _AsyncVintedItemsGetOperation:
+    """``vinted/items/get``: One Vinted item whole, by its id or its link, with its description,
+    details, photos, prices, postage, status and seller.
+    """
+
+    operation = "vinted/items/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        item: Union[str, int],
+        country: Optional[VintedItemsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[VintedItemsGetRecord]":
+        """One Vinted item whole, by its id or its link, with its description, details, photos,
+        prices, postage, status and seller.
+
+        Args:
+            item: The item: its id (vinted/items/search's `id`, 11203510085) or the link of its
+                page on any Vinted site, as the browser shows it
+                (https://www.vinted.fr/items/11196025326-robe-zara). It is read on the site
+                `country` names, whatever site its link is on: an item is one across Vinted's sites.
+                Examples: "11203510085",
+                "https://www.vinted.co.uk/items/11210213915-nike-air-max-97".
+            country: The Vinted site to read the item on, by its country (ISO 3166-1): GB is
+                vinted.co.uk, FR vinted.fr, US vinted.com. The site sets the currency of the Buyer
+                Protection fee, the total and the postage, and the system of the size (a trainer's 8
+                on vinted.co.uk is 42 on vinted.fr); the price stays the seller's. Default: "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``VintedItemsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/items/get
+        """
+        run = await self._client.run(
+            "vinted/items/get",
+            _options({"item": item, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[VintedItemsGetRecord]", run)
+
+
+class _AsyncVintedItemsListOperation:
+    """``vinted/items/list``: One page of the items a Vinted member has for sale, 96 at a time,
+    with their price, brand, size, condition, photos and seller.
+    """
+
+    operation = "vinted/items/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        member: Union[str, int],
+        country: Optional[VintedItemsListOptionsCountry] = None,
+        sort: Optional[VintedItemsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[VintedItemsListRecord]":
+        """One page of the items a Vinted member has for sale, 96 at a time, with their price,
+        brand, size, condition, photos and seller.
+
+        Args:
+            member: The member, however you know them: their id (3220765010: an item's
+                `seller.id`), the link of their profile on any Vinted site
+                (https://www.vinted.com/member/3220765010-chris_terrones), or their login
+                (chris_terrones, with or without its @), looked up in the member search of the site
+                `country` names, its case aside. A link's site does not set `country`: give it too
+                (vinted.co.uk: GB, vinted.com: US). A login of digits alone is read as an id. A
+                login the search does not find answers `member_not_found` (free); an id Vinted does
+                not know answers an empty list, as a member with nothing for sale does. Examples:
+                "3220765010", "https://www.vinted.com/member/3220765010-chris_terrones",
+                "chris_terrones".
+            country: The Vinted site to read the items on, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's items are the
+                same on every site. The site sets each item's `url`, the system of its `size` (a UK
+                8 trainer is 42 on vinted.fr) and the currency of its `buyer_protection_fee` and
+                `total_price`, while `price` stays in the member's own currency: give the country of
+                the member's own site (the one of their profile's link) for all three in one
+                currency. Read on another site, an item of a UK member is a price of 28.00 GBP, a
+                fee of 2.40 EUR and a total of 30.40 EUR, the two numbers added up as Vinted gives
+                them. A login is looked up on this site. Vinted's labels are read in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            sort: The list's order, among the four Vinted offers for a member's items: relevance
+                (the default, Vinted's own), newest (the latest listed first), price_low (cheapest
+                first, on `price`), price_high (dearest first). Items of the same price come in
+                Vinted's own order, not by date. Default: "relevance".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                member and order it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first item.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``VintedItemsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/items/list
+        """
+        run = await self._client.run(
+            "vinted/items/list",
+            _options({"member": member, "country": country, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[VintedItemsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        member: Union[str, int],
+        country: Optional[VintedItemsListOptionsCountry] = None,
+        sort: Optional[VintedItemsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[VintedItemsListRecord]":
+        """Every page's records of ``vinted/items/list`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            member: The member, however you know them: their id (3220765010: an item's
+                `seller.id`), the link of their profile on any Vinted site
+                (https://www.vinted.com/member/3220765010-chris_terrones), or their login
+                (chris_terrones, with or without its @), looked up in the member search of the site
+                `country` names, its case aside. A link's site does not set `country`: give it too
+                (vinted.co.uk: GB, vinted.com: US). A login of digits alone is read as an id. A
+                login the search does not find answers `member_not_found` (free); an id Vinted does
+                not know answers an empty list, as a member with nothing for sale does. Examples:
+                "3220765010", "https://www.vinted.com/member/3220765010-chris_terrones",
+                "chris_terrones".
+            country: The Vinted site to read the items on, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's items are the
+                same on every site. The site sets each item's `url`, the system of its `size` (a UK
+                8 trainer is 42 on vinted.fr) and the currency of its `buyer_protection_fee` and
+                `total_price`, while `price` stays in the member's own currency: give the country of
+                the member's own site (the one of their profile's link) for all three in one
+                currency. Read on another site, an item of a UK member is a price of 28.00 GBP, a
+                fee of 2.40 EUR and a total of 30.40 EUR, the two numbers added up as Vinted gives
+                them. A login is looked up on this site. Vinted's labels are read in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            sort: The list's order, among the four Vinted offers for a member's items: relevance
+                (the default, Vinted's own), newest (the latest listed first), price_low (cheapest
+                first, on `price`), price_high (dearest first). Items of the same price come in
+                Vinted's own order, not by date. Default: "relevance".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                member and order it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first item.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "vinted/items/list",
+            _options({"member": member, "country": country, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[VintedItemsListRecord]", records)
+
+
+class _AsyncVintedItemsSearchOperation:
+    """``vinted/items/search``: One page of a Vinted search, 96 items for sale, with their price,
+    brand, size, condition and seller.
+    """
+
+    operation = "vinted/items/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        country: Optional[VintedItemsSearchOptionsCountry] = None,
+        categories: Optional[List[Union[str, int]]] = None,
+        brands: Optional[List[Union[str, int]]] = None,
+        sizes: Optional[List[Union[str, int]]] = None,
+        conditions: Optional[List[VintedItemsSearchOptionsConditionsItem]] = None,
+        colors: Optional[List[VintedItemsSearchOptionsColorsItem]] = None,
+        materials: Optional[List[VintedItemsSearchOptionsMaterialsItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        sort: Optional[VintedItemsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[VintedItemsSearchRecord]":
+        """One page of a Vinted search, 96 items for sale, with their price, brand, size, condition
+        and seller.
+
+        Args:
+            query: The words to search, as Vinted's search box takes them (nike air max, levis
+                501, harry potter book). Leave it out to list a category or a brand whole. Examples:
+                "nike air max", "levis 501".
+            country: The Vinted site to search, by its country (ISO 3166-1): GB vinted.co.uk, US
+                vinted.com, FR vinted.fr, DE vinted.de... Each site has its own items and currency
+                (GBP, USD, EUR, PLN...). Vinted's labels (a condition, a size) are in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            categories: Only these categories of Vinted's catalogue, each by its name, its path,
+                its id or its link. A name takes every category of that name (Jeans: women's, men's,
+                girls' and boys' jeans); a path takes those under the categories it names, in order
+                (Men > Jeans, Kids > Trainers); an id or a link takes that one (257, or
+                https://www.vinted.co.uk/catalog/257-jeans). Names are in English, as Vinted's menu
+                writes them on vinted.co.uk; the top ones are Women, Men, Designer, Kids, Home,
+                Electronics, Books & Media, Hobbies & collectables and Sports. `category_not_found`
+                names the closest ones when a name is not in the catalogue. Examples: ["Jeans"],
+                ["Trainers"], ["Men > Trainers"].
+            brands: Only these brands, by name or by Vinted's id: a name is the brand Vinted's
+                Brand filter finds first for it (levis: Levi's; nike: Nike), an id is taken as it is
+                (53: Nike). `brand_not_found` when the filter finds none. Examples: ["Nike"],
+                ["Levi's", "Wrangler"].
+            sizes: Only items of these sizes, by name as Vinted's Size filter writes them on the
+                site read, a string ('M', 'W32', '8') or by Vinted's id, a number (784). A name
+                takes every size of that name the filter offers the search (M: women's, men's and
+                kids' M), so set `categories` to narrow it (Men > Trainers with 8: men's shoe size
+                8); a path takes those under the groups it names (Men's shoes > 8). `size_not_found`
+                names the sizes the filter offers when a name is not one of them. Examples: ["M",
+                "L"], ["8"], ["Men's shoes > 8"].
+            conditions: Only items in these conditions, as Vinted's Condition filter names them.
+                Examples: ["new_with_tags", "new_without_tags"].
+            colors: Only items of these colours, as Vinted's Colour filter names them. Examples:
+                ["black", "white"].
+            materials: Only items of these materials, as Vinted's Material filter names them.
+                Examples: ["cotton"], ["leather", "suede"].
+            price_min: The lowest price, in the site's currency (GBP on vinted.co.uk), on
+                `price` (before the Buyer Protection fee), itself included. Examples: 10.
+            price_max: The highest price, in the site's currency, on `price` (before the Buyer
+                Protection fee), itself included: 40 keeps an item at 40.00. Examples: 40.
+            sort: The list's order, as Vinted's Sort menu: its own (Relevance), newest first,
+                cheapest first, dearest first. Default: "relevance".
+            page: The page to start at, 96 items a page; `next` goes on from it with `cursor`.
+                Vinted shows 10 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``VintedItemsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/items/search
+        """
+        run = await self._client.run(
+            "vinted/items/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "categories": categories,
+                    "brands": brands,
+                    "sizes": sizes,
+                    "conditions": conditions,
+                    "colors": colors,
+                    "materials": materials,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[VintedItemsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        country: Optional[VintedItemsSearchOptionsCountry] = None,
+        categories: Optional[List[Union[str, int]]] = None,
+        brands: Optional[List[Union[str, int]]] = None,
+        sizes: Optional[List[Union[str, int]]] = None,
+        conditions: Optional[List[VintedItemsSearchOptionsConditionsItem]] = None,
+        colors: Optional[List[VintedItemsSearchOptionsColorsItem]] = None,
+        materials: Optional[List[VintedItemsSearchOptionsMaterialsItem]] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        sort: Optional[VintedItemsSearchOptionsSort] = None,
+        page: Optional[int] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[VintedItemsSearchRecord]":
+        """Every page's records of ``vinted/items/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to search, as Vinted's search box takes them (nike air max, levis
+                501, harry potter book). Leave it out to list a category or a brand whole. Examples:
+                "nike air max", "levis 501".
+            country: The Vinted site to search, by its country (ISO 3166-1): GB vinted.co.uk, US
+                vinted.com, FR vinted.fr, DE vinted.de... Each site has its own items and currency
+                (GBP, USD, EUR, PLN...). Vinted's labels (a condition, a size) are in English on
+                every site; what sellers write stays as they wrote it. Default: "GB".
+            categories: Only these categories of Vinted's catalogue, each by its name, its path,
+                its id or its link. A name takes every category of that name (Jeans: women's, men's,
+                girls' and boys' jeans); a path takes those under the categories it names, in order
+                (Men > Jeans, Kids > Trainers); an id or a link takes that one (257, or
+                https://www.vinted.co.uk/catalog/257-jeans). Names are in English, as Vinted's menu
+                writes them on vinted.co.uk; the top ones are Women, Men, Designer, Kids, Home,
+                Electronics, Books & Media, Hobbies & collectables and Sports. `category_not_found`
+                names the closest ones when a name is not in the catalogue. Examples: ["Jeans"],
+                ["Trainers"], ["Men > Trainers"].
+            brands: Only these brands, by name or by Vinted's id: a name is the brand Vinted's
+                Brand filter finds first for it (levis: Levi's; nike: Nike), an id is taken as it is
+                (53: Nike). `brand_not_found` when the filter finds none. Examples: ["Nike"],
+                ["Levi's", "Wrangler"].
+            sizes: Only items of these sizes, by name as Vinted's Size filter writes them on the
+                site read, a string ('M', 'W32', '8') or by Vinted's id, a number (784). A name
+                takes every size of that name the filter offers the search (M: women's, men's and
+                kids' M), so set `categories` to narrow it (Men > Trainers with 8: men's shoe size
+                8); a path takes those under the groups it names (Men's shoes > 8). `size_not_found`
+                names the sizes the filter offers when a name is not one of them. Examples: ["M",
+                "L"], ["8"], ["Men's shoes > 8"].
+            conditions: Only items in these conditions, as Vinted's Condition filter names them.
+                Examples: ["new_with_tags", "new_without_tags"].
+            colors: Only items of these colours, as Vinted's Colour filter names them. Examples:
+                ["black", "white"].
+            materials: Only items of these materials, as Vinted's Material filter names them.
+                Examples: ["cotton"], ["leather", "suede"].
+            price_min: The lowest price, in the site's currency (GBP on vinted.co.uk), on
+                `price` (before the Buyer Protection fee), itself included. Examples: 10.
+            price_max: The highest price, in the site's currency, on `price` (before the Buyer
+                Protection fee), itself included: 40 keeps an item at 40.00. Examples: 40.
+            sort: The list's order, as Vinted's Sort menu: its own (Relevance), newest first,
+                cheapest first, dearest first. Default: "relevance".
+            page: The page to start at, 96 items a page; `next` goes on from it with `cursor`.
+                Vinted shows 10 pages of a search. Default: 1.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "vinted/items/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "categories": categories,
+                    "brands": brands,
+                    "sizes": sizes,
+                    "conditions": conditions,
+                    "colors": colors,
+                    "materials": materials,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[VintedItemsSearchRecord]", records)
+
+
+class _AsyncVintedMembersGetOperation:
+    """``vinted/members/get``: One Vinted member's profile, by their id, their profile's link or
+    their login, with their rating, sales, followers and business details.
+    """
+
+    operation = "vinted/members/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        member: Union[str, int],
+        country: Optional[VintedMembersGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[VintedMembersGetRecord]":
+        """One Vinted member's profile, by their id, their profile's link or their login, with
+        their rating, sales, followers and business details.
+
+        Args:
+            member: The member, however you know them: their id (306759104: an item's
+                `seller.id`), the link of their profile as the browser shows it on any Vinted site
+                (https://www.vinted.co.uk/member/306759104-stylestudi0), or their login
+                (stylestudi0, with or without its @), looked up in the member search of the site
+                `country` names, its case aside. A login of digits alone is read as an id. A login
+                the search does not find answers `member_not_found` (free): give their id or link,
+                or the `country` of their site. Examples: "306759104",
+                "https://www.vinted.co.uk/member/306759104-stylestudi0", "stylestudi0".
+            country: The Vinted site to read the member on, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member is one on every
+                site: their id opens on any of them, with the same profile, counts, reviews and
+                currency (a UK member read on vinted.fr is in GBP). The site sets their `url` and
+                where a login is looked up. Vinted's labels are read in English on every site; what
+                members write stays as they wrote it. Default: "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``VintedMembersGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/members/get
+        """
+        run = await self._client.run(
+            "vinted/members/get",
+            _options({"member": member, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[VintedMembersGetRecord]", run)
+
+
+class _AsyncVintedReviewsListOperation:
+    """``vinted/reviews/list``: One page of a Vinted member's reviews, 20 at most, newest first,
+    with their rating, text, author, item and the member's reply.
+    """
+
+    operation = "vinted/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        member: str,
+        country: Optional[VintedReviewsListOptionsCountry] = None,
+        from_: Optional[VintedReviewsListOptionsFrom] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[VintedReviewsListRecord]":
+        """One page of a Vinted member's reviews, 20 at most, newest first, with their rating,
+        text, author, item and the member's reply.
+
+        Args:
+            member: The member: their id (306759104, the number in their profile's link; a
+                listing's `seller.id` in vinted/items/search), or the link of their profile as it
+                is, on any Vinted site (https://www.vinted.co.uk/member/306759104-stylestudi0). A
+                login alone is not taken: open the profile and copy its link. A link's site does not
+                change `country`: the reviews are the same on every site. Examples: "306759104",
+                "https://www.vinted.co.uk/member/306759104-stylestudi0".
+            country: The Vinted site the records link to, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's reviews are
+                the same on every site, whichever site the member and their buyers use: `country`
+                only says where `url`, `source_url` and the members' and items' links open. Default:
+                "GB".
+            from_: The option ``from``. Which reviews: `all`, every one, the members' and
+                Vinted's automatic ones together (787 for member 306759104); `members`, only those
+                written by the members the member sold to or bought from (405 of them: what people
+                said, for a summary of them); `automatic`, only those Vinted left itself on a
+                transaction's outcome ("Auto-feedback: Sale completed successfully", 5 stars; a
+                buyer who cancelled, 1 star; the other 382). Default: "all".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the member and the `from` it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``VintedReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/vinted/reviews/list
+        """
+        run = await self._client.run(
+            "vinted/reviews/list",
+            _options({"member": member, "country": country, "from": from_, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[VintedReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        member: str,
+        country: Optional[VintedReviewsListOptionsCountry] = None,
+        from_: Optional[VintedReviewsListOptionsFrom] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[VintedReviewsListRecord]":
+        """Every page's records of ``vinted/reviews/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            member: The member: their id (306759104, the number in their profile's link; a
+                listing's `seller.id` in vinted/items/search), or the link of their profile as it
+                is, on any Vinted site (https://www.vinted.co.uk/member/306759104-stylestudi0). A
+                login alone is not taken: open the profile and copy its link. A link's site does not
+                change `country`: the reviews are the same on every site. Examples: "306759104",
+                "https://www.vinted.co.uk/member/306759104-stylestudi0".
+            country: The Vinted site the records link to, by its country (ISO 3166-1): GB
+                vinted.co.uk, US vinted.com, FR vinted.fr, DE vinted.de... A member's reviews are
+                the same on every site, whichever site the member and their buyers use: `country`
+                only says where `url`, `source_url` and the members' and items' links open. Default:
+                "GB".
+            from_: The option ``from``. Which reviews: `all`, every one, the members' and
+                Vinted's automatic ones together (787 for member 306759104); `members`, only those
+                written by the members the member sold to or bought from (405 of them: what people
+                said, for a summary of them); `automatic`, only those Vinted left itself on a
+                transaction's outcome ("Auto-feedback: Sale completed successfully", 5 stars; a
+                buyer who cancelled, 1 star; the other 382). Default: "all".
+            cursor: Where to continue, from `next` in an answer, as it is: opaque, and only for
+                the member and the `from` it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "vinted/reviews/list",
+            _options({"member": member, "country": country, "from": from_, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[VintedReviewsListRecord]", records)
+
+
 class _AsyncWebsitesContactsGetOperation:
     """``websites/contacts/get``: The emails, phone numbers and profiles (social networks,
     directories) a company's website shows, each with its page.
@@ -43321,8 +47456,9 @@ class _AsyncXFollowingListOperation:
 
 
 class _AsyncXProfilesGetOperation:
-    """``x/profiles/get``: A profile on X (Twitter) by its handle: its name, bio, links, follower
-    and tweet counts, verification, affiliation and images. No X account needed.
+    """``x/profiles/get``: A profile on X (Twitter) by its handle: its name, bio, website and
+    links, follower and tweet counts, whether it is verified, its affiliation and images. No X
+    account needed.
     """
 
     operation = "x/profiles/get"
@@ -43339,8 +47475,8 @@ class _AsyncXProfilesGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[XProfilesGetRecord]":
-        """A profile on X (Twitter) by its handle: its name, bio, links, follower and tweet counts,
-        verification, affiliation and images. No X account needed.
+        """A profile on X (Twitter) by its handle: its name, bio, website and links, follower and
+        tweet counts, whether it is verified, its affiliation and images. No X account needed.
 
         Args:
             profile: The profile: its handle, with or without the @ (nasa, @nasa), or its
@@ -45936,6 +50072,24 @@ class _AsyncLinkedinCompaniesResource:
         self.search = _AsyncLinkedinCompaniesSearchOperation(client)
 
 
+class _AsyncLinkedinConversationsResource:
+    """``linkedin/conversations/...``"""
+
+    list: _AsyncLinkedinConversationsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLinkedinConversationsListOperation(client)
+
+
+class _AsyncLinkedinInvitationsResource:
+    """``linkedin/invitations/...``"""
+
+    send: _AsyncLinkedinInvitationsSendOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.send = _AsyncLinkedinInvitationsSendOperation(client)
+
+
 class _AsyncLinkedinJobsResource:
     """``linkedin/jobs/...``"""
 
@@ -45945,6 +50099,17 @@ class _AsyncLinkedinJobsResource:
     def __init__(self, client: "AsyncLobstr") -> None:
         self.get = _AsyncLinkedinJobsGetOperation(client)
         self.search = _AsyncLinkedinJobsSearchOperation(client)
+
+
+class _AsyncLinkedinMessagesResource:
+    """``linkedin/messages/...``"""
+
+    list: _AsyncLinkedinMessagesListOperation
+    send: _AsyncLinkedinMessagesSendOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncLinkedinMessagesListOperation(client)
+        self.send = _AsyncLinkedinMessagesSendOperation(client)
 
 
 class _AsyncLinkedinPostsResource:
@@ -45981,7 +50146,10 @@ class _AsyncLinkedinSource:
 
     comments: _AsyncLinkedinCommentsResource
     companies: _AsyncLinkedinCompaniesResource
+    conversations: _AsyncLinkedinConversationsResource
+    invitations: _AsyncLinkedinInvitationsResource
     jobs: _AsyncLinkedinJobsResource
+    messages: _AsyncLinkedinMessagesResource
     posts: _AsyncLinkedinPostsResource
     profiles: _AsyncLinkedinProfilesResource
     reactions: _AsyncLinkedinReactionsResource
@@ -45989,7 +50157,10 @@ class _AsyncLinkedinSource:
     def __init__(self, client: "AsyncLobstr") -> None:
         self.comments = _AsyncLinkedinCommentsResource(client)
         self.companies = _AsyncLinkedinCompaniesResource(client)
+        self.conversations = _AsyncLinkedinConversationsResource(client)
+        self.invitations = _AsyncLinkedinInvitationsResource(client)
         self.jobs = _AsyncLinkedinJobsResource(client)
+        self.messages = _AsyncLinkedinMessagesResource(client)
         self.posts = _AsyncLinkedinPostsResource(client)
         self.profiles = _AsyncLinkedinProfilesResource(client)
         self.reactions = _AsyncLinkedinReactionsResource(client)
@@ -46166,6 +50337,50 @@ class _AsyncTripadvisorSource:
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.reviews = _AsyncTripadvisorReviewsResource(client)
+
+
+class _AsyncVintedItemsResource:
+    """``vinted/items/...``"""
+
+    get: _AsyncVintedItemsGetOperation
+    list: _AsyncVintedItemsListOperation
+    search: _AsyncVintedItemsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncVintedItemsGetOperation(client)
+        self.list = _AsyncVintedItemsListOperation(client)
+        self.search = _AsyncVintedItemsSearchOperation(client)
+
+
+class _AsyncVintedMembersResource:
+    """``vinted/members/...``"""
+
+    get: _AsyncVintedMembersGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncVintedMembersGetOperation(client)
+
+
+class _AsyncVintedReviewsResource:
+    """``vinted/reviews/...``"""
+
+    list: _AsyncVintedReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncVintedReviewsListOperation(client)
+
+
+class _AsyncVintedSource:
+    """The operations on ``vinted``."""
+
+    items: _AsyncVintedItemsResource
+    members: _AsyncVintedMembersResource
+    reviews: _AsyncVintedReviewsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.items = _AsyncVintedItemsResource(client)
+        self.members = _AsyncVintedMembersResource(client)
+        self.reviews = _AsyncVintedReviewsResource(client)
 
 
 class _AsyncWebsitesContactsResource:
@@ -46440,6 +50655,7 @@ class AsyncOperations:
     seloger: _AsyncSelogerSource
     stackoverflow: _AsyncStackoverflowSource
     tripadvisor: _AsyncTripadvisorSource
+    vinted: _AsyncVintedSource
     websites: _AsyncWebsitesSource
     x: _AsyncXSource
     yelp: _AsyncYelpSource
@@ -46468,6 +50684,7 @@ class AsyncOperations:
         self.seloger = _AsyncSelogerSource(client)
         self.stackoverflow = _AsyncStackoverflowSource(client)
         self.tripadvisor = _AsyncTripadvisorSource(client)
+        self.vinted = _AsyncVintedSource(client)
         self.websites = _AsyncWebsitesSource(client)
         self.x = _AsyncXSource(client)
         self.yelp = _AsyncYelpSource(client)
