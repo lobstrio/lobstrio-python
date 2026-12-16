@@ -814,6 +814,30 @@ __all__ = [
     "PinterestPinsGetRecordTopicsItem",
     "PinterestPinsGetRecordVideo",
     "PinterestPinsGetRecordVisualObjectsItem",
+    "PinterestPinsListOptions",
+    "PinterestPinsListRecord",
+    "PinterestPinsListRecordAd",
+    "PinterestPinsListRecordAdAdvertiser",
+    "PinterestPinsListRecordAdCarouselItem",
+    "PinterestPinsListRecordAdTargeting",
+    "PinterestPinsListRecordAnnotationsItem",
+    "PinterestPinsListRecordBoard",
+    "PinterestPinsListRecordCarouselItem",
+    "PinterestPinsListRecordCreator",
+    "PinterestPinsListRecordIds",
+    "PinterestPinsListRecordImage",
+    "PinterestPinsListRecordImageSizesItem",
+    "PinterestPinsListRecordLinkedPage",
+    "PinterestPinsListRecordLinkedPageProduct",
+    "PinterestPinsListRecordLinkedPageProductPrice",
+    "PinterestPinsListRecordLinkedPageProductRating",
+    "PinterestPinsListRecordPinner",
+    "PinterestPinsListRecordProductsItem",
+    "PinterestPinsListRecordProductsItemPrice",
+    "PinterestPinsListRecordSiteAccount",
+    "PinterestPinsListRecordTopicsItem",
+    "PinterestPinsListRecordVideo",
+    "PinterestPinsListRecordVideoCaptionsItem",
     "PinterestPinsSearchOptions",
     "PinterestPinsSearchRecord",
     "PinterestPinsSearchRecordAd",
@@ -966,6 +990,81 @@ __all__ = [
     "RealtorListingsSearchRecordLocation",
     "RealtorListingsSearchRecordPrice",
     "RealtorListingsSearchRecordTours",
+    "RedditCommentsListOptions",
+    "RedditCommentsListOptionsSort",
+    "RedditCommentsListRecord",
+    "RedditCommentsListRecordAuthor",
+    "RedditCommentsListRecordAuthorBadge",
+    "RedditCommentsListRecordAuthorFlair",
+    "RedditCommentsListRecordIds",
+    "RedditCommentsListRecordPost",
+    "RedditCommentsListRecordSubreddit",
+    "RedditPostsGetOptions",
+    "RedditPostsGetRecord",
+    "RedditPostsGetRecordAuthor",
+    "RedditPostsGetRecordAuthorFlair",
+    "RedditPostsGetRecordAuthorFlairEmojisItem",
+    "RedditPostsGetRecordAwardsItem",
+    "RedditPostsGetRecordFlair",
+    "RedditPostsGetRecordGalleryItem",
+    "RedditPostsGetRecordIds",
+    "RedditPostsGetRecordMedia",
+    "RedditPostsGetRecordMediaAnimation",
+    "RedditPostsGetRecordMediaEmbed",
+    "RedditPostsGetRecordMediaImage",
+    "RedditPostsGetRecordMediaVideo",
+    "RedditPostsGetRecordProfile",
+    "RedditPostsGetRecordSubreddit",
+    "RedditPostsGetRecordSubredditStatus",
+    "RedditPostsGetRecordSubredditStatusEmoji",
+    "RedditPostsGetRecordTextImagesItem",
+    "RedditPostsGetRecordTextVideosItem",
+    "RedditPostsGetRecordThumbnail",
+    "RedditPostsListOptions",
+    "RedditPostsListOptionsSort",
+    "RedditPostsListOptionsTime",
+    "RedditPostsListRecord",
+    "RedditPostsListRecordAuthor",
+    "RedditPostsListRecordCrosspostOf",
+    "RedditPostsListRecordCrosspostOfAuthor",
+    "RedditPostsListRecordCrosspostOfImagesItem",
+    "RedditPostsListRecordCrosspostOfSubreddit",
+    "RedditPostsListRecordCrosspostOfThumbnail",
+    "RedditPostsListRecordCrosspostOfVideo",
+    "RedditPostsListRecordCrosspostOfVideoPreview",
+    "RedditPostsListRecordFlair",
+    "RedditPostsListRecordFlairEmojisItem",
+    "RedditPostsListRecordIds",
+    "RedditPostsListRecordImagesItem",
+    "RedditPostsListRecordSubreddit",
+    "RedditPostsListRecordThumbnail",
+    "RedditPostsListRecordVideo",
+    "RedditPostsListRecordVideoPreview",
+    "RedditPostsSearchOptions",
+    "RedditPostsSearchOptionsSort",
+    "RedditPostsSearchOptionsTimeRange",
+    "RedditPostsSearchRecord",
+    "RedditPostsSearchRecordAuthor",
+    "RedditPostsSearchRecordAuthorFlair",
+    "RedditPostsSearchRecordAuthorFlairEmojisItem",
+    "RedditPostsSearchRecordFlair",
+    "RedditPostsSearchRecordGalleryItem",
+    "RedditPostsSearchRecordIds",
+    "RedditPostsSearchRecordMedia",
+    "RedditPostsSearchRecordMediaAnimation",
+    "RedditPostsSearchRecordMediaEmbed",
+    "RedditPostsSearchRecordMediaImage",
+    "RedditPostsSearchRecordMediaVideo",
+    "RedditPostsSearchRecordProfile",
+    "RedditPostsSearchRecordSubreddit",
+    "RedditPostsSearchRecordSubredditStatus",
+    "RedditPostsSearchRecordSubredditStatusEmoji",
+    "RedditPostsSearchRecordTextImagesItem",
+    "RedditPostsSearchRecordTextVideosItem",
+    "RedditPostsSearchRecordThumbnail",
+    "RedditSubredditsSearchOptions",
+    "RedditSubredditsSearchRecord",
+    "RedditSubredditsSearchRecordIds",
     "RunLog",
     "RunLogCost",
     "RunLogList",
@@ -977,7 +1076,16 @@ __all__ = [
     "SalesNavigatorCompaniesGetRecordHighlightedEmployeesItem",
     "SalesNavigatorCompaniesGetRecordPersonaCountsItem",
     "SalesNavigatorCompaniesSearchOptions",
+    "SalesNavigatorCompaniesSearchOptionsActivitiesItem",
+    "SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount",
+    "SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth",
+    "SalesNavigatorCompaniesSearchOptionsFollowersItem",
+    "SalesNavigatorCompaniesSearchOptionsFortuneItem",
+    "SalesNavigatorCompaniesSearchOptionsHeadcountGrowth",
+    "SalesNavigatorCompaniesSearchOptionsRevenue",
+    "SalesNavigatorCompaniesSearchOptionsSizesItem",
     "SalesNavigatorCompaniesSearchRecord",
+    "SalesNavigatorCompaniesSearchRecordEstimatedRevenue",
     "SalesNavigatorCompaniesSearchRecordSpotlightsItem",
     "SalesNavigatorLeadsGetOptions",
     "SalesNavigatorLeadsGetRecord",
@@ -989,6 +1097,18 @@ __all__ = [
     "SalesNavigatorLeadsGetRecordSocialHandlesItem",
     "SalesNavigatorLeadsGetRecordWebsitesItem",
     "SalesNavigatorLeadsSearchOptions",
+    "SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem",
+    "SalesNavigatorLeadsSearchOptionsCompanyTypesItem",
+    "SalesNavigatorLeadsSearchOptionsDegreesItem",
+    "SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem",
+    "SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem",
+    "SalesNavigatorLeadsSearchOptionsFunctionsItem",
+    "SalesNavigatorLeadsSearchOptionsProfileLanguagesItem",
+    "SalesNavigatorLeadsSearchOptionsRadiusMiles",
+    "SalesNavigatorLeadsSearchOptionsSenioritiesItem",
+    "SalesNavigatorLeadsSearchOptionsYearsInCompanyItem",
+    "SalesNavigatorLeadsSearchOptionsYearsInPositionItem",
+    "SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem",
     "SalesNavigatorLeadsSearchRecord",
     "SalesNavigatorLeadsSearchRecordCurrentPositionsItem",
     "SalesNavigatorLeadsSearchRecordCurrentPositionsItemTenureAtCompany",
@@ -1012,6 +1132,7 @@ __all__ = [
     "SelogerListingsGetRecordLocationPlaceIdsItem",
     "SelogerListingsGetRecordLocationSchoolsItem",
     "SelogerListingsGetRecordLocationTransportItem",
+    "SelogerListingsGetRecordLocationTransportItemLinesItem",
     "SelogerListingsGetRecordPhotosItem",
     "SelogerListingsGetRecordPrice",
     "SelogerListingsGetRecordPriceDetailsItem",
@@ -1046,6 +1167,7 @@ __all__ = [
     "SelogerListingsSearchRecordLocation",
     "SelogerListingsSearchRecordLocationPlaceIdsItem",
     "SelogerListingsSearchRecordLocationTransportItem",
+    "SelogerListingsSearchRecordLocationTransportItemLinesItem",
     "SelogerListingsSearchRecordNewBuild",
     "SelogerListingsSearchRecordPhotosItem",
     "SelogerListingsSearchRecordPreviousPrice",
@@ -1592,7 +1714,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (96), as ``source/resource/verb``.
+#: Every operation this module knows (102), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1643,6 +1765,7 @@ OPERATIONS: Tuple[str, ...] = (
     "linkedin/profiles/search",
     "linkedin/reactions/list",
     "pinterest/pins/get",
+    "pinterest/pins/list",
     "pinterest/pins/search",
     "product_hunt/comments/list",
     "product_hunt/launches/get",
@@ -1650,6 +1773,11 @@ OPERATIONS: Tuple[str, ...] = (
     "product_hunt/products/get",
     "realtor/listings/get",
     "realtor/listings/search",
+    "reddit/comments/list",
+    "reddit/posts/get",
+    "reddit/posts/list",
+    "reddit/posts/search",
+    "reddit/subreddits/search",
     "sales_navigator/companies/get",
     "sales_navigator/companies/search",
     "sales_navigator/leads/get",
@@ -11927,12 +12055,14 @@ class LinkedinCompaniesSearchOptions(TypedDict, total=False):
     Examples: ["France"], ["Paris", "Lyon"], ["103644278"].
     """
     industries: List[str]
-    """Their industry (LinkedIn's Industry filter): industries as you would type them in its
-    Industry box, each the first LinkedIn suggests (Banking is Banking, before Investment
-    Banking); or LinkedIn's id of an industry, digits (4, Software Development; 41, Banking):
-    the same ids as linkedin/profiles/search's `industries`. Several industries are searched
-    together. An industry LinkedIn suggests nothing for is `filter_not_found`. Default: [].
-    Examples: ["Software Development"], ["Banking", "4"].
+    """Their industry (LinkedIn's Industry filter): LinkedIn's industries by their English name
+    exactly as LinkedIn lists them (Software Development, Banking; any case or spacing, `&` and
+    `and` alike) or their id (4, 41), whatever the language of the account: the same as
+    linkedin/profiles/search's and Sales Navigator's `industries`. Several industries are
+    searched together. A name or an id that is not one is `invalid_input`, with the nearest
+    names. A record's `industry` is named in the account's language. The 494, with their ids:
+    https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples: ["Software
+    Development"], ["Banking", "4"].
     """
     sizes: List[LinkedinCompaniesSearchOptionsSizesItem]
     """How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200, 201-500,
@@ -14036,9 +14166,13 @@ class LinkedinProfilesSearchOptions(TypedDict, total=False):
     University"].
     """
     industries: List[str]
-    """The industry of their work (Industries): industries as typed in its box, each the first
-    LinkedIn suggests (Software is Software Development), or LinkedIn's id of an industry,
-    digits (4, Software Development). Default: []. Examples: ["Software Development"], ["4"].
+    """The industry of their work (Industries): LinkedIn's industries by their English name exactly
+    as LinkedIn lists them (Software Development, IT Services and IT Consulting; any case or
+    spacing, `&` and `and` alike) or their id (4, 96), whatever the language of the account: the
+    same as linkedin/companies/search's and Sales Navigator's `industries`. Several industries
+    are searched together. A name or an id that is not one is `invalid_input`, with the nearest
+    names. The 494, with their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md
+    Default: []. Examples: ["Software Development"], ["4"].
     """
     service_categories: List[str]
     """The services they offer on LinkedIn (Service categories): categories as typed in its box,
@@ -14615,6 +14749,428 @@ class PinterestPinsGetRecord(TypedDict):
     """Every id Pinterest gives with the pin."""
     source_url: str
     """The pin's page on pinterest.com these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- pinterest/pins/list
+
+
+class _PinterestPinsListOptionsRequired(TypedDict):
+    board: str
+    """The board: its address on pinterest.com, on any of Pinterest's domains (fr.pinterest.com,
+    pinterest.co.uk), or its owner's name and its own, <user>/<board>. Not a section of a board
+    (a board's pins include its sections'), a pin, or a profile. Examples:
+    "https://www.pinterest.com/homeandflavor/home-decor/", "miranda89/new-house".
+    """
+
+
+class PinterestPinsListOptions(_PinterestPinsListOptionsRequired, total=False):
+    """The options of ``pinterest/pins/list``."""
+
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the board it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class PinterestPinsListRecordImage(TypedDict):
+    """The image as it was saved, its largest (`originals` on Pinterest's servers)."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class PinterestPinsListRecordImageSizesItem(TypedDict):
+    name: str
+    """236x, 474x, 736x."""
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class PinterestPinsListRecordVideoCaptionsItem(TypedDict):
+    language: str
+    """As Pinterest writes it: en-us."""
+    url: str
+
+
+class PinterestPinsListRecordVideo(TypedDict):
+    """The pin's video, when it has one."""
+
+    id: Optional[str]
+    url: str
+    """The video's stream (HLS, .m3u8), as the web plays it."""
+    mp4_url: Optional[str]
+    """The same video as an MP4 file, 720p; null when Pinterest gives none."""
+    duration_s: Optional[float]
+    width: Optional[int]
+    height: Optional[int]
+    thumbnail_url: Optional[str]
+    captions: List[PinterestPinsListRecordVideoCaptionsItem]
+
+
+class PinterestPinsListRecordCarouselItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    description: Optional[str]
+    """The words its pinner wrote for this card."""
+    link: Optional[str]
+    """The page this card links to; null when it links to none."""
+    image_url: Optional[str]
+    """Its image, the largest copy Pinterest serves."""
+
+
+class PinterestPinsListRecordTopicsItem(TypedDict):
+    id: str
+    """Pinterest's id of the topic."""
+    name: Optional[str]
+
+
+class PinterestPinsListRecordAnnotationsItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class PinterestPinsListRecordPinner(TypedDict):
+    """Who saved the pin."""
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    """Whether Pinterest verified who it is."""
+    is_verified_merchant: bool
+    """Whether Pinterest verified it as a merchant."""
+    has_verified_website: bool
+    """Whether it claimed its website on Pinterest."""
+    is_ads_only_profile: bool
+    """Whether Pinterest marks it an ads-only profile: each one seen was an account Pinterest made
+    for a site, Pinterest Preview <site> (preview_<site>), holding the pins saved from it, not a
+    person (30 pinners of 515 on 01/12).
+    """
+
+
+class PinterestPinsListRecordCreator(TypedDict):
+    """The account that first published the pin on Pinterest, as pinterest/pins/get gives it (on a
+    board of one's own pins, its owner).
+    """
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    """Whether Pinterest verified who it is."""
+    is_verified_merchant: bool
+    """Whether Pinterest verified it as a merchant."""
+    has_verified_website: bool
+    """Whether it claimed its website on Pinterest."""
+    is_ads_only_profile: bool
+    """Whether Pinterest marks it an ads-only profile: each one seen was an account Pinterest made
+    for a site, Pinterest Preview <site> (preview_<site>), holding the pins saved from it, not a
+    person (30 pinners of 515 on 01/12).
+    """
+
+
+class PinterestPinsListRecordSiteAccount(TypedDict):
+    """The Pinterest account of the site the pin links to, as Pinterest credits it on the grid
+    (amazon, behance); null when it credits none.
+    """
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    """Its profile on Pinterest."""
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    """Whether Pinterest verified who it is."""
+    is_verified_merchant: bool
+    """Whether Pinterest verified it as a merchant."""
+    has_verified_website: bool
+    """Whether it claimed its website on Pinterest."""
+    is_ads_only_profile: bool
+    """Whether Pinterest marks it an ads-only profile: each one seen was an account Pinterest made
+    for a site, Pinterest Preview <site> (preview_<site>), holding the pins saved from it, not a
+    person (30 pinners of 515 on 01/12).
+    """
+
+
+class PinterestPinsListRecordBoard(TypedDict):
+    """The board the pin is saved on."""
+
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+    pins_count: Optional[int]
+    sections_count: Optional[int]
+    is_collaborative: bool
+    """Whether several people pin on it."""
+
+
+class PinterestPinsListRecordProductsItemPrice(TypedDict):
+    """Its price, as its shop's offer says it, when Pinterest gives it."""
+
+    amount: float
+    currency: str
+    """ISO 4217: USD."""
+
+
+class PinterestPinsListRecordProductsItem(TypedDict):
+    pin_id: Optional[str]
+    """The product's own pin."""
+    title: Optional[str]
+    link: Optional[str]
+    """The product's page at its shop."""
+    image_url: Optional[str]
+    price: Optional[PinterestPinsListRecordProductsItemPrice]
+    """Its price, as its shop's offer says it, when Pinterest gives it."""
+
+
+class PinterestPinsListRecordLinkedPageProductPrice(TypedDict):
+    amount: float
+    currency: str
+    """ISO 4217: USD."""
+
+
+class PinterestPinsListRecordLinkedPageProductRating(TypedDict):
+    value: float
+    scale: Literal[5]
+    count: Optional[int]
+    reviews_count: Optional[int]
+
+
+class PinterestPinsListRecordLinkedPageProduct(TypedDict):
+    """The product the page sells, as Pinterest read its offer; null for a page that sells none."""
+
+    name: Optional[str]
+    price: Optional[PinterestPinsListRecordLinkedPageProductPrice]
+    price_text: Optional[str]
+    """The price as Pinterest writes it, in the account's language: $1,079.00."""
+    original_price_text: Optional[str]
+    """The price before a discount, as Pinterest writes it."""
+    discount_percent: Optional[float]
+    in_stock: Optional[bool]
+    rating: Optional[PinterestPinsListRecordLinkedPageProductRating]
+
+
+class PinterestPinsListRecordLinkedPage(TypedDict):
+    """The page the pin links to, as Pinterest read it (an article's title, description and site, a
+    product's offer), when it did.
+    """
+
+    url: Optional[str]
+    title: Optional[str]
+    description: Optional[str]
+    """The page's own description."""
+    site_name: Optional[str]
+    type: Optional[str]
+    """article, product..."""
+    product: Optional[PinterestPinsListRecordLinkedPageProduct]
+    """The product the page sells, as Pinterest read its offer; null for a page that sells none."""
+
+
+class PinterestPinsListRecordAdAdvertiser(TypedDict):
+    """The advertiser's Pinterest account."""
+
+    id: str
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    image_url: Optional[str]
+    followers_count: Optional[int]
+    is_verified: bool
+    is_verified_merchant: bool
+    has_verified_website: bool
+    is_ads_only_profile: bool
+
+
+class PinterestPinsListRecordAdCarouselItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    link: Optional[str]
+    image_url: Optional[str]
+
+
+class PinterestPinsListRecordAdTargeting(TypedDict):
+    """Why Pinterest showed the ad to the account that reads: what of the advertiser's targeting it
+    matched, as Pinterest says it to that account. Null when Pinterest says nothing.
+    """
+
+    matched_keyword: Optional[str]
+    """The advertiser's keyword the search matched: scandinavian living room."""
+    matched_interest: Optional[str]
+    """The interest it targeted: luxury interior design."""
+    matched_age_range: Optional[str]
+    """The age range it targeted, the reader's: 25-34."""
+    matched_locale: Optional[str]
+    """The language it targeted: en."""
+    is_expanded_targeting: Optional[bool]
+    """Shown by Pinterest's expanded targeting, beyond the advertiser's own."""
+    is_shopping_retargeting: Optional[bool]
+    """Shown by a shopping campaign's retargeting."""
+    is_shopping_prospecting: Optional[bool]
+    """Shown by a shopping campaign's prospecting."""
+    has_first_party_personalization: Optional[bool]
+    """Whether the reader allows ads personalized from Pinterest's own data."""
+    has_third_party_personalization: Optional[bool]
+    """Whether the reader allows ads personalized from partners' data."""
+
+
+class PinterestPinsListRecordAd(TypedDict):
+    """A sponsored pin's ad (`is_promoted`); null for the search's own pins, and signed out."""
+
+    advertiser: Optional[PinterestPinsListRecordAdAdvertiser]
+    """The advertiser's Pinterest account."""
+    advertiser_id: Optional[str]
+    """Pinterest's id of the advertiser's ad account."""
+    campaign_id: Optional[str]
+    promotion_id: Optional[str]
+    """Pinterest's id of this promotion of the pin."""
+    objective_code: Optional[int]
+    """Pinterest's code of the campaign's objective, which it does not name (11 on 30/11)."""
+    destination_url: Optional[str]
+    """Where the ad leads, with the advertiser's and Pinterest's marks (utm_..., epik)."""
+    call_to_action: Optional[str]
+    """Its button, in the account's language: Shop, Visit site."""
+    offer: Optional[str]
+    """The offer it shows: Up to 30% off."""
+    badge: Optional[str]
+    """The badge Pinterest puts on it: Popular Pins."""
+    carousel: List[PinterestPinsListRecordAdCarouselItem]
+    """A carousel ad's cards, in their order; [] for another ad."""
+    targeting: Optional[PinterestPinsListRecordAdTargeting]
+    """Why Pinterest showed the ad to the account that reads: what of the advertiser's targeting it
+    matched, as Pinterest says it to that account. Null when Pinterest says nothing.
+    """
+
+
+class PinterestPinsListRecordIds(TypedDict):
+    """Every id Pinterest gives with the pin."""
+
+    pin_id: str
+    """The pin, as `id`."""
+    image_signature: Optional[str]
+    """The image's signature, the same for an image signed out and signed in, and in every pin of
+    it.
+    """
+    signed_out_id: Optional[str]
+    """The id Pinterest gives the pin to a visitor signed out (e1_...), the same from one call to
+    the next, kept when `id` is the pin's number.
+    """
+
+
+class PinterestPinsListRecord(TypedDict):
+    """A record of ``pinterest/pins/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["pin"]
+    id: str
+    """Pinterest's id of the pin: its number, which its page opens (pinterest.com/pin/<id>/), when
+    Pinterest's own embed of the board holds the pin and answers (its copy of the board's 50
+    latest pins, a few hours behind the board, asked on the first four pages: a pin added since,
+    an older one, or an embed that did not answer in time leaves it out); the others keep the id
+    Pinterest gives a visitor (e1_...), the same for a pin from one call to the next, which
+    opens no page (`ids.signed_out_id` keeps it for every pin). The same image either way is
+    `ids.image_signature`.
+    """
+    position: int
+    """Its place in the board, as Pinterest shows it, the pages before included."""
+    is_promoted: bool
+    """Always false: the pins of a board read signed out hold no ad."""
+    url: Optional[str]
+    """The pin's page on Pinterest, which pinterest/pins/get opens too, for a pin with its number;
+    null for one whose id is Pinterest's e1_... one, which opens no page. The image's source
+    page is `link`.
+    """
+    title: Optional[str]
+    """Its title, as its pinner wrote it; null when there is none."""
+    description: Optional[str]
+    """Its description, as its pinner wrote it; null when there is none."""
+    alt_text: Optional[str]
+    """The image's alt text: its pinner's, else, signed out, the one Pinterest writes for it; null
+    when there is none.
+    """
+    link: Optional[str]
+    """The page the pin links to (the source of the image, a shop); null for an image uploaded
+    without one.
+    """
+    domain: Optional[str]
+    """The domain of `link` (nikkisplate.com); null for an image uploaded without a link."""
+    created_at: Optional[str]
+    """Null: a board gives no date for its pins (pinterest/pins/get gives a pin its own)."""
+    image: Optional[PinterestPinsListRecordImage]
+    """The image as it was saved, its largest (`originals` on Pinterest's servers)."""
+    image_sizes: List[PinterestPinsListRecordImageSizesItem]
+    """The copies Pinterest serves of the image, smallest first, each by Pinterest's name for it
+    (236x: 236 pixels wide).
+    """
+    dominant_color: Optional[str]
+    """The image's dominant colour, as Pinterest reads it: #d2b9a6."""
+    video: Optional[PinterestPinsListRecordVideo]
+    """The pin's video, when it has one."""
+    carousel: List[PinterestPinsListRecordCarouselItem]
+    """A carousel pin's cards, in their order, each an image with its own words and link: a
+    pinner's carousel and an ad's alike (an ad's are in `ad.carousel` too); [] for a pin of one
+    image.
+    """
+    digital_source_type: Optional[int]
+    """Pinterest's code of how the image was made, when it says one: set on the images its Less AI
+    filter leaves out (54 of 80 in a plain search on 30/11, 3 of 43 with the filter), so a mark
+    of an image made or changed by AI (11, 15, 16, 18 seen); Pinterest does not name its codes.
+    Null when it says none.
+    """
+    topics: Optional[List[PinterestPinsListRecordTopicsItem]]
+    """The topics Pinterest finds in the pin (home decor), in the account's language (English
+    signed out).
+    """
+    annotations: Optional[List[PinterestPinsListRecordAnnotationsItem]]
+    """What Pinterest reads in the image (Front Porch Planters), each with its page of ideas on
+    Pinterest, as pinterest/pins/get gives them; [] when it read nothing.
+    """
+    saves_count: Optional[int]
+    """How many times people saved it, as Pinterest counts them on its page; null when Pinterest
+    does not say.
+    """
+    repins_count: Optional[int]
+    """How many times people saved it from this very pin to a board of theirs."""
+    reactions_count: Optional[int]
+    """How many reactions (hearts and others) the pin has."""
+    pinner: Optional[PinterestPinsListRecordPinner]
+    """Who saved the pin."""
+    creator: Optional[PinterestPinsListRecordCreator]
+    """The account that first published the pin on Pinterest, as pinterest/pins/get gives it (on a
+    board of one's own pins, its owner).
+    """
+    site_account: Optional[PinterestPinsListRecordSiteAccount]
+    """The Pinterest account of the site the pin links to, as Pinterest credits it on the grid
+    (amazon, behance); null when it credits none.
+    """
+    board: Optional[PinterestPinsListRecordBoard]
+    """The board the pin is saved on."""
+    products: Optional[List[PinterestPinsListRecordProductsItem]]
+    """The products tagged in the pin (Pinterest's shop the look), each a pin of its own; [] when
+    there is none.
+    """
+    linked_page: Optional[PinterestPinsListRecordLinkedPage]
+    """The page the pin links to, as Pinterest read it (an article's title, description and site, a
+    product's offer), when it did.
+    """
+    ad: Optional[PinterestPinsListRecordAd]
+    """A sponsored pin's ad (`is_promoted`); null for the search's own pins, and signed out."""
+    ids: PinterestPinsListRecordIds
+    """Every id Pinterest gives with the pin."""
+    source_url: str
+    """The board's page on pinterest.com these values were read from."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -16850,6 +17406,1349 @@ class RealtorListingsSearchRecord(TypedDict):
     """When they were read, UTC."""
 
 
+# -- reddit/comments/list
+
+
+RedditCommentsListOptionsSort = Literal["best", "top", "new", "controversial", "old", "qa"]
+
+
+class _RedditCommentsListOptionsRequired(TypedDict):
+    post: str
+    """The post: its page on Reddit (https://www.reddit.com/r/IAmA/comments/z1c9z/...,
+    old.reddit.com and redd.it links too, or a comment's link under it), its id (z1c9z, the part
+    after /comments/ in its address), or Reddit's full id for it (t3_z1c9z). A share link
+    (/s/...) does not say its post: open it and pass the address it leads to. Examples:
+    "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+    "z1c9z".
+    """
+
+
+class RedditCommentsListOptions(_RedditCommentsListOptionsRequired, total=False):
+    """The options of ``reddit/comments/list``."""
+
+    sort: RedditCommentsListOptionsSort
+    """The order of the comments, as Reddit's sort menu: best, Reddit's own, as a post opens; top,
+    the highest score first; new, the latest first; controversial, the most disputed first; old,
+    the earliest first; qa, Q&A: the threads its author answered first. A thread's replies
+    follow the same order under it. Default: "best".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the post and sort
+    it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class RedditCommentsListRecordAuthor(TypedDict):
+    """Who wrote it, as reddit/posts/get gives a post's author; null when Reddit gives no one (a
+    removed comment). Read `status` to know whether the account is active, deleted or
+    unavailable: a deleted account has no username, and only an active account comes with its
+    profile.
+    """
+
+    id: Optional[str]
+    """Reddit's full id for the account (t2_1w72). Null for a deleted account."""
+    username: Optional[str]
+    """Its username, after u/ (PresidentObama). Null for a deleted account."""
+    status: Literal["active", "deleted", "unavailable"]
+    """active; deleted (the account was deleted: Reddit keeps no name for it); unavailable
+    (suspended, or otherwise not shown: its name stays, nothing else). Only an active account
+    comes with its profile.
+    """
+    display_name: Optional[str]
+    """The name it shows, which can differ from its username."""
+    url: Optional[str]
+    """Its profile's page on Reddit."""
+    avatar_url: Optional[str]
+    """Its avatar, 50 pixels wide."""
+    snoovatar_url: Optional[str]
+    """Its Reddit avatar character, whole, when it made one."""
+    account_type: Optional[str]
+    """Reddit's kind of account: user."""
+    verification_status: Optional[str]
+    """Whether Reddit verified who it is: none."""
+    is_nsfw: Optional[bool]
+    """Its profile is marked for adults (NSFW). Null when Reddit gives no profile (a deleted or
+    unavailable account).
+    """
+    is_cake_day: Optional[bool]
+    """Today is its account's anniversary (its cake day). Null when Reddit does not say (a deleted
+    or unavailable account).
+    """
+
+
+class RedditCommentsListRecordAuthorBadge(TypedDict):
+    """The achievement Reddit shows beside its author in this subreddit; null for none."""
+
+    label: str
+    """Top 1% Commenter."""
+    image_url: Optional[str]
+
+
+class RedditCommentsListRecordAuthorFlair(TypedDict):
+    """The flair its author wears in this subreddit (u/PresidentObama's Obama in r/IAmA); null when
+    none.
+    """
+
+    text: Optional[str]
+    """Its text."""
+    text_color: Optional[str]
+    """Its text color, as Reddit says it: dark or light."""
+    background_color: Optional[str]
+    """Its background color (#RRGGBB), when it has one."""
+    template_id: Optional[str]
+    """The subreddit's flair it is, when it is one of the subreddit's own."""
+
+
+class RedditCommentsListRecordPost(TypedDict):
+    """The post it is under."""
+
+    id: str
+    """Reddit's full id for the post (t3_z1c9z)."""
+    title: Optional[str]
+    url: Optional[str]
+    """The post's page on Reddit."""
+    comment_count: Optional[int]
+    """Its comments as Reddit counts them, as reddit/posts/get gives it. It can be more than this
+    list gives: comments deleted or removed without replies are counted and not listed (65
+    counted, 58 listed, 15/12).
+    """
+    is_locked: bool
+    """No new comment can be posted under it."""
+    is_nsfw: bool
+    """Marked for adults (NSFW)."""
+
+
+class RedditCommentsListRecordSubreddit(TypedDict):
+    """The subreddit the post is in; null for a post on a user's profile."""
+
+    id: str
+    """Reddit's full id for it (t5_2qzb6)."""
+    name: Optional[str]
+    """IAmA, after r/."""
+    url: Optional[str]
+    is_quarantined: bool
+    """Reddit quarantined it."""
+
+
+class RedditCommentsListRecordIds(TypedDict):
+    comment_id: str
+    post_id: str
+    parent_id: str
+    """What it answers: the post (t3_...) for a comment on the post, or the comment it replies to
+    (t1_...).
+    """
+    subreddit_id: Optional[str]
+    author_id: Optional[str]
+
+
+class RedditCommentsListRecord(TypedDict):
+    """A record of ``reddit/comments/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["comment"]
+    """The kind of record: a comment under a Reddit post."""
+    id: str
+    """Reddit's full id for the comment (t1_c60o0iw)."""
+    position: int
+    """Its place in the list, from 1, page after page (the folded replies after the comments)."""
+    depth: int
+    """0 for a comment on the post, 1 for a reply to it, 2 for a reply to that reply, and so on."""
+    text: Optional[str]
+    """The comment as its author wrote it, in Reddit's Markdown; null for a comment Reddit gives
+    without its text (a removed one, `is_removed`).
+    """
+    language: Optional[str]
+    """Its language as Reddit detects it (en); null when Reddit cannot tell (a word or two)."""
+    created_at: Optional[str]
+    """When it was written, UTC, to the millisecond."""
+    edited_at: Optional[str]
+    """When its author last edited it, UTC; null if never."""
+    score: Optional[int]
+    """Its score, upvotes less downvotes, as Reddit shows it; null for a deleted comment."""
+    is_score_hidden: Optional[bool]
+    """Its subreddit hides comments' scores for now (a new comment's, for a while); null for a
+    deleted comment.
+    """
+    replies_count: Optional[int]
+    """Its replies at every depth below it, as Reddit counts them (a reply to a reply counts)."""
+    author: Optional[RedditCommentsListRecordAuthor]
+    """Who wrote it, as reddit/posts/get gives a post's author; null when Reddit gives no one (a
+    removed comment). Read `status` to know whether the account is active, deleted or
+    unavailable: a deleted account has no username, and only an active account comes with its
+    profile.
+    """
+    author_badge: Optional[RedditCommentsListRecordAuthorBadge]
+    """The achievement Reddit shows beside its author in this subreddit; null for none."""
+    author_flair: Optional[RedditCommentsListRecordAuthorFlair]
+    """The flair its author wears in this subreddit (u/PresidentObama's Obama in r/IAmA); null when
+    none.
+    """
+    distinguished_as: Optional[str]
+    """Its author speaks in an office, as Reddit marks it: moderator, admin; null for anyone's
+    comment.
+    """
+    is_op: Optional[bool]
+    """Its author is the post's (OP); null for a deleted comment."""
+    is_stickied: Optional[bool]
+    """Pinned at the top of the post's comments by its subreddit's moderators; null for a deleted
+    comment.
+    """
+    is_locked: Optional[bool]
+    """No one can reply to it any more; null for a deleted comment."""
+    is_archived: Optional[bool]
+    """Too old to be replied to or voted on; null for a deleted comment."""
+    is_removed: Optional[bool]
+    """Removed by the subreddit's moderators: it keeps its place, its date, its score and its
+    replies, without its author or text; null for a deleted comment.
+    """
+    removed_by: Optional[str]
+    """Who took it down, as Reddit says it: moderator, or deleted (its author deleted it); null
+    when it is up.
+    """
+    is_deleted: bool
+    """Its author deleted it: it keeps its place, its date and its replies, without its text,
+    author or score, as Reddit shows [deleted].
+    """
+    is_collapsed: bool
+    """Reddit shows it folded at first (a low score, for one)."""
+    collapsed_reason: Optional[str]
+    """Why Reddit folds it, as Reddit says it: low_score; null when it does not."""
+    post: RedditCommentsListRecordPost
+    """The post it is under."""
+    subreddit: Optional[RedditCommentsListRecordSubreddit]
+    """The subreddit the post is in; null for a post on a user's profile."""
+    ids: RedditCommentsListRecordIds
+    url: Optional[str]
+    """The comment on Reddit: its own page under the post."""
+    source_url: Optional[str]
+    """The comment on Reddit, its own page under the post."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- reddit/posts/get
+
+
+class RedditPostsGetOptions(TypedDict):
+    """The options of ``reddit/posts/get``."""
+
+    post: str
+    """The post: its address on Reddit (https://www.reddit.com/r/IAmA/comments/z1c9z/...,
+    old.reddit.com's, a comment's address under it, a gallery's
+    https://www.reddit.com/gallery/<id>, a short https://redd.it/<id>), its id (z1c9z) or
+    Reddit's full id for it (t3_z1c9z). A share link
+    (https://www.reddit.com/r/<subreddit>/s/...) does not say its post: open it and pass the
+    address it leads to. Examples:
+    "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+    "z1c9z".
+    """
+
+
+class RedditPostsGetRecordTextImagesItem(TypedDict, total=False):
+    id: Optional[str]
+    """The image's id in the text's Markdown."""
+    url: Optional[str]
+    """The image as uploaded; width and height are its own."""
+    mime_type: Optional[str]
+    """As Reddit writes it: image/jpg, image/png..."""
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsGetRecordTextVideosItem(TypedDict, total=False):
+    id: Optional[str]
+    """The video's id in the text's Markdown."""
+    hls_url: Optional[str]
+    """Its HLS playlist (.m3u8)."""
+    dash_url: Optional[str]
+    """Its DASH playlist (.mpd)."""
+    mime_type: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsGetRecordAuthor(TypedDict, total=False):
+    """Who posted it. Read `status` to know whether the account is active, deleted or unavailable:
+    a deleted account has no username, and only an active account comes with its profile.
+    """
+
+    id: Optional[str]
+    """Reddit's id for the account (t2_...). Null for a deleted account."""
+    username: Optional[str]
+    """Without u/. Null for a deleted account."""
+    display_name: Optional[str]
+    """The name the account shows, when it set one."""
+    status: str
+    """active; deleted (the account was deleted: Reddit keeps no name for it); unavailable
+    (suspended, or otherwise not shown: its name stays, nothing else).
+    """
+    url: Optional[str]
+    """Its profile on reddit.com, for an active account."""
+    avatar_url: Optional[str]
+    snoovatar_url: Optional[str]
+    """Its full-body avatar, when it made one."""
+    account_type: Optional[str]
+    """user, or brand for a business account."""
+    verification_status: Optional[str]
+    """Reddit's verification of the account: none, or its kind."""
+    is_nsfw: Optional[bool]
+    """Its profile is marked 18+. Null when Reddit gives no profile (a deleted or unavailable
+    account).
+    """
+    is_cake_day: Optional[bool]
+    """Today is the anniversary of the account's creation. Null when Reddit does not say (a deleted
+    or unavailable account).
+    """
+
+
+class RedditPostsGetRecordAuthorFlairEmojisItem(TypedDict, total=False):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class RedditPostsGetRecordAuthorFlair(TypedDict, total=False):
+    """The label its author wears in this subreddit. Null when none."""
+
+    text: Optional[str]
+    """As written, an emoji as :name:."""
+    emojis: List[RedditPostsGetRecordAuthorFlairEmojisItem]
+    background_color: Optional[str]
+    """#RRGGBB"""
+    text_color: Optional[str]
+    """dark or light."""
+    template_id: Optional[str]
+    """The subreddit's flair it was chosen from."""
+
+
+class RedditPostsGetRecordFlair(TypedDict, total=False):
+    """The post's own flair (its category in the subreddit: Discussion, News), with author_flair's
+    fields. Null when none.
+    """
+
+    text: Optional[str]
+    emojis: List[Dict[str, Any]]
+    background_color: Optional[str]
+    text_color: Optional[str]
+    template_id: Optional[str]
+
+
+class RedditPostsGetRecordSubredditStatusEmoji(TypedDict, total=False):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class RedditPostsGetRecordSubredditStatus(TypedDict, total=False):
+    """The short status line its moderators set, with its emoji. Null when none."""
+
+    text: Optional[str]
+    """In Reddit's Markdown."""
+    emoji: Optional[RedditPostsGetRecordSubredditStatusEmoji]
+
+
+class RedditPostsGetRecordSubreddit(TypedDict, total=False):
+    """Where it was posted. Null for a post on a member's profile (profile)."""
+
+    id: str
+    """Reddit's id for it (t5_...)."""
+    name: Optional[str]
+    """Without r/."""
+    title: Optional[str]
+    url: Optional[str]
+    type: Optional[str]
+    """public, restricted (anyone reads, approved members post), private..."""
+    subscriber_count: Optional[int]
+    is_nsfw: bool
+    is_quarantined: bool
+    icon_url: Optional[str]
+    banner_url: Optional[str]
+    primary_color: Optional[str]
+    """#RRGGBB"""
+    background_color: Optional[str]
+    """The color of its page, #RRGGBB, when it set one."""
+    whitelist_status: Optional[str]
+    """Reddit's rating of the subreddit for advertisers: all_ads, some_ads, no_ads..."""
+    status: Optional[RedditPostsGetRecordSubredditStatus]
+    """The short status line its moderators set, with its emoji. Null when none."""
+
+
+class RedditPostsGetRecordProfile(TypedDict, total=False):
+    """The member's profile it was posted on, in place of a subreddit. Null for a subreddit's post."""
+
+    id: str
+    """Reddit's id for the profile (t5_...)."""
+    name: Optional[str]
+    """u_<username>"""
+    url: Optional[str]
+    subscriber_count: Optional[int]
+    """Its followers."""
+    is_nsfw: bool
+    icon_url: Optional[str]
+
+
+class RedditPostsGetRecordMediaImage(TypedDict, total=False):
+    """The image whole; a video's poster; a link's preview."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsGetRecordMediaAnimation(TypedDict, total=False):
+    """An animated GIF, as a GIF and as an MP4."""
+
+    gif_url: Optional[str]
+    mp4_url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsGetRecordMediaVideo(TypedDict, total=False):
+    """A video posted on Reddit (v.redd.it)."""
+
+    hls_url: Optional[str]
+    """Its HLS playlist (.m3u8)."""
+    dash_url: Optional[str]
+    """Its DASH playlist (.mpd)."""
+    mp4_url: Optional[str]
+    """One MP4 file, sound included, at the size Reddit recommends; a signed address that expires."""
+    download_url: Optional[str]
+    """Reddit's download of the video, a signed address that expires."""
+    width: Optional[int]
+    height: Optional[int]
+    duration_s: Optional[int]
+    """In seconds."""
+
+
+class RedditPostsGetRecordMediaEmbed(TypedDict, total=False):
+    """Another site's video shown in the post (a YouTube video), as that site describes it."""
+
+    url: str
+    """The video's address on its site (link_url's)."""
+    title: Optional[str]
+    description: Optional[str]
+    provider_name: Optional[str]
+    """YouTube..."""
+    provider_url: Optional[str]
+    author_name: Optional[str]
+    """Who published the video on its site: a channel."""
+    author_url: Optional[str]
+    width: Optional[int]
+    """The player's width, in pixels."""
+    height: Optional[int]
+    """The player's height, in pixels."""
+
+
+class RedditPostsGetRecordMedia(TypedDict, total=False):
+    """What the post shows: an image, an animation, a video, or a link's preview. Null when it
+    shows none (a text post, a gallery: see gallery).
+    """
+
+    type: Optional[str]
+    """image, video, gifvideo, or embed for another site's video (see embed); null for a link and
+    its preview.
+    """
+    image: Optional[RedditPostsGetRecordMediaImage]
+    """The image whole; a video's poster; a link's preview."""
+    animation: Optional[RedditPostsGetRecordMediaAnimation]
+    """An animated GIF, as a GIF and as an MP4."""
+    video: Optional[RedditPostsGetRecordMediaVideo]
+    """A video posted on Reddit (v.redd.it)."""
+    embed: Optional[RedditPostsGetRecordMediaEmbed]
+    """Another site's video shown in the post (a YouTube video), as that site describes it."""
+
+
+class RedditPostsGetRecordGalleryItem(TypedDict, total=False):
+    id: Optional[str]
+    """The item's id in the gallery."""
+    media_id: Optional[str]
+    """The image itself: its name in url (i.redd.it/<media_id>.jpg)."""
+    url: Optional[str]
+    """The image as uploaded."""
+    mime_type: Optional[str]
+    """As Reddit writes it: image/jpg, image/png, image/gif..."""
+    width: Optional[int]
+    """In pixels, of the image at url."""
+    height: Optional[int]
+    """In pixels, of the image at url."""
+    caption: Optional[str]
+
+
+class RedditPostsGetRecordThumbnail(TypedDict, total=False):
+    """The small image Reddit shows beside it in lists (140 pixels wide)."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsGetRecordAwardsItem(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    """Heartwarming..."""
+    count: Optional[int]
+    icon_url: Optional[str]
+    """Its icon, 64 pixels."""
+
+
+class RedditPostsGetRecordIds(TypedDict, total=False):
+    post_id: str
+    subreddit_id: Optional[str]
+    profile_id: Optional[str]
+    author_id: Optional[str]
+    crosspost_of_id: Optional[str]
+
+
+class RedditPostsGetRecord(TypedDict):
+    """A record of ``reddit/posts/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """Reddit's full id for the post: t3_ and its id in its address (t3_z1c9z)."""
+    url: str
+    """The post's page on reddit.com."""
+    title: str
+    text: Optional[str]
+    """What its author wrote under the title, in Reddit's Markdown, as written. An image in it
+    reads ![img](<id> "caption"), its id one of text_images'. Null when the post has no text (a
+    link, an image).
+    """
+    text_images: List[RedditPostsGetRecordTextImagesItem]
+    """The images placed in its text, in the text's order."""
+    text_videos: List[RedditPostsGetRecordTextVideosItem]
+    """The videos placed in its text, in the text's order, each as its streams."""
+    link_url: Optional[str]
+    """What the post links to: an article, an image or a video on Reddit's own hosts (i.redd.it,
+    v.redd.it), its gallery (https://www.reddit.com/gallery/<id>), another post for a crosspost;
+    a text post's own page.
+    """
+    domain: Optional[str]
+    """The link's site (nytimes.com, i.redd.it); self.<subreddit> for a text post."""
+    is_self_post: bool
+    """A text post: it links to nothing but itself."""
+    created_at: Optional[str]
+    """When it was posted, UTC, to the millisecond."""
+    edited_at: Optional[str]
+    """When its author last edited it, UTC. Null if never."""
+    score: Optional[int]
+    """Its votes: upvotes minus downvotes, as Reddit shows it, blurred a little by Reddit. Reddit
+    gives no separate count of upvotes or downvotes: upvote_ratio says their share.
+    """
+    upvote_ratio: Optional[float]
+    """The share of its votes that are upvotes: 0.98."""
+    comment_count: Optional[int]
+    """Its comments as Reddit counts them on the post. Reddit's count includes comments no list
+    gives (removed, deleted, or held back): reddit/comments/list may return fewer (58 of a post
+    counted 65).
+    """
+    crosspost_count: Optional[int]
+    """How many times it was crossposted to other subreddits; null when Reddit gives no count."""
+    language: Optional[str]
+    """The language Reddit detected: ISO 639-1 (en), und when it could not tell, null when it says
+    none.
+    """
+    author: Optional[RedditPostsGetRecordAuthor]
+    """Who posted it. Read `status` to know whether the account is active, deleted or unavailable:
+    a deleted account has no username, and only an active account comes with its profile.
+    """
+    author_flair: Optional[RedditPostsGetRecordAuthorFlair]
+    """The label its author wears in this subreddit. Null when none."""
+    flair: Optional[RedditPostsGetRecordFlair]
+    """The post's own flair (its category in the subreddit: Discussion, News), with author_flair's
+    fields. Null when none.
+    """
+    subreddit: Optional[RedditPostsGetRecordSubreddit]
+    """Where it was posted. Null for a post on a member's profile (profile)."""
+    profile: Optional[RedditPostsGetRecordProfile]
+    """The member's profile it was posted on, in place of a subreddit. Null for a subreddit's post."""
+    media: Optional[RedditPostsGetRecordMedia]
+    """What the post shows: an image, an animation, a video, or a link's preview. Null when it
+    shows none (a text post, a gallery: see gallery).
+    """
+    gallery: List[RedditPostsGetRecordGalleryItem]
+    """A gallery's images, in its order; [] when the post is no gallery."""
+    thumbnail: Optional[RedditPostsGetRecordThumbnail]
+    """The small image Reddit shows beside it in lists (140 pixels wide)."""
+    awards: List[RedditPostsGetRecordAwardsItem]
+    """The awards it received, each with how many times."""
+    distinguished_as: Optional[str]
+    """moderator or admin when its author posted it as one; null otherwise."""
+    suggested_comment_sort: Optional[str]
+    """The comment order its moderators set for it, as reddit/comments/list's `sort` names it
+    (best, top, new, controversial, old, qa). Null when they set none.
+    """
+    crowd_control_level: Optional[str]
+    """How strongly the subreddit's crowd control holds back comments of non-members: off, lenient,
+    moderate, strict.
+    """
+    is_nsfw: bool
+    """Marked 18+."""
+    is_spoiler: bool
+    is_locked: bool
+    """No new comments: its moderators locked it."""
+    is_archived: bool
+    """No new comments or votes: Reddit archives a post after 6 months, unless its subreddit says
+    otherwise.
+    """
+    is_stickied: bool
+    """Pinned at the top of its subreddit or profile."""
+    is_contest_mode: bool
+    """Its comments are shown in random order, their scores hidden."""
+    is_score_hidden: bool
+    """Its score is hidden for now (score then reads 1)."""
+    is_commercial_communication: bool
+    """Its author's label of a post made for a brand or business they are paid by or own."""
+    crosspost_of: Optional[Dict[str, Any]]
+    """The post it crossposts, whole, with a post's fields but crosspost_of, source_url and
+    observed_at. Null when it is no crosspost.
+    """
+    ids: RedditPostsGetRecordIds
+    source_url: str
+    """The post's page on reddit.com."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- reddit/posts/list
+
+
+RedditPostsListOptionsSort = Literal["best", "hot", "new", "top", "rising", "controversial"]
+
+
+RedditPostsListOptionsTime = Literal["hour", "day", "week", "month", "year", "all"]
+
+
+class _RedditPostsListOptionsRequired(TypedDict):
+    subreddit: str
+    """The subreddit: its name (AskReddit), r/<name>, or the address of any of its pages
+    (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the subreddit is read from an
+    address: the order is `sort`'s. Examples: "Dallas", "r/AskReddit",
+    "https://www.reddit.com/r/nyc/".
+    """
+
+
+class RedditPostsListOptions(_RedditPostsListOptionsRequired, total=False):
+    """The options of ``reddit/posts/list``."""
+
+    sort: RedditPostsListOptionsSort
+    """The order of the posts, as Reddit offers it on a community: best (its default), hot (upvoted
+    lately), new (the newest first), top (the highest score first over `time`, as Reddit ranks
+    it when called), rising (gaining votes now), or controversial (voted both up and down the
+    most, over `time`). The community's pinned posts come first in best and hot only. Default:
+    "best".
+    """
+    time: RedditPostsListOptionsTime
+    """The time range of the top and controversial orders, as Reddit counts it back from the call:
+    week is the last 7 days, day the last 24 hours. Only with sort top or controversial.
+    Default: "day".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the list it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class RedditPostsListRecordAuthor(TypedDict):
+    """Who posted it, as the feed names them; `status` says whether the account is active or
+    deleted. reddit/posts/get gives the account's id and more.
+    """
+
+    username: Optional[str]
+    """Without u/. Null for a deleted account."""
+    status: Literal["active", "deleted"]
+    """Whether the account is active or deleted (Reddit keeps no name for a deleted account), as
+    reddit/posts/get says it. Read it rather than a null username.
+    """
+    url: Optional[str]
+    """Its profile on reddit.com; null for a deleted account."""
+    avatar_url: Optional[str]
+    """Its avatar as the feed shows it, 64 pixels."""
+
+
+class RedditPostsListRecordFlairEmojisItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class RedditPostsListRecordFlair(TypedDict):
+    """The post's flair (its category in the subreddit: News, Discussion), as reddit/posts/get's.
+    Null when none.
+    """
+
+    text: Optional[str]
+    """As written, an emoji as :name:."""
+    emojis: List[RedditPostsListRecordFlairEmojisItem]
+    background_color: Optional[str]
+    """#RRGGBB"""
+    text_color: Optional[str]
+    """dark or light."""
+    template_id: Optional[str]
+    """The subreddit's flair it was chosen from."""
+
+
+class RedditPostsListRecordImagesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsListRecordVideoPreview(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsListRecordVideo(TypedDict):
+    """The video posted on Reddit, with its preview image. Null when it has none."""
+
+    url: str
+    """The video, one MP4 file with its sound: a signed address that expires."""
+    width: Optional[int]
+    height: Optional[int]
+    format: Optional[str]
+    """mp4."""
+    is_gif: bool
+    """An animated GIF, served as a video."""
+    preview: Optional[RedditPostsListRecordVideoPreview]
+    """The image shown before it plays."""
+
+
+class RedditPostsListRecordThumbnail(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsListRecordCrosspostOfAuthor(TypedDict):
+    username: Optional[str]
+    """Without u/. Null for a deleted account."""
+    status: Literal["active", "deleted"]
+    """Whether the account is active or deleted (Reddit keeps no name for a deleted account), as
+    reddit/posts/get says it. Read it rather than a null username.
+    """
+    url: Optional[str]
+    """Its profile on reddit.com; null for a deleted account."""
+    avatar_url: Optional[str]
+    """Its avatar as the feed shows it, 64 pixels."""
+
+
+class RedditPostsListRecordCrosspostOfSubreddit(TypedDict):
+    name: str
+    """Without r/."""
+    url: str
+    icon_url: Optional[str]
+
+
+class RedditPostsListRecordCrosspostOfImagesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsListRecordCrosspostOfVideoPreview(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsListRecordCrosspostOfVideo(TypedDict):
+    url: str
+    """The video, one MP4 file with its sound: a signed address that expires."""
+    width: Optional[int]
+    height: Optional[int]
+    format: Optional[str]
+    """mp4."""
+    is_gif: bool
+    """An animated GIF, served as a video."""
+    preview: Optional[RedditPostsListRecordCrosspostOfVideoPreview]
+    """The image shown before it plays."""
+
+
+class RedditPostsListRecordCrosspostOfThumbnail(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsListRecordCrosspostOf(TypedDict):
+    """The post it crossposts, as the feed shows it inside: its id, page, title, text, date,
+    author, subreddit and media; its counts are on its own page (reddit/posts/get). Null when it
+    is no crosspost.
+    """
+
+    id: str
+    url: str
+    title: Optional[str]
+    text_preview: Optional[str]
+    created_at: Optional[str]
+    author: Optional[RedditPostsListRecordCrosspostOfAuthor]
+    subreddit: Optional[RedditPostsListRecordCrosspostOfSubreddit]
+    link_url: Optional[str]
+    domain: Optional[str]
+    images: List[RedditPostsListRecordCrosspostOfImagesItem]
+    video: Optional[RedditPostsListRecordCrosspostOfVideo]
+    thumbnail: Optional[RedditPostsListRecordCrosspostOfThumbnail]
+
+
+class RedditPostsListRecordSubreddit(TypedDict):
+    """The subreddit listed, by the name the call gave it (Reddit reads names in any case)."""
+
+    name: str
+    """Without r/."""
+    url: str
+
+
+class RedditPostsListRecordIds(TypedDict):
+    post_id: str
+    crosspost_of_id: Optional[str]
+
+
+class RedditPostsListRecord(TypedDict):
+    """A record of ``reddit/posts/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """Reddit's full id for the post: t3_ and its id in its address (t3_1abc2de), as
+    reddit/posts/get's.
+    """
+    position: int
+    """The post's rank in the list, from 1, going on from page to page; pinned posts first in best
+    and hot.
+    """
+    url: str
+    """The post's page on reddit.com by its id
+    (https://www.reddit.com/r/<subreddit>/comments/<id>/): it opens the post, whose own address
+    adds its title's words (reddit/posts/get's url).
+    """
+    title: Optional[str]
+    """The title, as its author wrote it, in its language. Null when the list leaves it out: a
+    crosspost's own title, left out for every crosspost read on 15/12 from our US exit
+    (crosspost_of.title is the crossposted post's; reddit/posts/get gives the crosspost's own).
+    """
+    text_preview: Optional[str]
+    """The start of what its author wrote under the title, as the feed shows it: its first 300
+    characters, as plain text. Null when the post has no text (a link, an image).
+    reddit/posts/get gives the text whole.
+    """
+    created_at: Optional[str]
+    """When it was posted, UTC, to the millisecond."""
+    score: Optional[int]
+    """Its votes: upvotes minus downvotes, as Reddit shows it, blurred a little by Reddit."""
+    comment_count: Optional[int]
+    """Its comments, as Reddit counts them on the post."""
+    share_count: Optional[int]
+    """How many times it was shared, as Reddit counts it."""
+    crosspost_count: Optional[int]
+    """How many times it was crossposted to other subreddits; null when Reddit gives no count (most
+    posts).
+    """
+    is_score_hidden: bool
+    """Its score is hidden for now, as its subreddit asks for new posts."""
+    author: Optional[RedditPostsListRecordAuthor]
+    """Who posted it, as the feed names them; `status` says whether the account is active or
+    deleted. reddit/posts/get gives the account's id and more.
+    """
+    flair: Optional[RedditPostsListRecordFlair]
+    """The post's flair (its category in the subreddit: News, Discussion), as reddit/posts/get's.
+    Null when none.
+    """
+    link_url: Optional[str]
+    """What a link post links to: an article, a page. Null for other posts."""
+    domain: Optional[str]
+    """The link's site (nytimes.com). Null for other posts."""
+    images: List[RedditPostsListRecordImagesItem]
+    """Its image, or its gallery's images in their order, as the feed shows them: each 720 pixels
+    wide (or less), its height to scale. [] when it shows none.
+    """
+    video: Optional[RedditPostsListRecordVideo]
+    """The video posted on Reddit, with its preview image. Null when it has none."""
+    thumbnail: Optional[RedditPostsListRecordThumbnail]
+    """The small image the feed shows beside its title: a link's preview, or an 18+ post's image
+    (which the feed blurs; this is the image itself). Null when none.
+    """
+    is_nsfw: bool
+    """Marked 18+."""
+    is_spoiler: bool
+    """Marked as a spoiler."""
+    is_stickied: bool
+    """Pinned at the top of the subreddit by its moderators."""
+    indicators: List[str]
+    """Every mark Reddit shows on the post, in lower case: pinned, locked, nsfw, spoiler, original
+    (original content), profile_verified_author, mod or admin (posted as one), and others Reddit
+    adds. [] when none.
+    """
+    crosspost_of: Optional[RedditPostsListRecordCrosspostOf]
+    """The post it crossposts, as the feed shows it inside: its id, page, title, text, date,
+    author, subreddit and media; its counts are on its own page (reddit/posts/get). Null when it
+    is no crosspost.
+    """
+    subreddit: RedditPostsListRecordSubreddit
+    """The subreddit listed, by the name the call gave it (Reddit reads names in any case)."""
+    ids: RedditPostsListRecordIds
+    source_url: str
+    """The post's page on reddit.com."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- reddit/posts/search
+
+
+RedditPostsSearchOptionsSort = Literal["relevance", "hot", "top", "new", "comments"]
+
+
+RedditPostsSearchOptionsTimeRange = Literal["all", "year", "month", "week", "day", "hour"]
+
+
+class _RedditPostsSearchOptionsRequired(TypedDict):
+    query: str
+    """The words to search, as typed in Reddit's search box. Reddit's search is loose: it finds
+    posts whose title or text holds some of the words, not only all of them, so a page can hold
+    posts on other subjects (25 posts came back for a word that is no word). Specific words,
+    `subreddit`, or the relevance sort keep the posts on the subject; ask for `text` to see
+    where a post holds the words. Examples: "museum lobby", "best espresso machine under 500".
+    """
+
+
+class RedditPostsSearchOptions(_RedditPostsSearchOptionsRequired, total=False):
+    """The options of ``reddit/posts/search``."""
+
+    sort: RedditPostsSearchOptionsSort
+    """The order of the posts, as Reddit's sort menu: relevance, Reddit's own, as a search opens;
+    hot, the posts rising now; top, the highest score first; new, the latest first; comments,
+    the most commented first. top and comments rank every post the search finds, on the subject
+    or not: with a few broad words, popular posts on other subjects come first. relevance keeps
+    the closest matches first. Default: "relevance".
+    """
+    time_range: RedditPostsSearchOptionsTimeRange
+    """How far back to search, as Reddit's time menu: all time, or the posts of the past year,
+    month, week, day or hour. Reddit offers it with the relevance, top and comments sorts; hot
+    and new have none. Default: "all".
+    """
+    subreddit: str
+    """Search only in this subreddit: its name (AskNYC), r/AskNYC, or its page on Reddit
+    (https://www.reddit.com/r/AskNYC/). Left out, the search covers all of Reddit. Examples:
+    "AskNYC", "https://www.reddit.com/r/Cooking/".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the first page.
+    """
+
+
+class RedditPostsSearchRecordTextImagesItem(TypedDict, total=False):
+    id: Optional[str]
+    """The image's id in the text's Markdown."""
+    url: Optional[str]
+    """The image as uploaded; width and height are its own."""
+    mime_type: Optional[str]
+    """As Reddit writes it: image/jpg, image/png..."""
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsSearchRecordTextVideosItem(TypedDict, total=False):
+    id: Optional[str]
+    """The video's id in the text's Markdown."""
+    hls_url: Optional[str]
+    """Its HLS playlist (.m3u8)."""
+    dash_url: Optional[str]
+    """Its DASH playlist (.mpd)."""
+    mime_type: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsSearchRecordAuthor(TypedDict, total=False):
+    """Who posted it. Read `status` to know whether the account is active, deleted or unavailable:
+    a deleted account has no username, and only an active account comes with its profile.
+    """
+
+    id: Optional[str]
+    """Reddit's id for the account (t2_...). Null for a deleted account."""
+    username: Optional[str]
+    """Without u/. Null for a deleted account."""
+    display_name: Optional[str]
+    """The name the account shows, when it set one."""
+    status: str
+    """active; deleted (the account was deleted: Reddit keeps no name for it); unavailable
+    (suspended, or otherwise not shown: its name stays, nothing else).
+    """
+    url: Optional[str]
+    """Its profile on reddit.com, for an active account."""
+    avatar_url: Optional[str]
+    snoovatar_url: Optional[str]
+    """Its full-body avatar, when it made one."""
+    account_type: Optional[str]
+    """user, or brand for a business account."""
+    verification_status: Optional[str]
+    """Reddit's verification of the account: none, or its kind."""
+    is_nsfw: Optional[bool]
+    """Its profile is marked 18+. Null when Reddit gives no profile (a deleted or unavailable
+    account).
+    """
+    is_cake_day: Optional[bool]
+    """Today is the anniversary of the account's creation. Null when Reddit does not say (a deleted
+    or unavailable account).
+    """
+
+
+class RedditPostsSearchRecordAuthorFlairEmojisItem(TypedDict, total=False):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class RedditPostsSearchRecordAuthorFlair(TypedDict, total=False):
+    """The label its author wears in this subreddit. Null when none."""
+
+    text: Optional[str]
+    """As written, an emoji as :name:."""
+    emojis: List[RedditPostsSearchRecordAuthorFlairEmojisItem]
+    background_color: Optional[str]
+    """#RRGGBB"""
+    text_color: Optional[str]
+    """dark or light."""
+    template_id: Optional[str]
+    """The subreddit's flair it was chosen from."""
+
+
+class RedditPostsSearchRecordFlair(TypedDict, total=False):
+    """The post's own flair (its category in the subreddit: Discussion, News), with author_flair's
+    fields. Null when none.
+    """
+
+    text: Optional[str]
+    emojis: List[Dict[str, Any]]
+    background_color: Optional[str]
+    text_color: Optional[str]
+    template_id: Optional[str]
+
+
+class RedditPostsSearchRecordSubredditStatusEmoji(TypedDict, total=False):
+    name: Optional[str]
+    url: Optional[str]
+
+
+class RedditPostsSearchRecordSubredditStatus(TypedDict, total=False):
+    """The short status line its moderators set, with its emoji. Null when none."""
+
+    text: Optional[str]
+    """In Reddit's Markdown."""
+    emoji: Optional[RedditPostsSearchRecordSubredditStatusEmoji]
+
+
+class RedditPostsSearchRecordSubreddit(TypedDict, total=False):
+    """Where it was posted. Null for a post on a member's profile (profile)."""
+
+    id: str
+    """Reddit's id for it (t5_...)."""
+    name: Optional[str]
+    """Without r/."""
+    title: Optional[str]
+    url: Optional[str]
+    type: Optional[str]
+    """public, restricted (anyone reads, approved members post), private..."""
+    subscriber_count: Optional[int]
+    is_nsfw: bool
+    is_quarantined: bool
+    icon_url: Optional[str]
+    banner_url: Optional[str]
+    primary_color: Optional[str]
+    """#RRGGBB"""
+    whitelist_status: Optional[str]
+    """Reddit's rating of the subreddit for advertisers: all_ads, some_ads, no_ads..."""
+    status: Optional[RedditPostsSearchRecordSubredditStatus]
+    """The short status line its moderators set, with its emoji. Null when none."""
+
+
+class RedditPostsSearchRecordProfile(TypedDict, total=False):
+    """The member's profile it was posted on, in place of a subreddit. Null for a subreddit's post."""
+
+    id: str
+    """Reddit's id for the profile (t5_...)."""
+    name: Optional[str]
+    """u_<username>"""
+    url: Optional[str]
+    subscriber_count: Optional[int]
+    """Its followers."""
+    is_nsfw: bool
+    icon_url: Optional[str]
+
+
+class RedditPostsSearchRecordMediaImage(TypedDict, total=False):
+    """The image whole; a video's poster; a link's preview."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsSearchRecordMediaAnimation(TypedDict, total=False):
+    """An animated GIF, as a GIF and as an MP4."""
+
+    gif_url: Optional[str]
+    mp4_url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsSearchRecordMediaVideo(TypedDict, total=False):
+    """A video posted on Reddit (v.redd.it)."""
+
+    hls_url: Optional[str]
+    """Its HLS playlist (.m3u8)."""
+    dash_url: Optional[str]
+    """Its DASH playlist (.mpd)."""
+    mp4_url: Optional[str]
+    """One MP4 file, sound included, at the size Reddit recommends; a signed address that expires."""
+    download_url: Optional[str]
+    """Reddit's download of the video, a signed address that expires."""
+    width: Optional[int]
+    height: Optional[int]
+    duration_s: Optional[int]
+    """In seconds."""
+
+
+class RedditPostsSearchRecordMediaEmbed(TypedDict, total=False):
+    """Another site's video shown in the post (a YouTube video), as that site describes it."""
+
+    url: str
+    """The video's address on its site (link_url's)."""
+    title: Optional[str]
+    description: Optional[str]
+    provider_name: Optional[str]
+    """YouTube..."""
+    provider_url: Optional[str]
+    author_name: Optional[str]
+    """Who published the video on its site: a channel."""
+    author_url: Optional[str]
+    width: Optional[int]
+    """The player's width, in pixels."""
+    height: Optional[int]
+    """The player's height, in pixels."""
+
+
+class RedditPostsSearchRecordMedia(TypedDict, total=False):
+    """What the post shows: an image, an animation, a video, or a link's preview. Null when it
+    shows none (a text post, a gallery: see gallery).
+    """
+
+    type: Optional[str]
+    """image, video, gifvideo, or embed for another site's video (see embed); null for a link and
+    its preview.
+    """
+    image: Optional[RedditPostsSearchRecordMediaImage]
+    """The image whole; a video's poster; a link's preview."""
+    animation: Optional[RedditPostsSearchRecordMediaAnimation]
+    """An animated GIF, as a GIF and as an MP4."""
+    video: Optional[RedditPostsSearchRecordMediaVideo]
+    """A video posted on Reddit (v.redd.it)."""
+    embed: Optional[RedditPostsSearchRecordMediaEmbed]
+    """Another site's video shown in the post (a YouTube video), as that site describes it."""
+
+
+class RedditPostsSearchRecordGalleryItem(TypedDict, total=False):
+    id: Optional[str]
+    """The item's id in the gallery."""
+    media_id: Optional[str]
+    """The image itself: its name in url (i.redd.it/<media_id>.jpg)."""
+    url: Optional[str]
+    """The image as uploaded."""
+    mime_type: Optional[str]
+    """As Reddit writes it: image/jpg, image/png, image/gif..."""
+    width: Optional[int]
+    """In pixels, of the image at url."""
+    height: Optional[int]
+    """In pixels, of the image at url."""
+    caption: Optional[str]
+
+
+class RedditPostsSearchRecordThumbnail(TypedDict, total=False):
+    """The small image Reddit shows beside it in lists (140 pixels wide)."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class RedditPostsSearchRecordIds(TypedDict, total=False):
+    post_id: str
+    subreddit_id: Optional[str]
+    profile_id: Optional[str]
+    author_id: Optional[str]
+    crosspost_of_id: Optional[str]
+
+
+class RedditPostsSearchRecord(TypedDict):
+    """A record of ``reddit/posts/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """Reddit's full id for the post: t3_ and its id in its address (t3_z1c9z)."""
+    position: int
+    """Its rank in the search, from 1, going on across pages."""
+    url: str
+    """The post's page on reddit.com."""
+    title: str
+    text: Optional[str]
+    """What its author wrote under the title, in Reddit's Markdown, as written. An image in it
+    reads ![img](<id> "caption"), its id one of text_images'. Null when the post has no text (a
+    link, an image).
+    """
+    text_images: List[RedditPostsSearchRecordTextImagesItem]
+    """The images placed in its text, in the text's order."""
+    text_videos: List[RedditPostsSearchRecordTextVideosItem]
+    """The videos placed in its text, in the text's order, each as its streams."""
+    link_url: Optional[str]
+    """What the post links to: an article, an image or a video on Reddit's own hosts (i.redd.it,
+    v.redd.it), its gallery (https://www.reddit.com/gallery/<id>), another post for a crosspost;
+    a text post's own page.
+    """
+    domain: Optional[str]
+    """The link's site (nytimes.com, i.redd.it); self.<subreddit> for a text post."""
+    is_self_post: bool
+    """A text post: it links to nothing but itself."""
+    created_at: Optional[str]
+    """When it was posted, UTC, to the millisecond."""
+    edited_at: Optional[str]
+    """When its author last edited it, UTC. Null if never."""
+    score: Optional[int]
+    """Its votes: upvotes minus downvotes, as Reddit shows it, blurred a little by Reddit. Reddit
+    gives no separate count of upvotes or downvotes: upvote_ratio says their share.
+    """
+    upvote_ratio: Optional[float]
+    """The share of its votes that are upvotes: 0.98."""
+    comment_count: Optional[int]
+    """Its comments as Reddit counts them on the post. Reddit's count includes comments no list
+    gives (removed, deleted, or held back): reddit/comments/list may return fewer (58 of a post
+    counted 65).
+    """
+    crosspost_count: Optional[int]
+    """How many times it was crossposted to other subreddits; null when Reddit gives no count."""
+    language: Optional[str]
+    """The language Reddit detected: ISO 639-1 (en), und when it could not tell, null when it says
+    none.
+    """
+    author: Optional[RedditPostsSearchRecordAuthor]
+    """Who posted it. Read `status` to know whether the account is active, deleted or unavailable:
+    a deleted account has no username, and only an active account comes with its profile.
+    """
+    author_flair: Optional[RedditPostsSearchRecordAuthorFlair]
+    """The label its author wears in this subreddit. Null when none."""
+    flair: Optional[RedditPostsSearchRecordFlair]
+    """The post's own flair (its category in the subreddit: Discussion, News), with author_flair's
+    fields. Null when none.
+    """
+    subreddit: Optional[RedditPostsSearchRecordSubreddit]
+    """Where it was posted. Null for a post on a member's profile (profile)."""
+    profile: Optional[RedditPostsSearchRecordProfile]
+    """The member's profile it was posted on, in place of a subreddit. Null for a subreddit's post."""
+    media: Optional[RedditPostsSearchRecordMedia]
+    """What the post shows: an image, an animation, a video, or a link's preview. Null when it
+    shows none (a text post, a gallery: see gallery).
+    """
+    gallery: List[RedditPostsSearchRecordGalleryItem]
+    """A gallery's images, in its order; [] when the post is no gallery."""
+    thumbnail: Optional[RedditPostsSearchRecordThumbnail]
+    """The small image Reddit shows beside it in lists (140 pixels wide)."""
+    distinguished_as: Optional[str]
+    """moderator or admin when its author posted it as one; null otherwise."""
+    suggested_comment_sort: Optional[str]
+    """The comment order its moderators set for it, as reddit/comments/list's `sort` names it
+    (best, top, new, controversial, old, qa). Null when they set none.
+    """
+    crowd_control_level: Optional[str]
+    """How strongly the subreddit's crowd control holds back comments of non-members: off, lenient,
+    moderate, strict.
+    """
+    is_nsfw: bool
+    """Marked 18+."""
+    is_spoiler: bool
+    is_locked: bool
+    """No new comments: its moderators locked it."""
+    is_archived: bool
+    """No new comments or votes: Reddit archives a post after 6 months, unless its subreddit says
+    otherwise.
+    """
+    is_stickied: bool
+    """Pinned at the top of its subreddit or profile."""
+    is_contest_mode: bool
+    """Its comments are shown in random order, their scores hidden."""
+    is_score_hidden: bool
+    """Its score is hidden for now (score then reads 1)."""
+    is_commercial_communication: bool
+    """Its author's label of a post made for a brand or business they are paid by or own."""
+    crosspost_of: Optional[Dict[str, Any]]
+    """The post it crossposts, whole, with a post's fields but position, crosspost_of, source_url
+    and observed_at. Null when it is no crosspost.
+    """
+    ids: RedditPostsSearchRecordIds
+    source_url: str
+    """The post's page on reddit.com."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- reddit/subreddits/search
+
+
+class _RedditSubredditsSearchOptionsRequired(TypedDict):
+    query: str
+    """The words to find communities for, as typed in Reddit's search box: a place (Dallas), a
+    sport, a hobby, a brand, a community's name. Examples: "dallas", "home cooking", "nfl".
+    """
+
+
+class RedditSubredditsSearchOptions(_RedditSubredditsSearchOptionsRequired, total=False):
+    """The options of ``reddit/subreddits/search``."""
+
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the first page.
+    """
+
+
+class RedditSubredditsSearchRecordIds(TypedDict):
+    subreddit_id: str
+    """Reddit's id, as `id`."""
+    name: str
+    """The community's name, as `name`."""
+
+
+class RedditSubredditsSearchRecord(TypedDict):
+    """A record of ``reddit/subreddits/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["subreddit"]
+    """The kind of record: a community on Reddit, a subreddit."""
+    id: str
+    """Reddit's id for the community: t5_2qnkr."""
+    name: str
+    """The community's name, as in its address: Dallas for reddit.com/r/Dallas."""
+    position: int
+    """Reddit's relevance rank across pages: 1 is the most relevant, 11 the first of page 2."""
+    description: Optional[str]
+    """The community's public description, as its moderators wrote it; null when it has none."""
+    subscriber_count: Optional[int]
+    """The community's members: how many people joined (subscribe to) it."""
+    weekly_visitor_count: Optional[int]
+    """Reddit's own count of the people who visited the community in the last 7 days, the "weekly
+    visitors" its pages show. Apart from `subscriber_count`: a small busy community can pass its
+    members, a large quiet one stay far below them.
+    """
+    is_nsfw: bool
+    """Whether Reddit marks the community NSFW (18+, adult content)."""
+    is_quarantined: bool
+    """Whether Reddit quarantined the community (content many find offensive, shown behind a
+    warning).
+    """
+    icon_url: Optional[str]
+    """The community's icon; null when it has none."""
+    ids: RedditSubredditsSearchRecordIds
+    url: str
+    """The community's page on Reddit."""
+    source_url: str
+    """The community's page on Reddit, where a person sees what the record says."""
+    observed_at: str
+
+
 # -- sales_navigator/companies/get
 
 
@@ -16985,35 +18884,268 @@ class SalesNavigatorCompaniesGetRecord(TypedDict):
 # -- sales_navigator/companies/search
 
 
-class _SalesNavigatorCompaniesSearchOptionsRequired(TypedDict):
-    search: str
-    """The account search, as Sales Navigator writes it: the address of its results page, copied
-    from the browser (https://www.linkedin.com/sales/search/company?query=(...)), or its `query`
-    alone. What the page adds for itself (sessionId) is ignored. A saved search's address
-    (`?savedSearchId=...`) is read too, with the account that saved it. A lead search or a list
-    is refused with what to do (`invalid_search`). Examples:
-    "https://www.linkedin.com/sales/search/company?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Aweb%2520scraping)".
+class _SalesNavigatorCompaniesSearchOptionsRevenueRequired(TypedDict):
+    min: Literal[0, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 500, 1000, "1000+"]
+    """The lowest revenue, in millions."""
+    max: Literal[0, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 500, 1000, "1000+"]
+    """The highest revenue, in millions; '1000+' for no upper bound."""
+
+
+class SalesNavigatorCompaniesSearchOptionsRevenue(
+    _SalesNavigatorCompaniesSearchOptionsRevenueRequired, total=False
+):
+    """The company's yearly revenue as Sales Navigator estimates it (Annual revenue), in millions
+    of `currency`, from `min` to `max`, each one of Sales Navigator's steps: 0, 0.5, 1, 2.5, 5,
+    10, 20, 50, 100, 500, 1000, or '1000+' (more than 1,000 million, no upper bound). With it,
+    each company found says Sales Navigator's estimate of its revenue (`estimated_revenue`), in
+    the same currency.
     """
 
+    currency: Literal[
+        "USD",
+        "AED",
+        "AUD",
+        "BRL",
+        "CAD",
+        "CNY",
+        "DKK",
+        "EUR",
+        "GBP",
+        "HKD",
+        "IDR",
+        "ILS",
+        "INR",
+        "JPY",
+        "NOK",
+        "NZD",
+        "RUB",
+        "SEK",
+        "SGD",
+        "THB",
+        "TRY",
+        "TWD",
+    ]
+    """The currency of `min` and `max`, ISO 4217, one of Sales Navigator's 22; USD when left out."""
 
-class SalesNavigatorCompaniesSearchOptions(
-    _SalesNavigatorCompaniesSearchOptionsRequired, total=False
-):
+
+SalesNavigatorCompaniesSearchOptionsSizesItem = Literal[
+    "1-10", "11-50", "51-200", "201-500", "501-1000", "1001-5000", "5001-10000", "10001+"
+]
+
+
+class SalesNavigatorCompaniesSearchOptionsHeadcountGrowth(TypedDict):
+    """How much the company's headcount grew (Company headcount growth), in percent, from `min` to
+    `max`: whole numbers, below 0 for a headcount that fell (-10, a tenth fewer people).
+    """
+
+    min: int
+    """The lowest growth, in percent."""
+    max: int
+    """The highest growth, in percent."""
+
+
+SalesNavigatorCompaniesSearchOptionsFollowersItem = Literal[
+    "1-50", "51-100", "101-1000", "1001-5000", "5001+"
+]
+
+
+class SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount(TypedDict):
+    """How many people work in one of the company's departments (Department headcount): the
+    `department`, one of Sales Navigator's 26, and from `min` to `max` people, whole numbers
+    from 0.
+    """
+
+    department: Literal[
+        "accounting",
+        "administrative",
+        "arts_and_design",
+        "business_development",
+        "community_and_social_services",
+        "consulting",
+        "education",
+        "engineering",
+        "entrepreneurship",
+        "finance",
+        "healthcare_services",
+        "human_resources",
+        "information_technology",
+        "legal",
+        "marketing",
+        "media_and_communication",
+        "military_and_protective_services",
+        "operations",
+        "product_management",
+        "program_and_project_management",
+        "purchasing",
+        "quality_assurance",
+        "real_estate",
+        "research",
+        "sales",
+        "support",
+    ]
+    min: int
+    """The fewest people in the department."""
+    max: int
+    """The most people in the department."""
+
+
+class SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth(TypedDict):
+    """How much one of the company's departments grew (Department headcount growth): the
+    `department`, from the list `department_headcount` takes, and from `min` to `max` percent,
+    whole numbers, below 0 for a department that shrank.
+    """
+
+    department: Literal[
+        "accounting",
+        "administrative",
+        "arts_and_design",
+        "business_development",
+        "community_and_social_services",
+        "consulting",
+        "education",
+        "engineering",
+        "entrepreneurship",
+        "finance",
+        "healthcare_services",
+        "human_resources",
+        "information_technology",
+        "legal",
+        "marketing",
+        "media_and_communication",
+        "military_and_protective_services",
+        "operations",
+        "product_management",
+        "program_and_project_management",
+        "purchasing",
+        "quality_assurance",
+        "real_estate",
+        "research",
+        "sales",
+        "support",
+    ]
+    min: int
+    """The lowest growth, in percent."""
+    max: int
+    """The highest growth, in percent."""
+
+
+SalesNavigatorCompaniesSearchOptionsFortuneItem = Literal["1-50", "51-100", "101-250", "251-500"]
+
+
+SalesNavigatorCompaniesSearchOptionsActivitiesItem = Literal["leadership_changes", "funding_events"]
+
+
+class SalesNavigatorCompaniesSearchOptions(TypedDict, total=False):
     """The options of ``sales_navigator/companies/search``."""
 
+    keywords: str
+    """The words of the search, as typed in Sales Navigator's keywords box: a trade, a product, a
+    company's name. Pass `keywords`, a filter, or both. Examples: "cloud security".
+    """
+    revenue: SalesNavigatorCompaniesSearchOptionsRevenue
+    """The company's yearly revenue as Sales Navigator estimates it (Annual revenue), in millions
+    of `currency`, from `min` to `max`, each one of Sales Navigator's steps: 0, 0.5, 1, 2.5, 5,
+    10, 20, 50, 100, 500, 1000, or '1000+' (more than 1,000 million, no upper bound). With it,
+    each company found says Sales Navigator's estimate of its revenue (`estimated_revenue`), in
+    the same currency. Examples: {"min": 10, "max": 500, "currency": "USD"}, {"min": 1000,
+    "max": "1000+"}.
+    """
+    sizes: List[SalesNavigatorCompaniesSearchOptionsSizesItem]
+    """How many employees the company has (Company headcount): 1-10, 11-50, 51-200, 201-500,
+    501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all when empty.
+    Default: []. Examples: ["51-200", "201-500"].
+    """
+    headcount_growth: SalesNavigatorCompaniesSearchOptionsHeadcountGrowth
+    """How much the company's headcount grew (Company headcount growth), in percent, from `min` to
+    `max`: whole numbers, below 0 for a headcount that fell (-10, a tenth fewer people).
+    Examples: {"min": 5, "max": 50}.
+    """
+    hq_locations: List[str]
+    """Where the company has its headquarters (Headquarters location, Region): places as you would
+    type them in its box, a country, a state, a region or a city, each the first place Sales
+    Navigator suggests (United Kingdom is United Kingdom, before England, United Kingdom); or
+    Sales Navigator's id of a place, digits (103644278, the United States): the same ids as
+    sales_navigator/leads/search's `company_hq_locations`. Default: []. Examples: ["United
+    States"], ["103644278"].
+    """
+    exclude_hq_locations: List[str]
+    """Leave out the companies headquartered there (Headquarters location, Region, Exclude): places
+    or ids, as `hq_locations` takes them. Default: []. Examples: ["California"].
+    """
+    industries: List[str]
+    """The company's industry (Industry), its narrower industries included: Sales Navigator's
+    industries by their English name exactly as it lists them (Computer and Network Security,
+    Software Development) or their id (118, 4), whatever the language of the account; the 494,
+    with their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+    ["Software Development"], ["118"].
+    """
+    exclude_industries: List[str]
+    """Leave out the companies of these industries (Industry, Exclude): industries or ids, as
+    `industries` takes them. Default: []. Examples: ["Staffing and Recruiting"].
+    """
+    followers: List[SalesNavigatorCompaniesSearchOptionsFollowersItem]
+    """How many followers the company has on LinkedIn (Number of followers): 1-50, 51-100,
+    101-1000, 1001-5000, 5001+. Several are searched together; all when empty. Default: [].
+    Examples: ["1001-5000", "5001+"].
+    """
+    department_headcount: SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount
+    """How many people work in one of the company's departments (Department headcount): the
+    `department`, one of Sales Navigator's 26, and from `min` to `max` people, whole numbers
+    from 0. Examples: {"department": "engineering", "min": 10, "max": 100}.
+    """
+    department_headcount_growth: SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth
+    """How much one of the company's departments grew (Department headcount growth): the
+    `department`, from the list `department_headcount` takes, and from `min` to `max` percent,
+    whole numbers, below 0 for a department that shrank. Examples: {"department": "sales",
+    "min": 10, "max": 80}.
+    """
+    fortune: List[SalesNavigatorCompaniesSearchOptionsFortuneItem]
+    """The company's rank in the Fortune 500 (Fortune): 1-50 (the Fortune 50), 51-100, 101-250,
+    251-500. Several are searched together; all when empty. Default: []. Examples: ["1-50",
+    "51-100"].
+    """
+    has_jobs: bool
+    """Only the companies hiring on LinkedIn (Job opportunities); every company when false.
+    Default: false.
+    """
+    activities: List[SalesNavigatorCompaniesSearchOptionsActivitiesItem]
+    """What happened at the company lately (Recent activities): leadership_changes, senior
+    leadership changes in the last 3 months; funding_events, funding events in the past 12
+    months. Several are searched together; all when empty. Default: []. Examples:
+    ["funding_events"].
+    """
+    with_connections: bool
+    """Only the companies where people connected to the account (1st degree) work (Connection);
+    every company when false. Default: false.
+    """
     page: int
-    """The page to start at, 25 companies a page, up to LinkedIn's 66; then follow `next`. The
-    address's own page number is not read. Default: 1.
+    """The page to start at, 25 companies a page, up to LinkedIn's 66; then follow `next`. Default:
+    1.
     """
     account: str
-    """The connected Sales Navigator account to read with (GET /v2/accounts). Left out, the
+    """The connected Sales Navigator account to search with (GET /v2/accounts). Left out, the
     platform takes the first of your Sales Navigator accounts with a free slot. Examples:
     "acc_7Hq2Kd9mX4pL".
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
-    given with (otherwise `invalid_cursor`).
+    given with (otherwise `invalid_cursor`). The names of a search are read on its first page;
+    the cursor keeps what Sales Navigator read them as.
     """
+
+
+class SalesNavigatorCompaniesSearchRecordEstimatedRevenue(TypedDict):
+    """The company's yearly revenue as Sales Navigator estimates it, a range in millions of
+    `currency` (20 to 50: from 20 to 50 million). It comes with the `revenue` option, in its
+    currency; null without it.
+    """
+
+    min: Optional[float]
+    """The low end of the estimate, in millions."""
+    max: Optional[float]
+    """The high end of the estimate, in millions."""
+    currency: Optional[str]
+    """ISO 4217: the `currency` of the `revenue` option."""
 
 
 class SalesNavigatorCompaniesSearchRecordSpotlightsItem(TypedDict, total=False):
@@ -17042,11 +19174,17 @@ class SalesNavigatorCompaniesSearchRecord(TypedDict):
     """The employees LinkedIn counts on the company (its members who say they work there)."""
     employee_count_range: Optional[str]
     """The size the company gives itself: 1-10 employees, 11-50 employees..."""
+    estimated_revenue: Optional[SalesNavigatorCompaniesSearchRecordEstimatedRevenue]
+    """The company's yearly revenue as Sales Navigator estimates it, a range in millions of
+    `currency` (20 to 50: from 20 to 50 million). It comes with the `revenue` option, in its
+    currency; null without it.
+    """
     logo_url: Optional[str]
     """The logo at its largest size; LinkedIn's link expires."""
     spotlights: List[SalesNavigatorCompaniesSearchRecordSpotlightsItem]
     """What Sales Navigator points out about the company: HIRING_ON_LINKEDIN,
-    AIQ_STRATEGIC_PRIORITIES (one of its priorities, as Account IQ reads it)...
+    SENIOR_LEADERSHIP_CHANGE, AIQ_STRATEGIC_PRIORITIES (one of its priorities, as Account IQ
+    reads it)...
     """
     is_saved: Optional[bool]
     """Whether the account saved the company."""
@@ -17250,32 +19388,355 @@ class SalesNavigatorLeadsGetRecord(TypedDict):
 # -- sales_navigator/leads/search
 
 
-class _SalesNavigatorLeadsSearchOptionsRequired(TypedDict):
-    search: str
-    """The lead search, as Sales Navigator writes it: the address of its results page, copied from
-    the browser (https://www.linkedin.com/sales/search/people?query=(...)), or its `query`
-    alone. What the page adds for itself (sessionId, the recent search's id) is ignored. A saved
-    search's address (`?savedSearchId=...`) is read too, with the account that saved it. An
-    account search or a list is refused with what to do (`invalid_search`). Examples:
-    "https://www.linkedin.com/sales/search/people?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Ahead%2520of%2520growth)".
-    """
+SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem = Literal[
+    "self_employed",
+    "1-10",
+    "11-50",
+    "51-200",
+    "201-500",
+    "501-1000",
+    "1001-5000",
+    "5001-10000",
+    "10001+",
+]
 
 
-class SalesNavigatorLeadsSearchOptions(_SalesNavigatorLeadsSearchOptionsRequired, total=False):
+SalesNavigatorLeadsSearchOptionsCompanyTypesItem = Literal[
+    "public_company",
+    "privately_held",
+    "non_profit",
+    "educational_institution",
+    "partnership",
+    "self_employed",
+    "self_owned",
+    "government_agency",
+]
+
+
+SalesNavigatorLeadsSearchOptionsFunctionsItem = Literal[
+    "accounting",
+    "administrative",
+    "arts_and_design",
+    "business_development",
+    "community_and_social_services",
+    "consulting",
+    "education",
+    "engineering",
+    "entrepreneurship",
+    "finance",
+    "healthcare_services",
+    "human_resources",
+    "information_technology",
+    "legal",
+    "marketing",
+    "media_and_communication",
+    "military_and_protective_services",
+    "operations",
+    "product_management",
+    "program_and_project_management",
+    "purchasing",
+    "quality_assurance",
+    "real_estate",
+    "research",
+    "sales",
+    "customer_success_and_support",
+]
+
+
+SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem = Literal[
+    "accounting",
+    "administrative",
+    "arts_and_design",
+    "business_development",
+    "community_and_social_services",
+    "consulting",
+    "education",
+    "engineering",
+    "entrepreneurship",
+    "finance",
+    "healthcare_services",
+    "human_resources",
+    "information_technology",
+    "legal",
+    "marketing",
+    "media_and_communication",
+    "military_and_protective_services",
+    "operations",
+    "product_management",
+    "program_and_project_management",
+    "purchasing",
+    "quality_assurance",
+    "real_estate",
+    "research",
+    "sales",
+    "customer_success_and_support",
+]
+
+
+SalesNavigatorLeadsSearchOptionsSenioritiesItem = Literal[
+    "owner_partner",
+    "cxo",
+    "vice_president",
+    "director",
+    "experienced_manager",
+    "entry_level_manager",
+    "strategic",
+    "senior",
+    "entry_level",
+    "in_training",
+]
+
+
+SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem = Literal[
+    "owner_partner",
+    "cxo",
+    "vice_president",
+    "director",
+    "experienced_manager",
+    "entry_level_manager",
+    "strategic",
+    "senior",
+    "entry_level",
+    "in_training",
+]
+
+
+SalesNavigatorLeadsSearchOptionsYearsInCompanyItem = Literal[
+    "less_than_1_year", "1_to_2_years", "3_to_5_years", "6_to_10_years", "more_than_10_years"
+]
+
+
+SalesNavigatorLeadsSearchOptionsYearsInPositionItem = Literal[
+    "less_than_1_year", "1_to_2_years", "3_to_5_years", "6_to_10_years", "more_than_10_years"
+]
+
+
+SalesNavigatorLeadsSearchOptionsRadiusMiles = Literal[1, 5, 10, 25, 35, 50, 75, 100]
+
+
+SalesNavigatorLeadsSearchOptionsProfileLanguagesItem = Literal[
+    "ar",
+    "en",
+    "es",
+    "pt",
+    "zh",
+    "fr",
+    "it",
+    "ru",
+    "de",
+    "nl",
+    "tr",
+    "tl",
+    "pl",
+    "ko",
+    "ja",
+    "ms",
+    "no",
+    "da",
+    "ro",
+    "sv",
+    "id",
+    "cs",
+]
+
+
+SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem = Literal[
+    "less_than_1_year", "1_to_2_years", "3_to_5_years", "6_to_10_years", "more_than_10_years"
+]
+
+
+SalesNavigatorLeadsSearchOptionsDegreesItem = Literal[1, 2, 3]
+
+
+class SalesNavigatorLeadsSearchOptions(TypedDict, total=False):
     """The options of ``sales_navigator/leads/search``."""
 
-    page: int
-    """The page to start at, 25 leads a page; then follow `next`. The address's own page number is
-    not read. Default: 1.
+    keywords: str
+    """The words of the search, as typed in Sales Navigator's keywords box: a title, a skill, a
+    company's name, a person's name, or Sales Navigator's Boolean words ("head of growth" OR
+    "growth lead") NOT intern. Pass `keywords`, a filter, or both. Examples: "machine learning".
     """
+    current_companies: List[str]
+    """Where they work now (Current company): companies as you would type them in its box, each the
+    first company Sales Navigator suggests (Microsoft is Microsoft, before Microsoft AI); or
+    Sales Navigator's id of a company, digits (1035, Microsoft: the `company_id` of this
+    operation's positions), or its urn (urn:li:organization:1035). Default: []. Examples:
+    ["Microsoft"], ["Microsoft", "Amazon"], ["1035"].
+    """
+    exclude_current_companies: List[str]
+    """Leave out the people who work now at these companies (Current company, Exclude): names or
+    ids, as `current_companies` takes them. Default: []. Examples: ["Apple"].
+    """
+    company_headcounts: List[SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem]
+    """How many people work at their current company (Company headcount): self-employed, or a range
+    of employees. All when empty. Default: []. Examples: ["51-200", "201-500"].
+    """
+    past_companies: List[str]
+    """Where they worked before (Past company): names or ids, as `current_companies` takes them
+    (Amazon is Amazon, 1586). Default: []. Examples: ["Amazon"].
+    """
+    exclude_past_companies: List[str]
+    """Leave out the people who worked at these companies before (Past company, Exclude): names or
+    ids, as `current_companies` takes them. Default: []. Examples: ["Oracle"].
+    """
+    company_types: List[SalesNavigatorLeadsSearchOptionsCompanyTypesItem]
+    """The kind of their current company (Company type). All when empty. Default: []. Examples:
+    ["public_company"].
+    """
+    company_hq_locations: List[str]
+    """Where their current company has its headquarters (Company headquarters location): places as
+    you would type them in its box, a country, a state, a region or a city, each the first place
+    Sales Navigator suggests (Washington is Washington, United States, the state); or Sales
+    Navigator's id of a place, digits (103977389). Default: []. Examples: ["Washington"],
+    ["103977389"].
+    """
+    exclude_company_hq_locations: List[str]
+    """Leave out the people whose company has its headquarters there (Company headquarters
+    location, Exclude): places or ids, as `company_hq_locations` takes them. Default: [].
+    Examples: ["California"].
+    """
+    functions: List[SalesNavigatorLeadsSearchOptionsFunctionsItem]
+    """The kind of work they do (Function), Sales Navigator's 26. All when empty. Default: [].
+    Examples: ["engineering"], ["sales", "business_development"].
+    """
+    exclude_functions: List[SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem]
+    """Leave out the people of these functions (Function, Exclude), from the list `functions`
+    takes. Default: []. Examples: ["human_resources"].
+    """
+    current_titles: List[str]
+    """Their job title now (Current job title): titles as you would type them in its box, each the
+    first title Sales Navigator suggests (Product Manager is Product Manager, before Senior
+    Product Manager), or Sales Navigator's id of a title, digits (27). Default: []. Examples:
+    ["Product Manager"], ["Chief Executive Officer", "Founder"].
+    """
+    exclude_current_titles: List[str]
+    """Leave out the people with these titles now (Current job title, Exclude): titles or ids, as
+    `current_titles` takes them. Default: []. Examples: ["Intern"].
+    """
+    seniorities: List[SalesNavigatorLeadsSearchOptionsSenioritiesItem]
+    """Their level (Seniority level): owner or partner, CXO, vice president, director, experienced
+    manager, entry level manager, strategic, senior, entry level, in training. All when empty.
+    Default: []. Examples: ["director", "vice_president"].
+    """
+    exclude_seniorities: List[SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem]
+    """Leave out the people of these levels (Seniority level, Exclude), from the list `seniorities`
+    takes. Default: []. Examples: ["entry_level", "in_training"].
+    """
+    past_titles: List[str]
+    """A job title they held before (Past job title): titles or ids, as `current_titles` takes
+    them. Default: []. Examples: ["Software Engineer"].
+    """
+    exclude_past_titles: List[str]
+    """Leave out the people who held these titles before (Past job title, Exclude): titles or ids,
+    as `current_titles` takes them. Default: []. Examples: ["Recruiter"].
+    """
+    years_in_company: List[SalesNavigatorLeadsSearchOptionsYearsInCompanyItem]
+    """How long they have been at their current company (Years in current company). All when empty.
+    Default: []. Examples: ["less_than_1_year"].
+    """
+    years_in_position: List[SalesNavigatorLeadsSearchOptionsYearsInPositionItem]
+    """How long they have held their current position (Years in current position). All when empty.
+    Default: []. Examples: ["1_to_2_years"].
+    """
+    locations: List[str]
+    """Where they are (Geography, Region): places as you would type them in its box, a country, a
+    state, a metropolitan area or a city, each the first place Sales Navigator suggests (Seattle
+    is Seattle, Washington, United States, before Greater Seattle Area); or Sales Navigator's id
+    of a place, digits (90000091, Greater Seattle Area). Not with `postal_codes`: Sales
+    Navigator's Geography is regions or postal codes. Default: []. Examples: ["France"],
+    ["Greater Seattle Area", "San Francisco Bay Area"], ["90000091"].
+    """
+    exclude_locations: List[str]
+    """Leave out the people who are there (Geography, Region, Exclude): places or ids, as
+    `locations` takes them. Default: []. Examples: ["New York City Metropolitan Area"].
+    """
+    postal_codes: List[str]
+    """Where they are, around postal codes (Geography, Postal code): postal codes as you would type
+    them in its box, each the first place Sales Navigator suggests for it (98052 is 98052,
+    Redmond, Washington, United States), within `radius_miles` of it. Not with `locations` or
+    `exclude_locations`. Examples: ["98052"].
+    """
+    radius_miles: SalesNavigatorLeadsSearchOptionsRadiusMiles
+    """How far around `postal_codes` they are, in miles (Within: 1 mi, 1.6 km, to 100 mi, 160 km),
+    one distance for every postal code; 5 miles (8 km), as Sales Navigator opens it. Default: 5.
+    Examples: 10.
+    """
+    industries: List[str]
+    """The industry of their company (Industry), its narrower industries included: Sales
+    Navigator's industries by their English name exactly as it lists them (Software Development,
+    IT Services and IT Consulting) or their id (4), whatever the language of the account; the
+    494, with their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md Default: [].
+    Examples: ["Software Development"], ["4"].
+    """
+    exclude_industries: List[str]
+    """Leave out the people of these industries (Industry, Exclude): industries or ids, as
+    `industries` takes them. Default: []. Examples: ["Staffing and Recruiting"].
+    """
+    first_name: str
+    """Their first name (First name), as Sales Navigator reads it apart from the words. Examples:
+    "John".
+    """
+    last_name: str
+    """Their last name (Last name), as Sales Navigator reads it apart from the words. Examples:
+    "Smith".
+    """
+    profile_languages: List[SalesNavigatorLeadsSearchOptionsProfileLanguagesItem]
+    """The languages their profile is written in (Profile language), ISO 639-1 codes: Sales
+    Navigator's 22 (en English, fr French, id Bahasa Indonesia...). All when empty. Default: [].
+    Examples: ["en"].
+    """
+    years_of_experience: List[SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem]
+    """How long they have worked in all (Years of experience). All when empty. Default: [].
+    Examples: ["6_to_10_years", "more_than_10_years"].
+    """
+    schools: List[str]
+    """Where they studied (School): schools as you would type them in its box, each the first
+    school Sales Navigator suggests (Stanford is Stanford University), or Sales Navigator's id
+    of a school, digits (1792). Default: []. Examples: ["Stanford University"].
+    """
+    exclude_schools: List[str]
+    """Leave out the people who studied there (School, Exclude): schools or ids, as `schools` takes
+    them. Default: []. Examples: ["Harvard University"].
+    """
+    following_your_company: bool
+    """Only the people who follow the account's company on LinkedIn (Following your company);
+    everyone when false. Default: false.
+    """
+    viewed_your_profile: bool
+    """Only the people who viewed the account's profile recently (Viewed your profile recently);
+    everyone when false. Default: false.
+    """
+    degrees: List[SalesNavigatorLeadsSearchOptionsDegreesItem]
+    """How far they are from the account (Connection): 1 its connections, 2 their connections, 3
+    everyone further (3rd+). All when empty. Default: []. Examples: [2], [1, 2].
+    """
+    past_colleagues: bool
+    """Only the people Sales Navigator finds to be past colleagues of the account's owner (Past
+    colleague); everyone when false. Default: false.
+    """
+    shared_experiences: bool
+    """Only the people Sales Navigator finds to have experiences in common with the account's owner
+    (Shared experiences); everyone when false. Default: false.
+    """
+    changed_jobs: bool
+    """Only the people who changed jobs in the last 90 days (Changed jobs); everyone when false.
+    Default: false.
+    """
+    posted_on_linkedin: bool
+    """Only the people who posted on LinkedIn in the last 30 days (Posted on LinkedIn); everyone
+    when false. Default: false.
+    """
+    page: int
+    """The page to start at, 25 leads a page; then follow `next`. Default: 1."""
     account: str
-    """The connected Sales Navigator account to read with (GET /v2/accounts). Left out, the
+    """The connected Sales Navigator account to search with (GET /v2/accounts). Left out, the
     platform takes the first of your Sales Navigator accounts with a free slot. Examples:
     "acc_7Hq2Kd9mX4pL".
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
-    given with (otherwise `invalid_cursor`).
+    given with (otherwise `invalid_cursor`). The names of a search are read on its first page;
+    the cursor keeps what Sales Navigator read them as.
     """
 
 
@@ -17508,9 +19969,21 @@ class SelogerListingsGetRecordLocationPlaceIdsItem(TypedDict):
     level: Optional[str]
 
 
+class SelogerListingsGetRecordLocationTransportItemLinesItem(TypedDict):
+    name: Optional[str]
+    """T4, 13, B."""
+    operator: Optional[str]
+    """Who runs the line: TCL, RATP."""
+    is_under_construction: Optional[bool]
+    """The line is being built."""
+    planned_completion_date: Optional[str]
+    """When a line being built should open, as the page gives it."""
+
+
 class SelogerListingsGetRecordLocationTransportItem(TypedDict):
     type: Optional[str]
-    lines: List[Optional[str]]
+    lines: List[SelogerListingsGetRecordLocationTransportItemLinesItem]
+    """The lines of that kind, as the page lists them."""
 
 
 class SelogerListingsGetRecordLocationSchoolsItem(TypedDict):
@@ -18110,11 +20583,22 @@ class SelogerListingsSearchRecordLocationPlaceIdsItem(TypedDict):
     """
 
 
+class SelogerListingsSearchRecordLocationTransportItemLinesItem(TypedDict):
+    name: Optional[str]
+    """T4, 13, B."""
+    operator: Optional[str]
+    """Who runs the line: TCL, RATP."""
+    is_under_construction: Optional[bool]
+    """The line is being built."""
+    planned_completion_date: Optional[str]
+    """When a line being built should open, as the page gives it."""
+
+
 class SelogerListingsSearchRecordLocationTransportItem(TypedDict):
     type: Optional[str]
     """metro, rer, tram, bus, train."""
-    lines: List[Optional[str]]
-    """Their names: 4, 6, B."""
+    lines: List[SelogerListingsSearchRecordLocationTransportItemLinesItem]
+    """The lines of that kind, as the page lists them."""
 
 
 class SelogerListingsSearchRecordLocation(TypedDict):
@@ -31207,13 +33691,15 @@ class _LinkedinCompaniesSearchOperation:
                 writes the ones LinkedIn read your names as. Several places are searched together. A
                 place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
                 ["France"], ["Paris", "Lyon"], ["103644278"].
-            industries: Their industry (LinkedIn's Industry filter): industries as you would
-                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
-                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
-                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
-                Several industries are searched together. An industry LinkedIn suggests nothing for
-                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
-                "4"].
+            industries: Their industry (LinkedIn's Industry filter): LinkedIn's industries by
+                their English name exactly as LinkedIn lists them (Software Development, Banking;
+                any case or spacing, `&` and `and` alike) or their id (4, 41), whatever the language
+                of the account: the same as linkedin/profiles/search's and Sales Navigator's
+                `industries`. Several industries are searched together. A name or an id that is not
+                one is `invalid_input`, with the nearest names. A record's `industry` is named in
+                the account's language. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["Banking", "4"].
             sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
                 201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
                 when empty. Default: []. Examples: ["51-200", "201-500"].
@@ -31302,13 +33788,15 @@ class _LinkedinCompaniesSearchOperation:
                 writes the ones LinkedIn read your names as. Several places are searched together. A
                 place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
                 ["France"], ["Paris", "Lyon"], ["103644278"].
-            industries: Their industry (LinkedIn's Industry filter): industries as you would
-                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
-                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
-                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
-                Several industries are searched together. An industry LinkedIn suggests nothing for
-                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
-                "4"].
+            industries: Their industry (LinkedIn's Industry filter): LinkedIn's industries by
+                their English name exactly as LinkedIn lists them (Software Development, Banking;
+                any case or spacing, `&` and `and` alike) or their id (4, 41), whatever the language
+                of the account: the same as linkedin/profiles/search's and Sales Navigator's
+                `industries`. Several industries are searched together. A name or an id that is not
+                one is `invalid_input`, with the nearest names. A record's `industry` is named in
+                the account's language. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["Banking", "4"].
             sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
                 201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
                 when empty. Default: []. Examples: ["51-200", "201-500"].
@@ -32232,10 +34720,14 @@ class _LinkedinProfilesSearchOperation:
             schools: Where they studied (Schools): schools as typed in its box, each the first
                 school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
                 Examples: ["Stanford University"].
-            industries: The industry of their work (Industries): industries as typed in its box,
-                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
-                id of an industry, digits (4, Software Development). Default: []. Examples:
-                ["Software Development"], ["4"].
+            industries: The industry of their work (Industries): LinkedIn's industries by their
+                English name exactly as LinkedIn lists them (Software Development, IT Services and
+                IT Consulting; any case or spacing, `&` and `and` alike) or their id (4, 96),
+                whatever the language of the account: the same as linkedin/companies/search's and
+                Sales Navigator's `industries`. Several industries are searched together. A name or
+                an id that is not one is `invalid_input`, with the nearest names. The 494, with
+                their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md Default: [].
+                Examples: ["Software Development"], ["4"].
             service_categories: The services they offer on LinkedIn (Service categories):
                 categories as typed in its box, each the first LinkedIn suggests (Marketing is
                 Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
@@ -32380,10 +34872,14 @@ class _LinkedinProfilesSearchOperation:
             schools: Where they studied (Schools): schools as typed in its box, each the first
                 school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
                 Examples: ["Stanford University"].
-            industries: The industry of their work (Industries): industries as typed in its box,
-                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
-                id of an industry, digits (4, Software Development). Default: []. Examples:
-                ["Software Development"], ["4"].
+            industries: The industry of their work (Industries): LinkedIn's industries by their
+                English name exactly as LinkedIn lists them (Software Development, IT Services and
+                IT Consulting; any case or spacing, `&` and `and` alike) or their id (4, 96),
+                whatever the language of the account: the same as linkedin/companies/search's and
+                Sales Navigator's `industries`. Several industries are searched together. A name or
+                an id that is not one is `invalid_input`, with the nearest names. The 494, with
+                their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md Default: [].
+                Examples: ["Software Development"], ["4"].
             service_categories: The services they offer on LinkedIn (Service categories):
                 categories as typed in its box, each the first LinkedIn suggests (Marketing is
                 Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
@@ -32678,6 +35174,104 @@ class _PinterestPinsGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("Run[PinterestPinsGetRecord]", run)
+
+
+class _PinterestPinsListOperation:
+    """``pinterest/pins/list``: The pins of one Pinterest board, page after page, in the board's
+    order, each with its image at full size.
+    """
+
+    operation = "pinterest/pins/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        board: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[PinterestPinsListRecord]":
+        """The pins of one Pinterest board, page after page, in the board's order, each with its
+        image at full size.
+
+        Args:
+            board: The board: its address on pinterest.com, on any of Pinterest's domains
+                (fr.pinterest.com, pinterest.co.uk), or its owner's name and its own,
+                <user>/<board>. Not a section of a board (a board's pins include its sections'), a
+                pin, or a profile. Examples: "https://www.pinterest.com/homeandflavor/home-decor/",
+                "miranda89/new-house".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                board it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``PinterestPinsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/pinterest/pins/list
+        """
+        run = self._client.run(
+            "pinterest/pins/list",
+            _options({"board": board, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[PinterestPinsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        board: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[PinterestPinsListRecord]":
+        """Every page's records of ``pinterest/pins/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            board: The board: its address on pinterest.com, on any of Pinterest's domains
+                (fr.pinterest.com, pinterest.co.uk), or its owner's name and its own,
+                <user>/<board>. Not a section of a board (a board's pins include its sections'), a
+                pin, or a profile. Examples: "https://www.pinterest.com/homeandflavor/home-decor/",
+                "miranda89/new-house".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                board it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "pinterest/pins/list",
+            _options({"board": board, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[PinterestPinsListRecord]", records)
 
 
 class _PinterestPinsSearchOperation:
@@ -33289,6 +35883,540 @@ class _RealtorListingsSearchOperation:
         return cast("Iterator[RealtorListingsSearchRecord]", records)
 
 
+class _RedditCommentsListOperation:
+    """``reddit/comments/list``: One page of a Reddit post's comments, best, top, new,
+    controversial, old or Q&A first, each with what it answers and its depth in the thread, its
+    author, score, text and exact dates, and whether it was edited, removed or pinned.
+    """
+
+    operation = "reddit/comments/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        post: str,
+        sort: Optional[RedditCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[RedditCommentsListRecord]":
+        """One page of a Reddit post's comments, best, top, new, controversial, old or Q&A first,
+        each with what it answers and its depth in the thread, its author, score, text and exact
+        dates, and whether it was edited, removed or pinned.
+
+        Args:
+            post: The post: its page on Reddit
+                (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
+                too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
+                address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
+                its post: open it and pass the address it leads to. Examples:
+                "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+                "z1c9z".
+            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
+                post opens; top, the highest score first; new, the latest first; controversial, the
+                most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditCommentsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/comments/list
+        """
+        run = self._client.run(
+            "reddit/comments/list",
+            _options({"post": post, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[RedditCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: str,
+        sort: Optional[RedditCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[RedditCommentsListRecord]":
+        """Every page's records of ``reddit/comments/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            post: The post: its page on Reddit
+                (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
+                too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
+                address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
+                its post: open it and pass the address it leads to. Examples:
+                "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+                "z1c9z".
+            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
+                post opens; top, the highest score first; new, the latest first; controversial, the
+                most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/comments/list",
+            _options({"post": post, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[RedditCommentsListRecord]", records)
+
+
+class _RedditPostsGetOperation:
+    """``reddit/posts/get``: One Reddit post, by its address or its id: its title and text, its
+    link, images, video or gallery, its score, upvote ratio and comment count, its flair, author
+    and subreddit, its awards and the post it crossposts.
+    """
+
+    operation = "reddit/posts/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        post: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[RedditPostsGetRecord]":
+        """One Reddit post, by its address or its id: its title and text, its link, images, video
+        or gallery, its score, upvote ratio and comment count, its flair, author and subreddit,
+        its awards and the post it crossposts.
+
+        Args:
+            post: The post: its address on Reddit
+                (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com's, a comment's
+                address under it, a gallery's https://www.reddit.com/gallery/<id>, a short
+                https://redd.it/<id>), its id (z1c9z) or Reddit's full id for it (t3_z1c9z). A share
+                link (https://www.reddit.com/r/<subreddit>/s/...) does not say its post: open it and
+                pass the address it leads to. Examples:
+                "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+                "z1c9z".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``RedditPostsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/posts/get
+        """
+        run = self._client.run(
+            "reddit/posts/get",
+            _options({"post": post}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[RedditPostsGetRecord]", run)
+
+
+class _RedditPostsListOperation:
+    """``reddit/posts/list``: A subreddit's posts, page after page, in the order you pick (best,
+    hot, new, top, rising or controversial): each with its title, the start of its text, its
+    author, score, comment count, exact date, flair, images, video or link, and its flags.
+    """
+
+    operation = "reddit/posts/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        subreddit: str,
+        sort: Optional[RedditPostsListOptionsSort] = None,
+        time: Optional[RedditPostsListOptionsTime] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[RedditPostsListRecord]":
+        """A subreddit's posts, page after page, in the order you pick (best, hot, new, top, rising
+        or controversial): each with its title, the start of its text, its author, score,
+        comment count, exact date, flair, images, video or link, and its flags.
+
+        Args:
+            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
+                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
+                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
+                "r/AskReddit", "https://www.reddit.com/r/nyc/".
+            sort: The order of the posts, as Reddit offers it on a community: best (its
+                default), hot (upvoted lately), new (the newest first), top (the highest score first
+                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
+                controversial (voted both up and down the most, over `time`). The community's pinned
+                posts come first in best and hot only. Default: "best".
+            time: The time range of the top and controversial orders, as Reddit counts it back
+                from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
+                controversial. Default: "day".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditPostsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/posts/list
+        """
+        run = self._client.run(
+            "reddit/posts/list",
+            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[RedditPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        subreddit: str,
+        sort: Optional[RedditPostsListOptionsSort] = None,
+        time: Optional[RedditPostsListOptionsTime] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[RedditPostsListRecord]":
+        """Every page's records of ``reddit/posts/list``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
+                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
+                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
+                "r/AskReddit", "https://www.reddit.com/r/nyc/".
+            sort: The order of the posts, as Reddit offers it on a community: best (its
+                default), hot (upvoted lately), new (the newest first), top (the highest score first
+                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
+                controversial (voted both up and down the most, over `time`). The community's pinned
+                posts come first in best and hot only. Default: "best".
+            time: The time range of the top and controversial orders, as Reddit counts it back
+                from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
+                controversial. Default: "day".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/posts/list",
+            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[RedditPostsListRecord]", records)
+
+
+class _RedditPostsSearchOperation:
+    """``reddit/posts/search``: One page of a Reddit search, 25 posts, by relevance, hot, top,
+    newest or most commented, over any time range, in all of Reddit or in one subreddit: each
+    post with its title, text, author, subreddit, score, comment count, exact dates, flair and
+    media.
+    """
+
+    operation = "reddit/posts/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        sort: Optional[RedditPostsSearchOptionsSort] = None,
+        time_range: Optional[RedditPostsSearchOptionsTimeRange] = None,
+        subreddit: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[RedditPostsSearchRecord]":
+        """One page of a Reddit search, 25 posts, by relevance, hot, top, newest or most commented,
+        over any time range, in all of Reddit or in one subreddit: each post with its title,
+        text, author, subreddit, score, comment count, exact dates, flair and media.
+
+        Args:
+            query: The words to search, as typed in Reddit's search box. Reddit's search is
+                loose: it finds posts whose title or text holds some of the words, not only all of
+                them, so a page can hold posts on other subjects (25 posts came back for a word that
+                is no word). Specific words, `subreddit`, or the relevance sort keep the posts on
+                the subject; ask for `text` to see where a post holds the words. Examples: "museum
+                lobby", "best espresso machine under 500".
+            sort: The order of the posts, as Reddit's sort menu: relevance, Reddit's own, as a
+                search opens; hot, the posts rising now; top, the highest score first; new, the
+                latest first; comments, the most commented first. top and comments rank every post
+                the search finds, on the subject or not: with a few broad words, popular posts on
+                other subjects come first. relevance keeps the closest matches first. Default:
+                "relevance".
+            time_range: How far back to search, as Reddit's time menu: all time, or the posts of
+                the past year, month, week, day or hour. Reddit offers it with the relevance, top
+                and comments sorts; hot and new have none. Default: "all".
+            subreddit: Search only in this subreddit: its name (AskNYC), r/AskNYC, or its page
+                on Reddit (https://www.reddit.com/r/AskNYC/). Left out, the search covers all of
+                Reddit. Examples: "AskNYC", "https://www.reddit.com/r/Cooking/".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditPostsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/posts/search
+        """
+        run = self._client.run(
+            "reddit/posts/search",
+            _options(
+                {
+                    "query": query,
+                    "sort": sort,
+                    "time_range": time_range,
+                    "subreddit": subreddit,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[RedditPostsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        sort: Optional[RedditPostsSearchOptionsSort] = None,
+        time_range: Optional[RedditPostsSearchOptionsTimeRange] = None,
+        subreddit: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[RedditPostsSearchRecord]":
+        """Every page's records of ``reddit/posts/search``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            query: The words to search, as typed in Reddit's search box. Reddit's search is
+                loose: it finds posts whose title or text holds some of the words, not only all of
+                them, so a page can hold posts on other subjects (25 posts came back for a word that
+                is no word). Specific words, `subreddit`, or the relevance sort keep the posts on
+                the subject; ask for `text` to see where a post holds the words. Examples: "museum
+                lobby", "best espresso machine under 500".
+            sort: The order of the posts, as Reddit's sort menu: relevance, Reddit's own, as a
+                search opens; hot, the posts rising now; top, the highest score first; new, the
+                latest first; comments, the most commented first. top and comments rank every post
+                the search finds, on the subject or not: with a few broad words, popular posts on
+                other subjects come first. relevance keeps the closest matches first. Default:
+                "relevance".
+            time_range: How far back to search, as Reddit's time menu: all time, or the posts of
+                the past year, month, week, day or hour. Reddit offers it with the relevance, top
+                and comments sorts; hot and new have none. Default: "all".
+            subreddit: Search only in this subreddit: its name (AskNYC), r/AskNYC, or its page
+                on Reddit (https://www.reddit.com/r/AskNYC/). Left out, the search covers all of
+                Reddit. Examples: "AskNYC", "https://www.reddit.com/r/Cooking/".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/posts/search",
+            _options(
+                {
+                    "query": query,
+                    "sort": sort,
+                    "time_range": time_range,
+                    "subreddit": subreddit,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[RedditPostsSearchRecord]", records)
+
+
+class _RedditSubredditsSearchOperation:
+    """``reddit/subreddits/search``: One page of the subreddits (Reddit's communities) found for
+    words, 10 at most: each with its name, description, subscribers, weekly visitors, icon and
+    whether it is NSFW.
+    """
+
+    operation = "reddit/subreddits/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[RedditSubredditsSearchRecord]":
+        """One page of the subreddits (Reddit's communities) found for words, 10 at most: each with
+        its name, description, subscribers, weekly visitors, icon and whether it is NSFW.
+
+        Args:
+            query: The words to find communities for, as typed in Reddit's search box: a place
+                (Dallas), a sport, a hobby, a brand, a community's name. Examples: "dallas", "home
+                cooking", "nfl".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditSubredditsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/subreddits/search
+        """
+        run = self._client.run(
+            "reddit/subreddits/search",
+            _options({"query": query, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[RedditSubredditsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[RedditSubredditsSearchRecord]":
+        """Every page's records of ``reddit/subreddits/search``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            query: The words to find communities for, as typed in Reddit's search box: a place
+                (Dallas), a sport, a hobby, a brand, a community's name. Examples: "dallas", "home
+                cooking", "nfl".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/subreddits/search",
+            _options({"query": query, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[RedditSubredditsSearchRecord]", records)
+
+
 class _SalesNavigatorCompaniesGetOperation:
     """``sales_navigator/companies/get``: One company (account) of LinkedIn Sales Navigator, as its
     page shows it: description, industry, type, specialties, headquarters, website, revenue
@@ -33348,8 +36476,10 @@ class _SalesNavigatorCompaniesGetOperation:
 
 class _SalesNavigatorCompaniesSearchOperation:
     """``sales_navigator/companies/search``: The companies (accounts) of a LinkedIn Sales Navigator
-    account search, 25 a page, each with its industry, description, number of employees and
-    logo, read with your connected Sales Navigator account.
+    search by words and Sales Navigator's account filters (annual revenue, headcount and its
+    growth, headquarters, industry, followers, department headcount, Fortune, hiring, recent
+    activities, connections), 25 a page, each with its industry, description, number of
+    employees and logo, read with your connected Sales Navigator account.
     """
 
     operation = "sales_navigator/companies/search"
@@ -33360,7 +36490,25 @@ class _SalesNavigatorCompaniesSearchOperation:
     def __call__(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        revenue: Optional[SalesNavigatorCompaniesSearchOptionsRevenue] = None,
+        sizes: Optional[List[SalesNavigatorCompaniesSearchOptionsSizesItem]] = None,
+        headcount_growth: Optional[SalesNavigatorCompaniesSearchOptionsHeadcountGrowth] = None,
+        hq_locations: Optional[List[str]] = None,
+        exclude_hq_locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        followers: Optional[List[SalesNavigatorCompaniesSearchOptionsFollowersItem]] = None,
+        department_headcount: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount
+        ] = None,
+        department_headcount_growth: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth
+        ] = None,
+        fortune: Optional[List[SalesNavigatorCompaniesSearchOptionsFortuneItem]] = None,
+        has_jobs: Optional[bool] = None,
+        activities: Optional[List[SalesNavigatorCompaniesSearchOptionsActivitiesItem]] = None,
+        with_connections: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -33369,25 +36517,77 @@ class _SalesNavigatorCompaniesSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[SalesNavigatorCompaniesSearchRecord]":
-        """The companies (accounts) of a LinkedIn Sales Navigator account search, 25 a page, each
-        with its industry, description, number of employees and logo, read with your connected
-        Sales Navigator account.
+        """The companies (accounts) of a LinkedIn Sales Navigator search by words and Sales
+        Navigator's account filters (annual revenue, headcount and its growth, headquarters,
+        industry, followers, department headcount, Fortune, hiring, recent activities,
+        connections), 25 a page, each with its industry, description, number of employees and
+        logo, read with your connected Sales Navigator account.
 
         Args:
-            search: The account search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/company?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId) is ignored. A saved search's address
-                (`?savedSearchId=...`) is read too, with the account that saved it. A lead search or
-                a list is refused with what to do (`invalid_search`). Examples:
-                "https://www.linkedin.com/sales/search/company?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Aweb%2520scraping)".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                trade, a product, a company's name. Pass `keywords`, a filter, or both. Examples:
+                "cloud security".
+            revenue: The company's yearly revenue as Sales Navigator estimates it (Annual
+                revenue), in millions of `currency`, from `min` to `max`, each one of Sales
+                Navigator's steps: 0, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 500, 1000, or '1000+' (more
+                than 1,000 million, no upper bound). With it, each company found says Sales
+                Navigator's estimate of its revenue (`estimated_revenue`), in the same currency.
+                Examples: {"min": 10, "max": 500, "currency": "USD"}, {"min": 1000, "max": "1000+"}.
+            sizes: How many employees the company has (Company headcount): 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            headcount_growth: How much the company's headcount grew (Company headcount growth),
+                in percent, from `min` to `max`: whole numbers, below 0 for a headcount that fell
+                (-10, a tenth fewer people). Examples: {"min": 5, "max": 50}.
+            hq_locations: Where the company has its headquarters (Headquarters location,
+                Region): places as you would type them in its box, a country, a state, a region or a
+                city, each the first place Sales Navigator suggests (United Kingdom is United
+                Kingdom, before England, United Kingdom); or Sales Navigator's id of a place, digits
+                (103644278, the United States): the same ids as sales_navigator/leads/search's
+                `company_hq_locations`. Default: []. Examples: ["United States"], ["103644278"].
+            exclude_hq_locations: Leave out the companies headquartered there (Headquarters
+                location, Region, Exclude): places or ids, as `hq_locations` takes them. Default:
+                []. Examples: ["California"].
+            industries: The company's industry (Industry), its narrower industries included:
+                Sales Navigator's industries by their English name exactly as it lists them
+                (Computer and Network Security, Software Development) or their id (118, 4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["118"].
+            exclude_industries: Leave out the companies of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            followers: How many followers the company has on LinkedIn (Number of followers):
+                1-50, 51-100, 101-1000, 1001-5000, 5001+. Several are searched together; all when
+                empty. Default: []. Examples: ["1001-5000", "5001+"].
+            department_headcount: How many people work in one of the company's departments
+                (Department headcount): the `department`, one of Sales Navigator's 26, and from
+                `min` to `max` people, whole numbers from 0. Examples: {"department": "engineering",
+                "min": 10, "max": 100}.
+            department_headcount_growth: How much one of the company's departments grew
+                (Department headcount growth): the `department`, from the list
+                `department_headcount` takes, and from `min` to `max` percent, whole numbers, below
+                0 for a department that shrank. Examples: {"department": "sales", "min": 10, "max":
+                80}.
+            fortune: The company's rank in the Fortune 500 (Fortune): 1-50 (the Fortune 50),
+                51-100, 101-250, 251-500. Several are searched together; all when empty. Default:
+                []. Examples: ["1-50", "51-100"].
+            has_jobs: Only the companies hiring on LinkedIn (Job opportunities); every company
+                when false. Default: false.
+            activities: What happened at the company lately (Recent activities):
+                leadership_changes, senior leadership changes in the last 3 months; funding_events,
+                funding events in the past 12 months. Several are searched together; all when empty.
+                Default: []. Examples: ["funding_events"].
+            with_connections: Only the companies where people connected to the account (1st
+                degree) work (Connection); every company when false. Default: false.
             page: The page to start at, 25 companies a page, up to LinkedIn's 66; then follow
-                `next`. The address's own page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+                `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -33404,7 +36604,28 @@ class _SalesNavigatorCompaniesSearchOperation:
         """
         run = self._client.run(
             "sales_navigator/companies/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "revenue": revenue,
+                    "sizes": sizes,
+                    "headcount_growth": headcount_growth,
+                    "hq_locations": hq_locations,
+                    "exclude_hq_locations": exclude_hq_locations,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "followers": followers,
+                    "department_headcount": department_headcount,
+                    "department_headcount_growth": department_headcount_growth,
+                    "fortune": fortune,
+                    "has_jobs": has_jobs,
+                    "activities": activities,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -33415,7 +36636,25 @@ class _SalesNavigatorCompaniesSearchOperation:
     def iterate(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        revenue: Optional[SalesNavigatorCompaniesSearchOptionsRevenue] = None,
+        sizes: Optional[List[SalesNavigatorCompaniesSearchOptionsSizesItem]] = None,
+        headcount_growth: Optional[SalesNavigatorCompaniesSearchOptionsHeadcountGrowth] = None,
+        hq_locations: Optional[List[str]] = None,
+        exclude_hq_locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        followers: Optional[List[SalesNavigatorCompaniesSearchOptionsFollowersItem]] = None,
+        department_headcount: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount
+        ] = None,
+        department_headcount_growth: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth
+        ] = None,
+        fortune: Optional[List[SalesNavigatorCompaniesSearchOptionsFortuneItem]] = None,
+        has_jobs: Optional[bool] = None,
+        activities: Optional[List[SalesNavigatorCompaniesSearchOptionsActivitiesItem]] = None,
+        with_connections: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -33429,20 +36668,70 @@ class _SalesNavigatorCompaniesSearchOperation:
         it is null or a cap is hit.
 
         Args:
-            search: The account search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/company?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId) is ignored. A saved search's address
-                (`?savedSearchId=...`) is read too, with the account that saved it. A lead search or
-                a list is refused with what to do (`invalid_search`). Examples:
-                "https://www.linkedin.com/sales/search/company?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Aweb%2520scraping)".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                trade, a product, a company's name. Pass `keywords`, a filter, or both. Examples:
+                "cloud security".
+            revenue: The company's yearly revenue as Sales Navigator estimates it (Annual
+                revenue), in millions of `currency`, from `min` to `max`, each one of Sales
+                Navigator's steps: 0, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 500, 1000, or '1000+' (more
+                than 1,000 million, no upper bound). With it, each company found says Sales
+                Navigator's estimate of its revenue (`estimated_revenue`), in the same currency.
+                Examples: {"min": 10, "max": 500, "currency": "USD"}, {"min": 1000, "max": "1000+"}.
+            sizes: How many employees the company has (Company headcount): 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            headcount_growth: How much the company's headcount grew (Company headcount growth),
+                in percent, from `min` to `max`: whole numbers, below 0 for a headcount that fell
+                (-10, a tenth fewer people). Examples: {"min": 5, "max": 50}.
+            hq_locations: Where the company has its headquarters (Headquarters location,
+                Region): places as you would type them in its box, a country, a state, a region or a
+                city, each the first place Sales Navigator suggests (United Kingdom is United
+                Kingdom, before England, United Kingdom); or Sales Navigator's id of a place, digits
+                (103644278, the United States): the same ids as sales_navigator/leads/search's
+                `company_hq_locations`. Default: []. Examples: ["United States"], ["103644278"].
+            exclude_hq_locations: Leave out the companies headquartered there (Headquarters
+                location, Region, Exclude): places or ids, as `hq_locations` takes them. Default:
+                []. Examples: ["California"].
+            industries: The company's industry (Industry), its narrower industries included:
+                Sales Navigator's industries by their English name exactly as it lists them
+                (Computer and Network Security, Software Development) or their id (118, 4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["118"].
+            exclude_industries: Leave out the companies of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            followers: How many followers the company has on LinkedIn (Number of followers):
+                1-50, 51-100, 101-1000, 1001-5000, 5001+. Several are searched together; all when
+                empty. Default: []. Examples: ["1001-5000", "5001+"].
+            department_headcount: How many people work in one of the company's departments
+                (Department headcount): the `department`, one of Sales Navigator's 26, and from
+                `min` to `max` people, whole numbers from 0. Examples: {"department": "engineering",
+                "min": 10, "max": 100}.
+            department_headcount_growth: How much one of the company's departments grew
+                (Department headcount growth): the `department`, from the list
+                `department_headcount` takes, and from `min` to `max` percent, whole numbers, below
+                0 for a department that shrank. Examples: {"department": "sales", "min": 10, "max":
+                80}.
+            fortune: The company's rank in the Fortune 500 (Fortune): 1-50 (the Fortune 50),
+                51-100, 101-250, 251-500. Several are searched together; all when empty. Default:
+                []. Examples: ["1-50", "51-100"].
+            has_jobs: Only the companies hiring on LinkedIn (Job opportunities); every company
+                when false. Default: false.
+            activities: What happened at the company lately (Recent activities):
+                leadership_changes, senior leadership changes in the last 3 months; funding_events,
+                funding events in the past 12 months. Several are searched together; all when empty.
+                Default: []. Examples: ["funding_events"].
+            with_connections: Only the companies where people connected to the account (1st
+                degree) work (Connection); every company when false. Default: false.
             page: The page to start at, 25 companies a page, up to LinkedIn's 66; then follow
-                `next`. The address's own page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+                `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -33454,7 +36743,28 @@ class _SalesNavigatorCompaniesSearchOperation:
         """
         records = self._client.iterate(
             "sales_navigator/companies/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "revenue": revenue,
+                    "sizes": sizes,
+                    "headcount_growth": headcount_growth,
+                    "hq_locations": hq_locations,
+                    "exclude_hq_locations": exclude_hq_locations,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "followers": followers,
+                    "department_headcount": department_headcount,
+                    "department_headcount_growth": department_headcount_growth,
+                    "fortune": fortune,
+                    "has_jobs": has_jobs,
+                    "activities": activities,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -33523,9 +36833,11 @@ class _SalesNavigatorLeadsGetOperation:
 
 
 class _SalesNavigatorLeadsSearchOperation:
-    """``sales_navigator/leads/search``: The leads of a LinkedIn Sales Navigator search, 25 a page,
-    each with their name, place, seniority, summary and their current and past positions with
-    the company, read with your connected Sales Navigator account.
+    """``sales_navigator/leads/search``: The leads of a LinkedIn Sales Navigator search by words
+    and Sales Navigator's lead filters (company, title, seniority, function, geography,
+    industry, school, years, signals...), 25 a page, each with their name, place, seniority,
+    summary and their current and past positions, read with your connected Sales Navigator
+    account.
     """
 
     operation = "sales_navigator/leads/search"
@@ -33536,7 +36848,56 @@ class _SalesNavigatorLeadsSearchOperation:
     def __call__(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        current_companies: Optional[List[str]] = None,
+        exclude_current_companies: Optional[List[str]] = None,
+        company_headcounts: Optional[
+            List[SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem]
+        ] = None,
+        past_companies: Optional[List[str]] = None,
+        exclude_past_companies: Optional[List[str]] = None,
+        company_types: Optional[List[SalesNavigatorLeadsSearchOptionsCompanyTypesItem]] = None,
+        company_hq_locations: Optional[List[str]] = None,
+        exclude_company_hq_locations: Optional[List[str]] = None,
+        functions: Optional[List[SalesNavigatorLeadsSearchOptionsFunctionsItem]] = None,
+        exclude_functions: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem]
+        ] = None,
+        current_titles: Optional[List[str]] = None,
+        exclude_current_titles: Optional[List[str]] = None,
+        seniorities: Optional[List[SalesNavigatorLeadsSearchOptionsSenioritiesItem]] = None,
+        exclude_seniorities: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem]
+        ] = None,
+        past_titles: Optional[List[str]] = None,
+        exclude_past_titles: Optional[List[str]] = None,
+        years_in_company: Optional[List[SalesNavigatorLeadsSearchOptionsYearsInCompanyItem]] = None,
+        years_in_position: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsInPositionItem]
+        ] = None,
+        locations: Optional[List[str]] = None,
+        exclude_locations: Optional[List[str]] = None,
+        postal_codes: Optional[List[str]] = None,
+        radius_miles: Optional[SalesNavigatorLeadsSearchOptionsRadiusMiles] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        profile_languages: Optional[
+            List[SalesNavigatorLeadsSearchOptionsProfileLanguagesItem]
+        ] = None,
+        years_of_experience: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem]
+        ] = None,
+        schools: Optional[List[str]] = None,
+        exclude_schools: Optional[List[str]] = None,
+        following_your_company: Optional[bool] = None,
+        viewed_your_profile: Optional[bool] = None,
+        degrees: Optional[List[SalesNavigatorLeadsSearchOptionsDegreesItem]] = None,
+        past_colleagues: Optional[bool] = None,
+        shared_experiences: Optional[bool] = None,
+        changed_jobs: Optional[bool] = None,
+        posted_on_linkedin: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -33545,26 +36906,136 @@ class _SalesNavigatorLeadsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[SalesNavigatorLeadsSearchRecord]":
-        """The leads of a LinkedIn Sales Navigator search, 25 a page, each with their name, place,
-        seniority, summary and their current and past positions with the company, read with your
-        connected Sales Navigator account.
+        """The leads of a LinkedIn Sales Navigator search by words and Sales Navigator's lead
+        filters (company, title, seniority, function, geography, industry, school, years,
+        signals...), 25 a page, each with their name, place, seniority, summary and their
+        current and past positions, read with your connected Sales Navigator account.
 
         Args:
-            search: The lead search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/people?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId, the recent search's id) is ignored. A
-                saved search's address (`?savedSearchId=...`) is read too, with the account that
-                saved it. An account search or a list is refused with what to do (`invalid_search`).
-                Examples:
-                "https://www.linkedin.com/sales/search/people?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Ahead%2520of%2520growth)".
-            page: The page to start at, 25 leads a page; then follow `next`. The address's own
-                page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                title, a skill, a company's name, a person's name, or Sales Navigator's Boolean
+                words ("head of growth" OR "growth lead") NOT intern. Pass `keywords`, a filter, or
+                both. Examples: "machine learning".
+            current_companies: Where they work now (Current company): companies as you would
+                type them in its box, each the first company Sales Navigator suggests (Microsoft is
+                Microsoft, before Microsoft AI); or Sales Navigator's id of a company, digits (1035,
+                Microsoft: the `company_id` of this operation's positions), or its urn
+                (urn:li:organization:1035). Default: []. Examples: ["Microsoft"], ["Microsoft",
+                "Amazon"], ["1035"].
+            exclude_current_companies: Leave out the people who work now at these companies
+                (Current company, Exclude): names or ids, as `current_companies` takes them.
+                Default: []. Examples: ["Apple"].
+            company_headcounts: How many people work at their current company (Company
+                headcount): self-employed, or a range of employees. All when empty. Default: [].
+                Examples: ["51-200", "201-500"].
+            past_companies: Where they worked before (Past company): names or ids, as
+                `current_companies` takes them (Amazon is Amazon, 1586). Default: []. Examples:
+                ["Amazon"].
+            exclude_past_companies: Leave out the people who worked at these companies before
+                (Past company, Exclude): names or ids, as `current_companies` takes them. Default:
+                []. Examples: ["Oracle"].
+            company_types: The kind of their current company (Company type). All when empty.
+                Default: []. Examples: ["public_company"].
+            company_hq_locations: Where their current company has its headquarters (Company
+                headquarters location): places as you would type them in its box, a country, a
+                state, a region or a city, each the first place Sales Navigator suggests (Washington
+                is Washington, United States, the state); or Sales Navigator's id of a place, digits
+                (103977389). Default: []. Examples: ["Washington"], ["103977389"].
+            exclude_company_hq_locations: Leave out the people whose company has its
+                headquarters there (Company headquarters location, Exclude): places or ids, as
+                `company_hq_locations` takes them. Default: []. Examples: ["California"].
+            functions: The kind of work they do (Function), Sales Navigator's 26. All when
+                empty. Default: []. Examples: ["engineering"], ["sales", "business_development"].
+            exclude_functions: Leave out the people of these functions (Function, Exclude), from
+                the list `functions` takes. Default: []. Examples: ["human_resources"].
+            current_titles: Their job title now (Current job title): titles as you would type
+                them in its box, each the first title Sales Navigator suggests (Product Manager is
+                Product Manager, before Senior Product Manager), or Sales Navigator's id of a title,
+                digits (27). Default: []. Examples: ["Product Manager"], ["Chief Executive Officer",
+                "Founder"].
+            exclude_current_titles: Leave out the people with these titles now (Current job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Intern"].
+            seniorities: Their level (Seniority level): owner or partner, CXO, vice president,
+                director, experienced manager, entry level manager, strategic, senior, entry level,
+                in training. All when empty. Default: []. Examples: ["director", "vice_president"].
+            exclude_seniorities: Leave out the people of these levels (Seniority level,
+                Exclude), from the list `seniorities` takes. Default: []. Examples: ["entry_level",
+                "in_training"].
+            past_titles: A job title they held before (Past job title): titles or ids, as
+                `current_titles` takes them. Default: []. Examples: ["Software Engineer"].
+            exclude_past_titles: Leave out the people who held these titles before (Past job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Recruiter"].
+            years_in_company: How long they have been at their current company (Years in current
+                company). All when empty. Default: []. Examples: ["less_than_1_year"].
+            years_in_position: How long they have held their current position (Years in current
+                position). All when empty. Default: []. Examples: ["1_to_2_years"].
+            locations: Where they are (Geography, Region): places as you would type them in its
+                box, a country, a state, a metropolitan area or a city, each the first place Sales
+                Navigator suggests (Seattle is Seattle, Washington, United States, before Greater
+                Seattle Area); or Sales Navigator's id of a place, digits (90000091, Greater Seattle
+                Area). Not with `postal_codes`: Sales Navigator's Geography is regions or postal
+                codes. Default: []. Examples: ["France"], ["Greater Seattle Area", "San Francisco
+                Bay Area"], ["90000091"].
+            exclude_locations: Leave out the people who are there (Geography, Region, Exclude):
+                places or ids, as `locations` takes them. Default: []. Examples: ["New York City
+                Metropolitan Area"].
+            postal_codes: Where they are, around postal codes (Geography, Postal code): postal
+                codes as you would type them in its box, each the first place Sales Navigator
+                suggests for it (98052 is 98052, Redmond, Washington, United States), within
+                `radius_miles` of it. Not with `locations` or `exclude_locations`. Examples:
+                ["98052"].
+            radius_miles: How far around `postal_codes` they are, in miles (Within: 1 mi, 1.6
+                km, to 100 mi, 160 km), one distance for every postal code; 5 miles (8 km), as Sales
+                Navigator opens it. Default: 5. Examples: 10.
+            industries: The industry of their company (Industry), its narrower industries
+                included: Sales Navigator's industries by their English name exactly as it lists
+                them (Software Development, IT Services and IT Consulting) or their id (4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["4"].
+            exclude_industries: Leave out the people of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            first_name: Their first name (First name), as Sales Navigator reads it apart from
+                the words. Examples: "John".
+            last_name: Their last name (Last name), as Sales Navigator reads it apart from the
+                words. Examples: "Smith".
+            profile_languages: The languages their profile is written in (Profile language), ISO
+                639-1 codes: Sales Navigator's 22 (en English, fr French, id Bahasa Indonesia...).
+                All when empty. Default: []. Examples: ["en"].
+            years_of_experience: How long they have worked in all (Years of experience). All
+                when empty. Default: []. Examples: ["6_to_10_years", "more_than_10_years"].
+            schools: Where they studied (School): schools as you would type them in its box,
+                each the first school Sales Navigator suggests (Stanford is Stanford University), or
+                Sales Navigator's id of a school, digits (1792). Default: []. Examples: ["Stanford
+                University"].
+            exclude_schools: Leave out the people who studied there (School, Exclude): schools
+                or ids, as `schools` takes them. Default: []. Examples: ["Harvard University"].
+            following_your_company: Only the people who follow the account's company on LinkedIn
+                (Following your company); everyone when false. Default: false.
+            viewed_your_profile: Only the people who viewed the account's profile recently
+                (Viewed your profile recently); everyone when false. Default: false.
+            degrees: How far they are from the account (Connection): 1 its connections, 2 their
+                connections, 3 everyone further (3rd+). All when empty. Default: []. Examples: [2],
+                [1, 2].
+            past_colleagues: Only the people Sales Navigator finds to be past colleagues of the
+                account's owner (Past colleague); everyone when false. Default: false.
+            shared_experiences: Only the people Sales Navigator finds to have experiences in
+                common with the account's owner (Shared experiences); everyone when false. Default:
+                false.
+            changed_jobs: Only the people who changed jobs in the last 90 days (Changed jobs);
+                everyone when false. Default: false.
+            posted_on_linkedin: Only the people who posted on LinkedIn in the last 30 days
+                (Posted on LinkedIn); everyone when false. Default: false.
+            page: The page to start at, 25 leads a page; then follow `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -33581,7 +37052,51 @@ class _SalesNavigatorLeadsSearchOperation:
         """
         run = self._client.run(
             "sales_navigator/leads/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "current_companies": current_companies,
+                    "exclude_current_companies": exclude_current_companies,
+                    "company_headcounts": company_headcounts,
+                    "past_companies": past_companies,
+                    "exclude_past_companies": exclude_past_companies,
+                    "company_types": company_types,
+                    "company_hq_locations": company_hq_locations,
+                    "exclude_company_hq_locations": exclude_company_hq_locations,
+                    "functions": functions,
+                    "exclude_functions": exclude_functions,
+                    "current_titles": current_titles,
+                    "exclude_current_titles": exclude_current_titles,
+                    "seniorities": seniorities,
+                    "exclude_seniorities": exclude_seniorities,
+                    "past_titles": past_titles,
+                    "exclude_past_titles": exclude_past_titles,
+                    "years_in_company": years_in_company,
+                    "years_in_position": years_in_position,
+                    "locations": locations,
+                    "exclude_locations": exclude_locations,
+                    "postal_codes": postal_codes,
+                    "radius_miles": radius_miles,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "profile_languages": profile_languages,
+                    "years_of_experience": years_of_experience,
+                    "schools": schools,
+                    "exclude_schools": exclude_schools,
+                    "following_your_company": following_your_company,
+                    "viewed_your_profile": viewed_your_profile,
+                    "degrees": degrees,
+                    "past_colleagues": past_colleagues,
+                    "shared_experiences": shared_experiences,
+                    "changed_jobs": changed_jobs,
+                    "posted_on_linkedin": posted_on_linkedin,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -33592,7 +37107,56 @@ class _SalesNavigatorLeadsSearchOperation:
     def iterate(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        current_companies: Optional[List[str]] = None,
+        exclude_current_companies: Optional[List[str]] = None,
+        company_headcounts: Optional[
+            List[SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem]
+        ] = None,
+        past_companies: Optional[List[str]] = None,
+        exclude_past_companies: Optional[List[str]] = None,
+        company_types: Optional[List[SalesNavigatorLeadsSearchOptionsCompanyTypesItem]] = None,
+        company_hq_locations: Optional[List[str]] = None,
+        exclude_company_hq_locations: Optional[List[str]] = None,
+        functions: Optional[List[SalesNavigatorLeadsSearchOptionsFunctionsItem]] = None,
+        exclude_functions: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem]
+        ] = None,
+        current_titles: Optional[List[str]] = None,
+        exclude_current_titles: Optional[List[str]] = None,
+        seniorities: Optional[List[SalesNavigatorLeadsSearchOptionsSenioritiesItem]] = None,
+        exclude_seniorities: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem]
+        ] = None,
+        past_titles: Optional[List[str]] = None,
+        exclude_past_titles: Optional[List[str]] = None,
+        years_in_company: Optional[List[SalesNavigatorLeadsSearchOptionsYearsInCompanyItem]] = None,
+        years_in_position: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsInPositionItem]
+        ] = None,
+        locations: Optional[List[str]] = None,
+        exclude_locations: Optional[List[str]] = None,
+        postal_codes: Optional[List[str]] = None,
+        radius_miles: Optional[SalesNavigatorLeadsSearchOptionsRadiusMiles] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        profile_languages: Optional[
+            List[SalesNavigatorLeadsSearchOptionsProfileLanguagesItem]
+        ] = None,
+        years_of_experience: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem]
+        ] = None,
+        schools: Optional[List[str]] = None,
+        exclude_schools: Optional[List[str]] = None,
+        following_your_company: Optional[bool] = None,
+        viewed_your_profile: Optional[bool] = None,
+        degrees: Optional[List[SalesNavigatorLeadsSearchOptionsDegreesItem]] = None,
+        past_colleagues: Optional[bool] = None,
+        shared_experiences: Optional[bool] = None,
+        changed_jobs: Optional[bool] = None,
+        posted_on_linkedin: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -33606,21 +37170,130 @@ class _SalesNavigatorLeadsSearchOperation:
         null or a cap is hit.
 
         Args:
-            search: The lead search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/people?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId, the recent search's id) is ignored. A
-                saved search's address (`?savedSearchId=...`) is read too, with the account that
-                saved it. An account search or a list is refused with what to do (`invalid_search`).
-                Examples:
-                "https://www.linkedin.com/sales/search/people?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Ahead%2520of%2520growth)".
-            page: The page to start at, 25 leads a page; then follow `next`. The address's own
-                page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                title, a skill, a company's name, a person's name, or Sales Navigator's Boolean
+                words ("head of growth" OR "growth lead") NOT intern. Pass `keywords`, a filter, or
+                both. Examples: "machine learning".
+            current_companies: Where they work now (Current company): companies as you would
+                type them in its box, each the first company Sales Navigator suggests (Microsoft is
+                Microsoft, before Microsoft AI); or Sales Navigator's id of a company, digits (1035,
+                Microsoft: the `company_id` of this operation's positions), or its urn
+                (urn:li:organization:1035). Default: []. Examples: ["Microsoft"], ["Microsoft",
+                "Amazon"], ["1035"].
+            exclude_current_companies: Leave out the people who work now at these companies
+                (Current company, Exclude): names or ids, as `current_companies` takes them.
+                Default: []. Examples: ["Apple"].
+            company_headcounts: How many people work at their current company (Company
+                headcount): self-employed, or a range of employees. All when empty. Default: [].
+                Examples: ["51-200", "201-500"].
+            past_companies: Where they worked before (Past company): names or ids, as
+                `current_companies` takes them (Amazon is Amazon, 1586). Default: []. Examples:
+                ["Amazon"].
+            exclude_past_companies: Leave out the people who worked at these companies before
+                (Past company, Exclude): names or ids, as `current_companies` takes them. Default:
+                []. Examples: ["Oracle"].
+            company_types: The kind of their current company (Company type). All when empty.
+                Default: []. Examples: ["public_company"].
+            company_hq_locations: Where their current company has its headquarters (Company
+                headquarters location): places as you would type them in its box, a country, a
+                state, a region or a city, each the first place Sales Navigator suggests (Washington
+                is Washington, United States, the state); or Sales Navigator's id of a place, digits
+                (103977389). Default: []. Examples: ["Washington"], ["103977389"].
+            exclude_company_hq_locations: Leave out the people whose company has its
+                headquarters there (Company headquarters location, Exclude): places or ids, as
+                `company_hq_locations` takes them. Default: []. Examples: ["California"].
+            functions: The kind of work they do (Function), Sales Navigator's 26. All when
+                empty. Default: []. Examples: ["engineering"], ["sales", "business_development"].
+            exclude_functions: Leave out the people of these functions (Function, Exclude), from
+                the list `functions` takes. Default: []. Examples: ["human_resources"].
+            current_titles: Their job title now (Current job title): titles as you would type
+                them in its box, each the first title Sales Navigator suggests (Product Manager is
+                Product Manager, before Senior Product Manager), or Sales Navigator's id of a title,
+                digits (27). Default: []. Examples: ["Product Manager"], ["Chief Executive Officer",
+                "Founder"].
+            exclude_current_titles: Leave out the people with these titles now (Current job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Intern"].
+            seniorities: Their level (Seniority level): owner or partner, CXO, vice president,
+                director, experienced manager, entry level manager, strategic, senior, entry level,
+                in training. All when empty. Default: []. Examples: ["director", "vice_president"].
+            exclude_seniorities: Leave out the people of these levels (Seniority level,
+                Exclude), from the list `seniorities` takes. Default: []. Examples: ["entry_level",
+                "in_training"].
+            past_titles: A job title they held before (Past job title): titles or ids, as
+                `current_titles` takes them. Default: []. Examples: ["Software Engineer"].
+            exclude_past_titles: Leave out the people who held these titles before (Past job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Recruiter"].
+            years_in_company: How long they have been at their current company (Years in current
+                company). All when empty. Default: []. Examples: ["less_than_1_year"].
+            years_in_position: How long they have held their current position (Years in current
+                position). All when empty. Default: []. Examples: ["1_to_2_years"].
+            locations: Where they are (Geography, Region): places as you would type them in its
+                box, a country, a state, a metropolitan area or a city, each the first place Sales
+                Navigator suggests (Seattle is Seattle, Washington, United States, before Greater
+                Seattle Area); or Sales Navigator's id of a place, digits (90000091, Greater Seattle
+                Area). Not with `postal_codes`: Sales Navigator's Geography is regions or postal
+                codes. Default: []. Examples: ["France"], ["Greater Seattle Area", "San Francisco
+                Bay Area"], ["90000091"].
+            exclude_locations: Leave out the people who are there (Geography, Region, Exclude):
+                places or ids, as `locations` takes them. Default: []. Examples: ["New York City
+                Metropolitan Area"].
+            postal_codes: Where they are, around postal codes (Geography, Postal code): postal
+                codes as you would type them in its box, each the first place Sales Navigator
+                suggests for it (98052 is 98052, Redmond, Washington, United States), within
+                `radius_miles` of it. Not with `locations` or `exclude_locations`. Examples:
+                ["98052"].
+            radius_miles: How far around `postal_codes` they are, in miles (Within: 1 mi, 1.6
+                km, to 100 mi, 160 km), one distance for every postal code; 5 miles (8 km), as Sales
+                Navigator opens it. Default: 5. Examples: 10.
+            industries: The industry of their company (Industry), its narrower industries
+                included: Sales Navigator's industries by their English name exactly as it lists
+                them (Software Development, IT Services and IT Consulting) or their id (4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["4"].
+            exclude_industries: Leave out the people of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            first_name: Their first name (First name), as Sales Navigator reads it apart from
+                the words. Examples: "John".
+            last_name: Their last name (Last name), as Sales Navigator reads it apart from the
+                words. Examples: "Smith".
+            profile_languages: The languages their profile is written in (Profile language), ISO
+                639-1 codes: Sales Navigator's 22 (en English, fr French, id Bahasa Indonesia...).
+                All when empty. Default: []. Examples: ["en"].
+            years_of_experience: How long they have worked in all (Years of experience). All
+                when empty. Default: []. Examples: ["6_to_10_years", "more_than_10_years"].
+            schools: Where they studied (School): schools as you would type them in its box,
+                each the first school Sales Navigator suggests (Stanford is Stanford University), or
+                Sales Navigator's id of a school, digits (1792). Default: []. Examples: ["Stanford
+                University"].
+            exclude_schools: Leave out the people who studied there (School, Exclude): schools
+                or ids, as `schools` takes them. Default: []. Examples: ["Harvard University"].
+            following_your_company: Only the people who follow the account's company on LinkedIn
+                (Following your company); everyone when false. Default: false.
+            viewed_your_profile: Only the people who viewed the account's profile recently
+                (Viewed your profile recently); everyone when false. Default: false.
+            degrees: How far they are from the account (Connection): 1 its connections, 2 their
+                connections, 3 everyone further (3rd+). All when empty. Default: []. Examples: [2],
+                [1, 2].
+            past_colleagues: Only the people Sales Navigator finds to be past colleagues of the
+                account's owner (Past colleague); everyone when false. Default: false.
+            shared_experiences: Only the people Sales Navigator finds to have experiences in
+                common with the account's owner (Shared experiences); everyone when false. Default:
+                false.
+            changed_jobs: Only the people who changed jobs in the last 90 days (Changed jobs);
+                everyone when false. Default: false.
+            posted_on_linkedin: Only the people who posted on LinkedIn in the last 30 days
+                (Posted on LinkedIn); everyone when false. Default: false.
+            page: The page to start at, 25 leads a page; then follow `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -33632,7 +37305,51 @@ class _SalesNavigatorLeadsSearchOperation:
         """
         records = self._client.iterate(
             "sales_navigator/leads/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "current_companies": current_companies,
+                    "exclude_current_companies": exclude_current_companies,
+                    "company_headcounts": company_headcounts,
+                    "past_companies": past_companies,
+                    "exclude_past_companies": exclude_past_companies,
+                    "company_types": company_types,
+                    "company_hq_locations": company_hq_locations,
+                    "exclude_company_hq_locations": exclude_company_hq_locations,
+                    "functions": functions,
+                    "exclude_functions": exclude_functions,
+                    "current_titles": current_titles,
+                    "exclude_current_titles": exclude_current_titles,
+                    "seniorities": seniorities,
+                    "exclude_seniorities": exclude_seniorities,
+                    "past_titles": past_titles,
+                    "exclude_past_titles": exclude_past_titles,
+                    "years_in_company": years_in_company,
+                    "years_in_position": years_in_position,
+                    "locations": locations,
+                    "exclude_locations": exclude_locations,
+                    "postal_codes": postal_codes,
+                    "radius_miles": radius_miles,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "profile_languages": profile_languages,
+                    "years_of_experience": years_of_experience,
+                    "schools": schools,
+                    "exclude_schools": exclude_schools,
+                    "following_your_company": following_your_company,
+                    "viewed_your_profile": viewed_your_profile,
+                    "degrees": degrees,
+                    "past_colleagues": past_colleagues,
+                    "shared_experiences": shared_experiences,
+                    "changed_jobs": changed_jobs,
+                    "posted_on_linkedin": posted_on_linkedin,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -38308,10 +42025,12 @@ class _PinterestPinsResource:
     """``pinterest/pins/...``"""
 
     get: _PinterestPinsGetOperation
+    list: _PinterestPinsListOperation
     search: _PinterestPinsSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
         self.get = _PinterestPinsGetOperation(client)
+        self.list = _PinterestPinsListOperation(client)
         self.search = _PinterestPinsSearchOperation(client)
 
 
@@ -38384,6 +42103,50 @@ class _RealtorSource:
 
     def __init__(self, client: "Lobstr") -> None:
         self.listings = _RealtorListingsResource(client)
+
+
+class _RedditCommentsResource:
+    """``reddit/comments/...``"""
+
+    list: _RedditCommentsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _RedditCommentsListOperation(client)
+
+
+class _RedditPostsResource:
+    """``reddit/posts/...``"""
+
+    get: _RedditPostsGetOperation
+    list: _RedditPostsListOperation
+    search: _RedditPostsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _RedditPostsGetOperation(client)
+        self.list = _RedditPostsListOperation(client)
+        self.search = _RedditPostsSearchOperation(client)
+
+
+class _RedditSubredditsResource:
+    """``reddit/subreddits/...``"""
+
+    search: _RedditSubredditsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.search = _RedditSubredditsSearchOperation(client)
+
+
+class _RedditSource:
+    """The operations on ``reddit``."""
+
+    comments: _RedditCommentsResource
+    posts: _RedditPostsResource
+    subreddits: _RedditSubredditsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.comments = _RedditCommentsResource(client)
+        self.posts = _RedditPostsResource(client)
+        self.subreddits = _RedditSubredditsResource(client)
 
 
 class _SalesNavigatorCompaniesResource:
@@ -38789,6 +42552,7 @@ class SyncOperations:
     pinterest: _PinterestSource
     product_hunt: _ProductHuntSource
     realtor: _RealtorSource
+    reddit: _RedditSource
     sales_navigator: _SalesNavigatorSource
     seloger: _SelogerSource
     stackoverflow: _StackoverflowSource
@@ -38818,6 +42582,7 @@ class SyncOperations:
         self.pinterest = _PinterestSource(client)
         self.product_hunt = _ProductHuntSource(client)
         self.realtor = _RealtorSource(client)
+        self.reddit = _RedditSource(client)
         self.sales_navigator = _SalesNavigatorSource(client)
         self.seloger = _SelogerSource(client)
         self.stackoverflow = _StackoverflowSource(client)
@@ -43069,13 +46834,15 @@ class _AsyncLinkedinCompaniesSearchOperation:
                 writes the ones LinkedIn read your names as. Several places are searched together. A
                 place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
                 ["France"], ["Paris", "Lyon"], ["103644278"].
-            industries: Their industry (LinkedIn's Industry filter): industries as you would
-                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
-                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
-                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
-                Several industries are searched together. An industry LinkedIn suggests nothing for
-                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
-                "4"].
+            industries: Their industry (LinkedIn's Industry filter): LinkedIn's industries by
+                their English name exactly as LinkedIn lists them (Software Development, Banking;
+                any case or spacing, `&` and `and` alike) or their id (4, 41), whatever the language
+                of the account: the same as linkedin/profiles/search's and Sales Navigator's
+                `industries`. Several industries are searched together. A name or an id that is not
+                one is `invalid_input`, with the nearest names. A record's `industry` is named in
+                the account's language. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["Banking", "4"].
             sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
                 201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
                 when empty. Default: []. Examples: ["51-200", "201-500"].
@@ -43164,13 +46931,15 @@ class _AsyncLinkedinCompaniesSearchOperation:
                 writes the ones LinkedIn read your names as. Several places are searched together. A
                 place LinkedIn suggests nothing for is `filter_not_found`. Default: []. Examples:
                 ["France"], ["Paris", "Lyon"], ["103644278"].
-            industries: Their industry (LinkedIn's Industry filter): industries as you would
-                type them in its Industry box, each the first LinkedIn suggests (Banking is Banking,
-                before Investment Banking); or LinkedIn's id of an industry, digits (4, Software
-                Development; 41, Banking): the same ids as linkedin/profiles/search's `industries`.
-                Several industries are searched together. An industry LinkedIn suggests nothing for
-                is `filter_not_found`. Default: []. Examples: ["Software Development"], ["Banking",
-                "4"].
+            industries: Their industry (LinkedIn's Industry filter): LinkedIn's industries by
+                their English name exactly as LinkedIn lists them (Software Development, Banking;
+                any case or spacing, `&` and `and` alike) or their id (4, 41), whatever the language
+                of the account: the same as linkedin/profiles/search's and Sales Navigator's
+                `industries`. Several industries are searched together. A name or an id that is not
+                one is `invalid_input`, with the nearest names. A record's `industry` is named in
+                the account's language. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["Banking", "4"].
             sizes: How many employees they have, LinkedIn's Company size: 1-10, 11-50, 51-200,
                 201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
                 when empty. Default: []. Examples: ["51-200", "201-500"].
@@ -44094,10 +47863,14 @@ class _AsyncLinkedinProfilesSearchOperation:
             schools: Where they studied (Schools): schools as typed in its box, each the first
                 school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
                 Examples: ["Stanford University"].
-            industries: The industry of their work (Industries): industries as typed in its box,
-                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
-                id of an industry, digits (4, Software Development). Default: []. Examples:
-                ["Software Development"], ["4"].
+            industries: The industry of their work (Industries): LinkedIn's industries by their
+                English name exactly as LinkedIn lists them (Software Development, IT Services and
+                IT Consulting; any case or spacing, `&` and `and` alike) or their id (4, 96),
+                whatever the language of the account: the same as linkedin/companies/search's and
+                Sales Navigator's `industries`. Several industries are searched together. A name or
+                an id that is not one is `invalid_input`, with the nearest names. The 494, with
+                their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md Default: [].
+                Examples: ["Software Development"], ["4"].
             service_categories: The services they offer on LinkedIn (Service categories):
                 categories as typed in its box, each the first LinkedIn suggests (Marketing is
                 Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
@@ -44242,10 +48015,14 @@ class _AsyncLinkedinProfilesSearchOperation:
             schools: Where they studied (Schools): schools as typed in its box, each the first
                 school LinkedIn suggests, or LinkedIn's id of a school, digits. Default: [].
                 Examples: ["Stanford University"].
-            industries: The industry of their work (Industries): industries as typed in its box,
-                each the first LinkedIn suggests (Software is Software Development), or LinkedIn's
-                id of an industry, digits (4, Software Development). Default: []. Examples:
-                ["Software Development"], ["4"].
+            industries: The industry of their work (Industries): LinkedIn's industries by their
+                English name exactly as LinkedIn lists them (Software Development, IT Services and
+                IT Consulting; any case or spacing, `&` and `and` alike) or their id (4, 96),
+                whatever the language of the account: the same as linkedin/companies/search's and
+                Sales Navigator's `industries`. Several industries are searched together. A name or
+                an id that is not one is `invalid_input`, with the nearest names. The 494, with
+                their ids: https://api.lobstr.io/v2/lists/linkedin/industries.md Default: [].
+                Examples: ["Software Development"], ["4"].
             service_categories: The services they offer on LinkedIn (Service categories):
                 categories as typed in its box, each the first LinkedIn suggests (Marketing is
                 Marketing Strategy), or LinkedIn's id of a category, digits (296, Marketing
@@ -44540,6 +48317,104 @@ class _AsyncPinterestPinsGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("AsyncRun[PinterestPinsGetRecord]", run)
+
+
+class _AsyncPinterestPinsListOperation:
+    """``pinterest/pins/list``: The pins of one Pinterest board, page after page, in the board's
+    order, each with its image at full size.
+    """
+
+    operation = "pinterest/pins/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        board: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[PinterestPinsListRecord]":
+        """The pins of one Pinterest board, page after page, in the board's order, each with its
+        image at full size.
+
+        Args:
+            board: The board: its address on pinterest.com, on any of Pinterest's domains
+                (fr.pinterest.com, pinterest.co.uk), or its owner's name and its own,
+                <user>/<board>. Not a section of a board (a board's pins include its sections'), a
+                pin, or a profile. Examples: "https://www.pinterest.com/homeandflavor/home-decor/",
+                "miranda89/new-house".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                board it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``PinterestPinsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/pinterest/pins/list
+        """
+        run = await self._client.run(
+            "pinterest/pins/list",
+            _options({"board": board, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[PinterestPinsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        board: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[PinterestPinsListRecord]":
+        """Every page's records of ``pinterest/pins/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            board: The board: its address on pinterest.com, on any of Pinterest's domains
+                (fr.pinterest.com, pinterest.co.uk), or its owner's name and its own,
+                <user>/<board>. Not a section of a board (a board's pins include its sections'), a
+                pin, or a profile. Examples: "https://www.pinterest.com/homeandflavor/home-decor/",
+                "miranda89/new-house".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                board it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "pinterest/pins/list",
+            _options({"board": board, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[PinterestPinsListRecord]", records)
 
 
 class _AsyncPinterestPinsSearchOperation:
@@ -45151,6 +49026,540 @@ class _AsyncRealtorListingsSearchOperation:
         return cast("AsyncIterator[RealtorListingsSearchRecord]", records)
 
 
+class _AsyncRedditCommentsListOperation:
+    """``reddit/comments/list``: One page of a Reddit post's comments, best, top, new,
+    controversial, old or Q&A first, each with what it answers and its depth in the thread, its
+    author, score, text and exact dates, and whether it was edited, removed or pinned.
+    """
+
+    operation = "reddit/comments/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        post: str,
+        sort: Optional[RedditCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[RedditCommentsListRecord]":
+        """One page of a Reddit post's comments, best, top, new, controversial, old or Q&A first,
+        each with what it answers and its depth in the thread, its author, score, text and exact
+        dates, and whether it was edited, removed or pinned.
+
+        Args:
+            post: The post: its page on Reddit
+                (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
+                too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
+                address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
+                its post: open it and pass the address it leads to. Examples:
+                "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+                "z1c9z".
+            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
+                post opens; top, the highest score first; new, the latest first; controversial, the
+                most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditCommentsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/comments/list
+        """
+        run = await self._client.run(
+            "reddit/comments/list",
+            _options({"post": post, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[RedditCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: str,
+        sort: Optional[RedditCommentsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[RedditCommentsListRecord]":
+        """Every page's records of ``reddit/comments/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            post: The post: its page on Reddit
+                (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
+                too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
+                address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
+                its post: open it and pass the address it leads to. Examples:
+                "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+                "z1c9z".
+            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
+                post opens; top, the highest score first; new, the latest first; controversial, the
+                most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. Default: "best".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post and sort it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/comments/list",
+            _options({"post": post, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[RedditCommentsListRecord]", records)
+
+
+class _AsyncRedditPostsGetOperation:
+    """``reddit/posts/get``: One Reddit post, by its address or its id: its title and text, its
+    link, images, video or gallery, its score, upvote ratio and comment count, its flair, author
+    and subreddit, its awards and the post it crossposts.
+    """
+
+    operation = "reddit/posts/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        post: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[RedditPostsGetRecord]":
+        """One Reddit post, by its address or its id: its title and text, its link, images, video
+        or gallery, its score, upvote ratio and comment count, its flair, author and subreddit,
+        its awards and the post it crossposts.
+
+        Args:
+            post: The post: its address on Reddit
+                (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com's, a comment's
+                address under it, a gallery's https://www.reddit.com/gallery/<id>, a short
+                https://redd.it/<id>), its id (z1c9z) or Reddit's full id for it (t3_z1c9z). A share
+                link (https://www.reddit.com/r/<subreddit>/s/...) does not say its post: open it and
+                pass the address it leads to. Examples:
+                "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
+                "z1c9z".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``RedditPostsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/posts/get
+        """
+        run = await self._client.run(
+            "reddit/posts/get",
+            _options({"post": post}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[RedditPostsGetRecord]", run)
+
+
+class _AsyncRedditPostsListOperation:
+    """``reddit/posts/list``: A subreddit's posts, page after page, in the order you pick (best,
+    hot, new, top, rising or controversial): each with its title, the start of its text, its
+    author, score, comment count, exact date, flair, images, video or link, and its flags.
+    """
+
+    operation = "reddit/posts/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        subreddit: str,
+        sort: Optional[RedditPostsListOptionsSort] = None,
+        time: Optional[RedditPostsListOptionsTime] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[RedditPostsListRecord]":
+        """A subreddit's posts, page after page, in the order you pick (best, hot, new, top, rising
+        or controversial): each with its title, the start of its text, its author, score,
+        comment count, exact date, flair, images, video or link, and its flags.
+
+        Args:
+            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
+                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
+                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
+                "r/AskReddit", "https://www.reddit.com/r/nyc/".
+            sort: The order of the posts, as Reddit offers it on a community: best (its
+                default), hot (upvoted lately), new (the newest first), top (the highest score first
+                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
+                controversial (voted both up and down the most, over `time`). The community's pinned
+                posts come first in best and hot only. Default: "best".
+            time: The time range of the top and controversial orders, as Reddit counts it back
+                from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
+                controversial. Default: "day".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditPostsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/posts/list
+        """
+        run = await self._client.run(
+            "reddit/posts/list",
+            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[RedditPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        subreddit: str,
+        sort: Optional[RedditPostsListOptionsSort] = None,
+        time: Optional[RedditPostsListOptionsTime] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[RedditPostsListRecord]":
+        """Every page's records of ``reddit/posts/list`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
+                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
+                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
+                "r/AskReddit", "https://www.reddit.com/r/nyc/".
+            sort: The order of the posts, as Reddit offers it on a community: best (its
+                default), hot (upvoted lately), new (the newest first), top (the highest score first
+                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
+                controversial (voted both up and down the most, over `time`). The community's pinned
+                posts come first in best and hot only. Default: "best".
+            time: The time range of the top and controversial orders, as Reddit counts it back
+                from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
+                controversial. Default: "day".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                list it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/posts/list",
+            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[RedditPostsListRecord]", records)
+
+
+class _AsyncRedditPostsSearchOperation:
+    """``reddit/posts/search``: One page of a Reddit search, 25 posts, by relevance, hot, top,
+    newest or most commented, over any time range, in all of Reddit or in one subreddit: each
+    post with its title, text, author, subreddit, score, comment count, exact dates, flair and
+    media.
+    """
+
+    operation = "reddit/posts/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        sort: Optional[RedditPostsSearchOptionsSort] = None,
+        time_range: Optional[RedditPostsSearchOptionsTimeRange] = None,
+        subreddit: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[RedditPostsSearchRecord]":
+        """One page of a Reddit search, 25 posts, by relevance, hot, top, newest or most commented,
+        over any time range, in all of Reddit or in one subreddit: each post with its title,
+        text, author, subreddit, score, comment count, exact dates, flair and media.
+
+        Args:
+            query: The words to search, as typed in Reddit's search box. Reddit's search is
+                loose: it finds posts whose title or text holds some of the words, not only all of
+                them, so a page can hold posts on other subjects (25 posts came back for a word that
+                is no word). Specific words, `subreddit`, or the relevance sort keep the posts on
+                the subject; ask for `text` to see where a post holds the words. Examples: "museum
+                lobby", "best espresso machine under 500".
+            sort: The order of the posts, as Reddit's sort menu: relevance, Reddit's own, as a
+                search opens; hot, the posts rising now; top, the highest score first; new, the
+                latest first; comments, the most commented first. top and comments rank every post
+                the search finds, on the subject or not: with a few broad words, popular posts on
+                other subjects come first. relevance keeps the closest matches first. Default:
+                "relevance".
+            time_range: How far back to search, as Reddit's time menu: all time, or the posts of
+                the past year, month, week, day or hour. Reddit offers it with the relevance, top
+                and comments sorts; hot and new have none. Default: "all".
+            subreddit: Search only in this subreddit: its name (AskNYC), r/AskNYC, or its page
+                on Reddit (https://www.reddit.com/r/AskNYC/). Left out, the search covers all of
+                Reddit. Examples: "AskNYC", "https://www.reddit.com/r/Cooking/".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditPostsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/posts/search
+        """
+        run = await self._client.run(
+            "reddit/posts/search",
+            _options(
+                {
+                    "query": query,
+                    "sort": sort,
+                    "time_range": time_range,
+                    "subreddit": subreddit,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[RedditPostsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        sort: Optional[RedditPostsSearchOptionsSort] = None,
+        time_range: Optional[RedditPostsSearchOptionsTimeRange] = None,
+        subreddit: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[RedditPostsSearchRecord]":
+        """Every page's records of ``reddit/posts/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to search, as typed in Reddit's search box. Reddit's search is
+                loose: it finds posts whose title or text holds some of the words, not only all of
+                them, so a page can hold posts on other subjects (25 posts came back for a word that
+                is no word). Specific words, `subreddit`, or the relevance sort keep the posts on
+                the subject; ask for `text` to see where a post holds the words. Examples: "museum
+                lobby", "best espresso machine under 500".
+            sort: The order of the posts, as Reddit's sort menu: relevance, Reddit's own, as a
+                search opens; hot, the posts rising now; top, the highest score first; new, the
+                latest first; comments, the most commented first. top and comments rank every post
+                the search finds, on the subject or not: with a few broad words, popular posts on
+                other subjects come first. relevance keeps the closest matches first. Default:
+                "relevance".
+            time_range: How far back to search, as Reddit's time menu: all time, or the posts of
+                the past year, month, week, day or hour. Reddit offers it with the relevance, top
+                and comments sorts; hot and new have none. Default: "all".
+            subreddit: Search only in this subreddit: its name (AskNYC), r/AskNYC, or its page
+                on Reddit (https://www.reddit.com/r/AskNYC/). Left out, the search covers all of
+                Reddit. Examples: "AskNYC", "https://www.reddit.com/r/Cooking/".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/posts/search",
+            _options(
+                {
+                    "query": query,
+                    "sort": sort,
+                    "time_range": time_range,
+                    "subreddit": subreddit,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[RedditPostsSearchRecord]", records)
+
+
+class _AsyncRedditSubredditsSearchOperation:
+    """``reddit/subreddits/search``: One page of the subreddits (Reddit's communities) found for
+    words, 10 at most: each with its name, description, subscribers, weekly visitors, icon and
+    whether it is NSFW.
+    """
+
+    operation = "reddit/subreddits/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[RedditSubredditsSearchRecord]":
+        """One page of the subreddits (Reddit's communities) found for words, 10 at most: each with
+        its name, description, subscribers, weekly visitors, icon and whether it is NSFW.
+
+        Args:
+            query: The words to find communities for, as typed in Reddit's search box: a place
+                (Dallas), a sport, a hobby, a brand, a community's name. Examples: "dallas", "home
+                cooking", "nfl".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``RedditSubredditsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/subreddits/search
+        """
+        run = await self._client.run(
+            "reddit/subreddits/search",
+            _options({"query": query, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[RedditSubredditsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[RedditSubredditsSearchRecord]":
+        """Every page's records of ``reddit/subreddits/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to find communities for, as typed in Reddit's search box: a place
+                (Dallas), a sport, a hobby, a brand, a community's name. Examples: "dallas", "home
+                cooking", "nfl".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "reddit/subreddits/search",
+            _options({"query": query, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[RedditSubredditsSearchRecord]", records)
+
+
 class _AsyncSalesNavigatorCompaniesGetOperation:
     """``sales_navigator/companies/get``: One company (account) of LinkedIn Sales Navigator, as its
     page shows it: description, industry, type, specialties, headquarters, website, revenue
@@ -45210,8 +49619,10 @@ class _AsyncSalesNavigatorCompaniesGetOperation:
 
 class _AsyncSalesNavigatorCompaniesSearchOperation:
     """``sales_navigator/companies/search``: The companies (accounts) of a LinkedIn Sales Navigator
-    account search, 25 a page, each with its industry, description, number of employees and
-    logo, read with your connected Sales Navigator account.
+    search by words and Sales Navigator's account filters (annual revenue, headcount and its
+    growth, headquarters, industry, followers, department headcount, Fortune, hiring, recent
+    activities, connections), 25 a page, each with its industry, description, number of
+    employees and logo, read with your connected Sales Navigator account.
     """
 
     operation = "sales_navigator/companies/search"
@@ -45222,7 +49633,25 @@ class _AsyncSalesNavigatorCompaniesSearchOperation:
     async def __call__(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        revenue: Optional[SalesNavigatorCompaniesSearchOptionsRevenue] = None,
+        sizes: Optional[List[SalesNavigatorCompaniesSearchOptionsSizesItem]] = None,
+        headcount_growth: Optional[SalesNavigatorCompaniesSearchOptionsHeadcountGrowth] = None,
+        hq_locations: Optional[List[str]] = None,
+        exclude_hq_locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        followers: Optional[List[SalesNavigatorCompaniesSearchOptionsFollowersItem]] = None,
+        department_headcount: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount
+        ] = None,
+        department_headcount_growth: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth
+        ] = None,
+        fortune: Optional[List[SalesNavigatorCompaniesSearchOptionsFortuneItem]] = None,
+        has_jobs: Optional[bool] = None,
+        activities: Optional[List[SalesNavigatorCompaniesSearchOptionsActivitiesItem]] = None,
+        with_connections: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -45231,25 +49660,77 @@ class _AsyncSalesNavigatorCompaniesSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[SalesNavigatorCompaniesSearchRecord]":
-        """The companies (accounts) of a LinkedIn Sales Navigator account search, 25 a page, each
-        with its industry, description, number of employees and logo, read with your connected
-        Sales Navigator account.
+        """The companies (accounts) of a LinkedIn Sales Navigator search by words and Sales
+        Navigator's account filters (annual revenue, headcount and its growth, headquarters,
+        industry, followers, department headcount, Fortune, hiring, recent activities,
+        connections), 25 a page, each with its industry, description, number of employees and
+        logo, read with your connected Sales Navigator account.
 
         Args:
-            search: The account search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/company?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId) is ignored. A saved search's address
-                (`?savedSearchId=...`) is read too, with the account that saved it. A lead search or
-                a list is refused with what to do (`invalid_search`). Examples:
-                "https://www.linkedin.com/sales/search/company?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Aweb%2520scraping)".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                trade, a product, a company's name. Pass `keywords`, a filter, or both. Examples:
+                "cloud security".
+            revenue: The company's yearly revenue as Sales Navigator estimates it (Annual
+                revenue), in millions of `currency`, from `min` to `max`, each one of Sales
+                Navigator's steps: 0, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 500, 1000, or '1000+' (more
+                than 1,000 million, no upper bound). With it, each company found says Sales
+                Navigator's estimate of its revenue (`estimated_revenue`), in the same currency.
+                Examples: {"min": 10, "max": 500, "currency": "USD"}, {"min": 1000, "max": "1000+"}.
+            sizes: How many employees the company has (Company headcount): 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            headcount_growth: How much the company's headcount grew (Company headcount growth),
+                in percent, from `min` to `max`: whole numbers, below 0 for a headcount that fell
+                (-10, a tenth fewer people). Examples: {"min": 5, "max": 50}.
+            hq_locations: Where the company has its headquarters (Headquarters location,
+                Region): places as you would type them in its box, a country, a state, a region or a
+                city, each the first place Sales Navigator suggests (United Kingdom is United
+                Kingdom, before England, United Kingdom); or Sales Navigator's id of a place, digits
+                (103644278, the United States): the same ids as sales_navigator/leads/search's
+                `company_hq_locations`. Default: []. Examples: ["United States"], ["103644278"].
+            exclude_hq_locations: Leave out the companies headquartered there (Headquarters
+                location, Region, Exclude): places or ids, as `hq_locations` takes them. Default:
+                []. Examples: ["California"].
+            industries: The company's industry (Industry), its narrower industries included:
+                Sales Navigator's industries by their English name exactly as it lists them
+                (Computer and Network Security, Software Development) or their id (118, 4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["118"].
+            exclude_industries: Leave out the companies of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            followers: How many followers the company has on LinkedIn (Number of followers):
+                1-50, 51-100, 101-1000, 1001-5000, 5001+. Several are searched together; all when
+                empty. Default: []. Examples: ["1001-5000", "5001+"].
+            department_headcount: How many people work in one of the company's departments
+                (Department headcount): the `department`, one of Sales Navigator's 26, and from
+                `min` to `max` people, whole numbers from 0. Examples: {"department": "engineering",
+                "min": 10, "max": 100}.
+            department_headcount_growth: How much one of the company's departments grew
+                (Department headcount growth): the `department`, from the list
+                `department_headcount` takes, and from `min` to `max` percent, whole numbers, below
+                0 for a department that shrank. Examples: {"department": "sales", "min": 10, "max":
+                80}.
+            fortune: The company's rank in the Fortune 500 (Fortune): 1-50 (the Fortune 50),
+                51-100, 101-250, 251-500. Several are searched together; all when empty. Default:
+                []. Examples: ["1-50", "51-100"].
+            has_jobs: Only the companies hiring on LinkedIn (Job opportunities); every company
+                when false. Default: false.
+            activities: What happened at the company lately (Recent activities):
+                leadership_changes, senior leadership changes in the last 3 months; funding_events,
+                funding events in the past 12 months. Several are searched together; all when empty.
+                Default: []. Examples: ["funding_events"].
+            with_connections: Only the companies where people connected to the account (1st
+                degree) work (Connection); every company when false. Default: false.
             page: The page to start at, 25 companies a page, up to LinkedIn's 66; then follow
-                `next`. The address's own page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+                `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -45266,7 +49747,28 @@ class _AsyncSalesNavigatorCompaniesSearchOperation:
         """
         run = await self._client.run(
             "sales_navigator/companies/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "revenue": revenue,
+                    "sizes": sizes,
+                    "headcount_growth": headcount_growth,
+                    "hq_locations": hq_locations,
+                    "exclude_hq_locations": exclude_hq_locations,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "followers": followers,
+                    "department_headcount": department_headcount,
+                    "department_headcount_growth": department_headcount_growth,
+                    "fortune": fortune,
+                    "has_jobs": has_jobs,
+                    "activities": activities,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -45277,7 +49779,25 @@ class _AsyncSalesNavigatorCompaniesSearchOperation:
     def iterate(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        revenue: Optional[SalesNavigatorCompaniesSearchOptionsRevenue] = None,
+        sizes: Optional[List[SalesNavigatorCompaniesSearchOptionsSizesItem]] = None,
+        headcount_growth: Optional[SalesNavigatorCompaniesSearchOptionsHeadcountGrowth] = None,
+        hq_locations: Optional[List[str]] = None,
+        exclude_hq_locations: Optional[List[str]] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        followers: Optional[List[SalesNavigatorCompaniesSearchOptionsFollowersItem]] = None,
+        department_headcount: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcount
+        ] = None,
+        department_headcount_growth: Optional[
+            SalesNavigatorCompaniesSearchOptionsDepartmentHeadcountGrowth
+        ] = None,
+        fortune: Optional[List[SalesNavigatorCompaniesSearchOptionsFortuneItem]] = None,
+        has_jobs: Optional[bool] = None,
+        activities: Optional[List[SalesNavigatorCompaniesSearchOptionsActivitiesItem]] = None,
+        with_connections: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -45291,20 +49811,70 @@ class _AsyncSalesNavigatorCompaniesSearchOperation:
         ``next`` until it is null or a cap is hit.
 
         Args:
-            search: The account search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/company?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId) is ignored. A saved search's address
-                (`?savedSearchId=...`) is read too, with the account that saved it. A lead search or
-                a list is refused with what to do (`invalid_search`). Examples:
-                "https://www.linkedin.com/sales/search/company?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Aweb%2520scraping)".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                trade, a product, a company's name. Pass `keywords`, a filter, or both. Examples:
+                "cloud security".
+            revenue: The company's yearly revenue as Sales Navigator estimates it (Annual
+                revenue), in millions of `currency`, from `min` to `max`, each one of Sales
+                Navigator's steps: 0, 0.5, 1, 2.5, 5, 10, 20, 50, 100, 500, 1000, or '1000+' (more
+                than 1,000 million, no upper bound). With it, each company found says Sales
+                Navigator's estimate of its revenue (`estimated_revenue`), in the same currency.
+                Examples: {"min": 10, "max": 500, "currency": "USD"}, {"min": 1000, "max": "1000+"}.
+            sizes: How many employees the company has (Company headcount): 1-10, 11-50, 51-200,
+                201-500, 501-1000, 1001-5000, 5001-10000, 10001+. Several are searched together; all
+                when empty. Default: []. Examples: ["51-200", "201-500"].
+            headcount_growth: How much the company's headcount grew (Company headcount growth),
+                in percent, from `min` to `max`: whole numbers, below 0 for a headcount that fell
+                (-10, a tenth fewer people). Examples: {"min": 5, "max": 50}.
+            hq_locations: Where the company has its headquarters (Headquarters location,
+                Region): places as you would type them in its box, a country, a state, a region or a
+                city, each the first place Sales Navigator suggests (United Kingdom is United
+                Kingdom, before England, United Kingdom); or Sales Navigator's id of a place, digits
+                (103644278, the United States): the same ids as sales_navigator/leads/search's
+                `company_hq_locations`. Default: []. Examples: ["United States"], ["103644278"].
+            exclude_hq_locations: Leave out the companies headquartered there (Headquarters
+                location, Region, Exclude): places or ids, as `hq_locations` takes them. Default:
+                []. Examples: ["California"].
+            industries: The company's industry (Industry), its narrower industries included:
+                Sales Navigator's industries by their English name exactly as it lists them
+                (Computer and Network Security, Software Development) or their id (118, 4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["118"].
+            exclude_industries: Leave out the companies of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            followers: How many followers the company has on LinkedIn (Number of followers):
+                1-50, 51-100, 101-1000, 1001-5000, 5001+. Several are searched together; all when
+                empty. Default: []. Examples: ["1001-5000", "5001+"].
+            department_headcount: How many people work in one of the company's departments
+                (Department headcount): the `department`, one of Sales Navigator's 26, and from
+                `min` to `max` people, whole numbers from 0. Examples: {"department": "engineering",
+                "min": 10, "max": 100}.
+            department_headcount_growth: How much one of the company's departments grew
+                (Department headcount growth): the `department`, from the list
+                `department_headcount` takes, and from `min` to `max` percent, whole numbers, below
+                0 for a department that shrank. Examples: {"department": "sales", "min": 10, "max":
+                80}.
+            fortune: The company's rank in the Fortune 500 (Fortune): 1-50 (the Fortune 50),
+                51-100, 101-250, 251-500. Several are searched together; all when empty. Default:
+                []. Examples: ["1-50", "51-100"].
+            has_jobs: Only the companies hiring on LinkedIn (Job opportunities); every company
+                when false. Default: false.
+            activities: What happened at the company lately (Recent activities):
+                leadership_changes, senior leadership changes in the last 3 months; funding_events,
+                funding events in the past 12 months. Several are searched together; all when empty.
+                Default: []. Examples: ["funding_events"].
+            with_connections: Only the companies where people connected to the account (1st
+                degree) work (Connection); every company when false. Default: false.
             page: The page to start at, 25 companies a page, up to LinkedIn's 66; then follow
-                `next`. The address's own page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+                `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -45316,7 +49886,28 @@ class _AsyncSalesNavigatorCompaniesSearchOperation:
         """
         records = self._client.iterate(
             "sales_navigator/companies/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "revenue": revenue,
+                    "sizes": sizes,
+                    "headcount_growth": headcount_growth,
+                    "hq_locations": hq_locations,
+                    "exclude_hq_locations": exclude_hq_locations,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "followers": followers,
+                    "department_headcount": department_headcount,
+                    "department_headcount_growth": department_headcount_growth,
+                    "fortune": fortune,
+                    "has_jobs": has_jobs,
+                    "activities": activities,
+                    "with_connections": with_connections,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -45385,9 +49976,11 @@ class _AsyncSalesNavigatorLeadsGetOperation:
 
 
 class _AsyncSalesNavigatorLeadsSearchOperation:
-    """``sales_navigator/leads/search``: The leads of a LinkedIn Sales Navigator search, 25 a page,
-    each with their name, place, seniority, summary and their current and past positions with
-    the company, read with your connected Sales Navigator account.
+    """``sales_navigator/leads/search``: The leads of a LinkedIn Sales Navigator search by words
+    and Sales Navigator's lead filters (company, title, seniority, function, geography,
+    industry, school, years, signals...), 25 a page, each with their name, place, seniority,
+    summary and their current and past positions, read with your connected Sales Navigator
+    account.
     """
 
     operation = "sales_navigator/leads/search"
@@ -45398,7 +49991,56 @@ class _AsyncSalesNavigatorLeadsSearchOperation:
     async def __call__(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        current_companies: Optional[List[str]] = None,
+        exclude_current_companies: Optional[List[str]] = None,
+        company_headcounts: Optional[
+            List[SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem]
+        ] = None,
+        past_companies: Optional[List[str]] = None,
+        exclude_past_companies: Optional[List[str]] = None,
+        company_types: Optional[List[SalesNavigatorLeadsSearchOptionsCompanyTypesItem]] = None,
+        company_hq_locations: Optional[List[str]] = None,
+        exclude_company_hq_locations: Optional[List[str]] = None,
+        functions: Optional[List[SalesNavigatorLeadsSearchOptionsFunctionsItem]] = None,
+        exclude_functions: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem]
+        ] = None,
+        current_titles: Optional[List[str]] = None,
+        exclude_current_titles: Optional[List[str]] = None,
+        seniorities: Optional[List[SalesNavigatorLeadsSearchOptionsSenioritiesItem]] = None,
+        exclude_seniorities: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem]
+        ] = None,
+        past_titles: Optional[List[str]] = None,
+        exclude_past_titles: Optional[List[str]] = None,
+        years_in_company: Optional[List[SalesNavigatorLeadsSearchOptionsYearsInCompanyItem]] = None,
+        years_in_position: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsInPositionItem]
+        ] = None,
+        locations: Optional[List[str]] = None,
+        exclude_locations: Optional[List[str]] = None,
+        postal_codes: Optional[List[str]] = None,
+        radius_miles: Optional[SalesNavigatorLeadsSearchOptionsRadiusMiles] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        profile_languages: Optional[
+            List[SalesNavigatorLeadsSearchOptionsProfileLanguagesItem]
+        ] = None,
+        years_of_experience: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem]
+        ] = None,
+        schools: Optional[List[str]] = None,
+        exclude_schools: Optional[List[str]] = None,
+        following_your_company: Optional[bool] = None,
+        viewed_your_profile: Optional[bool] = None,
+        degrees: Optional[List[SalesNavigatorLeadsSearchOptionsDegreesItem]] = None,
+        past_colleagues: Optional[bool] = None,
+        shared_experiences: Optional[bool] = None,
+        changed_jobs: Optional[bool] = None,
+        posted_on_linkedin: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -45407,26 +50049,136 @@ class _AsyncSalesNavigatorLeadsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[SalesNavigatorLeadsSearchRecord]":
-        """The leads of a LinkedIn Sales Navigator search, 25 a page, each with their name, place,
-        seniority, summary and their current and past positions with the company, read with your
-        connected Sales Navigator account.
+        """The leads of a LinkedIn Sales Navigator search by words and Sales Navigator's lead
+        filters (company, title, seniority, function, geography, industry, school, years,
+        signals...), 25 a page, each with their name, place, seniority, summary and their
+        current and past positions, read with your connected Sales Navigator account.
 
         Args:
-            search: The lead search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/people?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId, the recent search's id) is ignored. A
-                saved search's address (`?savedSearchId=...`) is read too, with the account that
-                saved it. An account search or a list is refused with what to do (`invalid_search`).
-                Examples:
-                "https://www.linkedin.com/sales/search/people?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Ahead%2520of%2520growth)".
-            page: The page to start at, 25 leads a page; then follow `next`. The address's own
-                page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                title, a skill, a company's name, a person's name, or Sales Navigator's Boolean
+                words ("head of growth" OR "growth lead") NOT intern. Pass `keywords`, a filter, or
+                both. Examples: "machine learning".
+            current_companies: Where they work now (Current company): companies as you would
+                type them in its box, each the first company Sales Navigator suggests (Microsoft is
+                Microsoft, before Microsoft AI); or Sales Navigator's id of a company, digits (1035,
+                Microsoft: the `company_id` of this operation's positions), or its urn
+                (urn:li:organization:1035). Default: []. Examples: ["Microsoft"], ["Microsoft",
+                "Amazon"], ["1035"].
+            exclude_current_companies: Leave out the people who work now at these companies
+                (Current company, Exclude): names or ids, as `current_companies` takes them.
+                Default: []. Examples: ["Apple"].
+            company_headcounts: How many people work at their current company (Company
+                headcount): self-employed, or a range of employees. All when empty. Default: [].
+                Examples: ["51-200", "201-500"].
+            past_companies: Where they worked before (Past company): names or ids, as
+                `current_companies` takes them (Amazon is Amazon, 1586). Default: []. Examples:
+                ["Amazon"].
+            exclude_past_companies: Leave out the people who worked at these companies before
+                (Past company, Exclude): names or ids, as `current_companies` takes them. Default:
+                []. Examples: ["Oracle"].
+            company_types: The kind of their current company (Company type). All when empty.
+                Default: []. Examples: ["public_company"].
+            company_hq_locations: Where their current company has its headquarters (Company
+                headquarters location): places as you would type them in its box, a country, a
+                state, a region or a city, each the first place Sales Navigator suggests (Washington
+                is Washington, United States, the state); or Sales Navigator's id of a place, digits
+                (103977389). Default: []. Examples: ["Washington"], ["103977389"].
+            exclude_company_hq_locations: Leave out the people whose company has its
+                headquarters there (Company headquarters location, Exclude): places or ids, as
+                `company_hq_locations` takes them. Default: []. Examples: ["California"].
+            functions: The kind of work they do (Function), Sales Navigator's 26. All when
+                empty. Default: []. Examples: ["engineering"], ["sales", "business_development"].
+            exclude_functions: Leave out the people of these functions (Function, Exclude), from
+                the list `functions` takes. Default: []. Examples: ["human_resources"].
+            current_titles: Their job title now (Current job title): titles as you would type
+                them in its box, each the first title Sales Navigator suggests (Product Manager is
+                Product Manager, before Senior Product Manager), or Sales Navigator's id of a title,
+                digits (27). Default: []. Examples: ["Product Manager"], ["Chief Executive Officer",
+                "Founder"].
+            exclude_current_titles: Leave out the people with these titles now (Current job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Intern"].
+            seniorities: Their level (Seniority level): owner or partner, CXO, vice president,
+                director, experienced manager, entry level manager, strategic, senior, entry level,
+                in training. All when empty. Default: []. Examples: ["director", "vice_president"].
+            exclude_seniorities: Leave out the people of these levels (Seniority level,
+                Exclude), from the list `seniorities` takes. Default: []. Examples: ["entry_level",
+                "in_training"].
+            past_titles: A job title they held before (Past job title): titles or ids, as
+                `current_titles` takes them. Default: []. Examples: ["Software Engineer"].
+            exclude_past_titles: Leave out the people who held these titles before (Past job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Recruiter"].
+            years_in_company: How long they have been at their current company (Years in current
+                company). All when empty. Default: []. Examples: ["less_than_1_year"].
+            years_in_position: How long they have held their current position (Years in current
+                position). All when empty. Default: []. Examples: ["1_to_2_years"].
+            locations: Where they are (Geography, Region): places as you would type them in its
+                box, a country, a state, a metropolitan area or a city, each the first place Sales
+                Navigator suggests (Seattle is Seattle, Washington, United States, before Greater
+                Seattle Area); or Sales Navigator's id of a place, digits (90000091, Greater Seattle
+                Area). Not with `postal_codes`: Sales Navigator's Geography is regions or postal
+                codes. Default: []. Examples: ["France"], ["Greater Seattle Area", "San Francisco
+                Bay Area"], ["90000091"].
+            exclude_locations: Leave out the people who are there (Geography, Region, Exclude):
+                places or ids, as `locations` takes them. Default: []. Examples: ["New York City
+                Metropolitan Area"].
+            postal_codes: Where they are, around postal codes (Geography, Postal code): postal
+                codes as you would type them in its box, each the first place Sales Navigator
+                suggests for it (98052 is 98052, Redmond, Washington, United States), within
+                `radius_miles` of it. Not with `locations` or `exclude_locations`. Examples:
+                ["98052"].
+            radius_miles: How far around `postal_codes` they are, in miles (Within: 1 mi, 1.6
+                km, to 100 mi, 160 km), one distance for every postal code; 5 miles (8 km), as Sales
+                Navigator opens it. Default: 5. Examples: 10.
+            industries: The industry of their company (Industry), its narrower industries
+                included: Sales Navigator's industries by their English name exactly as it lists
+                them (Software Development, IT Services and IT Consulting) or their id (4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["4"].
+            exclude_industries: Leave out the people of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            first_name: Their first name (First name), as Sales Navigator reads it apart from
+                the words. Examples: "John".
+            last_name: Their last name (Last name), as Sales Navigator reads it apart from the
+                words. Examples: "Smith".
+            profile_languages: The languages their profile is written in (Profile language), ISO
+                639-1 codes: Sales Navigator's 22 (en English, fr French, id Bahasa Indonesia...).
+                All when empty. Default: []. Examples: ["en"].
+            years_of_experience: How long they have worked in all (Years of experience). All
+                when empty. Default: []. Examples: ["6_to_10_years", "more_than_10_years"].
+            schools: Where they studied (School): schools as you would type them in its box,
+                each the first school Sales Navigator suggests (Stanford is Stanford University), or
+                Sales Navigator's id of a school, digits (1792). Default: []. Examples: ["Stanford
+                University"].
+            exclude_schools: Leave out the people who studied there (School, Exclude): schools
+                or ids, as `schools` takes them. Default: []. Examples: ["Harvard University"].
+            following_your_company: Only the people who follow the account's company on LinkedIn
+                (Following your company); everyone when false. Default: false.
+            viewed_your_profile: Only the people who viewed the account's profile recently
+                (Viewed your profile recently); everyone when false. Default: false.
+            degrees: How far they are from the account (Connection): 1 its connections, 2 their
+                connections, 3 everyone further (3rd+). All when empty. Default: []. Examples: [2],
+                [1, 2].
+            past_colleagues: Only the people Sales Navigator finds to be past colleagues of the
+                account's owner (Past colleague); everyone when false. Default: false.
+            shared_experiences: Only the people Sales Navigator finds to have experiences in
+                common with the account's owner (Shared experiences); everyone when false. Default:
+                false.
+            changed_jobs: Only the people who changed jobs in the last 90 days (Changed jobs);
+                everyone when false. Default: false.
+            posted_on_linkedin: Only the people who posted on LinkedIn in the last 30 days
+                (Posted on LinkedIn); everyone when false. Default: false.
+            page: The page to start at, 25 leads a page; then follow `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -45443,7 +50195,51 @@ class _AsyncSalesNavigatorLeadsSearchOperation:
         """
         run = await self._client.run(
             "sales_navigator/leads/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "current_companies": current_companies,
+                    "exclude_current_companies": exclude_current_companies,
+                    "company_headcounts": company_headcounts,
+                    "past_companies": past_companies,
+                    "exclude_past_companies": exclude_past_companies,
+                    "company_types": company_types,
+                    "company_hq_locations": company_hq_locations,
+                    "exclude_company_hq_locations": exclude_company_hq_locations,
+                    "functions": functions,
+                    "exclude_functions": exclude_functions,
+                    "current_titles": current_titles,
+                    "exclude_current_titles": exclude_current_titles,
+                    "seniorities": seniorities,
+                    "exclude_seniorities": exclude_seniorities,
+                    "past_titles": past_titles,
+                    "exclude_past_titles": exclude_past_titles,
+                    "years_in_company": years_in_company,
+                    "years_in_position": years_in_position,
+                    "locations": locations,
+                    "exclude_locations": exclude_locations,
+                    "postal_codes": postal_codes,
+                    "radius_miles": radius_miles,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "profile_languages": profile_languages,
+                    "years_of_experience": years_of_experience,
+                    "schools": schools,
+                    "exclude_schools": exclude_schools,
+                    "following_your_company": following_your_company,
+                    "viewed_your_profile": viewed_your_profile,
+                    "degrees": degrees,
+                    "past_colleagues": past_colleagues,
+                    "shared_experiences": shared_experiences,
+                    "changed_jobs": changed_jobs,
+                    "posted_on_linkedin": posted_on_linkedin,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -45454,7 +50250,56 @@ class _AsyncSalesNavigatorLeadsSearchOperation:
     def iterate(
         self,
         *,
-        search: str,
+        keywords: Optional[str] = None,
+        current_companies: Optional[List[str]] = None,
+        exclude_current_companies: Optional[List[str]] = None,
+        company_headcounts: Optional[
+            List[SalesNavigatorLeadsSearchOptionsCompanyHeadcountsItem]
+        ] = None,
+        past_companies: Optional[List[str]] = None,
+        exclude_past_companies: Optional[List[str]] = None,
+        company_types: Optional[List[SalesNavigatorLeadsSearchOptionsCompanyTypesItem]] = None,
+        company_hq_locations: Optional[List[str]] = None,
+        exclude_company_hq_locations: Optional[List[str]] = None,
+        functions: Optional[List[SalesNavigatorLeadsSearchOptionsFunctionsItem]] = None,
+        exclude_functions: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeFunctionsItem]
+        ] = None,
+        current_titles: Optional[List[str]] = None,
+        exclude_current_titles: Optional[List[str]] = None,
+        seniorities: Optional[List[SalesNavigatorLeadsSearchOptionsSenioritiesItem]] = None,
+        exclude_seniorities: Optional[
+            List[SalesNavigatorLeadsSearchOptionsExcludeSenioritiesItem]
+        ] = None,
+        past_titles: Optional[List[str]] = None,
+        exclude_past_titles: Optional[List[str]] = None,
+        years_in_company: Optional[List[SalesNavigatorLeadsSearchOptionsYearsInCompanyItem]] = None,
+        years_in_position: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsInPositionItem]
+        ] = None,
+        locations: Optional[List[str]] = None,
+        exclude_locations: Optional[List[str]] = None,
+        postal_codes: Optional[List[str]] = None,
+        radius_miles: Optional[SalesNavigatorLeadsSearchOptionsRadiusMiles] = None,
+        industries: Optional[List[str]] = None,
+        exclude_industries: Optional[List[str]] = None,
+        first_name: Optional[str] = None,
+        last_name: Optional[str] = None,
+        profile_languages: Optional[
+            List[SalesNavigatorLeadsSearchOptionsProfileLanguagesItem]
+        ] = None,
+        years_of_experience: Optional[
+            List[SalesNavigatorLeadsSearchOptionsYearsOfExperienceItem]
+        ] = None,
+        schools: Optional[List[str]] = None,
+        exclude_schools: Optional[List[str]] = None,
+        following_your_company: Optional[bool] = None,
+        viewed_your_profile: Optional[bool] = None,
+        degrees: Optional[List[SalesNavigatorLeadsSearchOptionsDegreesItem]] = None,
+        past_colleagues: Optional[bool] = None,
+        shared_experiences: Optional[bool] = None,
+        changed_jobs: Optional[bool] = None,
+        posted_on_linkedin: Optional[bool] = None,
         page: Optional[int] = None,
         account: Optional[str] = None,
         cursor: Optional[str] = None,
@@ -45468,21 +50313,130 @@ class _AsyncSalesNavigatorLeadsSearchOperation:
         ``next`` until it is null or a cap is hit.
 
         Args:
-            search: The lead search, as Sales Navigator writes it: the address of its results
-                page, copied from the browser
-                (https://www.linkedin.com/sales/search/people?query=(...)), or its `query` alone.
-                What the page adds for itself (sessionId, the recent search's id) is ignored. A
-                saved search's address (`?savedSearchId=...`) is read too, with the account that
-                saved it. An account search or a list is refused with what to do (`invalid_search`).
-                Examples:
-                "https://www.linkedin.com/sales/search/people?query=(spellCorrectionEnabled%3Atrue%2Ckeywords%3Ahead%2520of%2520growth)".
-            page: The page to start at, 25 leads a page; then follow `next`. The address's own
-                page number is not read. Default: 1.
-            account: The connected Sales Navigator account to read with (GET /v2/accounts). Left
-                out, the platform takes the first of your Sales Navigator accounts with a free slot.
-                Examples: "acc_7Hq2Kd9mX4pL".
+            keywords: The words of the search, as typed in Sales Navigator's keywords box: a
+                title, a skill, a company's name, a person's name, or Sales Navigator's Boolean
+                words ("head of growth" OR "growth lead") NOT intern. Pass `keywords`, a filter, or
+                both. Examples: "machine learning".
+            current_companies: Where they work now (Current company): companies as you would
+                type them in its box, each the first company Sales Navigator suggests (Microsoft is
+                Microsoft, before Microsoft AI); or Sales Navigator's id of a company, digits (1035,
+                Microsoft: the `company_id` of this operation's positions), or its urn
+                (urn:li:organization:1035). Default: []. Examples: ["Microsoft"], ["Microsoft",
+                "Amazon"], ["1035"].
+            exclude_current_companies: Leave out the people who work now at these companies
+                (Current company, Exclude): names or ids, as `current_companies` takes them.
+                Default: []. Examples: ["Apple"].
+            company_headcounts: How many people work at their current company (Company
+                headcount): self-employed, or a range of employees. All when empty. Default: [].
+                Examples: ["51-200", "201-500"].
+            past_companies: Where they worked before (Past company): names or ids, as
+                `current_companies` takes them (Amazon is Amazon, 1586). Default: []. Examples:
+                ["Amazon"].
+            exclude_past_companies: Leave out the people who worked at these companies before
+                (Past company, Exclude): names or ids, as `current_companies` takes them. Default:
+                []. Examples: ["Oracle"].
+            company_types: The kind of their current company (Company type). All when empty.
+                Default: []. Examples: ["public_company"].
+            company_hq_locations: Where their current company has its headquarters (Company
+                headquarters location): places as you would type them in its box, a country, a
+                state, a region or a city, each the first place Sales Navigator suggests (Washington
+                is Washington, United States, the state); or Sales Navigator's id of a place, digits
+                (103977389). Default: []. Examples: ["Washington"], ["103977389"].
+            exclude_company_hq_locations: Leave out the people whose company has its
+                headquarters there (Company headquarters location, Exclude): places or ids, as
+                `company_hq_locations` takes them. Default: []. Examples: ["California"].
+            functions: The kind of work they do (Function), Sales Navigator's 26. All when
+                empty. Default: []. Examples: ["engineering"], ["sales", "business_development"].
+            exclude_functions: Leave out the people of these functions (Function, Exclude), from
+                the list `functions` takes. Default: []. Examples: ["human_resources"].
+            current_titles: Their job title now (Current job title): titles as you would type
+                them in its box, each the first title Sales Navigator suggests (Product Manager is
+                Product Manager, before Senior Product Manager), or Sales Navigator's id of a title,
+                digits (27). Default: []. Examples: ["Product Manager"], ["Chief Executive Officer",
+                "Founder"].
+            exclude_current_titles: Leave out the people with these titles now (Current job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Intern"].
+            seniorities: Their level (Seniority level): owner or partner, CXO, vice president,
+                director, experienced manager, entry level manager, strategic, senior, entry level,
+                in training. All when empty. Default: []. Examples: ["director", "vice_president"].
+            exclude_seniorities: Leave out the people of these levels (Seniority level,
+                Exclude), from the list `seniorities` takes. Default: []. Examples: ["entry_level",
+                "in_training"].
+            past_titles: A job title they held before (Past job title): titles or ids, as
+                `current_titles` takes them. Default: []. Examples: ["Software Engineer"].
+            exclude_past_titles: Leave out the people who held these titles before (Past job
+                title, Exclude): titles or ids, as `current_titles` takes them. Default: [].
+                Examples: ["Recruiter"].
+            years_in_company: How long they have been at their current company (Years in current
+                company). All when empty. Default: []. Examples: ["less_than_1_year"].
+            years_in_position: How long they have held their current position (Years in current
+                position). All when empty. Default: []. Examples: ["1_to_2_years"].
+            locations: Where they are (Geography, Region): places as you would type them in its
+                box, a country, a state, a metropolitan area or a city, each the first place Sales
+                Navigator suggests (Seattle is Seattle, Washington, United States, before Greater
+                Seattle Area); or Sales Navigator's id of a place, digits (90000091, Greater Seattle
+                Area). Not with `postal_codes`: Sales Navigator's Geography is regions or postal
+                codes. Default: []. Examples: ["France"], ["Greater Seattle Area", "San Francisco
+                Bay Area"], ["90000091"].
+            exclude_locations: Leave out the people who are there (Geography, Region, Exclude):
+                places or ids, as `locations` takes them. Default: []. Examples: ["New York City
+                Metropolitan Area"].
+            postal_codes: Where they are, around postal codes (Geography, Postal code): postal
+                codes as you would type them in its box, each the first place Sales Navigator
+                suggests for it (98052 is 98052, Redmond, Washington, United States), within
+                `radius_miles` of it. Not with `locations` or `exclude_locations`. Examples:
+                ["98052"].
+            radius_miles: How far around `postal_codes` they are, in miles (Within: 1 mi, 1.6
+                km, to 100 mi, 160 km), one distance for every postal code; 5 miles (8 km), as Sales
+                Navigator opens it. Default: 5. Examples: 10.
+            industries: The industry of their company (Industry), its narrower industries
+                included: Sales Navigator's industries by their English name exactly as it lists
+                them (Software Development, IT Services and IT Consulting) or their id (4), whatever
+                the language of the account; the 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples:
+                ["Software Development"], ["4"].
+            exclude_industries: Leave out the people of these industries (Industry, Exclude):
+                industries or ids, as `industries` takes them. Default: []. Examples: ["Staffing and
+                Recruiting"].
+            first_name: Their first name (First name), as Sales Navigator reads it apart from
+                the words. Examples: "John".
+            last_name: Their last name (Last name), as Sales Navigator reads it apart from the
+                words. Examples: "Smith".
+            profile_languages: The languages their profile is written in (Profile language), ISO
+                639-1 codes: Sales Navigator's 22 (en English, fr French, id Bahasa Indonesia...).
+                All when empty. Default: []. Examples: ["en"].
+            years_of_experience: How long they have worked in all (Years of experience). All
+                when empty. Default: []. Examples: ["6_to_10_years", "more_than_10_years"].
+            schools: Where they studied (School): schools as you would type them in its box,
+                each the first school Sales Navigator suggests (Stanford is Stanford University), or
+                Sales Navigator's id of a school, digits (1792). Default: []. Examples: ["Stanford
+                University"].
+            exclude_schools: Leave out the people who studied there (School, Exclude): schools
+                or ids, as `schools` takes them. Default: []. Examples: ["Harvard University"].
+            following_your_company: Only the people who follow the account's company on LinkedIn
+                (Following your company); everyone when false. Default: false.
+            viewed_your_profile: Only the people who viewed the account's profile recently
+                (Viewed your profile recently); everyone when false. Default: false.
+            degrees: How far they are from the account (Connection): 1 its connections, 2 their
+                connections, 3 everyone further (3rd+). All when empty. Default: []. Examples: [2],
+                [1, 2].
+            past_colleagues: Only the people Sales Navigator finds to be past colleagues of the
+                account's owner (Past colleague); everyone when false. Default: false.
+            shared_experiences: Only the people Sales Navigator finds to have experiences in
+                common with the account's owner (Shared experiences); everyone when false. Default:
+                false.
+            changed_jobs: Only the people who changed jobs in the last 90 days (Changed jobs);
+                everyone when false. Default: false.
+            posted_on_linkedin: Only the people who posted on LinkedIn in the last 30 days
+                (Posted on LinkedIn); everyone when false. Default: false.
+            page: The page to start at, 25 leads a page; then follow `next`. Default: 1.
+            account: The connected Sales Navigator account to search with (GET /v2/accounts).
+                Left out, the platform takes the first of your Sales Navigator accounts with a free
+                slot. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`).
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first page; the cursor keeps what Sales Navigator read them as.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -45494,7 +50448,51 @@ class _AsyncSalesNavigatorLeadsSearchOperation:
         """
         records = self._client.iterate(
             "sales_navigator/leads/search",
-            _options({"search": search, "page": page, "account": account, "cursor": cursor}),
+            _options(
+                {
+                    "keywords": keywords,
+                    "current_companies": current_companies,
+                    "exclude_current_companies": exclude_current_companies,
+                    "company_headcounts": company_headcounts,
+                    "past_companies": past_companies,
+                    "exclude_past_companies": exclude_past_companies,
+                    "company_types": company_types,
+                    "company_hq_locations": company_hq_locations,
+                    "exclude_company_hq_locations": exclude_company_hq_locations,
+                    "functions": functions,
+                    "exclude_functions": exclude_functions,
+                    "current_titles": current_titles,
+                    "exclude_current_titles": exclude_current_titles,
+                    "seniorities": seniorities,
+                    "exclude_seniorities": exclude_seniorities,
+                    "past_titles": past_titles,
+                    "exclude_past_titles": exclude_past_titles,
+                    "years_in_company": years_in_company,
+                    "years_in_position": years_in_position,
+                    "locations": locations,
+                    "exclude_locations": exclude_locations,
+                    "postal_codes": postal_codes,
+                    "radius_miles": radius_miles,
+                    "industries": industries,
+                    "exclude_industries": exclude_industries,
+                    "first_name": first_name,
+                    "last_name": last_name,
+                    "profile_languages": profile_languages,
+                    "years_of_experience": years_of_experience,
+                    "schools": schools,
+                    "exclude_schools": exclude_schools,
+                    "following_your_company": following_your_company,
+                    "viewed_your_profile": viewed_your_profile,
+                    "degrees": degrees,
+                    "past_colleagues": past_colleagues,
+                    "shared_experiences": shared_experiences,
+                    "changed_jobs": changed_jobs,
+                    "posted_on_linkedin": posted_on_linkedin,
+                    "page": page,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -50170,10 +55168,12 @@ class _AsyncPinterestPinsResource:
     """``pinterest/pins/...``"""
 
     get: _AsyncPinterestPinsGetOperation
+    list: _AsyncPinterestPinsListOperation
     search: _AsyncPinterestPinsSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.get = _AsyncPinterestPinsGetOperation(client)
+        self.list = _AsyncPinterestPinsListOperation(client)
         self.search = _AsyncPinterestPinsSearchOperation(client)
 
 
@@ -50246,6 +55246,50 @@ class _AsyncRealtorSource:
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.listings = _AsyncRealtorListingsResource(client)
+
+
+class _AsyncRedditCommentsResource:
+    """``reddit/comments/...``"""
+
+    list: _AsyncRedditCommentsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncRedditCommentsListOperation(client)
+
+
+class _AsyncRedditPostsResource:
+    """``reddit/posts/...``"""
+
+    get: _AsyncRedditPostsGetOperation
+    list: _AsyncRedditPostsListOperation
+    search: _AsyncRedditPostsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncRedditPostsGetOperation(client)
+        self.list = _AsyncRedditPostsListOperation(client)
+        self.search = _AsyncRedditPostsSearchOperation(client)
+
+
+class _AsyncRedditSubredditsResource:
+    """``reddit/subreddits/...``"""
+
+    search: _AsyncRedditSubredditsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.search = _AsyncRedditSubredditsSearchOperation(client)
+
+
+class _AsyncRedditSource:
+    """The operations on ``reddit``."""
+
+    comments: _AsyncRedditCommentsResource
+    posts: _AsyncRedditPostsResource
+    subreddits: _AsyncRedditSubredditsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.comments = _AsyncRedditCommentsResource(client)
+        self.posts = _AsyncRedditPostsResource(client)
+        self.subreddits = _AsyncRedditSubredditsResource(client)
 
 
 class _AsyncSalesNavigatorCompaniesResource:
@@ -50651,6 +55695,7 @@ class AsyncOperations:
     pinterest: _AsyncPinterestSource
     product_hunt: _AsyncProductHuntSource
     realtor: _AsyncRealtorSource
+    reddit: _AsyncRedditSource
     sales_navigator: _AsyncSalesNavigatorSource
     seloger: _AsyncSelogerSource
     stackoverflow: _AsyncStackoverflowSource
@@ -50680,6 +55725,7 @@ class AsyncOperations:
         self.pinterest = _AsyncPinterestSource(client)
         self.product_hunt = _AsyncProductHuntSource(client)
         self.realtor = _AsyncRealtorSource(client)
+        self.reddit = _AsyncRedditSource(client)
         self.sales_navigator = _AsyncSalesNavigatorSource(client)
         self.seloger = _AsyncSelogerSource(client)
         self.stackoverflow = _AsyncStackoverflowSource(client)
