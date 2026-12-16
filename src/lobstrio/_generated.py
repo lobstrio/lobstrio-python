@@ -313,6 +313,32 @@ __all__ = [
     "FacebookMarketplaceSellersGetRecordReviewsItem",
     "FacebookMarketplaceSellersGetRecordReviewsItemAuthor",
     "Feedback",
+    "GoogleFlightsFlightsSearchOptions",
+    "GoogleFlightsFlightsSearchOptionsCabin",
+    "GoogleFlightsFlightsSearchOptionsSort",
+    "GoogleFlightsFlightsSearchOptionsStops",
+    "GoogleFlightsFlightsSearchRecord",
+    "GoogleFlightsFlightsSearchRecordAirlinesItem",
+    "GoogleFlightsFlightsSearchRecordArrival",
+    "GoogleFlightsFlightsSearchRecordArrivalAirport",
+    "GoogleFlightsFlightsSearchRecordBags",
+    "GoogleFlightsFlightsSearchRecordDeparture",
+    "GoogleFlightsFlightsSearchRecordDepartureAirport",
+    "GoogleFlightsFlightsSearchRecordEmissions",
+    "GoogleFlightsFlightsSearchRecordIds",
+    "GoogleFlightsFlightsSearchRecordLayoversItem",
+    "GoogleFlightsFlightsSearchRecordLayoversItemAirport",
+    "GoogleFlightsFlightsSearchRecordLayoversItemDepartureAirport",
+    "GoogleFlightsFlightsSearchRecordPrice",
+    "GoogleFlightsFlightsSearchRecordSegmentsItem",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemAircraft",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemAirline",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemArrival",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemArrivalAirport",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItem",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItemAirline",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemDeparture",
+    "GoogleFlightsFlightsSearchRecordSegmentsItemDepartureAirport",
     "GoogleLensMatchesSearchOptions",
     "GoogleLensMatchesSearchOptionsType",
     "GoogleLensMatchesSearchRecord",
@@ -1714,7 +1740,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (102), as ``source/resource/verb``.
+#: Every operation this module knows (103), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1732,6 +1758,7 @@ OPERATIONS: Tuple[str, ...] = (
     "facebook_marketplace/messages/send",
     "facebook_marketplace/reviews/list",
     "facebook_marketplace/sellers/get",
+    "google_flights/flights/search",
     "google_lens/matches/search",
     "google_maps/photos/list",
     "google_maps/places/get",
@@ -6702,6 +6729,412 @@ class FacebookMarketplaceSellersGetRecord(TypedDict):
     """
     source_url: str
     observed_at: str
+
+
+# -- google_flights/flights/search
+
+
+GoogleFlightsFlightsSearchOptionsCabin = Literal["economy", "premium_economy", "business", "first"]
+
+
+GoogleFlightsFlightsSearchOptionsStops = Literal["any", "nonstop", "one_or_fewer", "two_or_fewer"]
+
+
+GoogleFlightsFlightsSearchOptionsSort = Literal[
+    "top_flights", "price", "departure_time", "arrival_time", "duration", "emissions"
+]
+
+
+class _GoogleFlightsFlightsSearchOptionsRequired(TypedDict):
+    origin: str
+    """Where the trip starts: an airport's IATA code (JFK, LAX), or a city by Google's id for it
+    (/m/02_286 for New York, as Google Flights names a city you pick in its search box).
+    Examples: "JFK", "/m/02_286".
+    """
+    destination: str
+    """Where the trip goes, in the same forms as `origin`, and another place than it. Examples:
+    "LAX", "/m/030qb3t".
+    """
+    departure_date: str
+    """The day of the outbound flight (YYYY-MM-DD), local to its airport. Examples: "2027-02-10"."""
+
+
+class GoogleFlightsFlightsSearchOptions(_GoogleFlightsFlightsSearchOptionsRequired, total=False):
+    """The options of ``google_flights/flights/search``."""
+
+    return_date: str
+    """The day of the return flight (YYYY-MM-DD), not before `departure_date`. Leave it out for a
+    one-way trip. With it, the records are still the departing flights, each priced for the
+    whole round trip with the cheapest return Google pairs it with. Examples: "2027-02-17".
+    """
+    adults: int
+    """How many adults travel. At most 9 passengers in all, as Google Flights takes them. Default:
+    1. Examples: 2.
+    """
+    children: int
+    """How many children aged 2 to 11 travel. Default: 0. Examples: 1."""
+    infants_in_seat: int
+    """How many infants under 2 travel in a seat of their own. Default: 0. Examples: 0."""
+    infants_on_lap: int
+    """How many infants under 2 travel on an adult's lap. Default: 0. Examples: 0."""
+    cabin: GoogleFlightsFlightsSearchOptionsCabin
+    """The cabin searched, as Google Flights' class menu names it. A flight sold in another cabin
+    on part of the trip says so in its segment's `cabin` (a first-class connection on a business
+    search). Default: "economy". Examples: "business".
+    """
+    stops: GoogleFlightsFlightsSearchOptionsStops
+    """The most stops an itinerary may make, as Google Flights' Stops filter names them. Default:
+    "any". Examples: "nonstop".
+    """
+    sort: GoogleFlightsFlightsSearchOptionsSort
+    """The list's order, as Google Flights' sort menu names it. `top_flights` is Google's own
+    ranking, its top flights first (`is_best`); a sorted list has no top flights. Default:
+    "top_flights". Examples: "price".
+    """
+    currency: str
+    """The currency of the prices (ISO 4217). Default: "USD". Examples: "USD"."""
+    language: str
+    """The language of Google's words (airport and city names, legroom, operated by), as Google's
+    `hl`. Default: "en". Examples: "en".
+    """
+    country: str
+    """The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2, lower case): the
+    prices it shows there. Default: "us". Examples: "us".
+    """
+
+
+class GoogleFlightsFlightsSearchRecordPrice(TypedDict):
+    """The trip's price for all passengers, taxes and fees included, to the cent (the card rounds
+    it up to the dollar: 1368.80 shows as $1,369). A round trip's is the whole trip's, with the
+    cheapest return Google pairs it with. null when Google shows no price ("Price unavailable").
+    """
+
+    amount: float
+    currency: str
+
+
+class GoogleFlightsFlightsSearchRecordDepartureAirport(TypedDict):
+    code: Optional[str]
+    """The airport's IATA code (JFK)."""
+    name: Optional[str]
+    """Its name, in `language` (John F. Kennedy International Airport)."""
+    city: Optional[str]
+    """The city Google places it in (New York); null when the answer does not say it."""
+
+
+class GoogleFlightsFlightsSearchRecordDeparture(TypedDict):
+    """The trip's departure: its first flight's."""
+
+    airport: GoogleFlightsFlightsSearchRecordDepartureAirport
+    date: Optional[str]
+    """The local date at the airport (YYYY-MM-DD)."""
+    time: Optional[str]
+    """The local time at the airport (HH:MM, 24-hour)."""
+    utc_offset: Optional[str]
+    """The airport's offset from UTC that day (-05:00)."""
+    at: Optional[str]
+    """The same moment in UTC (RFC 3339, Z)."""
+
+
+class GoogleFlightsFlightsSearchRecordArrivalAirport(TypedDict):
+    code: Optional[str]
+    """The airport's IATA code (JFK)."""
+    name: Optional[str]
+    """Its name, in `language` (John F. Kennedy International Airport)."""
+    city: Optional[str]
+    """The city Google places it in (New York); null when the answer does not say it."""
+
+
+class GoogleFlightsFlightsSearchRecordArrival(TypedDict):
+    """The trip's arrival: its last flight's."""
+
+    airport: GoogleFlightsFlightsSearchRecordArrivalAirport
+    date: Optional[str]
+    """The local date at the airport (YYYY-MM-DD)."""
+    time: Optional[str]
+    """The local time at the airport (HH:MM, 24-hour)."""
+    utc_offset: Optional[str]
+    """The airport's offset from UTC that day (-05:00)."""
+    at: Optional[str]
+    """The same moment in UTC (RFC 3339, Z)."""
+
+
+class GoogleFlightsFlightsSearchRecordAirlinesItem(TypedDict):
+    code: str
+    """The airline's IATA code (B6)."""
+    name: Optional[str]
+    """Its name (JetBlue)."""
+    baggage_policy_url: Optional[str]
+    """The airline's page on bags, as Google links it."""
+    accessibility_url: Optional[str]
+    """The airline's page for passengers needing assistance, as Google links it."""
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemAirline(TypedDict):
+    """The airline that sells this flight under its number."""
+
+    code: Optional[str]
+    name: Optional[str]
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItemAirline(TypedDict):
+    code: str
+    name: Optional[str]
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItem(TypedDict):
+    flight_number: str
+    airline: GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItemAirline
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemAircraft(TypedDict):
+    name: Optional[str]
+    """The aircraft, as Google names it (Airbus A321neo)."""
+    code: Optional[str]
+    """Its IATA type code (32Q); null when the answer does not give it."""
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemDepartureAirport(TypedDict):
+    code: Optional[str]
+    """The airport's IATA code (JFK)."""
+    name: Optional[str]
+    """Its name, in `language` (John F. Kennedy International Airport)."""
+    city: Optional[str]
+    """The city Google places it in (New York); null when the answer does not say it."""
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemDeparture(TypedDict):
+    airport: GoogleFlightsFlightsSearchRecordSegmentsItemDepartureAirport
+    date: Optional[str]
+    """The local date at the airport (YYYY-MM-DD)."""
+    time: Optional[str]
+    """The local time at the airport (HH:MM, 24-hour)."""
+    utc_offset: Optional[str]
+    """The airport's offset from UTC that day (-05:00)."""
+    at: Optional[str]
+    """The same moment in UTC (RFC 3339, Z)."""
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemArrivalAirport(TypedDict):
+    code: Optional[str]
+    """The airport's IATA code (JFK)."""
+    name: Optional[str]
+    """Its name, in `language` (John F. Kennedy International Airport)."""
+    city: Optional[str]
+    """The city Google places it in (New York); null when the answer does not say it."""
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItemArrival(TypedDict):
+    airport: GoogleFlightsFlightsSearchRecordSegmentsItemArrivalAirport
+    date: Optional[str]
+    """The local date at the airport (YYYY-MM-DD)."""
+    time: Optional[str]
+    """The local time at the airport (HH:MM, 24-hour)."""
+    utc_offset: Optional[str]
+    """The airport's offset from UTC that day (-05:00)."""
+    at: Optional[str]
+    """The same moment in UTC (RFC 3339, Z)."""
+
+
+class GoogleFlightsFlightsSearchRecordSegmentsItem(TypedDict):
+    flight_number: Optional[str]
+    """The airline code and number, as Google writes them (B6 123)."""
+    airline: GoogleFlightsFlightsSearchRecordSegmentsItemAirline
+    """The airline that sells this flight under its number."""
+    operated_by: Optional[str]
+    """Who flies it, when another airline does, as Google writes it ("Malta Air", "SkyWest DBA
+    Delta Connection"); null when the selling airline flies it.
+    """
+    codeshares: List[GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItem]
+    """The same flight sold by other airlines under their own numbers (EK 2202 for a flydubai
+    flight); [] when Google lists none.
+    """
+    aircraft: GoogleFlightsFlightsSearchRecordSegmentsItemAircraft
+    cabin: Optional[Literal["economy", "premium_economy", "business", "first"]]
+    """The cabin this flight is sold in."""
+    departure: GoogleFlightsFlightsSearchRecordSegmentsItemDeparture
+    arrival: GoogleFlightsFlightsSearchRecordSegmentsItemArrival
+    duration_minutes: Optional[int]
+    """The flight time, in minutes."""
+    legroom: Optional[str]
+    """The legroom, as Google writes it in `language` ("31 in"); null when it gives none."""
+    seat: Optional[
+        Literal[
+            "average_legroom",
+            "below_average_legroom",
+            "above_average_legroom",
+            "extra_reclining_seat",
+            "lie_flat_seat",
+            "individual_suite",
+            "standard_recliner_seat",
+            "angled_flat_seat",
+        ]
+    ]
+    """The seat, as Google rates it ("Above average legroom", "Lie flat seat"); null when it says
+    nothing.
+    """
+    amenities: List[
+        Literal[
+            "in_seat_power_and_usb",
+            "some_seats_power_and_usb",
+            "in_seat_power",
+            "some_seats_power",
+            "in_seat_usb",
+            "some_seats_usb",
+            "personal_video_screen",
+            "live_tv",
+            "on_demand_video",
+            "stream_media_to_device",
+            "wifi",
+            "free_wifi",
+            "paid_wifi",
+            "ultra_fast_wifi",
+            "free_ultra_fast_wifi",
+            "paid_ultra_fast_wifi",
+        ]
+    ]
+    """What the flight offers, as Google lists it; [] when it lists nothing."""
+    is_overnight: bool
+    """true when Google says the flight is overnight."""
+    is_often_delayed: bool
+    """true when Google says it is often delayed by 30 minutes or more."""
+    emissions_kg: Optional[float]
+    """This flight's emissions estimate for all passengers, in kg of CO2e."""
+    contrail_warming: Optional[Literal["low", "medium", "high"]]
+    """Google's contrail warming potential for this flight."""
+
+
+class GoogleFlightsFlightsSearchRecordLayoversItemAirport(TypedDict):
+    """Where the layover is: the airport the previous flight lands at."""
+
+    code: Optional[str]
+    """The airport's IATA code (JFK)."""
+    name: Optional[str]
+    """Its name, in `language` (John F. Kennedy International Airport)."""
+    city: Optional[str]
+    """The city Google places it in (New York); null when the answer does not say it."""
+
+
+class GoogleFlightsFlightsSearchRecordLayoversItemDepartureAirport(TypedDict):
+    """Where the next flight leaves from: the same airport unless the layover changes airport."""
+
+    code: Optional[str]
+    """The airport's IATA code (JFK)."""
+    name: Optional[str]
+    """Its name, in `language` (John F. Kennedy International Airport)."""
+    city: Optional[str]
+    """The city Google places it in (New York); null when the answer does not say it."""
+
+
+class GoogleFlightsFlightsSearchRecordLayoversItem(TypedDict):
+    airport: GoogleFlightsFlightsSearchRecordLayoversItemAirport
+    """Where the layover is: the airport the previous flight lands at."""
+    departure_airport: GoogleFlightsFlightsSearchRecordLayoversItemDepartureAirport
+    """Where the next flight leaves from: the same airport unless the layover changes airport."""
+    duration_minutes: Optional[int]
+    """The layover, in minutes."""
+    is_airport_change: bool
+    """true when the next flight leaves from another airport ("Change of airport")."""
+    is_long: bool
+    """true when Google calls it a long layover."""
+
+
+class GoogleFlightsFlightsSearchRecordEmissions(TypedDict):
+    """The trip's emissions estimate for all passengers, as Google gives it; null when it gives
+    none.
+    """
+
+    kg: float
+    """In kg of CO2e."""
+    typical_kg: Optional[float]
+    """What a typical trip on this route emits, in kg of CO2e."""
+    difference_percent: Optional[int]
+    """How far from typical, in percent (+10, -9)."""
+    level: Optional[Literal["lower", "typical", "higher"]]
+    """Lower, typical or higher emissions, as Google says it."""
+    contrail_warming: Optional[Literal["low", "medium", "high"]]
+    """Google's contrail warming potential for the trip."""
+
+
+class GoogleFlightsFlightsSearchRecordBags(TypedDict):
+    """The bags the price includes, for all passengers together, as Google counts them."""
+
+    carry_on: Optional[int]
+    """Carry-on bags included (2 for two adults with one each); 0 when none is; null when Google
+    does not say.
+    """
+    checked: Optional[int]
+    """Checked bags included; 0 when none is; null when Google does not say."""
+    is_overhead_bin_excluded: bool
+    """true when Google warns that the price does not include overhead bin access."""
+
+
+class GoogleFlightsFlightsSearchRecordIds(TypedDict):
+    """Every id Google gives the itinerary."""
+
+    key: str
+    """The record's `id`."""
+    token: Optional[str]
+    """Google Flights' own reference of this itinerary at this price, the one its return flights
+    and booking options are asked with.
+    """
+
+
+class GoogleFlightsFlightsSearchRecord(TypedDict):
+    """A record of ``google_flights/flights/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["itinerary"]
+    """The kind of record: a trip from one place to another, one flight or several."""
+    id: str
+    """The itinerary as Google keys it: its flights' airline codes and numbers, joined by "|"
+    (B6123, AS41|AS3182). Unique in a list; the same flights keep it from one search to the
+    next.
+    """
+    position: int
+    """Its rank in the list, in the answer's order: the top flights first, then the others."""
+    is_best: bool
+    """true for Google's top flights ("Top departing flights"), which it ranks on price and
+    convenience; false for the others and on a sorted list.
+    """
+    is_cheapest: bool
+    """true for the itinerary Google marks as the cheapest of the list."""
+    price: Optional[GoogleFlightsFlightsSearchRecordPrice]
+    """The trip's price for all passengers, taxes and fees included, to the cent (the card rounds
+    it up to the dollar: 1368.80 shows as $1,369). A round trip's is the whole trip's, with the
+    cheapest return Google pairs it with. null when Google shows no price ("Price unavailable").
+    """
+    departure: GoogleFlightsFlightsSearchRecordDeparture
+    """The trip's departure: its first flight's."""
+    arrival: GoogleFlightsFlightsSearchRecordArrival
+    """The trip's arrival: its last flight's."""
+    duration_minutes: int
+    """The whole trip, layovers included, in minutes."""
+    stops: int
+    """How many layovers: 0 for a nonstop flight."""
+    airlines: List[GoogleFlightsFlightsSearchRecordAirlinesItem]
+    """The airlines that sell its flights, in the order they fly, each once."""
+    segments: List[GoogleFlightsFlightsSearchRecordSegmentsItem]
+    """Its flights, in order."""
+    layovers: List[GoogleFlightsFlightsSearchRecordLayoversItem]
+    """Its layovers, in order; [] for a nonstop flight."""
+    emissions: Optional[GoogleFlightsFlightsSearchRecordEmissions]
+    """The trip's emissions estimate for all passengers, as Google gives it; null when it gives
+    none.
+    """
+    bags: GoogleFlightsFlightsSearchRecordBags
+    """The bags the price includes, for all passengers together, as Google counts them."""
+    is_self_transfer: bool
+    """true for a self transfer: separate flights, the bags collected and checked again between
+    them.
+    """
+    has_separate_tickets: bool
+    """true when the trip is sold as separate tickets (booked together or not)."""
+    ids: GoogleFlightsFlightsSearchRecordIds
+    """Every id Google gives the itinerary."""
+    source_url: str
+    """The search on Google Flights, as a person opens it."""
+    observed_at: str
+    """When it was read, UTC."""
 
 
 # -- google_lens/matches/search
@@ -18016,24 +18449,31 @@ RedditPostsListOptionsSort = Literal["best", "hot", "new", "top", "rising", "con
 RedditPostsListOptionsTime = Literal["hour", "day", "week", "month", "year", "all"]
 
 
-class _RedditPostsListOptionsRequired(TypedDict):
-    subreddit: str
-    """The subreddit: its name (AskReddit), r/<name>, or the address of any of its pages
-    (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the subreddit is read from an
-    address: the order is `sort`'s. Examples: "Dallas", "r/AskReddit",
-    "https://www.reddit.com/r/nyc/".
-    """
-
-
-class RedditPostsListOptions(_RedditPostsListOptionsRequired, total=False):
+class RedditPostsListOptions(TypedDict, total=False):
     """The options of ``reddit/posts/list``."""
 
+    subreddit: str
+    """The subreddit whose posts to list: its name (AskReddit), r/<name>, or the address of any of
+    its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the subreddit is
+    read from an address: the order is `sort`'s. Pass `subreddit` or `user`, one of the two.
+    Examples: "Dallas", "r/AskReddit", "https://www.reddit.com/r/nyc/".
+    """
+    user: str
+    """The Reddit user whose posts to list: their name (spez), u/<name>, or the address of their
+    profile (https://www.reddit.com/user/spez/, its submitted/ page, old.reddit.com's), as a
+    post's `author.username` gives it. Only the user is read from an address: the order is
+    `sort`'s. The list is the posts their profile shows visitors: a user who hides their posts
+    from them answers `user_posts_hidden`. Pass `subreddit` or `user`, one of the two. Examples:
+    "spez", "u/0xReaper", "https://www.reddit.com/user/spez/submitted/".
+    """
     sort: RedditPostsListOptionsSort
-    """The order of the posts, as Reddit offers it on a community: best (its default), hot (upvoted
-    lately), new (the newest first), top (the highest score first over `time`, as Reddit ranks
-    it when called), rising (gaining votes now), or controversial (voted both up and down the
-    most, over `time`). The community's pinned posts come first in best and hot only. Default:
-    "best".
+    """The order of the posts, as Reddit offers it. A subreddit's: best (Reddit's default there,
+    the order when `sort` is left out), hot (upvoted lately), new (the newest first), top (the
+    highest score first over `time`, as Reddit ranks it when called), rising (gaining votes
+    now), or controversial (voted both up and down the most, over `time`); its pinned posts come
+    first in best and hot only. A user's: new (Reddit's default on a profile, the order when
+    `sort` is left out), hot, top or controversial; Reddit lists a user's posts in no best or
+    rising order (`invalid_options`).
     """
     time: RedditPostsListOptionsTime
     """The time range of the top and controversial orders, as Reddit counts it back from the call:
@@ -18060,7 +18500,9 @@ class RedditPostsListRecordAuthor(TypedDict):
     url: Optional[str]
     """Its profile on reddit.com; null for a deleted account."""
     avatar_url: Optional[str]
-    """Its avatar as the feed shows it, 64 pixels."""
+    """Its avatar as the feed shows it, 64 pixels. A user's list shows it on the posts on their own
+    profile only (null on the others, which show the subreddit's icon: `subreddit.icon_url`).
+    """
 
 
 class RedditPostsListRecordFlairEmojisItem(TypedDict):
@@ -18100,11 +18542,13 @@ class RedditPostsListRecordVideo(TypedDict):
     """The video posted on Reddit, with its preview image. Null when it has none."""
 
     url: str
-    """The video, one MP4 file with its sound: a signed address that expires."""
+    """The video, as Reddit serves it for the post: one MP4 file with its sound (`format` mp4), or
+    for some videos the playlist of its streams (`format` dash). A signed address that expires.
+    """
     width: Optional[int]
     height: Optional[int]
     format: Optional[str]
-    """mp4."""
+    """mp4 or dash."""
     is_gif: bool
     """An animated GIF, served as a video."""
     preview: Optional[RedditPostsListRecordVideoPreview]
@@ -18127,7 +18571,9 @@ class RedditPostsListRecordCrosspostOfAuthor(TypedDict):
     url: Optional[str]
     """Its profile on reddit.com; null for a deleted account."""
     avatar_url: Optional[str]
-    """Its avatar as the feed shows it, 64 pixels."""
+    """Its avatar as the feed shows it, 64 pixels. A user's list shows it on the posts on their own
+    profile only (null on the others, which show the subreddit's icon: `subreddit.icon_url`).
+    """
 
 
 class RedditPostsListRecordCrosspostOfSubreddit(TypedDict):
@@ -18151,11 +18597,13 @@ class RedditPostsListRecordCrosspostOfVideoPreview(TypedDict):
 
 class RedditPostsListRecordCrosspostOfVideo(TypedDict):
     url: str
-    """The video, one MP4 file with its sound: a signed address that expires."""
+    """The video, as Reddit serves it for the post: one MP4 file with its sound (`format` mp4), or
+    for some videos the playlist of its streams (`format` dash). A signed address that expires.
+    """
     width: Optional[int]
     height: Optional[int]
     format: Optional[str]
-    """mp4."""
+    """mp4 or dash."""
     is_gif: bool
     """An animated GIF, served as a video."""
     preview: Optional[RedditPostsListRecordCrosspostOfVideoPreview]
@@ -18170,8 +18618,9 @@ class RedditPostsListRecordCrosspostOfThumbnail(TypedDict):
 
 class RedditPostsListRecordCrosspostOf(TypedDict):
     """The post it crossposts, as the feed shows it inside: its id, page, title, text, date,
-    author, subreddit and media; its counts are on its own page (reddit/posts/get). Null when it
-    is no crosspost.
+    author, subreddit and media; its counts are on its own page (reddit/posts/get). A user's
+    list can show it in short: its title, date, subreddit and thumbnail, no author (null). Null
+    when it is no crosspost.
     """
 
     id: str
@@ -18189,15 +18638,27 @@ class RedditPostsListRecordCrosspostOf(TypedDict):
 
 
 class RedditPostsListRecordSubreddit(TypedDict):
-    """The subreddit listed, by the name the call gave it (Reddit reads names in any case)."""
+    """Where it was posted. In a subreddit's list, the subreddit listed, by the name the call gave
+    it (Reddit reads names in any case). In a user's list, each post's own subreddit, with its
+    icon; null for a post on the user's own profile (its `url` is then under /user/<name>/).
+    """
 
     name: str
     """Without r/."""
     url: str
+    icon_url: Optional[str]
+    """Its icon, 64 pixels, as a user's list shows it; null in a subreddit's list, which does not
+    show it.
+    """
 
 
 class RedditPostsListRecordIds(TypedDict):
     post_id: str
+    subreddit_id: Optional[str]
+    """Reddit's id for the post's subreddit (t5_...), as reddit/posts/get's: given in a user's
+    list, for each post posted in a subreddit; null in a subreddit's list, which does not give
+    it.
+    """
     crosspost_of_id: Optional[str]
 
 
@@ -18210,13 +18671,14 @@ class RedditPostsListRecord(TypedDict):
     reddit/posts/get's.
     """
     position: int
-    """The post's rank in the list, from 1, going on from page to page; pinned posts first in best
-    and hot.
+    """The post's rank in the list, from 1, going on from page to page; pinned posts first in a
+    subreddit's best and hot.
     """
     url: str
     """The post's page on reddit.com by its id
-    (https://www.reddit.com/r/<subreddit>/comments/<id>/): it opens the post, whose own address
-    adds its title's words (reddit/posts/get's url).
+    (https://www.reddit.com/r/<subreddit>/comments/<id>/, or
+    https://www.reddit.com/user/<name>/comments/<id>/ for a post on its author's own profile):
+    it opens the post, whose own address adds its title's words (reddit/posts/get's url).
     """
     title: Optional[str]
     """The title, as its author wrote it, in its language. Null when the list leaves it out: a
@@ -18261,8 +18723,8 @@ class RedditPostsListRecord(TypedDict):
     video: Optional[RedditPostsListRecordVideo]
     """The video posted on Reddit, with its preview image. Null when it has none."""
     thumbnail: Optional[RedditPostsListRecordThumbnail]
-    """The small image the feed shows beside its title: a link's preview, or an 18+ post's image
-    (which the feed blurs; this is the image itself). Null when none.
+    """The small image the feed shows beside its title: a link's preview (a YouTube video's), or an
+    18+ post's image (which the feed blurs; this is the image itself). Null when none.
     """
     is_nsfw: bool
     """Marked 18+."""
@@ -18277,14 +18739,21 @@ class RedditPostsListRecord(TypedDict):
     """
     crosspost_of: Optional[RedditPostsListRecordCrosspostOf]
     """The post it crossposts, as the feed shows it inside: its id, page, title, text, date,
-    author, subreddit and media; its counts are on its own page (reddit/posts/get). Null when it
-    is no crosspost.
+    author, subreddit and media; its counts are on its own page (reddit/posts/get). A user's
+    list can show it in short: its title, date, subreddit and thumbnail, no author (null). Null
+    when it is no crosspost.
     """
-    subreddit: RedditPostsListRecordSubreddit
-    """The subreddit listed, by the name the call gave it (Reddit reads names in any case)."""
+    subreddit: Optional[RedditPostsListRecordSubreddit]
+    """Where it was posted. In a subreddit's list, the subreddit listed, by the name the call gave
+    it (Reddit reads names in any case). In a user's list, each post's own subreddit, with its
+    icon; null for a post on the user's own profile (its `url` is then under /user/<name>/).
+    """
     ids: RedditPostsListRecordIds
     source_url: str
-    """The post's page on reddit.com."""
+    """Where it was read, a page a person opens: in a subreddit's list, the post's page; in a
+    user's list, the user's posts page in the order asked
+    (https://www.reddit.com/user/<name>/submitted/?sort=new).
+    """
     observed_at: str
     """When it was read, UTC."""
 
@@ -31469,6 +31938,210 @@ class _FacebookMarketplaceSellersGetOperation:
         return cast("Run[FacebookMarketplaceSellersGetRecord]", run)
 
 
+class _GoogleFlightsFlightsSearchOperation:
+    """``google_flights/flights/search``: One Google Flights search, one way or round trip, with
+    every departing flight Google lists, its price, flights, layovers, emissions and bags.
+    """
+
+    operation = "google_flights/flights/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        origin: str,
+        destination: str,
+        departure_date: str,
+        return_date: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[int] = None,
+        infants_in_seat: Optional[int] = None,
+        infants_on_lap: Optional[int] = None,
+        cabin: Optional[GoogleFlightsFlightsSearchOptionsCabin] = None,
+        stops: Optional[GoogleFlightsFlightsSearchOptionsStops] = None,
+        sort: Optional[GoogleFlightsFlightsSearchOptionsSort] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[GoogleFlightsFlightsSearchRecord]":
+        """One Google Flights search, one way or round trip, with every departing flight Google
+        lists, its price, flights, layovers, emissions and bags.
+
+        Args:
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+                Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
+                in its search box). Examples: "JFK", "/m/02_286".
+            destination: Where the trip goes, in the same forms as `origin`, and another place
+                than it. Examples: "LAX", "/m/030qb3t".
+            departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
+                Examples: "2027-02-10".
+            return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
+                Leave it out for a one-way trip. With it, the records are still the departing
+                flights, each priced for the whole round trip with the cheapest return Google pairs
+                it with. Examples: "2027-02-17".
+            adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
+                them. Default: 1. Examples: 2.
+            children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
+            infants_in_seat: How many infants under 2 travel in a seat of their own. Default: 0.
+                Examples: 0.
+            infants_on_lap: How many infants under 2 travel on an adult's lap. Default: 0.
+                Examples: 0.
+            cabin: The cabin searched, as Google Flights' class menu names it. A flight sold in
+                another cabin on part of the trip says so in its segment's `cabin` (a first-class
+                connection on a business search). Default: "economy". Examples: "business".
+            stops: The most stops an itinerary may make, as Google Flights' Stops filter names
+                them. Default: "any". Examples: "nonstop".
+            sort: The list's order, as Google Flights' sort menu names it. `top_flights` is
+                Google's own ranking, its top flights first (`is_best`); a sorted list has no top
+                flights. Default: "top_flights". Examples: "price".
+            currency: The currency of the prices (ISO 4217). Default: "USD". Examples: "USD".
+            language: The language of Google's words (airport and city names, legroom, operated
+                by), as Google's `hl`. Default: "en". Examples: "en".
+            country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
+                lower case): the prices it shows there. Default: "us". Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleFlightsFlightsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_flights/flights/search
+        """
+        run = self._client.run(
+            "google_flights/flights/search",
+            _options(
+                {
+                    "origin": origin,
+                    "destination": destination,
+                    "departure_date": departure_date,
+                    "return_date": return_date,
+                    "adults": adults,
+                    "children": children,
+                    "infants_in_seat": infants_in_seat,
+                    "infants_on_lap": infants_on_lap,
+                    "cabin": cabin,
+                    "stops": stops,
+                    "sort": sort,
+                    "currency": currency,
+                    "language": language,
+                    "country": country,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[GoogleFlightsFlightsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        origin: str,
+        destination: str,
+        departure_date: str,
+        return_date: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[int] = None,
+        infants_in_seat: Optional[int] = None,
+        infants_on_lap: Optional[int] = None,
+        cabin: Optional[GoogleFlightsFlightsSearchOptionsCabin] = None,
+        stops: Optional[GoogleFlightsFlightsSearchOptionsStops] = None,
+        sort: Optional[GoogleFlightsFlightsSearchOptionsSort] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[GoogleFlightsFlightsSearchRecord]":
+        """Every page's records of ``google_flights/flights/search``, following ``next`` until it
+        is null or a cap is hit.
+
+        Args:
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+                Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
+                in its search box). Examples: "JFK", "/m/02_286".
+            destination: Where the trip goes, in the same forms as `origin`, and another place
+                than it. Examples: "LAX", "/m/030qb3t".
+            departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
+                Examples: "2027-02-10".
+            return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
+                Leave it out for a one-way trip. With it, the records are still the departing
+                flights, each priced for the whole round trip with the cheapest return Google pairs
+                it with. Examples: "2027-02-17".
+            adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
+                them. Default: 1. Examples: 2.
+            children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
+            infants_in_seat: How many infants under 2 travel in a seat of their own. Default: 0.
+                Examples: 0.
+            infants_on_lap: How many infants under 2 travel on an adult's lap. Default: 0.
+                Examples: 0.
+            cabin: The cabin searched, as Google Flights' class menu names it. A flight sold in
+                another cabin on part of the trip says so in its segment's `cabin` (a first-class
+                connection on a business search). Default: "economy". Examples: "business".
+            stops: The most stops an itinerary may make, as Google Flights' Stops filter names
+                them. Default: "any". Examples: "nonstop".
+            sort: The list's order, as Google Flights' sort menu names it. `top_flights` is
+                Google's own ranking, its top flights first (`is_best`); a sorted list has no top
+                flights. Default: "top_flights". Examples: "price".
+            currency: The currency of the prices (ISO 4217). Default: "USD". Examples: "USD".
+            language: The language of Google's words (airport and city names, legroom, operated
+                by), as Google's `hl`. Default: "en". Examples: "en".
+            country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
+                lower case): the prices it shows there. Default: "us". Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_flights/flights/search",
+            _options(
+                {
+                    "origin": origin,
+                    "destination": destination,
+                    "departure_date": departure_date,
+                    "return_date": return_date,
+                    "adults": adults,
+                    "children": children,
+                    "infants_in_seat": infants_in_seat,
+                    "infants_on_lap": infants_on_lap,
+                    "cabin": cabin,
+                    "stops": stops,
+                    "sort": sort,
+                    "currency": currency,
+                    "language": language,
+                    "country": country,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[GoogleFlightsFlightsSearchRecord]", records)
+
+
 class _GoogleLensMatchesSearchOperation:
     """``google_lens/matches/search``: The pages Google Lens matches an image with, about 60, with
     their title, site, photo and price, as Lens lists them.
@@ -36052,9 +36725,10 @@ class _RedditPostsGetOperation:
 
 
 class _RedditPostsListOperation:
-    """``reddit/posts/list``: A subreddit's posts, page after page, in the order you pick (best,
-    hot, new, top, rising or controversial): each with its title, the start of its text, its
-    author, score, comment count, exact date, flair, images, video or link, and its flags.
+    """``reddit/posts/list``: A subreddit's or a user's posts, page after page, in the order you
+    pick (best, hot, new, top, rising or controversial for a subreddit; new, hot, top or
+    controversial for a user): each with its title, the start of its text, its author,
+    subreddit, score, comment count, exact date, flair, images, video or link, and its flags.
     """
 
     operation = "reddit/posts/list"
@@ -36065,7 +36739,8 @@ class _RedditPostsListOperation:
     def __call__(
         self,
         *,
-        subreddit: str,
+        subreddit: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditPostsListOptionsSort] = None,
         time: Optional[RedditPostsListOptionsTime] = None,
         cursor: Optional[str] = None,
@@ -36074,20 +36749,32 @@ class _RedditPostsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[RedditPostsListRecord]":
-        """A subreddit's posts, page after page, in the order you pick (best, hot, new, top, rising
-        or controversial): each with its title, the start of its text, its author, score,
-        comment count, exact date, flair, images, video or link, and its flags.
+        """A subreddit's or a user's posts, page after page, in the order you pick (best, hot, new,
+        top, rising or controversial for a subreddit; new, hot, top or controversial for a
+        user): each with its title, the start of its text, its author, subreddit, score, comment
+        count, exact date, flair, images, video or link, and its flags.
 
         Args:
-            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
-                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
-                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
-                "r/AskReddit", "https://www.reddit.com/r/nyc/".
-            sort: The order of the posts, as Reddit offers it on a community: best (its
-                default), hot (upvoted lately), new (the newest first), top (the highest score first
-                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
-                controversial (voted both up and down the most, over `time`). The community's pinned
-                posts come first in best and hot only. Default: "best".
+            subreddit: The subreddit whose posts to list: its name (AskReddit), r/<name>, or the
+                address of any of its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's).
+                Only the subreddit is read from an address: the order is `sort`'s. Pass `subreddit`
+                or `user`, one of the two. Examples: "Dallas", "r/AskReddit",
+                "https://www.reddit.com/r/nyc/".
+            user: The Reddit user whose posts to list: their name (spez), u/<name>, or the
+                address of their profile (https://www.reddit.com/user/spez/, its submitted/ page,
+                old.reddit.com's), as a post's `author.username` gives it. Only the user is read
+                from an address: the order is `sort`'s. The list is the posts their profile shows
+                visitors: a user who hides their posts from them answers `user_posts_hidden`. Pass
+                `subreddit` or `user`, one of the two. Examples: "spez", "u/0xReaper",
+                "https://www.reddit.com/user/spez/submitted/".
+            sort: The order of the posts, as Reddit offers it. A subreddit's: best (Reddit's
+                default there, the order when `sort` is left out), hot (upvoted lately), new (the
+                newest first), top (the highest score first over `time`, as Reddit ranks it when
+                called), rising (gaining votes now), or controversial (voted both up and down the
+                most, over `time`); its pinned posts come first in best and hot only. A user's: new
+                (Reddit's default on a profile, the order when `sort` is left out), hot, top or
+                controversial; Reddit lists a user's posts in no best or rising order
+                (`invalid_options`).
             time: The time range of the top and controversial orders, as Reddit counts it back
                 from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
                 controversial. Default: "day".
@@ -36109,7 +36796,9 @@ class _RedditPostsListOperation:
         """
         run = self._client.run(
             "reddit/posts/list",
-            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            _options(
+                {"subreddit": subreddit, "user": user, "sort": sort, "time": time, "cursor": cursor}
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -36120,7 +36809,8 @@ class _RedditPostsListOperation:
     def iterate(
         self,
         *,
-        subreddit: str,
+        subreddit: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditPostsListOptionsSort] = None,
         time: Optional[RedditPostsListOptionsTime] = None,
         cursor: Optional[str] = None,
@@ -36134,15 +36824,26 @@ class _RedditPostsListOperation:
         cap is hit.
 
         Args:
-            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
-                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
-                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
-                "r/AskReddit", "https://www.reddit.com/r/nyc/".
-            sort: The order of the posts, as Reddit offers it on a community: best (its
-                default), hot (upvoted lately), new (the newest first), top (the highest score first
-                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
-                controversial (voted both up and down the most, over `time`). The community's pinned
-                posts come first in best and hot only. Default: "best".
+            subreddit: The subreddit whose posts to list: its name (AskReddit), r/<name>, or the
+                address of any of its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's).
+                Only the subreddit is read from an address: the order is `sort`'s. Pass `subreddit`
+                or `user`, one of the two. Examples: "Dallas", "r/AskReddit",
+                "https://www.reddit.com/r/nyc/".
+            user: The Reddit user whose posts to list: their name (spez), u/<name>, or the
+                address of their profile (https://www.reddit.com/user/spez/, its submitted/ page,
+                old.reddit.com's), as a post's `author.username` gives it. Only the user is read
+                from an address: the order is `sort`'s. The list is the posts their profile shows
+                visitors: a user who hides their posts from them answers `user_posts_hidden`. Pass
+                `subreddit` or `user`, one of the two. Examples: "spez", "u/0xReaper",
+                "https://www.reddit.com/user/spez/submitted/".
+            sort: The order of the posts, as Reddit offers it. A subreddit's: best (Reddit's
+                default there, the order when `sort` is left out), hot (upvoted lately), new (the
+                newest first), top (the highest score first over `time`, as Reddit ranks it when
+                called), rising (gaining votes now), or controversial (voted both up and down the
+                most, over `time`); its pinned posts come first in best and hot only. A user's: new
+                (Reddit's default on a profile, the order when `sort` is left out), hot, top or
+                controversial; Reddit lists a user's posts in no best or rising order
+                (`invalid_options`).
             time: The time range of the top and controversial orders, as Reddit counts it back
                 from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
                 controversial. Default: "day".
@@ -36159,7 +36860,9 @@ class _RedditPostsListOperation:
         """
         records = self._client.iterate(
             "reddit/posts/list",
-            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            _options(
+                {"subreddit": subreddit, "user": user, "sort": sort, "time": time, "cursor": cursor}
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -41712,6 +42415,24 @@ class _FacebookMarketplaceSource:
         self.sellers = _FacebookMarketplaceSellersResource(client)
 
 
+class _GoogleFlightsFlightsResource:
+    """``google_flights/flights/...``"""
+
+    search: _GoogleFlightsFlightsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.search = _GoogleFlightsFlightsSearchOperation(client)
+
+
+class _GoogleFlightsSource:
+    """The operations on ``google_flights``."""
+
+    flights: _GoogleFlightsFlightsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.flights = _GoogleFlightsFlightsResource(client)
+
+
 class _GoogleLensMatchesResource:
     """``google_lens/matches/...``"""
 
@@ -42541,6 +43262,7 @@ class SyncOperations:
     booking: _BookingSource
     expedia: _ExpediaSource
     facebook_marketplace: _FacebookMarketplaceSource
+    google_flights: _GoogleFlightsSource
     google_lens: _GoogleLensSource
     google_maps: _GoogleMapsSource
     google_news: _GoogleNewsSource
@@ -42571,6 +43293,7 @@ class SyncOperations:
         self.booking = _BookingSource(client)
         self.expedia = _ExpediaSource(client)
         self.facebook_marketplace = _FacebookMarketplaceSource(client)
+        self.google_flights = _GoogleFlightsSource(client)
         self.google_lens = _GoogleLensSource(client)
         self.google_maps = _GoogleMapsSource(client)
         self.google_news = _GoogleNewsSource(client)
@@ -44610,6 +45333,210 @@ class _AsyncFacebookMarketplaceSellersGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("AsyncRun[FacebookMarketplaceSellersGetRecord]", run)
+
+
+class _AsyncGoogleFlightsFlightsSearchOperation:
+    """``google_flights/flights/search``: One Google Flights search, one way or round trip, with
+    every departing flight Google lists, its price, flights, layovers, emissions and bags.
+    """
+
+    operation = "google_flights/flights/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        origin: str,
+        destination: str,
+        departure_date: str,
+        return_date: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[int] = None,
+        infants_in_seat: Optional[int] = None,
+        infants_on_lap: Optional[int] = None,
+        cabin: Optional[GoogleFlightsFlightsSearchOptionsCabin] = None,
+        stops: Optional[GoogleFlightsFlightsSearchOptionsStops] = None,
+        sort: Optional[GoogleFlightsFlightsSearchOptionsSort] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[GoogleFlightsFlightsSearchRecord]":
+        """One Google Flights search, one way or round trip, with every departing flight Google
+        lists, its price, flights, layovers, emissions and bags.
+
+        Args:
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+                Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
+                in its search box). Examples: "JFK", "/m/02_286".
+            destination: Where the trip goes, in the same forms as `origin`, and another place
+                than it. Examples: "LAX", "/m/030qb3t".
+            departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
+                Examples: "2027-02-10".
+            return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
+                Leave it out for a one-way trip. With it, the records are still the departing
+                flights, each priced for the whole round trip with the cheapest return Google pairs
+                it with. Examples: "2027-02-17".
+            adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
+                them. Default: 1. Examples: 2.
+            children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
+            infants_in_seat: How many infants under 2 travel in a seat of their own. Default: 0.
+                Examples: 0.
+            infants_on_lap: How many infants under 2 travel on an adult's lap. Default: 0.
+                Examples: 0.
+            cabin: The cabin searched, as Google Flights' class menu names it. A flight sold in
+                another cabin on part of the trip says so in its segment's `cabin` (a first-class
+                connection on a business search). Default: "economy". Examples: "business".
+            stops: The most stops an itinerary may make, as Google Flights' Stops filter names
+                them. Default: "any". Examples: "nonstop".
+            sort: The list's order, as Google Flights' sort menu names it. `top_flights` is
+                Google's own ranking, its top flights first (`is_best`); a sorted list has no top
+                flights. Default: "top_flights". Examples: "price".
+            currency: The currency of the prices (ISO 4217). Default: "USD". Examples: "USD".
+            language: The language of Google's words (airport and city names, legroom, operated
+                by), as Google's `hl`. Default: "en". Examples: "en".
+            country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
+                lower case): the prices it shows there. Default: "us". Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleFlightsFlightsSearchRecord``) in ``results``.
+                ``await run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_flights/flights/search
+        """
+        run = await self._client.run(
+            "google_flights/flights/search",
+            _options(
+                {
+                    "origin": origin,
+                    "destination": destination,
+                    "departure_date": departure_date,
+                    "return_date": return_date,
+                    "adults": adults,
+                    "children": children,
+                    "infants_in_seat": infants_in_seat,
+                    "infants_on_lap": infants_on_lap,
+                    "cabin": cabin,
+                    "stops": stops,
+                    "sort": sort,
+                    "currency": currency,
+                    "language": language,
+                    "country": country,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[GoogleFlightsFlightsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        origin: str,
+        destination: str,
+        departure_date: str,
+        return_date: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[int] = None,
+        infants_in_seat: Optional[int] = None,
+        infants_on_lap: Optional[int] = None,
+        cabin: Optional[GoogleFlightsFlightsSearchOptionsCabin] = None,
+        stops: Optional[GoogleFlightsFlightsSearchOptionsStops] = None,
+        sort: Optional[GoogleFlightsFlightsSearchOptionsSort] = None,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[GoogleFlightsFlightsSearchRecord]":
+        """Every page's records of ``google_flights/flights/search`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+                Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
+                in its search box). Examples: "JFK", "/m/02_286".
+            destination: Where the trip goes, in the same forms as `origin`, and another place
+                than it. Examples: "LAX", "/m/030qb3t".
+            departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
+                Examples: "2027-02-10".
+            return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
+                Leave it out for a one-way trip. With it, the records are still the departing
+                flights, each priced for the whole round trip with the cheapest return Google pairs
+                it with. Examples: "2027-02-17".
+            adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
+                them. Default: 1. Examples: 2.
+            children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
+            infants_in_seat: How many infants under 2 travel in a seat of their own. Default: 0.
+                Examples: 0.
+            infants_on_lap: How many infants under 2 travel on an adult's lap. Default: 0.
+                Examples: 0.
+            cabin: The cabin searched, as Google Flights' class menu names it. A flight sold in
+                another cabin on part of the trip says so in its segment's `cabin` (a first-class
+                connection on a business search). Default: "economy". Examples: "business".
+            stops: The most stops an itinerary may make, as Google Flights' Stops filter names
+                them. Default: "any". Examples: "nonstop".
+            sort: The list's order, as Google Flights' sort menu names it. `top_flights` is
+                Google's own ranking, its top flights first (`is_best`); a sorted list has no top
+                flights. Default: "top_flights". Examples: "price".
+            currency: The currency of the prices (ISO 4217). Default: "USD". Examples: "USD".
+            language: The language of Google's words (airport and city names, legroom, operated
+                by), as Google's `hl`. Default: "en". Examples: "en".
+            country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
+                lower case): the prices it shows there. Default: "us". Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_flights/flights/search",
+            _options(
+                {
+                    "origin": origin,
+                    "destination": destination,
+                    "departure_date": departure_date,
+                    "return_date": return_date,
+                    "adults": adults,
+                    "children": children,
+                    "infants_in_seat": infants_in_seat,
+                    "infants_on_lap": infants_on_lap,
+                    "cabin": cabin,
+                    "stops": stops,
+                    "sort": sort,
+                    "currency": currency,
+                    "language": language,
+                    "country": country,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[GoogleFlightsFlightsSearchRecord]", records)
 
 
 class _AsyncGoogleLensMatchesSearchOperation:
@@ -49195,9 +50122,10 @@ class _AsyncRedditPostsGetOperation:
 
 
 class _AsyncRedditPostsListOperation:
-    """``reddit/posts/list``: A subreddit's posts, page after page, in the order you pick (best,
-    hot, new, top, rising or controversial): each with its title, the start of its text, its
-    author, score, comment count, exact date, flair, images, video or link, and its flags.
+    """``reddit/posts/list``: A subreddit's or a user's posts, page after page, in the order you
+    pick (best, hot, new, top, rising or controversial for a subreddit; new, hot, top or
+    controversial for a user): each with its title, the start of its text, its author,
+    subreddit, score, comment count, exact date, flair, images, video or link, and its flags.
     """
 
     operation = "reddit/posts/list"
@@ -49208,7 +50136,8 @@ class _AsyncRedditPostsListOperation:
     async def __call__(
         self,
         *,
-        subreddit: str,
+        subreddit: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditPostsListOptionsSort] = None,
         time: Optional[RedditPostsListOptionsTime] = None,
         cursor: Optional[str] = None,
@@ -49217,20 +50146,32 @@ class _AsyncRedditPostsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[RedditPostsListRecord]":
-        """A subreddit's posts, page after page, in the order you pick (best, hot, new, top, rising
-        or controversial): each with its title, the start of its text, its author, score,
-        comment count, exact date, flair, images, video or link, and its flags.
+        """A subreddit's or a user's posts, page after page, in the order you pick (best, hot, new,
+        top, rising or controversial for a subreddit; new, hot, top or controversial for a
+        user): each with its title, the start of its text, its author, subreddit, score, comment
+        count, exact date, flair, images, video or link, and its flags.
 
         Args:
-            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
-                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
-                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
-                "r/AskReddit", "https://www.reddit.com/r/nyc/".
-            sort: The order of the posts, as Reddit offers it on a community: best (its
-                default), hot (upvoted lately), new (the newest first), top (the highest score first
-                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
-                controversial (voted both up and down the most, over `time`). The community's pinned
-                posts come first in best and hot only. Default: "best".
+            subreddit: The subreddit whose posts to list: its name (AskReddit), r/<name>, or the
+                address of any of its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's).
+                Only the subreddit is read from an address: the order is `sort`'s. Pass `subreddit`
+                or `user`, one of the two. Examples: "Dallas", "r/AskReddit",
+                "https://www.reddit.com/r/nyc/".
+            user: The Reddit user whose posts to list: their name (spez), u/<name>, or the
+                address of their profile (https://www.reddit.com/user/spez/, its submitted/ page,
+                old.reddit.com's), as a post's `author.username` gives it. Only the user is read
+                from an address: the order is `sort`'s. The list is the posts their profile shows
+                visitors: a user who hides their posts from them answers `user_posts_hidden`. Pass
+                `subreddit` or `user`, one of the two. Examples: "spez", "u/0xReaper",
+                "https://www.reddit.com/user/spez/submitted/".
+            sort: The order of the posts, as Reddit offers it. A subreddit's: best (Reddit's
+                default there, the order when `sort` is left out), hot (upvoted lately), new (the
+                newest first), top (the highest score first over `time`, as Reddit ranks it when
+                called), rising (gaining votes now), or controversial (voted both up and down the
+                most, over `time`); its pinned posts come first in best and hot only. A user's: new
+                (Reddit's default on a profile, the order when `sort` is left out), hot, top or
+                controversial; Reddit lists a user's posts in no best or rising order
+                (`invalid_options`).
             time: The time range of the top and controversial orders, as Reddit counts it back
                 from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
                 controversial. Default: "day".
@@ -49252,7 +50193,9 @@ class _AsyncRedditPostsListOperation:
         """
         run = await self._client.run(
             "reddit/posts/list",
-            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            _options(
+                {"subreddit": subreddit, "user": user, "sort": sort, "time": time, "cursor": cursor}
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -49263,7 +50206,8 @@ class _AsyncRedditPostsListOperation:
     def iterate(
         self,
         *,
-        subreddit: str,
+        subreddit: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditPostsListOptionsSort] = None,
         time: Optional[RedditPostsListOptionsTime] = None,
         cursor: Optional[str] = None,
@@ -49277,15 +50221,26 @@ class _AsyncRedditPostsListOperation:
         it is null or a cap is hit.
 
         Args:
-            subreddit: The subreddit: its name (AskReddit), r/<name>, or the address of any of
-                its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's). Only the
-                subreddit is read from an address: the order is `sort`'s. Examples: "Dallas",
-                "r/AskReddit", "https://www.reddit.com/r/nyc/".
-            sort: The order of the posts, as Reddit offers it on a community: best (its
-                default), hot (upvoted lately), new (the newest first), top (the highest score first
-                over `time`, as Reddit ranks it when called), rising (gaining votes now), or
-                controversial (voted both up and down the most, over `time`). The community's pinned
-                posts come first in best and hot only. Default: "best".
+            subreddit: The subreddit whose posts to list: its name (AskReddit), r/<name>, or the
+                address of any of its pages (https://www.reddit.com/r/AskReddit/, old.reddit.com's).
+                Only the subreddit is read from an address: the order is `sort`'s. Pass `subreddit`
+                or `user`, one of the two. Examples: "Dallas", "r/AskReddit",
+                "https://www.reddit.com/r/nyc/".
+            user: The Reddit user whose posts to list: their name (spez), u/<name>, or the
+                address of their profile (https://www.reddit.com/user/spez/, its submitted/ page,
+                old.reddit.com's), as a post's `author.username` gives it. Only the user is read
+                from an address: the order is `sort`'s. The list is the posts their profile shows
+                visitors: a user who hides their posts from them answers `user_posts_hidden`. Pass
+                `subreddit` or `user`, one of the two. Examples: "spez", "u/0xReaper",
+                "https://www.reddit.com/user/spez/submitted/".
+            sort: The order of the posts, as Reddit offers it. A subreddit's: best (Reddit's
+                default there, the order when `sort` is left out), hot (upvoted lately), new (the
+                newest first), top (the highest score first over `time`, as Reddit ranks it when
+                called), rising (gaining votes now), or controversial (voted both up and down the
+                most, over `time`); its pinned posts come first in best and hot only. A user's: new
+                (Reddit's default on a profile, the order when `sort` is left out), hot, top or
+                controversial; Reddit lists a user's posts in no best or rising order
+                (`invalid_options`).
             time: The time range of the top and controversial orders, as Reddit counts it back
                 from the call: week is the last 7 days, day the last 24 hours. Only with sort top or
                 controversial. Default: "day".
@@ -49302,7 +50257,9 @@ class _AsyncRedditPostsListOperation:
         """
         records = self._client.iterate(
             "reddit/posts/list",
-            _options({"subreddit": subreddit, "sort": sort, "time": time, "cursor": cursor}),
+            _options(
+                {"subreddit": subreddit, "user": user, "sort": sort, "time": time, "cursor": cursor}
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -54855,6 +55812,24 @@ class _AsyncFacebookMarketplaceSource:
         self.sellers = _AsyncFacebookMarketplaceSellersResource(client)
 
 
+class _AsyncGoogleFlightsFlightsResource:
+    """``google_flights/flights/...``"""
+
+    search: _AsyncGoogleFlightsFlightsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.search = _AsyncGoogleFlightsFlightsSearchOperation(client)
+
+
+class _AsyncGoogleFlightsSource:
+    """The operations on ``google_flights``."""
+
+    flights: _AsyncGoogleFlightsFlightsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.flights = _AsyncGoogleFlightsFlightsResource(client)
+
+
 class _AsyncGoogleLensMatchesResource:
     """``google_lens/matches/...``"""
 
@@ -55684,6 +56659,7 @@ class AsyncOperations:
     booking: _AsyncBookingSource
     expedia: _AsyncExpediaSource
     facebook_marketplace: _AsyncFacebookMarketplaceSource
+    google_flights: _AsyncGoogleFlightsSource
     google_lens: _AsyncGoogleLensSource
     google_maps: _AsyncGoogleMapsSource
     google_news: _AsyncGoogleNewsSource
@@ -55714,6 +56690,7 @@ class AsyncOperations:
         self.booking = _AsyncBookingSource(client)
         self.expedia = _AsyncExpediaSource(client)
         self.facebook_marketplace = _AsyncFacebookMarketplaceSource(client)
+        self.google_flights = _AsyncGoogleFlightsSource(client)
         self.google_lens = _AsyncGoogleLensSource(client)
         self.google_maps = _AsyncGoogleMapsSource(client)
         self.google_news = _AsyncGoogleNewsSource(client)
