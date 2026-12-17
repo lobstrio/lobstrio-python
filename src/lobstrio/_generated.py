@@ -80,6 +80,24 @@ __all__ = [
     "AirbnbReviewsListRecordResponse",
     "AirbnbReviewsListRecordReviewer",
     "AirbnbReviewsListRecordUnit",
+    "AmazonOffersListOptions",
+    "AmazonOffersListOptionsCountry",
+    "AmazonOffersListRecord",
+    "AmazonOffersListRecordCondition",
+    "AmazonOffersListRecordDelivery",
+    "AmazonOffersListRecordDeliveryFee",
+    "AmazonOffersListRecordFastestDelivery",
+    "AmazonOffersListRecordIds",
+    "AmazonOffersListRecordInternational",
+    "AmazonOffersListRecordInternationalShippingFee",
+    "AmazonOffersListRecordListPrice",
+    "AmazonOffersListRecordPoints",
+    "AmazonOffersListRecordPrice",
+    "AmazonOffersListRecordProduct",
+    "AmazonOffersListRecordProductRating",
+    "AmazonOffersListRecordSeller",
+    "AmazonOffersListRecordSellerRating",
+    "AmazonOffersListRecordUnitPrice",
     "Balance",
     "BalancePlan",
     "BalancePlanCreditPrice",
@@ -1741,11 +1759,12 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (103), as ``source/resource/verb``.
+#: Every operation this module knows (104), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
     "airbnb/reviews/list",
+    "amazon/offers/list",
     "bienici/listings/get",
     "bienici/listings/search",
     "booking/hotels/get",
@@ -2860,6 +2879,375 @@ class AirbnbReviewsListRecord(TypedDict):
     """The home's reviews on Airbnb, where a person reads them."""
     observed_at: str
     """When it was read, UTC."""
+
+
+# -- amazon/offers/list
+
+
+AmazonOffersListOptionsCountry = Literal[
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "GB",
+    "IE",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "SE",
+    "PL",
+    "TR",
+    "AE",
+    "SA",
+    "EG",
+    "IN",
+    "JP",
+    "SG",
+    "AU",
+    "ZA",
+]
+
+
+class _AmazonOffersListOptionsRequired(TypedDict):
+    product: str
+    """The product's ASIN, the 10 capital letters and digits Amazon names it by (B0D1XD1ZV3; a
+    book's ASIN is its ISBN-10, 0735211299). It is in the link of the product's page, after /dp/
+    (https://www.amazon.com/dp/B0D1XD1ZV3), and in amazon/products/search's records (`asin`). A
+    link is not read: give the ASIN it holds. Examples: "B0D1XD1ZV3", "0735211299".
+    """
+
+
+class AmazonOffersListOptions(_AmazonOffersListOptionsRequired, total=False):
+    """The options of ``amazon/offers/list``."""
+
+    country: AmazonOffersListOptionsCountry
+    """The Amazon site to read the offers on, by its country (ISO 3166-1): US amazon.com, CA
+    amazon.ca, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp, AU amazon.com.au...
+    The offers are those a buyer in this country sees there: sellers who do not ship to it are
+    left out, and the delivery promises and fees are to it. Prices are in the site's currency,
+    and Amazon's words (conditions, delivery days) in its language: English on amazon.com,
+    French on amazon.fr, Arabic on amazon.sa. Default: "US".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the product and
+    country it was given with (otherwise `invalid_cursor`). Leave it out to start at the first
+    offer.
+    """
+
+
+class AmazonOffersListRecordPrice(TypedDict):
+    amount: float
+    """The price of one, delivery aside."""
+    currency: str
+    """ISO 4217, the site's (USD on amazon.com, EUR on amazon.fr, JPY on amazon.co.jp)."""
+
+
+class AmazonOffersListRecordUnitPrice(TypedDict):
+    """The price per unit Amazon shows under the price for some products ($0.32 / count for a pack
+    of 48 batteries); null for most (books).
+    """
+
+    amount: float
+    """The price of one unit (0.32)."""
+    currency: str
+    """ISO 4217, as `price`."""
+    unit: Optional[str]
+    """The unit, in Amazon's words (count, 100 g, Fl Oz)."""
+
+
+class AmazonOffersListRecordListPrice(TypedDict):
+    """The price Amazon shows struck through beside it; null when it shows none (most used offers)."""
+
+    amount: float
+    """The struck price (27.00 against an offer of 10.00)."""
+    currency: str
+    """ISO 4217, as `price`."""
+    label: Optional[str]
+    """What Amazon calls it, in the site's language: List Price on amazon.com, Precio de lista on
+    amazon.com.mx, 参考価格 on amazon.co.jp.
+    """
+
+
+class AmazonOffersListRecordPoints(TypedDict):
+    """Amazon Points a buyer earns with it, as amazon.co.jp shows them under the price (43ポイント
+    (1%)); null on the other sites, and for offers without.
+    """
+
+    amount: int
+    """The points (43)."""
+    percent: int
+    """The share of the price they make, in percent (1)."""
+
+
+class AmazonOffersListRecordCondition(TypedDict):
+    code: Optional[str]
+    """new, used or collectible, as Amazon files the offer, in every language."""
+    grade: Optional[str]
+    """For a used or collectible offer, the grade its seller gave among Amazon's four: like_new,
+    very_good, good, acceptable, in the language of each of the 23 sites; null for a new one,
+    and for a grade Amazon writes in words not known yet (its words stay in `text`).
+    """
+    text: Optional[str]
+    """The condition as Amazon writes it, in the site's language (Used - Very Good, Gebraucht -
+    Akzeptabel, Collectible - Acceptable).
+    """
+    comment: Optional[str]
+    """What the seller writes about the item (dust cover missing), whole, in their words; null when
+    they wrote nothing.
+    """
+    photo_urls: List[str]
+    """Photos of the item its seller added to the condition; [] for none (most offers)."""
+
+
+class AmazonOffersListRecordSellerRating(TypedDict):
+    """The seller's rating by their buyers; null for Amazon itself, and for a seller Amazon shows
+    none of.
+    """
+
+    value: float
+    """Its stars, to a half (4.5), as Amazon draws them."""
+    scale: Literal[5]
+    count: Optional[int]
+    """How many ratings it counts."""
+
+
+class AmazonOffersListRecordSeller(TypedDict):
+    id: Optional[str]
+    """Amazon's id of the seller (ALAQLAKJ574UN), the same on every product; null for Amazon
+    itself.
+    """
+    name: Optional[str]
+    """The seller, as Amazon names them (Amazon.com, Amazon, a store)."""
+    url: Optional[str]
+    """The seller's page on the site read, their ratings and policies; for Amazon itself, Amazon's
+    page about its own sales where the site links one (amazon.co.jp), else null.
+    """
+    is_amazon: bool
+    """Amazon itself sells it (Amazon, Amazon.com, Amazon.sa)."""
+    rating: Optional[AmazonOffersListRecordSellerRating]
+    """The seller's rating by their buyers; null for Amazon itself, and for a seller Amazon shows
+    none of.
+    """
+    positive_percent: Optional[int]
+    """The share of positive ratings, in percent, over `positive_period`."""
+    positive_period: Optional[str]
+    """The period `positive_percent` counts, in every language: last_12_months (most sellers) or
+    lifetime (a seller with few ratings); null when Amazon counts another one.
+    """
+    returns_url: Optional[str]
+    """The seller's returns policy, where the site links it beside the seller (amazon.de,
+    amazon.com.br and amazon.pl on 17/12; Amazon's own help page for Amazon's offers); null on
+    the other sites.
+    """
+
+
+class AmazonOffersListRecordDeliveryFee(TypedDict):
+    """What it costs; 0 for a FREE delivery, its condition in `text`."""
+
+    amount: float
+    currency: str
+    """ISO 4217, as `price`."""
+
+
+class AmazonOffersListRecordDelivery(TypedDict):
+    """The delivery Amazon promises for it to a buyer in `country`. Where Amazon cannot deliver the
+    offer there, its words alone (Sorry, your selected delivery location is beyond seller's
+    shipping coverage for this item. ...: 9 of amazon.com.au's 11 offers of a US book, 17/12),
+    every other value null. Null when Amazon says nothing of it.
+    """
+
+    text: Optional[str]
+    """As Amazon writes it, in the site's language, its condition included (FREE delivery Tomorrow,
+    December 18. Order within 7 hrs 20 mins.; FREE delivery December 27 - 31 on orders shipped
+    by Amazon over $25).
+    """
+    fee: Optional[AmazonOffersListRecordDeliveryFee]
+    """What it costs; 0 for a FREE delivery, its condition in `text`."""
+    earliest_date: Optional[str]
+    """Its first day (2026-12-28 for December 28 - 31), in every language, its year the next for a
+    January read in December; null when Amazon gives a time of day without a date (Today 2 pm -
+    6 pm).
+    """
+    latest_date: Optional[str]
+    """Its last day (2026-12-31), the same as `earliest_date` for a single day."""
+    order_within_minutes: Optional[int]
+    """How long is left to order for it, in minutes, in every language (440 for Order within 7 hrs
+    20 mins); null when Amazon says no time.
+    """
+    program: Optional[str]
+    """Amazon's name of its terms, as Amazon gives it: cfs (from Amazon's warehouses, Amazon's
+    offers and those it fulfills), prime (a seller's Prime delivery), paid_shipping (the
+    seller's own, FREE or paid), delivery_regulations (amazon.fr's new books under France's law
+    on their delivery: 0.01 EUR from 35 EUR of books), ncp (FREE on a buyer's first order),
+    amazon_global_store (an import Amazon ships), easyship and the _ufst forms amazon.com.tr and
+    amazon.com.mx give.
+    """
+
+
+class AmazonOffersListRecordFastestDelivery(TypedDict):
+    """A faster delivery Amazon offers beside it, its price chosen at checkout; null when it offers
+    none.
+    """
+
+    text: Optional[str]
+    """As Amazon writes it (Or fastest delivery December 22 - 24)."""
+    earliest_date: Optional[str]
+    """Its first day, as `delivery`'s."""
+    latest_date: Optional[str]
+    """Its last day."""
+    order_within_minutes: Optional[int]
+    """How long is left to order for it, in minutes."""
+
+
+class AmazonOffersListRecordInternationalShippingFee(TypedDict):
+    """The shipping Amazon shows beside the price (+ R$ 8,90), as it shows it: on amazon.com.br the
+    delivery's fee again; on amazon.com.mx beside offers whose delivery said FREE (17/12), both
+    given as Amazon shows them. Null when it shows none.
+    """
+
+    amount: float
+    currency: str
+    """ISO 4217, as `price`."""
+
+
+class AmazonOffersListRecordInternational(TypedDict):
+    """What Amazon says of an offer shipped from abroad to `country`: most of amazon.com.br's and
+    amazon.com.mx's offers of a US book on 17/12, every offer on amazon.sg. Null for an offer it
+    does not mark so.
+    """
+
+    origin: Optional[str]
+    """Where it ships from, in Amazon's words (Origem do envio Estados Unidos.); null when Amazon
+    does not say it.
+    """
+    notices: List[str]
+    """Amazon's notices on the import, each in its words, in its order: its badge (Os tributos de
+    importação estão incluídos. Você não terá custos extras.), each line of its note on
+    international products (Manufacturer warranty may not apply.), the import's terms, the
+    shipping it adds (+ $98.40 de envío. Pueden aplicar cargos de importación); [] when it says
+    only where the offer ships from.
+    """
+    shipping_fee: Optional[AmazonOffersListRecordInternationalShippingFee]
+    """The shipping Amazon shows beside the price (+ R$ 8,90), as it shows it: on amazon.com.br the
+    delivery's fee again; on amazon.com.mx beside offers whose delivery said FREE (17/12), both
+    given as Amazon shows them. Null when it shows none.
+    """
+
+
+class AmazonOffersListRecordProductRating(TypedDict):
+    """Its buyers' rating; null when it has none."""
+
+    value: float
+    """Its stars, to a tenth (4.8)."""
+    scale: Literal[5]
+    count: Optional[int]
+    """How many ratings it counts."""
+
+
+class AmazonOffersListRecordProduct(TypedDict):
+    """The product offered, the same in every record of a list."""
+
+    asin: str
+    """Its ASIN."""
+    title: Optional[str]
+    """Its title on the site read."""
+    format: Optional[str]
+    """The format or edition offered, in the site's language (Hardcover, Poche, ハードカバー); null for a
+    product without one.
+    """
+    image_url: Optional[str]
+    """Its main image."""
+    rating: Optional[AmazonOffersListRecordProductRating]
+    """Its buyers' rating; null when it has none."""
+    url: str
+    """Its page on the site read."""
+
+
+class AmazonOffersListRecordIds(TypedDict):
+    offer_listing_id: str
+    """The offer's id again."""
+    asin: str
+    """The product's ASIN again."""
+    seller_id: Optional[str]
+    """The seller's id again."""
+
+
+class AmazonOffersListRecord(TypedDict):
+    """A record of ``amazon/offers/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["offer"]
+    """The kind of record: one seller's offer of a product."""
+    id: str
+    """Amazon's id of the offer (its offer listing id), the one its Add to Cart sends. Amazon
+    writes it anew at each reading: the same offer read twice, a minute apart, had two ids
+    (17/12). It names the offer within an answer; to follow an offer from one reading to the
+    next, match `seller.id`, `condition` and `price`.
+    """
+    position: int
+    """Its place in the list, across pages: the buy box's offer first when Amazon features one,
+    then the others cheapest first with their delivery, Amazon's order. A next page goes on from
+    the last (12 after a first page of 11). Amazon's list moves as offers sell and come: pages
+    read minutes apart can give an offer twice, or miss one, at their edge.
+    """
+    is_buy_box: bool
+    """The offer the product's page features beside its price (the buy box: Add to Cart, Buy Now),
+    shown above the others; false for every other offer. Some lists feature none: every offer is
+    then false (Atomic Habits on amazon.com, 17/12).
+    """
+    price: AmazonOffersListRecordPrice
+    unit_price: Optional[AmazonOffersListRecordUnitPrice]
+    """The price per unit Amazon shows under the price for some products ($0.32 / count for a pack
+    of 48 batteries); null for most (books).
+    """
+    list_price: Optional[AmazonOffersListRecordListPrice]
+    """The price Amazon shows struck through beside it; null when it shows none (most used offers)."""
+    savings_percent: Optional[int]
+    """How much under `list_price` the offer is, in percent, as Amazon rounds it (63 for 10.00
+    against 27.00); null without a list price.
+    """
+    points: Optional[AmazonOffersListRecordPoints]
+    """Amazon Points a buyer earns with it, as amazon.co.jp shows them under the price (43ポイント
+    (1%)); null on the other sites, and for offers without.
+    """
+    condition: AmazonOffersListRecordCondition
+    seller: AmazonOffersListRecordSeller
+    ships_from: Optional[str]
+    """Who ships it, as Amazon writes it: Amazon (Amazon.com) or the seller."""
+    is_fulfilled_by_amazon: bool
+    """Amazon stores and ships it, for its seller (Fulfilled by Amazon) or as the seller; false
+    when the seller ships it.
+    """
+    delivery: Optional[AmazonOffersListRecordDelivery]
+    """The delivery Amazon promises for it to a buyer in `country`. Where Amazon cannot deliver the
+    offer there, its words alone (Sorry, your selected delivery location is beyond seller's
+    shipping coverage for this item. ...: 9 of amazon.com.au's 11 offers of a US book, 17/12),
+    every other value null. Null when Amazon says nothing of it.
+    """
+    fastest_delivery: Optional[AmazonOffersListRecordFastestDelivery]
+    """A faster delivery Amazon offers beside it, its price chosen at checkout; null when it offers
+    none.
+    """
+    international: Optional[AmazonOffersListRecordInternational]
+    """What Amazon says of an offer shipped from abroad to `country`: most of amazon.com.br's and
+    amazon.com.mx's offers of a US book on 17/12, every offer on amazon.sg. Null for an offer it
+    does not mark so.
+    """
+    max_quantity: Optional[int]
+    """The most of it a buyer can add to their cart (1 for most used copies, 30 for most new ones,
+    100 at most on 17/12).
+    """
+    product: AmazonOffersListRecordProduct
+    """The product offered, the same in every record of a list."""
+    ids: AmazonOffersListRecordIds
+    source_url: str
+    """The product's page on the site read, where a person opens these offers (Other sellers on
+    Amazon).
+    """
+    observed_at: str
+    """When they were read, UTC."""
 
 
 # -- bienici/listings/get
@@ -8359,10 +8747,13 @@ class _GoogleMapsReviewsListOptionsRequired(TypedDict):
     place: str
     """The place: its Google place id (ChIJ..., the `id` google_maps/places/search and places/get
     return), its cid (`ids.cid`, the number in a maps?cid= link), its feature id
-    (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps as the browser shows
-    it. A short link (maps.app.goo.gl) is not taken: open it and copy the page's link. With only
-    a name, get the place with google_maps/places/get first (1 credit). Examples:
-    "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+    (`ids.feature_id`, 0x...:0x...), the link of its page on Google Maps as the browser shows
+    it, or the link the Share button of that page gives (https://maps.app.goo.gl/..., or an
+    older https://goo.gl/maps/...). A share link of directions, a search, a dropped pin or a
+    saved list names no place and is refused (`invalid_options`); so is a plus code (CWC8+R9
+    Mountain View), a location rather than a place. With only a name, get the place with
+    google_maps/places/get first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do",
+    "15777584755905447489", "https://maps.app.goo.gl/euzX1SnqpRpKDqqVA".
     """
 
 
@@ -8728,7 +9119,7 @@ class GoogleShoppingProductsSearchOptions(TypedDict, total=False):
     """A Google Shopping search as the browser shows it once set up (the Shopping tab, `udm=28`;
     its filters, sort and price range kept as they are written, `shoprs`, `tbs`). What only
     marks a visit (`sei`, `ved`, `biw`...) is left out. Its `hl` and `gl` say the language and
-    the country; without them Google picks the country of the IP, the US. Give `query` or `url`.
+    the country; without them Google picks its default country, the US. Give `query` or `url`.
     Examples: "https://www.google.com/search?q=office+chair&udm=28&hl=en&gl=us".
     """
     language: str
@@ -10606,8 +10997,8 @@ class LacentraleListingsGetRecordSeller(TypedDict):
     """
     whatsapp_phone: Optional[LacentraleListingsGetRecordSellerWhatsappPhone]
     phones: List[LacentraleListingsGetRecordSellerPhonesItem]
-    """Public phone numbers decoded from the page. Includes both displayed and forwarded numbers
-    when supplied.
+    """The seller's public phone numbers, as the listing gives them. Includes both displayed and
+    forwarded numbers when supplied.
     """
     services: List[Optional[str]]
     presentation: Optional[str]
@@ -10826,14 +11217,14 @@ class LacentraleListingsSearchRecordSellerPhonesItem(TypedDict):
     number: Optional[str]
     """Phone in international format when recognisable."""
     as_written: str
-    """Public phone as supplied, decoded from displayPhone1/2."""
+    """The public phone as the listing writes it."""
 
 
 class LacentraleListingsSearchRecordSellerSourcePhonesItem(TypedDict):
     number: Optional[str]
     """Phone in international format when recognisable."""
     as_written: str
-    """The phone as supplied, decoded from sourcePhone1/2."""
+    """The phone as the listing writes it."""
 
 
 class LacentraleListingsSearchRecordSeller(TypedDict):
@@ -18570,8 +18961,8 @@ class RedditPostsListRecordAuthor(TypedDict):
     url: Optional[str]
     """Its profile on reddit.com; null for a deleted account."""
     avatar_url: Optional[str]
-    """Its avatar as the feed shows it, 64 pixels. A user's list shows it on the posts on their own
-    profile only (null on the others, which show the subreddit's icon: `subreddit.icon_url`).
+    """Its avatar, 64 pixels. In a user's list, a post in a subreddit can come without it (null),
+    Reddit showing the subreddit's icon there (`subreddit.icon_url`).
     """
 
 
@@ -18641,8 +19032,8 @@ class RedditPostsListRecordCrosspostOfAuthor(TypedDict):
     url: Optional[str]
     """Its profile on reddit.com; null for a deleted account."""
     avatar_url: Optional[str]
-    """Its avatar as the feed shows it, 64 pixels. A user's list shows it on the posts on their own
-    profile only (null on the others, which show the subreddit's icon: `subreddit.icon_url`).
+    """Its avatar, 64 pixels. In a user's list, a post in a subreddit can come without it (null),
+    Reddit showing the subreddit's icon there (`subreddit.icon_url`).
     """
 
 
@@ -24366,12 +24757,11 @@ class WebsitesContactsGetRecord(TypedDict):
     domain: str
     """The site's registrable domain: acme.com for https://www.acme.com/."""
     emails: List[WebsitesContactsGetRecordEmailsItem]
-    """Every address the pages show: their mailto links (those a site builder keeps in the page's
-    scripts too), the addresses Cloudflare hides from bots (decoded), their schema.org data and
-    their text (name [at] acme.com read too); any other address inside a page's scripts, only on
-    the site's own domain; never a theme's sample (info@yourcompany.com), nor, in a page's text,
-    a made-up company's in a product's demo (sales@acme.com, a .test domain) unless the site is
-    that company's.
+    """Every address the pages show a visitor: their mailto links (those a site builder keeps in
+    the page's scripts too), their schema.org data and their text (name [at] acme.com read too);
+    any other address inside a page's scripts, only on the site's own domain; never a theme's
+    sample (info@yourcompany.com), nor, in a page's text, a made-up company's in a product's
+    demo (sales@acme.com, a .test domain) unless the site is that company's.
     """
     phones: List[WebsitesContactsGetRecordPhonesItem]
     """The numbers the pages give to call: their tel: links (those a site builder keeps in the
@@ -28339,8 +28729,8 @@ class YoutubeChannelsGetRecord(TypedDict):
     links: List[YoutubeChannelsGetRecordLinksItem]
     """The links the About lists, in its order: the channel's website, its socials."""
     has_business_email: bool
-    """Whether the channel gives a business email in its About. YouTube shows the email signed in
-    only, behind a reCAPTCHA: the email itself is not given.
+    """Whether the channel gives a business email in its About. YouTube shows the email only to a
+    signed-in visitor who asks for it: the email itself is not given.
     """
     keywords: List[str]
     """The keywords the channel set, one by one."""
@@ -30362,6 +30752,124 @@ class _AirbnbReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[AirbnbReviewsListRecord]", records)
+
+
+class _AmazonOffersListOperation:
+    """``amazon/offers/list``: Every seller of an Amazon product and their offer, 10 a page, with
+    its price, condition, seller and rating, who ships it, the delivery promised and its fee,
+    and which offer holds the buy box.
+    """
+
+    operation = "amazon/offers/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonOffersListOptionsCountry] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[AmazonOffersListRecord]":
+        """Every seller of an Amazon product and their offer, 10 a page, with its price, condition,
+        seller and rating, who ships it, the delivery promised and its fee, and which offer
+        holds the buy box.
+
+        Args:
+            product: The product's ASIN, the 10 capital letters and digits Amazon names it by
+                (B0D1XD1ZV3; a book's ASIN is its ISBN-10, 0735211299). It is in the link of the
+                product's page, after /dp/ (https://www.amazon.com/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records (`asin`). A link is not read: give the ASIN it
+                holds. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the offers on, by its country (ISO 3166-1): US
+                amazon.com, CA amazon.ca, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP
+                amazon.co.jp, AU amazon.com.au... The offers are those a buyer in this country sees
+                there: sellers who do not ship to it are left out, and the delivery promises and
+                fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
+                delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
+                on amazon.sa. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product and country it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first offer.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``AmazonOffersListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/offers/list
+        """
+        run = self._client.run(
+            "amazon/offers/list",
+            _options({"product": product, "country": country, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[AmazonOffersListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonOffersListOptionsCountry] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[AmazonOffersListRecord]":
+        """Every page's records of ``amazon/offers/list``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            product: The product's ASIN, the 10 capital letters and digits Amazon names it by
+                (B0D1XD1ZV3; a book's ASIN is its ISBN-10, 0735211299). It is in the link of the
+                product's page, after /dp/ (https://www.amazon.com/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records (`asin`). A link is not read: give the ASIN it
+                holds. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the offers on, by its country (ISO 3166-1): US
+                amazon.com, CA amazon.ca, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP
+                amazon.co.jp, AU amazon.com.au... The offers are those a buyer in this country sees
+                there: sellers who do not ship to it are left out, and the delivery promises and
+                fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
+                delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
+                on amazon.sa. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product and country it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first offer.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "amazon/offers/list",
+            _options({"product": product, "country": country, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[AmazonOffersListRecord]", records)
 
 
 class _BieniciListingsGetOperation:
@@ -32711,10 +33219,14 @@ class _GoogleMapsReviewsListOperation:
         Args:
             place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
                 and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
-                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
-                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
-                copy the page's link. With only a name, get the place with google_maps/places/get
-                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+                feature id (`ids.feature_id`, 0x...:0x...), the link of its page on Google Maps as
+                the browser shows it, or the link the Share button of that page gives
+                (https://maps.app.goo.gl/..., or an older https://goo.gl/maps/...). A share link of
+                directions, a search, a dropped pin or a saved list names no place and is refused
+                (`invalid_options`); so is a plus code (CWC8+R9 Mountain View), a location rather
+                than a place. With only a name, get the place with google_maps/places/get first (1
+                credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489",
+                "https://maps.app.goo.gl/euzX1SnqpRpKDqqVA".
             sort: The order Google Maps offers: newest first, most relevant (its own), highest
                 rating first, lowest first. `newest` is the order that reaches every review of a
                 place; Google stops the others after about 1,500. Default: "newest".
@@ -32768,10 +33280,14 @@ class _GoogleMapsReviewsListOperation:
         Args:
             place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
                 and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
-                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
-                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
-                copy the page's link. With only a name, get the place with google_maps/places/get
-                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+                feature id (`ids.feature_id`, 0x...:0x...), the link of its page on Google Maps as
+                the browser shows it, or the link the Share button of that page gives
+                (https://maps.app.goo.gl/..., or an older https://goo.gl/maps/...). A share link of
+                directions, a search, a dropped pin or a saved list names no place and is refused
+                (`invalid_options`); so is a plus code (CWC8+R9 Mountain View), a location rather
+                than a place. With only a name, get the place with google_maps/places/get first (1
+                credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489",
+                "https://maps.app.goo.gl/euzX1SnqpRpKDqqVA".
             sort: The order Google Maps offers: newest first, most relevant (its own), highest
                 rating first, lowest first. `newest` is the order that reaches every review of a
                 place; Google stops the others after about 1,500. Default: "newest".
@@ -32978,8 +33494,8 @@ class _GoogleShoppingProductsSearchOperation:
             url: A Google Shopping search as the browser shows it once set up (the Shopping tab,
                 `udm=28`; its filters, sort and price range kept as they are written, `shoprs`,
                 `tbs`). What only marks a visit (`sei`, `ved`, `biw`...) is left out. Its `hl` and
-                `gl` say the language and the country; without them Google picks the country of the
-                IP, the US. Give `query` or `url`. Examples:
+                `gl` say the language and the country; without them Google picks its default
+                country, the US. Give `query` or `url`. Examples:
                 "https://www.google.com/search?q=office+chair&udm=28&hl=en&gl=us".
             language: The language of Google's words (badges, delivery, returns), with `query`,
                 as Google's `hl`. Default: "en". Examples: "en".
@@ -33047,8 +33563,8 @@ class _GoogleShoppingProductsSearchOperation:
             url: A Google Shopping search as the browser shows it once set up (the Shopping tab,
                 `udm=28`; its filters, sort and price range kept as they are written, `shoprs`,
                 `tbs`). What only marks a visit (`sei`, `ved`, `biw`...) is left out. Its `hl` and
-                `gl` say the language and the country; without them Google picks the country of the
-                IP, the US. Give `query` or `url`. Examples:
+                `gl` say the language and the country; without them Google picks its default
+                country, the US. Give `query` or `url`. Examples:
                 "https://www.google.com/search?q=office+chair&udm=28&hl=en&gl=us".
             language: The language of Google's words (badges, delivery, returns), with `query`,
                 as Google's `hl`. Default: "en". Examples: "en".
@@ -42374,6 +42890,24 @@ class _AirbnbSource:
         self.reviews = _AirbnbReviewsResource(client)
 
 
+class _AmazonOffersResource:
+    """``amazon/offers/...``"""
+
+    list: _AmazonOffersListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _AmazonOffersListOperation(client)
+
+
+class _AmazonSource:
+    """The operations on ``amazon``."""
+
+    offers: _AmazonOffersResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.offers = _AmazonOffersResource(client)
+
+
 class _BieniciListingsResource:
     """``bienici/listings/...``"""
 
@@ -43352,6 +43886,7 @@ class SyncOperations:
     """The typed operations of ``Lobstr``, one attribute per source."""
 
     airbnb: _AirbnbSource
+    amazon: _AmazonSource
     bienici: _BieniciSource
     booking: _BookingSource
     expedia: _ExpediaSource
@@ -43383,6 +43918,7 @@ class SyncOperations:
     def _init_operations(self) -> None:
         client = cast("Lobstr", self)
         self.airbnb = _AirbnbSource(client)
+        self.amazon = _AmazonSource(client)
         self.bienici = _BieniciSource(client)
         self.booking = _BookingSource(client)
         self.expedia = _ExpediaSource(client)
@@ -43783,6 +44319,124 @@ class _AsyncAirbnbReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[AirbnbReviewsListRecord]", records)
+
+
+class _AsyncAmazonOffersListOperation:
+    """``amazon/offers/list``: Every seller of an Amazon product and their offer, 10 a page, with
+    its price, condition, seller and rating, who ships it, the delivery promised and its fee,
+    and which offer holds the buy box.
+    """
+
+    operation = "amazon/offers/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonOffersListOptionsCountry] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[AmazonOffersListRecord]":
+        """Every seller of an Amazon product and their offer, 10 a page, with its price, condition,
+        seller and rating, who ships it, the delivery promised and its fee, and which offer
+        holds the buy box.
+
+        Args:
+            product: The product's ASIN, the 10 capital letters and digits Amazon names it by
+                (B0D1XD1ZV3; a book's ASIN is its ISBN-10, 0735211299). It is in the link of the
+                product's page, after /dp/ (https://www.amazon.com/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records (`asin`). A link is not read: give the ASIN it
+                holds. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the offers on, by its country (ISO 3166-1): US
+                amazon.com, CA amazon.ca, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP
+                amazon.co.jp, AU amazon.com.au... The offers are those a buyer in this country sees
+                there: sellers who do not ship to it are left out, and the delivery promises and
+                fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
+                delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
+                on amazon.sa. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product and country it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first offer.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``AmazonOffersListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/offers/list
+        """
+        run = await self._client.run(
+            "amazon/offers/list",
+            _options({"product": product, "country": country, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[AmazonOffersListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonOffersListOptionsCountry] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[AmazonOffersListRecord]":
+        """Every page's records of ``amazon/offers/list`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            product: The product's ASIN, the 10 capital letters and digits Amazon names it by
+                (B0D1XD1ZV3; a book's ASIN is its ISBN-10, 0735211299). It is in the link of the
+                product's page, after /dp/ (https://www.amazon.com/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records (`asin`). A link is not read: give the ASIN it
+                holds. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the offers on, by its country (ISO 3166-1): US
+                amazon.com, CA amazon.ca, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP
+                amazon.co.jp, AU amazon.com.au... The offers are those a buyer in this country sees
+                there: sellers who do not ship to it are left out, and the delivery promises and
+                fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
+                delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
+                on amazon.sa. Default: "US".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product and country it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first offer.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "amazon/offers/list",
+            _options({"product": product, "country": country, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[AmazonOffersListRecord]", records)
 
 
 class _AsyncBieniciListingsGetOperation:
@@ -46132,10 +46786,14 @@ class _AsyncGoogleMapsReviewsListOperation:
         Args:
             place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
                 and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
-                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
-                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
-                copy the page's link. With only a name, get the place with google_maps/places/get
-                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+                feature id (`ids.feature_id`, 0x...:0x...), the link of its page on Google Maps as
+                the browser shows it, or the link the Share button of that page gives
+                (https://maps.app.goo.gl/..., or an older https://goo.gl/maps/...). A share link of
+                directions, a search, a dropped pin or a saved list names no place and is refused
+                (`invalid_options`); so is a plus code (CWC8+R9 Mountain View), a location rather
+                than a place. With only a name, get the place with google_maps/places/get first (1
+                credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489",
+                "https://maps.app.goo.gl/euzX1SnqpRpKDqqVA".
             sort: The order Google Maps offers: newest first, most relevant (its own), highest
                 rating first, lowest first. `newest` is the order that reaches every review of a
                 place; Google stops the others after about 1,500. Default: "newest".
@@ -46189,10 +46847,14 @@ class _AsyncGoogleMapsReviewsListOperation:
         Args:
             place: The place: its Google place id (ChIJ..., the `id` google_maps/places/search
                 and places/get return), its cid (`ids.cid`, the number in a maps?cid= link), its
-                feature id (`ids.feature_id`, 0x...:0x...), or the link of its page on Google Maps
-                as the browser shows it. A short link (maps.app.goo.gl) is not taken: open it and
-                copy the page's link. With only a name, get the place with google_maps/places/get
-                first (1 credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489".
+                feature id (`ids.feature_id`, 0x...:0x...), the link of its page on Google Maps as
+                the browser shows it, or the link the Share button of that page gives
+                (https://maps.app.goo.gl/..., or an older https://goo.gl/maps/...). A share link of
+                directions, a search, a dropped pin or a saved list names no place and is refused
+                (`invalid_options`); so is a plus code (CWC8+R9 Mountain View), a location rather
+                than a place. With only a name, get the place with google_maps/places/get first (1
+                credit). Examples: "ChIJ39Y-tdg1fYcRQcZcBb499do", "15777584755905447489",
+                "https://maps.app.goo.gl/euzX1SnqpRpKDqqVA".
             sort: The order Google Maps offers: newest first, most relevant (its own), highest
                 rating first, lowest first. `newest` is the order that reaches every review of a
                 place; Google stops the others after about 1,500. Default: "newest".
@@ -46399,8 +47061,8 @@ class _AsyncGoogleShoppingProductsSearchOperation:
             url: A Google Shopping search as the browser shows it once set up (the Shopping tab,
                 `udm=28`; its filters, sort and price range kept as they are written, `shoprs`,
                 `tbs`). What only marks a visit (`sei`, `ved`, `biw`...) is left out. Its `hl` and
-                `gl` say the language and the country; without them Google picks the country of the
-                IP, the US. Give `query` or `url`. Examples:
+                `gl` say the language and the country; without them Google picks its default
+                country, the US. Give `query` or `url`. Examples:
                 "https://www.google.com/search?q=office+chair&udm=28&hl=en&gl=us".
             language: The language of Google's words (badges, delivery, returns), with `query`,
                 as Google's `hl`. Default: "en". Examples: "en".
@@ -46468,8 +47130,8 @@ class _AsyncGoogleShoppingProductsSearchOperation:
             url: A Google Shopping search as the browser shows it once set up (the Shopping tab,
                 `udm=28`; its filters, sort and price range kept as they are written, `shoprs`,
                 `tbs`). What only marks a visit (`sei`, `ved`, `biw`...) is left out. Its `hl` and
-                `gl` say the language and the country; without them Google picks the country of the
-                IP, the US. Give `query` or `url`. Examples:
+                `gl` say the language and the country; without them Google picks its default
+                country, the US. Give `query` or `url`. Examples:
                 "https://www.google.com/search?q=office+chair&udm=28&hl=en&gl=us".
             language: The language of Google's words (badges, delivery, returns), with `query`,
                 as Google's `hl`. Default: "en". Examples: "en".
@@ -55795,6 +56457,24 @@ class _AsyncAirbnbSource:
         self.reviews = _AsyncAirbnbReviewsResource(client)
 
 
+class _AsyncAmazonOffersResource:
+    """``amazon/offers/...``"""
+
+    list: _AsyncAmazonOffersListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncAmazonOffersListOperation(client)
+
+
+class _AsyncAmazonSource:
+    """The operations on ``amazon``."""
+
+    offers: _AsyncAmazonOffersResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.offers = _AsyncAmazonOffersResource(client)
+
+
 class _AsyncBieniciListingsResource:
     """``bienici/listings/...``"""
 
@@ -56773,6 +57453,7 @@ class AsyncOperations:
     """The typed operations of ``AsyncLobstr``, one attribute per source."""
 
     airbnb: _AsyncAirbnbSource
+    amazon: _AsyncAmazonSource
     bienici: _AsyncBieniciSource
     booking: _AsyncBookingSource
     expedia: _AsyncExpediaSource
@@ -56804,6 +57485,7 @@ class AsyncOperations:
     def _init_operations(self) -> None:
         client = cast("AsyncLobstr", self)
         self.airbnb = _AsyncAirbnbSource(client)
+        self.amazon = _AsyncAmazonSource(client)
         self.bienici = _AsyncBieniciSource(client)
         self.booking = _AsyncBookingSource(client)
         self.expedia = _AsyncExpediaSource(client)
