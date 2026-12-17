@@ -1025,6 +1025,7 @@ __all__ = [
     "RedditCommentsListRecordIds",
     "RedditCommentsListRecordPost",
     "RedditCommentsListRecordSubreddit",
+    "RedditCommentsListRecordTextImagesItem",
     "RedditPostsGetOptions",
     "RedditPostsGetRecord",
     "RedditPostsGetRecordAuthor",
@@ -17845,37 +17846,57 @@ class RealtorListingsSearchRecord(TypedDict):
 RedditCommentsListOptionsSort = Literal["best", "top", "new", "controversial", "old", "qa"]
 
 
-class _RedditCommentsListOptionsRequired(TypedDict):
+class RedditCommentsListOptions(TypedDict, total=False):
+    """The options of ``reddit/comments/list``."""
+
     post: str
-    """The post: its page on Reddit (https://www.reddit.com/r/IAmA/comments/z1c9z/...,
-    old.reddit.com and redd.it links too, or a comment's link under it), its id (z1c9z, the part
-    after /comments/ in its address), or Reddit's full id for it (t3_z1c9z). A share link
-    (/s/...) does not say its post: open it and pass the address it leads to. Examples:
+    """The post whose comments to list: its page on Reddit
+    (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links too, or
+    a comment's link under it), its id (z1c9z, the part after /comments/ in its address), or
+    Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say its post: open it and
+    pass the address it leads to. Pass `post` or `user`, one of the two. Examples:
     "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
     "z1c9z".
     """
-
-
-class RedditCommentsListOptions(_RedditCommentsListOptionsRequired, total=False):
-    """The options of ``reddit/comments/list``."""
-
+    user: str
+    """The Reddit user whose comments to list, newest first: their name (spez), u/<name>, or the
+    address of their profile (https://www.reddit.com/user/spez/, its comments/ page,
+    old.reddit.com's), as a comment's `author.username` gives it. The list is the comments their
+    profile shows visitors: a user who hides them answers `user_comments_hidden`. Pass `post` or
+    `user`, one of the two. Examples: "spez", "u/spez",
+    "https://www.reddit.com/user/spez/comments/".
+    """
     sort: RedditCommentsListOptionsSort
-    """The order of the comments, as Reddit's sort menu: best, Reddit's own, as a post opens; top,
-    the highest score first; new, the latest first; controversial, the most disputed first; old,
-    the earliest first; qa, Q&A: the threads its author answered first. A thread's replies
-    follow the same order under it. Default: "best".
+    """The order of a post's comments, as Reddit's sort menu: best, Reddit's own, as a post opens;
+    top, the highest score first; new, the latest first; controversial, the most disputed first;
+    old, the earliest first; qa, Q&A: the threads its author answered first. A thread's replies
+    follow the same order under it. A user's comments come newest first: with `user`, `sort` is
+    new or left out (`invalid_options`). Default: "best".
     """
     cursor: str
-    """Where to go on, from `next` in an answer, as it is: opaque, and only for the post and sort
-    it was given with (otherwise `invalid_cursor`).
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the post and sort,
+    or the user, it was given with (otherwise `invalid_cursor`).
     """
+
+
+class RedditCommentsListRecordTextImagesItem(TypedDict):
+    id: Optional[str]
+    """The image's id in the text's Markdown (giphy|wjuXuDSQU0sOfJIHS1)."""
+    url: Optional[str]
+    """The image as Reddit serves it; width and height are its own."""
+    mime_type: Optional[str]
+    """As Reddit writes it: image/gif, image/png... Null in a user's list."""
+    width: Optional[int]
+    height: Optional[int]
 
 
 class RedditCommentsListRecordAuthor(TypedDict):
     """Who wrote it, as reddit/posts/get gives a post's author; null when Reddit gives no one (a
     removed comment). Read `status` to know whether the account is active, deleted or
     unavailable: a deleted account has no username, and only an active account comes with its
-    profile.
+    profile. In a user's list, the user: their id, their name as Reddit writes it
+    (AgentSearchEngine, whatever the case `user` gave), `status` and profile's page; the rest of
+    their profile null.
     """
 
     id: Optional[str]
@@ -17910,7 +17931,9 @@ class RedditCommentsListRecordAuthor(TypedDict):
 
 
 class RedditCommentsListRecordAuthorBadge(TypedDict):
-    """The achievement Reddit shows beside its author in this subreddit; null for none."""
+    """The achievement Reddit shows beside its author in this subreddit; null for none, and in a
+    user's list, which does not show it.
+    """
 
     label: str
     """Top 1% Commenter."""
@@ -17919,7 +17942,7 @@ class RedditCommentsListRecordAuthorBadge(TypedDict):
 
 class RedditCommentsListRecordAuthorFlair(TypedDict):
     """The flair its author wears in this subreddit (u/PresidentObama's Obama in r/IAmA); null when
-    none.
+    none, and in a user's list.
     """
 
     text: Optional[str]
@@ -17933,44 +17956,53 @@ class RedditCommentsListRecordAuthorFlair(TypedDict):
 
 
 class RedditCommentsListRecordPost(TypedDict):
-    """The post it is under."""
+    """The post it is under. In a user's list, its id, title and page; its count and flags null,
+    which the list does not give (reddit/posts/get gives them).
+    """
 
     id: str
     """Reddit's full id for the post (t3_z1c9z)."""
     title: Optional[str]
     url: Optional[str]
-    """The post's page on Reddit."""
+    """The post's page on Reddit. In a user's list, by its id
+    (https://www.reddit.com/r/<subreddit>/comments/<id>/, or
+    https://www.reddit.com/comments/<id>/ for a post on a user's profile or since deleted).
+    """
     comment_count: Optional[int]
     """Its comments as Reddit counts them, as reddit/posts/get gives it. It can be more than this
     list gives: comments deleted or removed without replies are counted and not listed (65
-    counted, 58 listed, 15/12).
+    counted, 58 listed, 15/12). Null in a user's list.
     """
-    is_locked: bool
-    """No new comment can be posted under it."""
-    is_nsfw: bool
-    """Marked for adults (NSFW)."""
+    is_locked: Optional[bool]
+    """No new comment can be posted under it; null in a user's list."""
+    is_nsfw: Optional[bool]
+    """Marked for adults (NSFW); null in a user's list."""
 
 
 class RedditCommentsListRecordSubreddit(TypedDict):
-    """The subreddit the post is in; null for a post on a user's profile."""
+    """The subreddit the post is in; null for a post on a user's profile, and in a user's list for
+    a post since deleted, whose subreddit it does not name. In a user's list, its name and page;
+    its id and quarantine null.
+    """
 
-    id: str
-    """Reddit's full id for it (t5_2qzb6)."""
+    id: Optional[str]
+    """Reddit's full id for it (t5_2qzb6); null in a user's list."""
     name: Optional[str]
     """IAmA, after r/."""
     url: Optional[str]
-    is_quarantined: bool
-    """Reddit quarantined it."""
+    is_quarantined: Optional[bool]
+    """Reddit quarantined it; null in a user's list."""
 
 
 class RedditCommentsListRecordIds(TypedDict):
     comment_id: str
     post_id: str
-    parent_id: str
+    parent_id: Optional[str]
     """What it answers: the post (t3_...) for a comment on the post, or the comment it replies to
-    (t1_...).
+    (t1_...). Null in a user's list, which does not say it.
     """
     subreddit_id: Optional[str]
+    """Null in a user's list."""
     author_id: Optional[str]
 
 
@@ -17982,78 +18014,116 @@ class RedditCommentsListRecord(TypedDict):
     id: str
     """Reddit's full id for the comment (t1_c60o0iw)."""
     position: int
-    """Its place in the list, from 1, page after page (the folded replies after the comments)."""
-    depth: int
-    """0 for a comment on the post, 1 for a reply to it, 2 for a reply to that reply, and so on."""
+    """Its place in the list, from 1, page after page: in a post's list, the folded replies after
+    the comments; in a user's list, newest first.
+    """
+    depth: Optional[int]
+    """0 for a comment on the post, 1 for a reply to it, 2 for a reply to that reply, and so on.
+    Null in a user's list, which does not say where in its thread a comment is.
+    """
     text: Optional[str]
     """The comment as its author wrote it, in Reddit's Markdown; null for a comment Reddit gives
-    without its text (a removed one, `is_removed`).
+    without its text (a removed one, `is_removed`). An image or a GIF in it is written
+    ![gif](<id>), its id one of text_images'. Null in a user's list, which gives its first 300
+    characters (`text_preview`): for the whole, list its post's comments (`post` set to its
+    `post.url`) and find its `id`.
     """
+    text_preview: Optional[str]
+    """In a user's list, the comment's first 300 characters, without its line breaks and
+    formatting, as their profile lists it: a longer comment is cut there. Null in a post's list,
+    whose `text` holds it whole.
+    """
+    text_images: List[RedditCommentsListRecordTextImagesItem]
+    """The images and GIFs placed in its text, in the text's order; empty when it has none."""
     language: Optional[str]
-    """Its language as Reddit detects it (en); null when Reddit cannot tell (a word or two)."""
+    """Its language as Reddit detects it (en); null when Reddit cannot tell (a word or two), and in
+    a user's list, which does not say it.
+    """
     created_at: Optional[str]
     """When it was written, UTC, to the millisecond."""
     edited_at: Optional[str]
-    """When its author last edited it, UTC; null if never."""
+    """When its author last edited it, UTC; null if never, and in a user's list, which does not say
+    it.
+    """
     score: Optional[int]
     """Its score, upvotes less downvotes, as Reddit shows it; null for a deleted comment."""
     is_score_hidden: Optional[bool]
     """Its subreddit hides comments' scores for now (a new comment's, for a while); null for a
-    deleted comment.
+    deleted comment and in a user's list.
     """
     replies_count: Optional[int]
-    """Its replies at every depth below it, as Reddit counts them (a reply to a reply counts)."""
+    """Its replies at every depth below it, as Reddit counts them (a reply to a reply counts); null
+    in a user's list, which does not count them.
+    """
     author: Optional[RedditCommentsListRecordAuthor]
     """Who wrote it, as reddit/posts/get gives a post's author; null when Reddit gives no one (a
     removed comment). Read `status` to know whether the account is active, deleted or
     unavailable: a deleted account has no username, and only an active account comes with its
-    profile.
+    profile. In a user's list, the user: their id, their name as Reddit writes it
+    (AgentSearchEngine, whatever the case `user` gave), `status` and profile's page; the rest of
+    their profile null.
     """
     author_badge: Optional[RedditCommentsListRecordAuthorBadge]
-    """The achievement Reddit shows beside its author in this subreddit; null for none."""
+    """The achievement Reddit shows beside its author in this subreddit; null for none, and in a
+    user's list, which does not show it.
+    """
     author_flair: Optional[RedditCommentsListRecordAuthorFlair]
     """The flair its author wears in this subreddit (u/PresidentObama's Obama in r/IAmA); null when
-    none.
+    none, and in a user's list.
     """
     distinguished_as: Optional[str]
     """Its author speaks in an office, as Reddit marks it: moderator, admin; null for anyone's
-    comment.
+    comment, and in a user's list, which does not say it.
     """
     is_op: Optional[bool]
-    """Its author is the post's (OP); null for a deleted comment."""
+    """Its author is the post's (OP); null for a deleted comment and in a user's list."""
     is_stickied: Optional[bool]
     """Pinned at the top of the post's comments by its subreddit's moderators; null for a deleted
-    comment.
+    comment and in a user's list.
     """
     is_locked: Optional[bool]
-    """No one can reply to it any more; null for a deleted comment."""
+    """No one can reply to it any more; null for a deleted comment and in a user's list."""
     is_archived: Optional[bool]
-    """Too old to be replied to or voted on; null for a deleted comment."""
+    """Too old to be replied to or voted on; null for a deleted comment and in a user's list."""
     is_removed: Optional[bool]
     """Removed by the subreddit's moderators: it keeps its place, its date, its score and its
-    replies, without its author or text; null for a deleted comment.
+    replies, without its author or text; null for a deleted comment and in a user's list.
     """
     removed_by: Optional[str]
     """Who took it down, as Reddit says it: moderator, or deleted (its author deleted it); null
-    when it is up.
+    when it is up, and in a user's list.
     """
     is_deleted: bool
     """Its author deleted it: it keeps its place, its date and its replies, without its text,
-    author or score, as Reddit shows [deleted].
+    author or score, as Reddit shows [deleted]. A user's list holds none: false there.
     """
-    is_collapsed: bool
-    """Reddit shows it folded at first (a low score, for one)."""
+    is_collapsed: Optional[bool]
+    """Reddit shows it folded at first (a low score, for one); null in a user's list, which folds
+    none.
+    """
     collapsed_reason: Optional[str]
-    """Why Reddit folds it, as Reddit says it: low_score; null when it does not."""
+    """Why Reddit folds it, as Reddit says it: low_score; null when it does not, and in a user's
+    list.
+    """
     post: RedditCommentsListRecordPost
-    """The post it is under."""
+    """The post it is under. In a user's list, its id, title and page; its count and flags null,
+    which the list does not give (reddit/posts/get gives them).
+    """
     subreddit: Optional[RedditCommentsListRecordSubreddit]
-    """The subreddit the post is in; null for a post on a user's profile."""
+    """The subreddit the post is in; null for a post on a user's profile, and in a user's list for
+    a post since deleted, whose subreddit it does not name. In a user's list, its name and page;
+    its id and quarantine null.
+    """
     ids: RedditCommentsListRecordIds
     url: Optional[str]
-    """The comment on Reddit: its own page under the post."""
+    """The comment on Reddit: its own page under the post (in a user's list,
+    https://www.reddit.com/r/<subreddit>/comments/<post>/comment/<comment>/).
+    """
     source_url: Optional[str]
-    """The comment on Reddit, its own page under the post."""
+    """Where it was read, a page a person opens: in a post's list, the comment's own page under the
+    post; in a user's list, the user's comments page, newest first
+    (https://www.reddit.com/user/<name>/comments/?sort=new).
+    """
     observed_at: str
     """When it was read, UTC."""
 
@@ -36557,9 +36627,11 @@ class _RealtorListingsSearchOperation:
 
 
 class _RedditCommentsListOperation:
-    """``reddit/comments/list``: One page of a Reddit post's comments, best, top, new,
-    controversial, old or Q&A first, each with what it answers and its depth in the thread, its
-    author, score, text and exact dates, and whether it was edited, removed or pinned.
+    """``reddit/comments/list``: One page of Reddit comments: a post's, up to 200 at a time, best,
+    top, new, controversial, old or Q&A first, each with what it answers and its depth in the
+    thread, its author, score, text and exact dates, and whether it was edited, removed or
+    pinned; or a user's, 25 at a time, newest first, each with the start of its text, its score,
+    date and the post and subreddit it is under.
     """
 
     operation = "reddit/comments/list"
@@ -36570,7 +36642,8 @@ class _RedditCommentsListOperation:
     def __call__(
         self,
         *,
-        post: str,
+        post: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditCommentsListOptionsSort] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
@@ -36578,24 +36651,35 @@ class _RedditCommentsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[RedditCommentsListRecord]":
-        """One page of a Reddit post's comments, best, top, new, controversial, old or Q&A first,
-        each with what it answers and its depth in the thread, its author, score, text and exact
-        dates, and whether it was edited, removed or pinned.
+        """One page of Reddit comments: a post's, up to 200 at a time, best, top, new,
+        controversial, old or Q&A first, each with what it answers and its depth in the thread,
+        its author, score, text and exact dates, and whether it was edited, removed or pinned;
+        or a user's, 25 at a time, newest first, each with the start of its text, its score,
+        date and the post and subreddit it is under.
 
         Args:
-            post: The post: its page on Reddit
+            post: The post whose comments to list: its page on Reddit
                 (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
                 too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
                 address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
-                its post: open it and pass the address it leads to. Examples:
+                its post: open it and pass the address it leads to. Pass `post` or `user`, one of
+                the two. Examples:
                 "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
                 "z1c9z".
-            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
-                post opens; top, the highest score first; new, the latest first; controversial, the
-                most disputed first; old, the earliest first; qa, Q&A: the threads its author
-                answered first. A thread's replies follow the same order under it. Default: "best".
+            user: The Reddit user whose comments to list, newest first: their name (spez),
+                u/<name>, or the address of their profile (https://www.reddit.com/user/spez/, its
+                comments/ page, old.reddit.com's), as a comment's `author.username` gives it. The
+                list is the comments their profile shows visitors: a user who hides them answers
+                `user_comments_hidden`. Pass `post` or `user`, one of the two. Examples: "spez",
+                "u/spez", "https://www.reddit.com/user/spez/comments/".
+            sort: The order of a post's comments, as Reddit's sort menu: best, Reddit's own, as
+                a post opens; top, the highest score first; new, the latest first; controversial,
+                the most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. A user's comments
+                come newest first: with `user`, `sort` is new or left out (`invalid_options`).
+                Default: "best".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post and sort it was given with (otherwise `invalid_cursor`).
+                post and sort, or the user, it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -36612,7 +36696,7 @@ class _RedditCommentsListOperation:
         """
         run = self._client.run(
             "reddit/comments/list",
-            _options({"post": post, "sort": sort, "cursor": cursor}),
+            _options({"post": post, "user": user, "sort": sort, "cursor": cursor}),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -36623,7 +36707,8 @@ class _RedditCommentsListOperation:
     def iterate(
         self,
         *,
-        post: str,
+        post: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditCommentsListOptionsSort] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
@@ -36636,19 +36721,28 @@ class _RedditCommentsListOperation:
         a cap is hit.
 
         Args:
-            post: The post: its page on Reddit
+            post: The post whose comments to list: its page on Reddit
                 (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
                 too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
                 address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
-                its post: open it and pass the address it leads to. Examples:
+                its post: open it and pass the address it leads to. Pass `post` or `user`, one of
+                the two. Examples:
                 "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
                 "z1c9z".
-            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
-                post opens; top, the highest score first; new, the latest first; controversial, the
-                most disputed first; old, the earliest first; qa, Q&A: the threads its author
-                answered first. A thread's replies follow the same order under it. Default: "best".
+            user: The Reddit user whose comments to list, newest first: their name (spez),
+                u/<name>, or the address of their profile (https://www.reddit.com/user/spez/, its
+                comments/ page, old.reddit.com's), as a comment's `author.username` gives it. The
+                list is the comments their profile shows visitors: a user who hides them answers
+                `user_comments_hidden`. Pass `post` or `user`, one of the two. Examples: "spez",
+                "u/spez", "https://www.reddit.com/user/spez/comments/".
+            sort: The order of a post's comments, as Reddit's sort menu: best, Reddit's own, as
+                a post opens; top, the highest score first; new, the latest first; controversial,
+                the most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. A user's comments
+                come newest first: with `user`, `sort` is new or left out (`invalid_options`).
+                Default: "best".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post and sort it was given with (otherwise `invalid_cursor`).
+                post and sort, or the user, it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -36660,7 +36754,7 @@ class _RedditCommentsListOperation:
         """
         records = self._client.iterate(
             "reddit/comments/list",
-            _options({"post": post, "sort": sort, "cursor": cursor}),
+            _options({"post": post, "user": user, "sort": sort, "cursor": cursor}),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -49954,9 +50048,11 @@ class _AsyncRealtorListingsSearchOperation:
 
 
 class _AsyncRedditCommentsListOperation:
-    """``reddit/comments/list``: One page of a Reddit post's comments, best, top, new,
-    controversial, old or Q&A first, each with what it answers and its depth in the thread, its
-    author, score, text and exact dates, and whether it was edited, removed or pinned.
+    """``reddit/comments/list``: One page of Reddit comments: a post's, up to 200 at a time, best,
+    top, new, controversial, old or Q&A first, each with what it answers and its depth in the
+    thread, its author, score, text and exact dates, and whether it was edited, removed or
+    pinned; or a user's, 25 at a time, newest first, each with the start of its text, its score,
+    date and the post and subreddit it is under.
     """
 
     operation = "reddit/comments/list"
@@ -49967,7 +50063,8 @@ class _AsyncRedditCommentsListOperation:
     async def __call__(
         self,
         *,
-        post: str,
+        post: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditCommentsListOptionsSort] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
@@ -49975,24 +50072,35 @@ class _AsyncRedditCommentsListOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[RedditCommentsListRecord]":
-        """One page of a Reddit post's comments, best, top, new, controversial, old or Q&A first,
-        each with what it answers and its depth in the thread, its author, score, text and exact
-        dates, and whether it was edited, removed or pinned.
+        """One page of Reddit comments: a post's, up to 200 at a time, best, top, new,
+        controversial, old or Q&A first, each with what it answers and its depth in the thread,
+        its author, score, text and exact dates, and whether it was edited, removed or pinned;
+        or a user's, 25 at a time, newest first, each with the start of its text, its score,
+        date and the post and subreddit it is under.
 
         Args:
-            post: The post: its page on Reddit
+            post: The post whose comments to list: its page on Reddit
                 (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
                 too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
                 address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
-                its post: open it and pass the address it leads to. Examples:
+                its post: open it and pass the address it leads to. Pass `post` or `user`, one of
+                the two. Examples:
                 "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
                 "z1c9z".
-            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
-                post opens; top, the highest score first; new, the latest first; controversial, the
-                most disputed first; old, the earliest first; qa, Q&A: the threads its author
-                answered first. A thread's replies follow the same order under it. Default: "best".
+            user: The Reddit user whose comments to list, newest first: their name (spez),
+                u/<name>, or the address of their profile (https://www.reddit.com/user/spez/, its
+                comments/ page, old.reddit.com's), as a comment's `author.username` gives it. The
+                list is the comments their profile shows visitors: a user who hides them answers
+                `user_comments_hidden`. Pass `post` or `user`, one of the two. Examples: "spez",
+                "u/spez", "https://www.reddit.com/user/spez/comments/".
+            sort: The order of a post's comments, as Reddit's sort menu: best, Reddit's own, as
+                a post opens; top, the highest score first; new, the latest first; controversial,
+                the most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. A user's comments
+                come newest first: with `user`, `sort` is new or left out (`invalid_options`).
+                Default: "best".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post and sort it was given with (otherwise `invalid_cursor`).
+                post and sort, or the user, it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -50009,7 +50117,7 @@ class _AsyncRedditCommentsListOperation:
         """
         run = await self._client.run(
             "reddit/comments/list",
-            _options({"post": post, "sort": sort, "cursor": cursor}),
+            _options({"post": post, "user": user, "sort": sort, "cursor": cursor}),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -50020,7 +50128,8 @@ class _AsyncRedditCommentsListOperation:
     def iterate(
         self,
         *,
-        post: str,
+        post: Optional[str] = None,
+        user: Optional[str] = None,
         sort: Optional[RedditCommentsListOptionsSort] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
@@ -50033,19 +50142,28 @@ class _AsyncRedditCommentsListOperation:
         until it is null or a cap is hit.
 
         Args:
-            post: The post: its page on Reddit
+            post: The post whose comments to list: its page on Reddit
                 (https://www.reddit.com/r/IAmA/comments/z1c9z/..., old.reddit.com and redd.it links
                 too, or a comment's link under it), its id (z1c9z, the part after /comments/ in its
                 address), or Reddit's full id for it (t3_z1c9z). A share link (/s/...) does not say
-                its post: open it and pass the address it leads to. Examples:
+                its post: open it and pass the address it leads to. Pass `post` or `user`, one of
+                the two. Examples:
                 "https://www.reddit.com/r/IAmA/comments/z1c9z/i_am_barack_obama_president_of_the_united_states/",
                 "z1c9z".
-            sort: The order of the comments, as Reddit's sort menu: best, Reddit's own, as a
-                post opens; top, the highest score first; new, the latest first; controversial, the
-                most disputed first; old, the earliest first; qa, Q&A: the threads its author
-                answered first. A thread's replies follow the same order under it. Default: "best".
+            user: The Reddit user whose comments to list, newest first: their name (spez),
+                u/<name>, or the address of their profile (https://www.reddit.com/user/spez/, its
+                comments/ page, old.reddit.com's), as a comment's `author.username` gives it. The
+                list is the comments their profile shows visitors: a user who hides them answers
+                `user_comments_hidden`. Pass `post` or `user`, one of the two. Examples: "spez",
+                "u/spez", "https://www.reddit.com/user/spez/comments/".
+            sort: The order of a post's comments, as Reddit's sort menu: best, Reddit's own, as
+                a post opens; top, the highest score first; new, the latest first; controversial,
+                the most disputed first; old, the earliest first; qa, Q&A: the threads its author
+                answered first. A thread's replies follow the same order under it. A user's comments
+                come newest first: with `user`, `sort` is new or left out (`invalid_options`).
+                Default: "best".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post and sort it was given with (otherwise `invalid_cursor`).
+                post and sort, or the user, it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -50057,7 +50175,7 @@ class _AsyncRedditCommentsListOperation:
         """
         records = self._client.iterate(
             "reddit/comments/list",
-            _options({"post": post, "sort": sort, "cursor": cursor}),
+            _options({"post": post, "user": user, "sort": sort, "cursor": cursor}),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
