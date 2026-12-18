@@ -98,6 +98,98 @@ __all__ = [
     "AmazonOffersListRecordSeller",
     "AmazonOffersListRecordSellerRating",
     "AmazonOffersListRecordUnitPrice",
+    "AmazonProductsGetOptions",
+    "AmazonProductsGetOptionsCountry",
+    "AmazonProductsGetRecord",
+    "AmazonProductsGetRecordAplusItem",
+    "AmazonProductsGetRecordAplusItemImagesItem",
+    "AmazonProductsGetRecordBadgesItem",
+    "AmazonProductsGetRecordBestSellersRanksItem",
+    "AmazonProductsGetRecordBoughtInPastMonth",
+    "AmazonProductsGetRecordBrand",
+    "AmazonProductsGetRecordBuyingOptionsItem",
+    "AmazonProductsGetRecordBuyingOptionsItemDelivery",
+    "AmazonProductsGetRecordBuyingOptionsItemDeliveryFee",
+    "AmazonProductsGetRecordBuyingOptionsItemFastestDelivery",
+    "AmazonProductsGetRecordBuyingOptionsItemPoints",
+    "AmazonProductsGetRecordBuyingOptionsItemPrice",
+    "AmazonProductsGetRecordBuyingOptionsItemReferencePricesItem",
+    "AmazonProductsGetRecordBuyingOptionsItemReferencePricesItemPrice",
+    "AmazonProductsGetRecordBuyingOptionsItemSeller",
+    "AmazonProductsGetRecordBuyingOptionsItemSellerOrdersInPastYear",
+    "AmazonProductsGetRecordBuyingOptionsItemSellerYearsOnAmazon",
+    "AmazonProductsGetRecordCategoriesItem",
+    "AmazonProductsGetRecordContributorsItem",
+    "AmazonProductsGetRecordCustomersSay",
+    "AmazonProductsGetRecordCustomersSayAspectsItem",
+    "AmazonProductsGetRecordCustomersSayAspectsItemQuotesItem",
+    "AmazonProductsGetRecordDeal",
+    "AmazonProductsGetRecordDetailsItem",
+    "AmazonProductsGetRecordDocumentsItem",
+    "AmazonProductsGetRecordEditorialReviewsItem",
+    "AmazonProductsGetRecordEditorialReviewsItemAuthor",
+    "AmazonProductsGetRecordGoodreadsRating",
+    "AmazonProductsGetRecordOtherOffers",
+    "AmazonProductsGetRecordOtherOffersLowestPrice",
+    "AmazonProductsGetRecordOverviewItem",
+    "AmazonProductsGetRecordPopularHighlightsItem",
+    "AmazonProductsGetRecordPrice",
+    "AmazonProductsGetRecordPromotionsItem",
+    "AmazonProductsGetRecordRating",
+    "AmazonProductsGetRecordSustainabilityFeaturesItem",
+    "AmazonProductsGetRecordTopReviewsItem",
+    "AmazonProductsGetRecordTopReviewsItemAuthor",
+    "AmazonProductsGetRecordVariationsItem",
+    "AmazonProductsGetRecordVariationsItemAttributesItem",
+    "AmazonProductsGetRecordVideosItem",
+    "AmazonProductsGetRecordVideosItemCreator",
+    "AmazonProductsGetRecordViewedInPastWeek",
+    "AmazonProductsSearchOptions",
+    "AmazonProductsSearchOptionsCountry",
+    "AmazonProductsSearchOptionsSort",
+    "AmazonProductsSearchRecord",
+    "AmazonProductsSearchRecordAd",
+    "AmazonProductsSearchRecordBadgesItem",
+    "AmazonProductsSearchRecordBoughtInPastMonth",
+    "AmazonProductsSearchRecordCertificationsItem",
+    "AmazonProductsSearchRecordCertificationsItemCertifiedByItem",
+    "AmazonProductsSearchRecordCertificationsItemCertifiedByItemDetailsItem",
+    "AmazonProductsSearchRecordCoupon",
+    "AmazonProductsSearchRecordCouponPrice",
+    "AmazonProductsSearchRecordCustomersSay",
+    "AmazonProductsSearchRecordCustomersSayAspectsItem",
+    "AmazonProductsSearchRecordDelivery",
+    "AmazonProductsSearchRecordDeliveryFee",
+    "AmazonProductsSearchRecordFastestDelivery",
+    "AmazonProductsSearchRecordIds",
+    "AmazonProductsSearchRecordImage",
+    "AmazonProductsSearchRecordImagesItem",
+    "AmazonProductsSearchRecordListPrice",
+    "AmazonProductsSearchRecordLowestPrice",
+    "AmazonProductsSearchRecordMoreBuyingChoices",
+    "AmazonProductsSearchRecordMoreBuyingChoicesPrice",
+    "AmazonProductsSearchRecordOtherOffer",
+    "AmazonProductsSearchRecordOtherOfferDelivery",
+    "AmazonProductsSearchRecordOtherOfferDeliveryFee",
+    "AmazonProductsSearchRecordOtherOfferPrice",
+    "AmazonProductsSearchRecordPrice",
+    "AmazonProductsSearchRecordRating",
+    "AmazonProductsSearchRecordStock",
+    "AmazonProductsSearchRecordUnitPrice",
+    "AmazonProductsSearchRecordVariationsItem",
+    "AmazonReviewsListOptions",
+    "AmazonReviewsListOptionsCountry",
+    "AmazonReviewsListOptionsFilterByStar",
+    "AmazonReviewsListOptionsFormatType",
+    "AmazonReviewsListOptionsMediaType",
+    "AmazonReviewsListOptionsReviewerType",
+    "AmazonReviewsListOptionsSortBy",
+    "AmazonReviewsListRecord",
+    "AmazonReviewsListRecordAuthor",
+    "AmazonReviewsListRecordBadgesItem",
+    "AmazonReviewsListRecordImagesItem",
+    "AmazonReviewsListRecordVideosItem",
+    "AmazonReviewsListRecordVideosItemCaptionsItem",
     "Balance",
     "BalancePlan",
     "BalancePlanCreditPrice",
@@ -653,6 +745,11 @@ __all__ = [
     "LeboncoinListingsGetRecordShippingItemPrice",
     "LeboncoinListingsGetRecordVideosItem",
     "LeboncoinListingsSearchOptions",
+    "LeboncoinListingsSearchOptionsAdType",
+    "LeboncoinListingsSearchOptionsCategory",
+    "LeboncoinListingsSearchOptionsFiltersValueVariant3",
+    "LeboncoinListingsSearchOptionsSellerType",
+    "LeboncoinListingsSearchOptionsSort",
     "LeboncoinListingsSearchRecord",
     "LeboncoinListingsSearchRecordAttributesItem",
     "LeboncoinListingsSearchRecordBuyerFee",
@@ -1759,12 +1856,15 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (104), as ``source/resource/verb``.
+#: Every operation this module knows (107), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
     "airbnb/reviews/list",
     "amazon/offers/list",
+    "amazon/products/get",
+    "amazon/products/search",
+    "amazon/reviews/list",
     "bienici/listings/get",
     "bienici/listings/search",
     "booking/hotels/get",
@@ -1882,7 +1982,9 @@ class _AccountRequired(TypedDict):
     object: Literal["account"]
     id: str
     """acc_..."""
-    site: Literal["facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"]
+    site: Literal[
+        "amazon", "facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"
+    ]
     name: str
     """The login as the site shows it."""
     status: Literal["ok", "paused", "expired"]
@@ -1950,7 +2052,9 @@ class Balance(_BalanceRequired, total=False):
 
 
 class _ConnectAccountParamsRequired(TypedDict):
-    site: Literal["facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"]
+    site: Literal[
+        "amazon", "facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"
+    ]
     cookies: Union[Dict[str, str], List[Dict[str, Any]]]
     """The site's cookies from a browser where you are logged in: {name: value}, or a cookie
     editor's export (a list of {name, value, domain}).
@@ -2929,7 +3033,11 @@ class AmazonOffersListOptions(_AmazonOffersListOptionsRequired, total=False):
     The offers are those a buyer in this country sees there: sellers who do not ship to it are
     left out, and the delivery promises and fees are to it. Prices are in the site's currency,
     and Amazon's words (conditions, delivery days) in its language: English on amazon.com,
-    French on amazon.fr, Arabic on amazon.sa. Default: "US".
+    French on amazon.fr, Arabic on amazon.sa. The delivery is to an address in the country's
+    capital, the same at every call: 20001 Washington on amazon.com, 10115 Berlin on amazon.de,
+    100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg
+    and amazon.co.za, which ask no postal code for it, deliver to their own default address.
+    Default: "US".
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the product and
@@ -3248,6 +3356,1456 @@ class AmazonOffersListRecord(TypedDict):
     """
     observed_at: str
     """When they were read, UTC."""
+
+
+# -- amazon/products/get
+
+
+AmazonProductsGetOptionsCountry = Literal[
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "GB",
+    "IE",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "SE",
+    "PL",
+    "TR",
+    "AE",
+    "SA",
+    "EG",
+    "IN",
+    "JP",
+    "SG",
+    "AU",
+    "ZA",
+]
+
+
+class _AmazonProductsGetOptionsRequired(TypedDict):
+    product: str
+    """The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3; a book's is its
+    ISBN-10, 0735211299), the same on every Amazon site that sells it. It is in the product
+    page's link, after /dp/ (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+    amazon/products/search's records. A link is not taken: send its ASIN, and the site's country
+    as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+    """
+
+
+class AmazonProductsGetOptions(_AmazonProductsGetOptionsRequired, total=False):
+    """The options of ``amazon/products/get``."""
+
+    country: AmazonProductsGetOptionsCountry
+    """The Amazon site to read the product on, by its country (ISO 3166-1): US is amazon.com, GB
+    amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. The product is read as a person
+    in that country sees it, in the site's language: its prices in the site's currency, its
+    delivery, fees and stock for a delivery there. The delivery is to an address in the
+    country's capital, the same at every call: 20001 Washington on amazon.com, 10115 Berlin on
+    amazon.de, 100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa,
+    amazon.eg and amazon.co.za, which ask no postal code for it, deliver to their own default
+    address. Default: "US".
+    """
+
+
+class AmazonProductsGetRecordBrand(TypedDict):
+    """The brand; null on a book, whose byline names its contributors."""
+
+    name: Optional[str]
+    """The brand's name, as the product's overview gives it (Apple)."""
+    url: Optional[str]
+    """The link under the title: the brand's store on Amazon (Visit the Apple Store), or a search
+    of its name; null when the page has none.
+    """
+    badge: Optional[str]
+    """What Amazon calls the brand, when it does (Top Brand: Apple)."""
+    insights: List[str]
+    """What Amazon says of the brand beside it, each line as it writes it (89% of ratings are 4+
+    stars for this brand; 100K+ orders for this brand in past 3 months); [] when it says
+    nothing.
+    """
+    summary: Optional[str]
+    """Amazon's summary of the brand, from the brand's and its products' information (From brand
+    and product information, Apple offers...).
+    """
+
+
+class AmazonProductsGetRecordContributorsItem(TypedDict):
+    name: str
+    """James Clear."""
+    id: Optional[str]
+    """Amazon's id for the author (B07DJTJC3X); null for a name Amazon links to a search."""
+    url: Optional[str]
+    """Their page on Amazon, or a search of their name."""
+
+
+class AmazonProductsGetRecordPrice(TypedDict):
+    """The price of the buy box's first option (buying_options[0]): what the page shows first; null
+    when nobody sells it in the buy box.
+    """
+
+    amount: float
+    """26.96."""
+    currency: str
+    """ISO 4217, the site's currency (USD on amazon.com, EUR on amazon.fr)."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemPrice(TypedDict):
+    amount: float
+    """18.88."""
+    currency: str
+    """ISO 4217."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemReferencePricesItemPrice(TypedDict):
+    amount: float
+    currency: str
+
+
+class AmazonProductsGetRecordBuyingOptionsItemReferencePricesItem(TypedDict):
+    label: Optional[str]
+    """As the page names it: List Price, Typical price, RRP, Prix le plus bas des 30 derniers
+    jours.
+    """
+    price: Optional[AmazonProductsGetRecordBuyingOptionsItemReferencePricesItemPrice]
+    savings_percent: Optional[int]
+    """The saving the page writes beside it, in percent (30)."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemSellerOrdersInPastYear(TypedDict):
+    """How many orders it fulfilled in the past year, as Amazon rounds it; null when the buy box
+    does not say it.
+    """
+
+    count: Optional[int]
+    """100000 for 100k+."""
+    text: str
+    """100k+ Orders fulfilled in past year."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemSellerYearsOnAmazon(TypedDict):
+    """How long it has sold on Amazon, as Amazon rounds it; null when the buy box does not say it."""
+
+    count: Optional[int]
+    """10 for 10+."""
+    text: str
+    """10+ Years on Amazon."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemSeller(TypedDict):
+    id: Optional[str]
+    """Amazon's id for the seller (ALAQLAKJ574UN; ATVPDKIKX0DER is Amazon itself on amazon.com)."""
+    name: Optional[str]
+    """Its name, as the buy box writes it (6ave, Amazon.com)."""
+    certifications: Optional[str]
+    """Its certifications, as the buy box writes them (Minority-Owned Business)."""
+    orders_in_past_year: Optional[AmazonProductsGetRecordBuyingOptionsItemSellerOrdersInPastYear]
+    """How many orders it fulfilled in the past year, as Amazon rounds it; null when the buy box
+    does not say it.
+    """
+    years_on_amazon: Optional[AmazonProductsGetRecordBuyingOptionsItemSellerYearsOnAmazon]
+    """How long it has sold on Amazon, as Amazon rounds it; null when the buy box does not say it."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemDeliveryFee(TypedDict):
+    """What it costs; 0 for a FREE delivery, its condition in `text`."""
+
+    amount: float
+    currency: str
+    """ISO 4217, as `price`."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemDelivery(TypedDict):
+    """The delivery Amazon promises for it to a person in `country`, as amazon/offers/list gives an
+    offer's; null when it promises none.
+    """
+
+    text: Optional[str]
+    """As Amazon writes it, in the site's language, its condition included (FREE delivery Tomorrow,
+    December 18. Order within 7 hrs 39 mins.; FREE delivery Saturday, December 26 on orders
+    shipped by Amazon over $25).
+    """
+    fee: Optional[AmazonProductsGetRecordBuyingOptionsItemDeliveryFee]
+    """What it costs; 0 for a FREE delivery, its condition in `text`."""
+    earliest_date: Optional[str]
+    """Its first day (2026-12-30 for December 30 - January 6), in every language, its year the next
+    for a January read in December; null when Amazon gives a time of day without a date (Today 2
+    pm - 6 pm).
+    """
+    latest_date: Optional[str]
+    """Its last day (2027-01-06), the same as `earliest_date` for a single day."""
+    order_within_minutes: Optional[int]
+    """How long is left to order for it, in minutes, in every language (459 for Order within 7 hrs
+    39 mins); null when Amazon says no time.
+    """
+    program: Optional[str]
+    """Amazon's name of its terms, as Amazon gives it: cfs (from Amazon's warehouses, Amazon's
+    offers and those it fulfills), prime (a seller's Prime delivery), paid_shipping (the
+    seller's own, FREE or paid), ncp (FREE on a buyer's first order), delivery_regulations
+    (amazon.fr's new books under France's law on their delivery: 0.01 EUR from 35 EUR of books),
+    and the _ufst forms some sites give.
+    """
+
+
+class AmazonProductsGetRecordBuyingOptionsItemFastestDelivery(TypedDict):
+    """A faster delivery Amazon offers beside it (the fastest, or Prime members' on amazon.com),
+    its price chosen at checkout; null when it offers none.
+    """
+
+    text: Optional[str]
+    """As Amazon writes it (Or Prime members get FREE delivery Tomorrow, December 18. Order within
+    13 hrs 18 mins.).
+    """
+    earliest_date: Optional[str]
+    """Its first day, as `delivery`'s."""
+    latest_date: Optional[str]
+    """Its last day."""
+    order_within_minutes: Optional[int]
+    """How long is left to order for it, in minutes."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItemPoints(TypedDict):
+    """The Amazon points it earns (amazon.co.jp); null where the site gives none."""
+
+    count: Optional[int]
+    """26."""
+    text: str
+    """26pt (3%)."""
+
+
+class AmazonProductsGetRecordBuyingOptionsItem(TypedDict):
+    type: str
+    """What the buy box offers, as Amazon names it: new, used, prime_savings_upsell (a price for
+    Prime members, everyone's in the next option).
+    """
+    condition: Optional[str]
+    """A used option's condition, as the page writes it (Used - Very Good); null for a new one."""
+    condition_note: Optional[str]
+    """The used seller's note on the item (Very good condition. May have light shelf wear...)."""
+    price: Optional[AmazonProductsGetRecordBuyingOptionsItemPrice]
+    reference_prices: List[AmazonProductsGetRecordBuyingOptionsItemReferencePricesItem]
+    """The prices the page sets the price against, each with the saving it writes beside it (List
+    Price: $27.00 and -30%; on the EU's sites the RRP and the lowest price of the last 30 days);
+    [] when none.
+    """
+    seller: Optional[AmazonProductsGetRecordBuyingOptionsItemSeller]
+    ships_from: Optional[str]
+    """Who ships it (Amazon, or the seller itself)."""
+    availability: Optional[str]
+    """The stock, as the page writes it (In Stock, Only 1 left in stock - order soon.)."""
+    delivery: Optional[AmazonProductsGetRecordBuyingOptionsItemDelivery]
+    """The delivery Amazon promises for it to a person in `country`, as amazon/offers/list gives an
+    offer's; null when it promises none.
+    """
+    fastest_delivery: Optional[AmazonProductsGetRecordBuyingOptionsItemFastestDelivery]
+    """A faster delivery Amazon offers beside it (the fastest, or Prime members' on amazon.com),
+    its price chosen at checkout; null when it offers none.
+    """
+    returns: Optional[str]
+    """Its returns, as the buy box writes them (FREE refund/replacement until Jan 31, 2027)."""
+    packaging: Optional[str]
+    """How it ships, as the buy box writes it (Ships in product packaging)."""
+    support: Optional[str]
+    """The support that comes with it, as the buy box writes it (Product support included)."""
+    points: Optional[AmazonProductsGetRecordBuyingOptionsItemPoints]
+    """The Amazon points it earns (amazon.co.jp); null where the site gives none."""
+
+
+class AmazonProductsGetRecordDeal(TypedDict):
+    """A deal running on the product; null when none does."""
+
+    id: Optional[str]
+    """Amazon's id for the deal (3239d67e)."""
+    label: Optional[str]
+    """Its badge (Limited time deal, Prix plus bas 30j)."""
+    ends_at: Optional[str]
+    """When it ends, UTC."""
+    terms: Optional[str]
+    """Its terms, when the page writes them (Dans la limite des stocks disponibles pour cette
+    promotion).
+    """
+
+
+class AmazonProductsGetRecordPromotionsItem(TypedDict):
+    id: Optional[str]
+    """Amazon's id for the promotion."""
+    label: Optional[str]
+    """Its badge (Coupon, Save 50%)."""
+    text: Optional[str]
+    """Apply 50% coupon; on 1 when you buy 2."""
+
+
+class AmazonProductsGetRecordOtherOffersLowestPrice(TypedDict):
+    """The lowest price the link gives; null when it gives none (Comparer Neuf & D'occasion (116))."""
+
+    amount: float
+    currency: str
+
+
+class AmazonProductsGetRecordOtherOffers(TypedDict):
+    """The page's link to the product's other offers (Compare New (2) from $99.98; 3 options from
+    S$38.75 when no offer is in the buy box); null when it has none. The offers themselves are
+    amazon/offers/list's.
+    """
+
+    count: Optional[int]
+    """151."""
+    lowest_price: Optional[AmazonProductsGetRecordOtherOffersLowestPrice]
+    """The lowest price the link gives; null when it gives none (Comparer Neuf & D'occasion (116))."""
+
+
+class AmazonProductsGetRecordRating(TypedDict):
+    """The customers' rating; null for a product nobody rated."""
+
+    value: Optional[float]
+    """4.3."""
+    scale: Literal[5]
+    count: Optional[int]
+    """How many ratings, from every Amazon site (28355)."""
+
+
+class AmazonProductsGetRecordGoodreadsRating(TypedDict):
+    """A book's rating on Goodreads, as its page shows it; null for a product without one."""
+
+    value: Optional[float]
+    """4.3."""
+    scale: Literal[5]
+    count: Optional[int]
+    """How many ratings on Goodreads (1458790)."""
+
+
+class AmazonProductsGetRecordCustomersSayAspectsItemQuotesItem(TypedDict):
+    text: Optional[str]
+    highlights: List[str]
+    """The words the page puts in bold in it, where the review names the aspect."""
+    review_id: Optional[str]
+    """The review's id (R2PHR8R3KZP11F)."""
+
+
+class AmazonProductsGetRecordCustomersSayAspectsItem(TypedDict):
+    name: Optional[str]
+    """quality, sound quality, value for money."""
+    sentiment: Optional[str]
+    """positive, mixed or negative, as Amazon reads it."""
+    mentions: Optional[int]
+    """How many reviews mention it (3534)."""
+    positive_mentions: Optional[int]
+    """How many of them well (2936)."""
+    negative_mentions: Optional[int]
+    """How many of them badly (598)."""
+    summary: Optional[str]
+    """Amazon's summary of what they say of it."""
+    quotes: List[AmazonProductsGetRecordCustomersSayAspectsItemQuotesItem]
+    """The reviews' sentences the page quotes for it."""
+
+
+class AmazonProductsGetRecordCustomersSay(TypedDict):
+    """ "Customers say": Amazon's summary of the product's reviews and the aspects it reads in them;
+    null when the page has none (a product with few reviews, a book on some sites).
+    """
+
+    summary: Optional[str]
+    """Customers consider these earbuds great headphones that sound good..."""
+    aspects: List[AmazonProductsGetRecordCustomersSayAspectsItem]
+
+
+class AmazonProductsGetRecordBadgesItem(TypedDict):
+    type: str
+    """best_seller (#1 in a category), amazon_charts (a book in Amazon Charts), editors_pick
+    (Amazon's editors' pick), amazons_choice (Amazon's Choice), new_on_amazon (New on Amazon),
+    other.
+    """
+    text: Optional[str]
+    """As the page writes it (#1 Best Seller in Arts & Photography; Amazon Charts #3 this week;
+    Amazon's Choice; New on Amazon).
+    """
+    category: Optional[str]
+    """A best seller's category (Popular Social Psychology & Interactions)."""
+    url: Optional[str]
+    """The list on Amazon."""
+
+
+class AmazonProductsGetRecordBoughtInPastMonth(TypedDict):
+    """How many were bought last month; null when the page does not say it."""
+
+    count: Optional[int]
+    """The number Amazon gives, as it rounds it: 400 for 400+, 7000 for 7K+."""
+    text: str
+    """The line as the page writes it, in the site's language (7K+ bought in past month)."""
+
+
+class AmazonProductsGetRecordViewedInPastWeek(TypedDict):
+    """How many people viewed it last week, where the page says it in the place of how many bought
+    it (amazon.de, on a product it no longer sells: 100+ Mal in der letzten Woche angesehen);
+    null when the page does not say it.
+    """
+
+    count: Optional[int]
+    """The number Amazon gives, as it rounds it: 100 for 100+."""
+    text: str
+    """The line as the page writes it, in the site's language."""
+
+
+class AmazonProductsGetRecordTopReviewsItemAuthor(TypedDict):
+    name: Optional[str]
+    """As the review names its author (Garance)."""
+    id: Optional[str]
+    """Amazon's id for the author (amzn1.account.AFDW23YE7CRPGABX7ARLUB7ULOPA)."""
+    url: Optional[str]
+    """The author's profile on Amazon."""
+
+
+class AmazonProductsGetRecordTopReviewsItem(TypedDict):
+    id: str
+    """The review's id (R2TJ2IMDJ3E23E)."""
+    asin: Optional[str]
+    """The ASIN of the variation reviewed (B0C24Q3FDQ)."""
+    rating: Optional[float]
+    """Its stars, out of 5."""
+    title: Optional[str]
+    text: Optional[str]
+    author: AmazonProductsGetRecordTopReviewsItemAuthor
+    verified_purchase: bool
+    """Whether Amazon says the author bought it."""
+    variation: Optional[str]
+    """The variation reviewed, as the review writes it (Couleur: Rouge)."""
+    date_text: Optional[str]
+    """Where and when it was written, in the site's language (Reviewed in Canada on November 28,
+    2026).
+    """
+    helpful_text: Optional[str]
+    """How many found it helpful, as the page writes it (12 people found this helpful)."""
+
+
+class AmazonProductsGetRecordEditorialReviewsItemAuthor(TypedDict):
+    """The editor who wrote it, when the page names one."""
+
+    name: Optional[str]
+    """Chris Schluep."""
+    role: Optional[str]
+    """Amazon Editor."""
+
+
+class AmazonProductsGetRecordEditorialReviewsItem(TypedDict):
+    heading: Optional[str]
+    text: str
+    author: Optional[AmazonProductsGetRecordEditorialReviewsItemAuthor]
+    """The editor who wrote it, when the page names one."""
+
+
+class AmazonProductsGetRecordPopularHighlightsItem(TypedDict):
+    text: str
+    readers: Optional[int]
+    """125716."""
+
+
+class AmazonProductsGetRecordAplusItemImagesItem(TypedDict):
+    url: str
+    alt: Optional[str]
+    """What the image says to a reader who cannot see it, as the brand wrote it."""
+
+
+class AmazonProductsGetRecordAplusItem(TypedDict):
+    heading: Optional[str]
+    """From the manufacturer."""
+    text: Optional[str]
+    """Its words; null for content made of images only."""
+    images: List[AmazonProductsGetRecordAplusItemImagesItem]
+
+
+class AmazonProductsGetRecordVideosItemCreator(TypedDict):
+    """Who made it, when the page says it."""
+
+    name: str
+    """Shana Walker."""
+    type: Optional[str]
+    """As Amazon names them: Influencer, Brand, Seller."""
+    url: Optional[str]
+    """Their storefront on Amazon."""
+
+
+class AmazonProductsGetRecordVideosItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    url: str
+    """The video, as a stream (HLS, .m3u8)."""
+    duration_seconds: Optional[int]
+    thumbnail_url: Optional[str]
+    creator: Optional[AmazonProductsGetRecordVideosItemCreator]
+    """Who made it, when the page says it."""
+
+
+class AmazonProductsGetRecordVariationsItemAttributesItem(TypedDict):
+    name: Optional[str]
+    """The dimension, as the page names it (Color, Format, Language)."""
+    value: Optional[str]
+    """Black, Kindle, English."""
+
+
+class AmazonProductsGetRecordVariationsItem(TypedDict):
+    asin: str
+    attributes: List[AmazonProductsGetRecordVariationsItemAttributesItem]
+    selected: bool
+
+
+class AmazonProductsGetRecordOverviewItem(TypedDict):
+    name: Optional[str]
+    value: Optional[str]
+
+
+class AmazonProductsGetRecordDetailsItem(TypedDict):
+    section: Optional[str]
+    name: str
+    value: Optional[str]
+
+
+class AmazonProductsGetRecordBestSellersRanksItem(TypedDict):
+    rank: int
+    """439."""
+    category: Optional[str]
+    """Electronics, in the site's language."""
+    url: Optional[str]
+    """The category's best sellers on Amazon."""
+
+
+class AmazonProductsGetRecordCategoriesItem(TypedDict):
+    name: Optional[str]
+    id: Optional[str]
+    """Amazon's id for the category (172282)."""
+    url: Optional[str]
+
+
+class AmazonProductsGetRecordSustainabilityFeaturesItem(TypedDict):
+    name: Optional[str]
+    """Recycled materials."""
+    text: Optional[str]
+    """Contains at least 50% recycled material."""
+    certifications: List[str]
+    """Global Recycled Standard."""
+
+
+class AmazonProductsGetRecordDocumentsItem(TypedDict):
+    title: str
+    """Troubleshooting Guide (PDF)."""
+    url: str
+
+
+class AmazonProductsGetRecord(TypedDict):
+    """A record of ``amazon/products/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["product"]
+    """The kind of record: a product on Amazon."""
+    id: str
+    """The ASIN of the page read, as `asin`."""
+    asin: str
+    """Amazon's id for the product (B0D1XD1ZV3; a book's ISBN-10), the same on every Amazon site
+    that sells it. The page's own: a product Amazon moved to another ASIN is read at the new
+    one.
+    """
+    parent_asin: Optional[str]
+    """The ASIN of the family its variations share (B0FBXVLLQF), as Amazon groups them; null for a
+    product without one.
+    """
+    country: str
+    """The site read, by its country, as `country` names it (US for amazon.com, FR for amazon.fr)."""
+    title: str
+    """The title, as its page writes it."""
+    brand: Optional[AmazonProductsGetRecordBrand]
+    """The brand; null on a book, whose byline names its contributors."""
+    contributors: List[AmazonProductsGetRecordContributorsItem]
+    """A book's byline: its authors, each with Amazon's id for them and their page; [] for a
+    product with a brand.
+    """
+    price: Optional[AmazonProductsGetRecordPrice]
+    """The price of the buy box's first option (buying_options[0]): what the page shows first; null
+    when nobody sells it in the buy box.
+    """
+    buying_options: List[AmazonProductsGetRecordBuyingOptionsItem]
+    """The buy box, as the page lays it out: one option for most products; a row each for new and
+    used, or for a Prime member's price and everyone's. Each with its price, the prices it is
+    set against, its seller, stock, delivery and returns; [] when nobody sells it in the buy box
+    (`availability` says why, `other_offers` how many sellers do). Every other offer is
+    amazon/offers/list's.
+    """
+    availability: Optional[str]
+    """The product's stock when nobody sells it in the buy box, as the page writes it (Currently
+    unavailable. We don't know when or if this item will be back in stock.); null when an option
+    says its own.
+    """
+    deal: Optional[AmazonProductsGetRecordDeal]
+    """A deal running on the product; null when none does."""
+    promotions: List[AmazonProductsGetRecordPromotionsItem]
+    """Promotions beside the price (a coupon, a saving with another product); [] when none."""
+    other_offers: Optional[AmazonProductsGetRecordOtherOffers]
+    """The page's link to the product's other offers (Compare New (2) from $99.98; 3 options from
+    S$38.75 when no offer is in the buy box); null when it has none. The offers themselves are
+    amazon/offers/list's.
+    """
+    rating: Optional[AmazonProductsGetRecordRating]
+    """The customers' rating; null for a product nobody rated."""
+    goodreads_rating: Optional[AmazonProductsGetRecordGoodreadsRating]
+    """A book's rating on Goodreads, as its page shows it; null for a product without one."""
+    customers_say: Optional[AmazonProductsGetRecordCustomersSay]
+    """"Customers say": Amazon's summary of the product's reviews and the aspects it reads in them;
+    null when the page has none (a product with few reviews, a book on some sites).
+    """
+    badges: List[AmazonProductsGetRecordBadgesItem]
+    """Amazon's badges on the product; [] when none."""
+    bought_in_past_month: Optional[AmazonProductsGetRecordBoughtInPastMonth]
+    """How many were bought last month; null when the page does not say it."""
+    viewed_in_past_week: Optional[AmazonProductsGetRecordViewedInPastWeek]
+    """How many people viewed it last week, where the page says it in the place of how many bought
+    it (amazon.de, on a product it no longer sells: 100+ Mal in der letzten Woche angesehen);
+    null when the page does not say it.
+    """
+    top_reviews: List[AmazonProductsGetRecordTopReviewsItem]
+    """The reviews the product's page shows a person who is not signed in, as it orders them: up to
+    13 on most sites (the site's country's first, then other countries'), none on amazon.com,
+    which shows them only once signed in. A product's reviews one by one are another operation.
+    """
+    feature_bullets: List[str]
+    """About this item: the bullets under the title, in order."""
+    highlights: List[str]
+    """The top highlights Amazon writes for its own devices (Compact size fits snugly in tight
+    corners); [] for another product.
+    """
+    description: Optional[str]
+    """The product's description, or a book's blurb."""
+    summary: Optional[str]
+    """Amazon's summary of a book (What's it about?); null for another product."""
+    editorial_reviews: List[AmazonProductsGetRecordEditorialReviewsItem]
+    """A book's editorial reviews, each part with its heading (Review, About the Author, Amazon
+    editors say...) and, for Amazon's editors, their name.
+    """
+    popular_highlights: List[AmazonProductsGetRecordPopularHighlightsItem]
+    """A book's passages its Kindle readers highlight most, with how many highlighted each; [] for
+    another product.
+    """
+    aplus: List[AmazonProductsGetRecordAplusItem]
+    """What the brand or publisher adds to the page (From the manufacturer, From the brand, From
+    the Publisher): its text and its images.
+    """
+    images: List[str]
+    """The product's images, the main one first, each at its largest."""
+    videos: List[AmazonProductsGetRecordVideosItem]
+    """The product's videos: the brand's, the sellers' and creators' (each with its title, length
+    and creator), and those shown with the images.
+    """
+    variations: List[AmazonProductsGetRecordVariationsItem]
+    """Its variations (each colour, size, style; a book's formats and languages), each ASIN with
+    its value on each dimension, the one read selected; [] for a product without. Their prices
+    are each variation's own page.
+    """
+    overview: List[AmazonProductsGetRecordOverviewItem]
+    """The table under the title (Brand, Color, Ear Placement), each row as the page writes it."""
+    details: List[AmazonProductsGetRecordDetailsItem]
+    """Every row of its product information, with its section (Item details, Measurements, Product
+    information, a device's name): model, manufacturer, dimensions, weight, UPC, date first
+    available, a book's publisher, ISBN, print length. The best sellers ranks and ratings rows
+    are read apart.
+    """
+    best_sellers_ranks: List[AmazonProductsGetRecordBestSellersRanksItem]
+    """Its Best Sellers Rank in its top category, then in each category under it; [] when the page
+    has none.
+    """
+    categories: List[AmazonProductsGetRecordCategoriesItem]
+    """The categories it is in, from the top (Electronics, Headphones, Earbuds & Accessories), as
+    the page's path to it lists them; [] when the page shows none (a book).
+    """
+    whats_in_the_box: List[str]
+    """What's in the box, as the page lists it."""
+    charger_included: Optional[bool]
+    """Whether a charger comes with it, as the EU's sites say for a device charged by cable (false:
+    no charger in the box); null where the page does not say it.
+    """
+    sustainability_features: List[AmazonProductsGetRecordSustainabilityFeaturesItem]
+    """Its sustainability features (Climate Pledge Friendly), each with what it means and the
+    certifications that recognize it; [] when none.
+    """
+    documents: List[AmazonProductsGetRecordDocumentsItem]
+    """The product's documents (a user guide, safety information), each a PDF; [] when none."""
+    source_url: str
+    """The product's page on the site read (https://www.amazon.com/dp/B0DGKWQMSM)."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- amazon/products/search
+
+
+AmazonProductsSearchOptionsCountry = Literal[
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "GB",
+    "IE",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "SE",
+    "PL",
+    "TR",
+    "AE",
+    "SA",
+    "EG",
+    "IN",
+    "JP",
+    "SG",
+    "AU",
+    "ZA",
+]
+
+
+AmazonProductsSearchOptionsSort = Literal[
+    "featured",
+    "price_low_to_high",
+    "price_high_to_low",
+    "avg_customer_review",
+    "newest_arrivals",
+    "best_sellers",
+]
+
+
+class _AmazonProductsSearchOptionsRequired(TypedDict):
+    query: str
+    """The words to search, as Amazon's search box takes them: "wireless earbuds", "office chair",
+    "lego star wars". Amazon matches them loosely, as its search box does; words nothing matches
+    answer no product (`empty`). Examples: "wireless earbuds", "office chair".
+    """
+
+
+class AmazonProductsSearchOptions(_AmazonProductsSearchOptionsRequired, total=False):
+    """The options of ``amazon/products/search``."""
+
+    country: AmazonProductsSearchOptionsCountry
+    """The Amazon site to search, by its country (ISO 3166-1 alpha-2): US amazon.com, CA amazon.ca,
+    MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE amazon.ie, DE amazon.de, FR
+    amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE amazon.com.be, SE amazon.se, PL
+    amazon.pl, TR amazon.com.tr, AE amazon.ae, SA amazon.sa, EG amazon.eg, IN amazon.in, JP
+    amazon.co.jp, SG amazon.sg, AU amazon.com.au, ZA amazon.co.za. Each site has its own
+    products, prices and currency (USD, GBP, EUR, JPY, INR...), and writes its labels in its own
+    language (amazon.fr in French: "Le plus bas", "Plus de 500 achetés au cours du mois
+    dernier"); amounts, counts and stars are numbers whatever the language. The delivery is to
+    an address in the country's capital, the same at every call: 20001 Washington on amazon.com,
+    10115 Berlin on amazon.de, 100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be,
+    amazon.ae, amazon.sa, amazon.eg and amazon.co.za, which ask no postal code for it, deliver
+    to their own default address. Default: "US".
+    """
+    sort: AmazonProductsSearchOptionsSort
+    """The list's order, as Amazon's Sort menu names it: Featured (Amazon's own, the default),
+    Price: Low to High, Price: High to Low, Avg. Customer Review, Newest Arrivals, Best Sellers.
+    Default: "featured".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the first page.
+    """
+
+
+class AmazonProductsSearchRecordAd(TypedDict):
+    """The ad a sponsored product is shown in; null for a result."""
+
+    format: Literal["result", "brand", "list", "video"]
+    """The kind of ad: a result card marked Sponsored (result), a brand's carousel of its products
+    (brand), a list of products under a heading (list: "Customers frequently viewed", "Shop
+    wireless earbuds by feature"), a video of one product (video).
+    """
+    title: Optional[str]
+    """The ad's heading, as it shows it ("Wireless earbuds for running", "Shop wireless earbuds by
+    feature").
+    """
+    brand: Optional[str]
+    """The brand a brand's carousel is for."""
+    slot: Optional[int]
+    """The ad's place in the page's list, counted with the results and the other slots, as the page
+    numbers them.
+    """
+    position: int
+    """The product's place in the ad: 1 for the first of a carousel."""
+    label: Optional[str]
+    """What the ad says over this product: "noise cancelling", "budget friendly" in a list by
+    feature, "Featured from Amazon brands" over a result.
+    """
+    campaign_id: Optional[str]
+    """The advertiser's campaign, as a brand's ad names it."""
+    ad_id: Optional[str]
+    """The ad itself, as it names itself."""
+
+
+class AmazonProductsSearchRecordImage(TypedDict):
+    """The card's photo, and the largest size the card offers of it."""
+
+    url: str
+    large_url: Optional[str]
+
+
+class AmazonProductsSearchRecordImagesItem(TypedDict):
+    url: str
+
+
+class AmazonProductsSearchRecordPrice(TypedDict):
+    """The price the card shows, as amazon/products/get gives one. null when the card shows none
+    ("See options": the price depends on a size or a colour to choose).
+    """
+
+    amount: float
+    """29.95."""
+    currency: str
+    """ISO 4217, the site's (USD on amazon.com, EUR on amazon.fr, JPY on amazon.co.jp)."""
+
+
+class AmazonProductsSearchRecordListPrice(TypedDict):
+    """The price struck through beside it, with its label as the card writes it: List, Typical
+    price, Was, RRP, M.R.P, 参考. null when there is none.
+    """
+
+    amount: float
+    currency: str
+    label: Optional[str]
+
+
+class AmazonProductsSearchRecordLowestPrice(TypedDict):
+    """The lowest price the card shows beside the price, not struck through, with its label
+    (amazon.fr in French, 16/12: "Le plus bas : 26,99 €"). null when there is none.
+    """
+
+    amount: float
+    currency: str
+    label: Optional[str]
+
+
+class AmazonProductsSearchRecordUnitPrice(TypedDict):
+    """The price by unit the card shows ($12.99/count, 1,30 €/100 ml); null when there is none."""
+
+    amount: float
+    currency: str
+    unit: Optional[str]
+    """The unit, as the card writes it: count, ounce, 100 ml."""
+
+
+class AmazonProductsSearchRecordCouponPrice(TypedDict):
+    """What the product costs with the coupon ($29.39); null when the card says only a percentage."""
+
+    amount: float
+    """29.95."""
+    currency: str
+    """ISO 4217, the site's (USD on amazon.com, EUR on amazon.fr, JPY on amazon.co.jp)."""
+
+
+class AmazonProductsSearchRecordCoupon(TypedDict):
+    """The coupon the card offers; null when there is none."""
+
+    text: Optional[str]
+    """As the card says it: "You pay $29.39 with coupon"."""
+    applied_text: Optional[str]
+    """What the card says once the coupon is clipped ("30% off coupon applied")."""
+    price: Optional[AmazonProductsSearchRecordCouponPrice]
+    """What the product costs with the coupon ($29.39); null when the card says only a percentage."""
+
+
+class AmazonProductsSearchRecordRating(TypedDict):
+    """The product's stars, out of 5, and how many ratings make them, whole (where the card rounds
+    to 42.4K; as the card rounds it when it says it no other way); null when it has none.
+    """
+
+    value: float
+    """4.2."""
+    scale: Literal[5]
+    """The best possible value: ratings from other sites compare once divided by it."""
+    count: Optional[int]
+    """42445."""
+
+
+class AmazonProductsSearchRecordCustomersSayAspectsItem(TypedDict):
+    name: str
+    """"sound quality", in the site's language."""
+    sentiment: Literal["positive", "mixed", "negative"]
+
+
+class AmazonProductsSearchRecordCustomersSay(TypedDict):
+    """What customers say of the product, as Amazon sums up their reviews on the card (shown when
+    it is pressed and held), as amazon/products/get's `customers_say`; null when the card does
+    not hold it.
+    """
+
+    summary: Optional[str]
+    """"Customers say these earbuds sound good and are worth the price...\""""
+    aspects: List[AmazonProductsSearchRecordCustomersSayAspectsItem]
+    """The aspects Amazon reads in the reviews, each with what they say of it."""
+
+
+class AmazonProductsSearchRecordBoughtInPastMonth(TypedDict):
+    """How many were bought last month, as amazon/products/get gives it; null when the card does
+    not say it.
+    """
+
+    count: int
+    """The number Amazon gives, as it rounds it, in every language: 10000 for "10K+", 2000 for
+    "Plus de 2 k" and "2 mil+", 1000 for "1 tn+" and "1 ألف+", 10000 for "1万点以上".
+    """
+    text: str
+    """The line as the card writes it, in the site's language (10K+ bought in past month)."""
+
+
+class AmazonProductsSearchRecordBadgesItem(TypedDict):
+    type: str
+    label: Optional[str]
+    detail: Optional[str]
+    """What the badge is for: "in Earbud & In-Ear Headphones", "for \\"wireless earbuds\\""."""
+
+
+class AmazonProductsSearchRecordDeliveryFee(TypedDict):
+    """What it costs: 0 for a free delivery, in each site's language (FREE delivery, Livraison
+    GRATUITE, GRATIS Lieferung, 無料配送; also from an order's amount: "on $25 of eligible items"),
+    the price the card writes ($7.99 delivery). null when the card says neither.
+    """
+
+    amount: float
+    currency: str
+
+
+class AmazonProductsSearchRecordDelivery(TypedDict):
+    """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
+    left to order and the delivery's terms, which no search card names (17/12, 23 sites):
+    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    """
+
+    text: Optional[str]
+    """As the card writes it, in the site's language (FREE delivery Tue, Dec 22; Livraison GRATUITE
+    sam. 19 déc.).
+    """
+    fee: Optional[AmazonProductsSearchRecordDeliveryFee]
+    """What it costs: 0 for a free delivery, in each site's language (FREE delivery, Livraison
+    GRATUITE, GRATIS Lieferung, 無料配送; also from an order's amount: "on $25 of eligible items"),
+    the price the card writes ($7.99 delivery). null when the card says neither.
+    """
+    earliest_date: Optional[str]
+    """Its first day, in each site's language (2026-12-26 for Dec 26 - 29; Tomorrow, demain, 明日 and
+    غداً counted from the site's own day), its year the next for a January read in December;
+    null when the card names no day.
+    """
+    latest_date: Optional[str]
+    """Its last day (2026-12-30), the same as `earliest_date` for a single day."""
+
+
+class AmazonProductsSearchRecordFastestDelivery(TypedDict):
+    """The other delivery the card offers under the first, as amazon/offers/list's: most often a
+    faster one (Or fastest delivery Tomorrow, Dec 17; または 最も早い 配送 本日中), or, under a Prime
+    member's, the others' (Or Non-members get FREE delivery Tue, Dec 22). null when it offers
+    none.
+    """
+
+    text: Optional[str]
+    earliest_date: Optional[str]
+    """Its first day, as `delivery`'s."""
+    latest_date: Optional[str]
+    """Its last day."""
+
+
+class AmazonProductsSearchRecordStock(TypedDict):
+    """What the card says of the stock left ("Only 1 left in stock - order soon.", "Currently
+    unavailable."); null when it says nothing.
+    """
+
+    count: Optional[int]
+    text: str
+
+
+class AmazonProductsSearchRecordMoreBuyingChoicesPrice(TypedDict):
+    """The price the card shows, as amazon/products/get gives one. null when the card shows none
+    ("See options": the price depends on a size or a colour to choose).
+    """
+
+    amount: float
+    """29.95."""
+    currency: str
+    """ISO 4217, the site's (USD on amazon.com, EUR on amazon.fr, JPY on amazon.co.jp)."""
+
+
+class AmazonProductsSearchRecordMoreBuyingChoices(TypedDict):
+    """Other sellers' offers, as the card sums them: "₹1,999 (1 new offer)"; null when it does not.
+    The offers themselves are amazon/offers/list's.
+    """
+
+    price: Optional[AmazonProductsSearchRecordMoreBuyingChoicesPrice]
+    """The price the card shows, as amazon/products/get gives one. null when the card shows none
+    ("See options": the price depends on a size or a colour to choose).
+    """
+    offer_count: Optional[int]
+    text: Optional[str]
+
+
+class AmazonProductsSearchRecordOtherOfferPrice(TypedDict):
+    """The price the card shows, as amazon/products/get gives one. null when the card shows none
+    ("See options": the price depends on a size or a colour to choose).
+    """
+
+    amount: float
+    """29.95."""
+    currency: str
+    """ISO 4217, the site's (USD on amazon.com, EUR on amazon.fr, JPY on amazon.co.jp)."""
+
+
+class AmazonProductsSearchRecordOtherOfferDeliveryFee(TypedDict):
+    """What it costs: 0 for a free delivery, in each site's language (FREE delivery, Livraison
+    GRATUITE, GRATIS Lieferung, 無料配送; also from an order's amount: "on $25 of eligible items"),
+    the price the card writes ($7.99 delivery). null when the card says neither.
+    """
+
+    amount: float
+    currency: str
+
+
+class AmazonProductsSearchRecordOtherOfferDelivery(TypedDict):
+    """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
+    left to order and the delivery's terms, which no search card names (17/12, 23 sites):
+    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    """
+
+    text: Optional[str]
+    """As the card writes it, in the site's language (FREE delivery Tue, Dec 22; Livraison GRATUITE
+    sam. 19 déc.).
+    """
+    fee: Optional[AmazonProductsSearchRecordOtherOfferDeliveryFee]
+    """What it costs: 0 for a free delivery, in each site's language (FREE delivery, Livraison
+    GRATUITE, GRATIS Lieferung, 無料配送; also from an order's amount: "on $25 of eligible items"),
+    the price the card writes ($7.99 delivery). null when the card says neither.
+    """
+    earliest_date: Optional[str]
+    """Its first day, in each site's language (2026-12-26 for Dec 26 - 29; Tomorrow, demain, 明日 and
+    غداً counted from the site's own day), its year the next for a January read in December;
+    null when the card names no day.
+    """
+    latest_date: Optional[str]
+    """Its last day (2026-12-30), the same as `earliest_date` for a single day."""
+
+
+class AmazonProductsSearchRecordOtherOffer(TypedDict):
+    """A second offer the card shows under the first ("Another way to buy"), with its own price and
+    delivery; null when none.
+    """
+
+    label: Optional[str]
+    price: Optional[AmazonProductsSearchRecordOtherOfferPrice]
+    """The price the card shows, as amazon/products/get gives one. null when the card shows none
+    ("See options": the price depends on a size or a colour to choose).
+    """
+    delivery: Optional[AmazonProductsSearchRecordOtherOfferDelivery]
+    """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
+    left to order and the delivery's terms, which no search card names (17/12, 23 sites):
+    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    """
+
+
+class AmazonProductsSearchRecordVariationsItem(TypedDict):
+    asin: Optional[str]
+    """Its ASIN, for amazon/products/get."""
+    name: Optional[str]
+    """As the swatch names it: "Black", "Beige"."""
+    color: Optional[str]
+    """The swatch's colour, #RRGGBB, when it is a colour."""
+    url: Optional[str]
+    is_selected: bool
+    """true for the variation the card shows."""
+
+
+class AmazonProductsSearchRecordCertificationsItemCertifiedByItemDetailsItem(TypedDict):
+    name: Optional[str]
+    """"Certification Number", "Zertifizierungsnummer"."""
+    value: Optional[str]
+    """"TE-00299154"."""
+
+
+class AmazonProductsSearchRecordCertificationsItemCertifiedByItem(TypedDict):
+    name: Optional[str]
+    description: Optional[str]
+    details: List[AmazonProductsSearchRecordCertificationsItemCertifiedByItemDetailsItem]
+
+
+class AmazonProductsSearchRecordCertificationsItem(TypedDict):
+    name: Optional[str]
+    description: Optional[str]
+    certified_by: List[AmazonProductsSearchRecordCertificationsItemCertifiedByItem]
+
+
+class AmazonProductsSearchRecordIds(TypedDict):
+    """The other ids the card gives: the one another call or another tool may need."""
+
+    seller_id: Optional[str]
+    """The seller of the offer the card shows (ATVPDKIKX0DER: Amazon itself on amazon.com), as
+    amazon/offers/list's `seller.id`, when the card names it.
+    """
+    offer_listing_id: Optional[str]
+    """The offer the card shows, as its Add to cart button names it: amazon/offers/list's offer
+    `id`.
+    """
+
+
+class AmazonProductsSearchRecord(TypedDict):
+    """A record of ``amazon/products/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["product"]
+    """The kind of record: a product, whichever site it comes from."""
+    id: str
+    """The ASIN, as `asin`."""
+    asin: str
+    """Amazon's id for the product (B0BQPNMXQV; a book's ISBN-10): what amazon/products/get and
+    amazon/offers/list take, with `country`, to read its page and its sellers' offers.
+    """
+    country: str
+    """The site searched, by its country, as `country` names it (US for amazon.com, FR for
+    amazon.fr).
+    """
+    position: Optional[int]
+    """Its rank among Amazon's results for the search, across pages: the first of page 2 follows
+    the last of page 1. Amazon ranks each page anew, and a result can come again on a later
+    page, with the rank it has there. null for a sponsored product, which Amazon shows between
+    its results without a rank.
+    """
+    is_sponsored: bool
+    """true for a product Amazon shows as an ad (marked "Sponsored"): see `ad`."""
+    ad: Optional[AmazonProductsSearchRecordAd]
+    """The ad a sponsored product is shown in; null for a result."""
+    title: Optional[str]
+    """The product's name as the card shows it."""
+    subtitle: Optional[str]
+    """The line under the title some cards show (the product's short description, an edition, a
+    format).
+    """
+    url: str
+    """The product's page on the site searched (/dp/<ASIN>)."""
+    image: Optional[AmazonProductsSearchRecordImage]
+    """The card's photo, and the largest size the card offers of it."""
+    images: List[AmazonProductsSearchRecordImagesItem]
+    """All the product's photos the card holds (the ones it shows when it is pressed and held),
+    largest size, as amazon/products/get's `images`; [] when the card holds none (a brand's
+    carousel, some lists).
+    """
+    price: Optional[AmazonProductsSearchRecordPrice]
+    """The price the card shows, as amazon/products/get gives one. null when the card shows none
+    ("See options": the price depends on a size or a colour to choose).
+    """
+    list_price: Optional[AmazonProductsSearchRecordListPrice]
+    """The price struck through beside it, with its label as the card writes it: List, Typical
+    price, Was, RRP, M.R.P, 参考. null when there is none.
+    """
+    lowest_price: Optional[AmazonProductsSearchRecordLowestPrice]
+    """The lowest price the card shows beside the price, not struck through, with its label
+    (amazon.fr in French, 16/12: "Le plus bas : 26,99 €"). null when there is none.
+    """
+    unit_price: Optional[AmazonProductsSearchRecordUnitPrice]
+    """The price by unit the card shows ($12.99/count, 1,30 €/100 ml); null when there is none."""
+    deal_badge: Optional[str]
+    """The deal's badge over the price, as the card writes it: "Limited time deal", "Save 5%",
+    "タイムセール"; "Ends in" when it counts down to its end (`deal_ends_at`).
+    """
+    deal_ends_at: Optional[str]
+    """When the deal ends, UTC, for a deal the card counts down to ("Ends in 06:57:58"); null
+    otherwise.
+    """
+    coupon: Optional[AmazonProductsSearchRecordCoupon]
+    """The coupon the card offers; null when there is none."""
+    promotions: List[str]
+    """The promotions the card lists under the price ("Save 30% on 1 when you buy 2", "Save 5%");
+    [] when none.
+    """
+    price_notes: List[str]
+    """The other lines under the price, as the card writes them ("Exclusive Prime price", "90 days
+    free of Amazon Music with purchase", "Tap to see price", "20ポイント(1%)", another way to pay
+    it: "à vista no Pix"); [] when none.
+    """
+    rating: Optional[AmazonProductsSearchRecordRating]
+    """The product's stars, out of 5, and how many ratings make them, whole (where the card rounds
+    to 42.4K; as the card rounds it when it says it no other way); null when it has none.
+    """
+    customers_say: Optional[AmazonProductsSearchRecordCustomersSay]
+    """What customers say of the product, as Amazon sums up their reviews on the card (shown when
+    it is pressed and held), as amazon/products/get's `customers_say`; null when the card does
+    not hold it.
+    """
+    bought_in_past_month: Optional[AmazonProductsSearchRecordBoughtInPastMonth]
+    """How many were bought last month, as amazon/products/get gives it; null when the card does
+    not say it.
+    """
+    badges: List[AmazonProductsSearchRecordBadgesItem]
+    """The card's badges, each with its kind, its label and what it is for, as the card writes
+    them: Amazon's Choice (amazons_choice, "Overall Pick"), Best Seller in a category
+    (best_seller), Amazon Exclusive, Top Brand (top_brand), what reviews praise
+    (review_highlight, "Top Reviewed for Battery life"), a high rating (top_rated, "#1
+    Top-Rated"), a rank in a category (ranking, "ベストセラー3位" in "イヤホン"), the EU's energy class
+    (energy_efficiency, "G"), a delivery's (delivery, "Arrives before Christmas"), a line about
+    the product's activity that counts no sales (activity, "New on Amazon"). [] when none.
+    """
+    delivery: Optional[AmazonProductsSearchRecordDelivery]
+    """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
+    left to order and the delivery's terms, which no search card names (17/12, 23 sites):
+    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    """
+    fastest_delivery: Optional[AmazonProductsSearchRecordFastestDelivery]
+    """The other delivery the card offers under the first, as amazon/offers/list's: most often a
+    faster one (Or fastest delivery Tomorrow, Dec 17; または 最も早い 配送 本日中), or, under a Prime
+    member's, the others' (Or Non-members get FREE delivery Tue, Dec 22). null when it offers
+    none.
+    """
+    stock: Optional[AmazonProductsSearchRecordStock]
+    """What the card says of the stock left ("Only 1 left in stock - order soon.", "Currently
+    unavailable."); null when it says nothing.
+    """
+    more_buying_choices: Optional[AmazonProductsSearchRecordMoreBuyingChoices]
+    """Other sellers' offers, as the card sums them: "₹1,999 (1 new offer)"; null when it does not.
+    The offers themselves are amazon/offers/list's.
+    """
+    other_offer: Optional[AmazonProductsSearchRecordOtherOffer]
+    """A second offer the card shows under the first ("Another way to buy"), with its own price and
+    delivery; null when none.
+    """
+    variations: List[AmazonProductsSearchRecordVariationsItem]
+    """The colours (or other variations) the card shows as swatches, each its own product; [] when
+    none.
+    """
+    more_variations: Optional[int]
+    """How many more variations the card says it has beyond its swatches ("+3 other
+    colors/patterns").
+    """
+    product_type: Optional[str]
+    """The kind of product Amazon files it under, as the card names it: HEADPHONES, CHAIR."""
+    certifications: List[AmazonProductsSearchRecordCertificationsItem]
+    """The features and programs the card's badge lists (Carbon impact, Recycled materials, Alexa
+    Built-in), each with what it means and the certifications that vouch for it: their name,
+    what they certify, and their details as the card names them (Certification Body,
+    Certification Number, in the site's language). [] when none.
+    """
+    ids: AmazonProductsSearchRecordIds
+    """The other ids the card gives: the one another call or another tool may need."""
+    source_url: str
+    """The search these values were read from, as a person opens it:
+    https://www.amazon.com/s?k=wireless+earbuds, &page=2 for its page 2.
+    """
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- amazon/reviews/list
+
+
+AmazonReviewsListOptionsCountry = Literal[
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "GB",
+    "IE",
+    "DE",
+    "FR",
+    "IT",
+    "ES",
+    "NL",
+    "BE",
+    "SE",
+    "PL",
+    "TR",
+    "AE",
+    "SA",
+    "EG",
+    "IN",
+    "JP",
+    "SG",
+    "AU",
+    "ZA",
+]
+
+
+AmazonReviewsListOptionsSortBy = Literal["helpful", "recent"]
+
+
+AmazonReviewsListOptionsFilterByStar = Literal[
+    "all_stars",
+    "five_star",
+    "four_star",
+    "three_star",
+    "two_star",
+    "one_star",
+    "positive",
+    "critical",
+]
+
+
+AmazonReviewsListOptionsReviewerType = Literal["all_reviews", "avp_only_reviews"]
+
+
+AmazonReviewsListOptionsMediaType = Literal["all_contents", "media_reviews_only"]
+
+
+AmazonReviewsListOptionsFormatType = Literal["all_formats", "current_format"]
+
+
+class _AmazonReviewsListOptionsRequired(TypedDict):
+    product: str
+    """The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3; a book's is its
+    ISBN-10, 0735211299), the same on every Amazon site that sells it. It is in the product
+    page's link, after /dp/ (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+    amazon/products/search's records. A link is not taken: send its ASIN, and the site's country
+    as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+    """
+
+
+class AmazonReviewsListOptions(_AmazonReviewsListOptionsRequired, total=False):
+    """The options of ``amazon/reviews/list``."""
+
+    country: AmazonReviewsListOptionsCountry
+    """The Amazon site to read the reviews on, by its country (ISO 3166-1): US is amazon.com, GB
+    amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. Your account must be one of that
+    site's: an Amazon account is signed in to one site (`account`). Each site lists its own
+    country's reviews first, then other countries'. Default: "US".
+    """
+    sort_by: AmazonReviewsListOptionsSortBy
+    """The list's order, as the page's Sort by menu: helpful (Top reviews, the most helpful first)
+    or recent (the newest first). Default: "helpful".
+    """
+    filter_by_star: AmazonReviewsListOptionsFilterByStar
+    """The reviews of some stars only, as the page's filter names them: five_star to one_star,
+    positive (4 and 5 stars), critical (1 to 3 stars), or all_stars. Default: "all_stars".
+    """
+    reviewer_type: AmazonReviewsListOptionsReviewerType
+    """avp_only_reviews keeps the verified purchases only (Amazon checked the author bought it
+    there); all_reviews keeps every review. Default: "all_reviews".
+    """
+    media_type: AmazonReviewsListOptionsMediaType
+    """media_reviews_only keeps the reviews with photos or videos only (Image and video);
+    all_contents keeps every review. Default: "all_contents".
+    """
+    format_type: AmazonReviewsListOptionsFormatType
+    """current_format keeps the reviews of this product's own format or variation only (a book's
+    Hardcover apart from its Paperback, one colour apart from the others); all_formats keeps
+    every variation's. Default: "all_formats".
+    """
+    filter_by_keyword: str
+    """Only the reviews with this word or these words, as the page's search box finds them
+    (battery, gift). Examples: "battery".
+    """
+    account: str
+    """The connected Amazon account to read with (GET /v2/accounts), one of the site `country`
+    names. Left out, the platform takes the first of your Amazon accounts with a free slot.
+    Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the product, site
+    and filters it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+    first review.
+    """
+
+
+class AmazonReviewsListRecordAuthor(TypedDict):
+    name: Optional[str]
+    """As the review names its author (N. M)."""
+    id: Optional[str]
+    """Amazon's id for the author (amzn1.account.AGRRJPVCLNZBZLKMCQGP6EEVVCJQ); null for a review
+    of another country's site, which links to none.
+    """
+    url: Optional[str]
+    """The author's profile on Amazon."""
+    avatar_url: Optional[str]
+    """The author's picture; null for Amazon's default one."""
+
+
+class AmazonReviewsListRecordBadgesItem(TypedDict):
+    kind: Optional[str]
+    """condition."""
+    text: Optional[str]
+    """Condition: Used - Very Good."""
+
+
+class AmazonReviewsListRecordImagesItem(TypedDict):
+    url: str
+    thumbnail_url: Optional[str]
+    alt: Optional[str]
+    """The photo's description, when Amazon has one."""
+    width: Optional[int]
+    height: Optional[int]
+
+
+class AmazonReviewsListRecordVideosItemCaptionsItem(TypedDict):
+    url: str
+    """The captions file (WebVTT)."""
+    language: Optional[str]
+    """en."""
+    label: Optional[str]
+    """English."""
+
+
+class AmazonReviewsListRecordVideosItem(TypedDict):
+    url: str
+    """The video file (MP4)."""
+    stream_url: Optional[str]
+    """The same video as a stream (HLS, .m3u8)."""
+    thumbnail_url: Optional[str]
+    duration_seconds: Optional[int]
+    """111."""
+    captions: List[AmazonReviewsListRecordVideosItemCaptionsItem]
+
+
+class AmazonReviewsListRecord(TypedDict):
+    """A record of ``amazon/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    """The kind of record: a review on Amazon."""
+    id: str
+    """Amazon's id for the review (R2SO83PZ3X3F8R)."""
+    position: int
+    """Its rank in the list, 1 for the first, as the filters and order give it."""
+    product: str
+    """The ASIN asked, as `product`."""
+    asin: str
+    """The ASIN of the variation reviewed (a book's paperback: 0593189647), the product's own when
+    it has none.
+    """
+    country: str
+    """The site read, by its country, as `country` names it (US for amazon.com)."""
+    rating: Optional[float]
+    """Its stars, out of 5 (4.0)."""
+    title: Optional[str]
+    """Its title, as its author wrote it."""
+    text: Optional[str]
+    """Its text whole, its line breaks kept."""
+    language: Optional[str]
+    """The language it was written in, as Amazon says it (en-US, fr-FR)."""
+    date: Optional[str]
+    """The day it was written (2025-09-23), from `date_text`; null in a language not read yet."""
+    date_text: Optional[str]
+    """Where and when it was written, as the page writes it in the account's language (Reviewed in
+    the United States on September 23, 2025).
+    """
+    international: bool
+    """Whether it was written on another country's Amazon site than the one read."""
+    verified_purchase: bool
+    """Whether Amazon says the author bought it there (Verified Purchase)."""
+    variation: Optional[str]
+    """The variation bought, as the review writes it (Format: Paperback; Color: White)."""
+    helpful_count: int
+    """How many people found it helpful, 0 when none did."""
+    author: AmazonReviewsListRecordAuthor
+    badges: List[AmazonReviewsListRecordBadgesItem]
+    """What Amazon notes beside the review, each with its kind (condition: Condition: Used - Very
+    Good); [] for most.
+    """
+    images: List[AmazonReviewsListRecordImagesItem]
+    """The photos the author added, in order."""
+    videos: List[AmazonReviewsListRecordVideosItem]
+    """The videos the author added: the file, its stream, its image, its length and its captions."""
+    url: Optional[str]
+    """The review's own page on Amazon; null for a review of another country's site."""
+    source_url: str
+    """The product's reviews page with the list's filters, where a person signed in reads it."""
+    observed_at: str
 
 
 # -- bienici/listings/get
@@ -7136,8 +8694,10 @@ GoogleFlightsFlightsSearchOptionsSort = Literal[
 
 class _GoogleFlightsFlightsSearchOptionsRequired(TypedDict):
     origin: str
-    """Where the trip starts: an airport's IATA code (JFK, LAX), or a city by Google's id for it
-    (/m/02_286 for New York, as Google Flights names a city you pick in its search box).
+    """Where the trip starts: an airport's IATA code (JFK, LAX), or a railway station's that
+    airlines sell as a flight (QKL, Cologne's main station), or a city by Google's id for it
+    (/m/02_286 for New York, as Google Flights names a city you pick in its search box). The
+    airports, with their codes: https://api.lobstr.io/v2/lists/google_flights/airports.md
     Examples: "JFK", "/m/02_286".
     """
     destination: str
@@ -11853,28 +13413,211 @@ class LeboncoinListingsGetRecord(TypedDict):
 # -- leboncoin/listings/search
 
 
-class _LeboncoinListingsSearchOptionsRequired(TypedDict):
-    url: str
-    """A leboncoin.fr search, exactly as the browser shows it once the search is set up (category,
-    place, filters, keywords, sort), its `page` the page to start at (page=2 is the second
-    page). Sort by date, newest first, with sort=time&order=desc ("Plus récentes"). Every filter
-    of the site is read; a parameter leboncoin does not filter on is refused, never ignored.
-    Examples:
-    "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
-    "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
-    "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
-    """
+LeboncoinListingsSearchOptionsCategory = Literal[
+    "toutes_categories",
+    "_immobilier_",
+    "ventes_immobilieres",
+    "locations",
+    "colocations",
+    "bureaux_commerces",
+    "_vehicules_",
+    "voitures",
+    "motos",
+    "caravaning",
+    "utilitaires",
+    "camions",
+    "nautisme",
+    "equipement_auto",
+    "equipement_moto",
+    "equipement_caravaning",
+    "equipement_nautisme",
+    "_materiel_professionnel_",
+    "tracteurs",
+    "materiel_agricole",
+    "btp_chantier_gros_oeuvre",
+    "poids_lourds",
+    "manutention_levage",
+    "equipements_industriels",
+    "equipements_pour_restaurants_hotels",
+    "equipements_fournitures_de_bureau",
+    "equipements_pour_commerces_marches",
+    "materiel_medical",
+    "_electronique_",
+    "ordinateurs",
+    "accessoires_informatique",
+    "tablettes_liseuses",
+    "photo_audio_video",
+    "telephones_objets_connectes",
+    "accessoires_telephone_objets_connectes",
+    "consoles",
+    "jeux_video",
+    "_maison_jardin_",
+    "ameublement",
+    "papeterie_fournitures_scolaires",
+    "electromenager",
+    "arts_de_la_table",
+    "decoration",
+    "linge_de_maison",
+    "bricolage",
+    "jardin_plantes",
+    "_famille_",
+    "equipement_bebe",
+    "mobilier_enfant",
+    "vetements_bebe",
+    "_mode_",
+    "vetements",
+    "chaussures",
+    "accessoires_bagagerie",
+    "montres_bijoux",
+    "_loisirs_",
+    "antiquites",
+    "collection",
+    "cd_musique",
+    "dvd_films",
+    "instruments_de_musique",
+    "livres",
+    "modelisme",
+    "vins_gastronomie",
+    "jeux_jouets",
+    "loisirs_creatifs",
+    "sport_plein_air",
+    "velos",
+    "equipements_velos",
+    "_animaux_",
+    "animaux",
+    "accessoires_animaux",
+    "animaux_perdus",
+    "_locations_de_vacances_",
+    "locations_saisonnieres",
+    "_emploi_",
+    "offres_d_emploi",
+    "formations_professionnelles",
+    "_services_",
+    "artistes_musiciens",
+    "baby_sitting",
+    "billetterie",
+    "covoiturage",
+    "cours_particuliers",
+    "entraide_entre_voisins",
+    "evenements",
+    "services_a_la_personne",
+    "services_aux_animaux",
+    "services_de_demenagement",
+    "services_de_reparations_electroniques",
+    "services_de_reparations_mecaniques",
+    "services_de_jardinerie_bricolage",
+    "services_evenementiels",
+    "autres_services",
+    "_divers_",
+    "autres",
+]
 
 
-class LeboncoinListingsSearchOptions(_LeboncoinListingsSearchOptionsRequired, total=False):
+LeboncoinListingsSearchOptionsSellerType = Literal["any", "private", "pro"]
+
+
+LeboncoinListingsSearchOptionsAdType = Literal["offer", "demand"]
+
+
+class LeboncoinListingsSearchOptionsFiltersValueVariant3(TypedDict, total=False):
+    min: float
+    max: float
+
+
+LeboncoinListingsSearchOptionsSort = Literal[
+    "relevance",
+    "newest",
+    "oldest",
+    "lowest_price",
+    "highest_price",
+    "lowest_price_per_m2",
+    "highest_price_per_m2",
+]
+
+
+class LeboncoinListingsSearchOptions(TypedDict, total=False):
     """The options of ``leboncoin/listings/search``."""
 
+    query: str
+    """The words to search, as leboncoin's search box takes them (vélo électrique, clio 4, studio
+    meublé). Leave it out to list a category whole. Examples: "vélo électrique", "clio 4".
+    """
+    category: LeboncoinListingsSearchOptionsCategory
+    """The category, by the name leboncoin gives it in its addresses (leboncoin.fr/c/voitures):
+    voitures for cars, ventes_immobilieres for homes for sale, locations for rentals,
+    offres_d_emploi for jobs. A name between underscores is a whole family (_vehicules_: cars,
+    motorbikes, vans...; _immobilier_). Each category, its name in French and its filters:
+    https://api.lobstr.io/v2/lists/leboncoin/categories.md. Default: "toutes_categories".
+    Examples: "voitures", "ventes_immobilieres".
+    """
+    locations: List[str]
+    """Where to search, up to 10 places, each as a person types it in leboncoin's "Où ?" box: a
+    city (Lyon), a postal code (75011), a district (Oberkampf), a department (Gironde), a region
+    (Bretagne). Each is the suggestion whose label is the text (Saint-Denis (97400), Gironde et
+    départements voisins), else the one whose name is the text (Bordeaux is "Bordeaux (toute la
+    ville)"), else the box's first. Leave it out to search all of France. `place_not_found` when
+    the box suggests nothing. Default: []. Examples: ["Lyon"], ["75011", "Bordeaux"], ["Gironde
+    et départements voisins"].
+    """
+    radius_km: int
+    """How far around the places to search, in km, as leboncoin's distance slider: around each
+    city, postal code, district or place of `locations` (a department or a region is taken
+    whole). Leave it out to search the places themselves; leboncoin's page sets 5 km when one
+    city is chosen. Examples: 10.
+    """
+    price_min: float
+    """The lowest price, in euros, itself included (a rent is a month's rent). Examples: 1000."""
+    price_max: float
+    """The highest price, in euros, itself included (a rent is a month's rent). Examples: 300000."""
+    around_budget: bool
+    """With `price_min` or `price_max` on homes for sale or to rent, also the listings within 5% of
+    the budget, as leboncoin's box "Inclure des biens autour du budget (±5 %)". Default: false.
+    """
+    seller_type: LeboncoinListingsSearchOptionsSellerType
+    """Only listings of private sellers, or of professionals; any for both. Default: "any"."""
+    ad_type: LeboncoinListingsSearchOptionsAdType
+    """Listings that offer something (offer), or that look for something (demand, "Demandes").
+    Default: "offer".
+    """
+    shippable: bool
+    """Only the listings that can be delivered ("Livraison possible"). Default: false."""
+    urgent: bool
+    """Only the listings their seller marked urgent. Default: false."""
+    filters: Dict[
+        str,
+        Union[
+            Union[str, int],
+            List[Union[str, int]],
+            LeboncoinListingsSearchOptionsFiltersValueVariant3,
+        ],
+    ]
+    """The category's own filters, each by the name leboncoin gives it (fuel, gearbox, u_car_brand,
+    u_car_model, mileage, regdate for cars; real_estate_type, square, rooms, energy_rate for
+    homes). A list takes values (one value alone too), each leboncoin's value or the label its
+    panel shows ("Diesel" or "2"); a range takes `min`, `max` or both. A model goes with its
+    brand (u_car_brand with u_car_model). Only the filters of the category's own panel are
+    taken, each value checked: `invalid_input` names the filters or the values closest to what
+    was given. Each category's filters and their values:
+    https://api.lobstr.io/v2/lists/leboncoin/<category>.md (voitures.md,
+    ventes_immobilieres.md). Examples: {"fuel": ["Diesel"], "gearbox": ["Automatique"],
+    "mileage": {"max": 100000}, "regdate": {"min": 2018}}, {"u_car_brand": ["Renault"],
+    "u_car_model": ["Clio"]}, {"real_estate_type": ["Appartement"], "rooms": {"min": 3},
+    "energy_rate": ["a", "b", "c"]}.
+    """
+    sort: LeboncoinListingsSearchOptionsSort
+    """The list's order, as leboncoin's sort menu: its own (Pertinence), newest first (Plus
+    récentes), oldest first, cheapest first, dearest first; by price a square metre on homes.
+    Default: "relevance".
+    """
+    page: int
+    """The page to start at, 35 listings a page; `next` goes on from it with `cursor`. leboncoin
+    shows 100 pages of a search. Default: 1.
+    """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
-    given with (otherwise `invalid_cursor`). Leave it out to start at the URL's page. It goes on
-    where the previous page ended, as leboncoin's own next page does: a page reached by its URL
-    alone is read as a link to it shows it, and leboncoin may skip the listings that the
-    featured copies of the page before pushed down.
+    given with (otherwise `invalid_cursor`). Leave it out to start at `page`. It goes on where
+    the previous page ended, as leboncoin's own next page does, with the places found for the
+    first page.
     """
 
 
@@ -18961,8 +20704,8 @@ class RedditPostsListRecordAuthor(TypedDict):
     url: Optional[str]
     """Its profile on reddit.com; null for a deleted account."""
     avatar_url: Optional[str]
-    """Its avatar, 64 pixels. In a user's list, a post in a subreddit can come without it (null),
-    Reddit showing the subreddit's icon there (`subreddit.icon_url`).
+    """Its avatar. In a user's list, a post in a subreddit can come without it (null), Reddit
+    showing the subreddit's icon there (`subreddit.icon_url`).
     """
 
 
@@ -19032,8 +20775,8 @@ class RedditPostsListRecordCrosspostOfAuthor(TypedDict):
     url: Optional[str]
     """Its profile on reddit.com; null for a deleted account."""
     avatar_url: Optional[str]
-    """Its avatar, 64 pixels. In a user's list, a post in a subreddit can come without it (null),
-    Reddit showing the subreddit's icon there (`subreddit.icon_url`).
+    """Its avatar. In a user's list, a post in a subreddit can come without it (null), Reddit
+    showing the subreddit's icon there (`subreddit.icon_url`).
     """
 
 
@@ -30792,7 +32535,11 @@ class _AmazonOffersListOperation:
                 there: sellers who do not ship to it are left out, and the delivery promises and
                 fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
                 delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
-                on amazon.sa. Default: "US".
+                on amazon.sa. The delivery is to an address in the country's capital, the same at
+                every call: 20001 Washington on amazon.com, 10115 Berlin on amazon.de, 100-0001
+                Tokyo on amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg and
+                amazon.co.za, which ask no postal code for it, deliver to their own default address.
+                Default: "US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 product and country it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the first offer.
@@ -30847,7 +32594,11 @@ class _AmazonOffersListOperation:
                 there: sellers who do not ship to it are left out, and the delivery promises and
                 fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
                 delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
-                on amazon.sa. Default: "US".
+                on amazon.sa. The delivery is to an address in the country's capital, the same at
+                every call: 20001 Washington on amazon.com, 10115 Berlin on amazon.de, 100-0001
+                Tokyo on amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg and
+                amazon.co.za, which ask no postal code for it, deliver to their own default address.
+                Default: "US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 product and country it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the first offer.
@@ -30870,6 +32621,388 @@ class _AmazonOffersListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[AmazonOffersListRecord]", records)
+
+
+class _AmazonProductsGetOperation:
+    """``amazon/products/get``: One Amazon product whole, by its ASIN, with its prices, offers,
+    delivery, rating, details, images, variations and what customers say.
+    """
+
+    operation = "amazon/products/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonProductsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[AmazonProductsGetRecord]":
+        """One Amazon product whole, by its ASIN, with its prices, offers, delivery, rating,
+        details, images, variations and what customers say.
+
+        Args:
+            product: The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3;
+                a book's is its ISBN-10, 0735211299), the same on every Amazon site that sells it.
+                It is in the product page's link, after /dp/
+                (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records. A link is not taken: send its ASIN, and the site's
+                country as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the product on, by its country (ISO 3166-1): US is
+                amazon.com, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. The
+                product is read as a person in that country sees it, in the site's language: its
+                prices in the site's currency, its delivery, fees and stock for a delivery there.
+                The delivery is to an address in the country's capital, the same at every call:
+                20001 Washington on amazon.com, 10115 Berlin on amazon.de, 100-0001 Tokyo on
+                amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg and
+                amazon.co.za, which ask no postal code for it, deliver to their own default address.
+                Default: "US".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``AmazonProductsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/products/get
+        """
+        run = self._client.run(
+            "amazon/products/get",
+            _options({"product": product, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[AmazonProductsGetRecord]", run)
+
+
+class _AmazonProductsSearchOperation:
+    """``amazon/products/search``: One page of an Amazon search, its products as the result list
+    shows them, sponsored ones flagged, with price, rating and delivery.
+    """
+
+    operation = "amazon/products/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        country: Optional[AmazonProductsSearchOptionsCountry] = None,
+        sort: Optional[AmazonProductsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[AmazonProductsSearchRecord]":
+        """One page of an Amazon search, its products as the result list shows them, sponsored ones
+        flagged, with price, rating and delivery.
+
+        Args:
+            query: The words to search, as Amazon's search box takes them: "wireless earbuds",
+                "office chair", "lego star wars". Amazon matches them loosely, as its search box
+                does; words nothing matches answer no product (`empty`). Examples: "wireless
+                earbuds", "office chair".
+            country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
+                amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
+                amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
+                amazon.com.be, SE amazon.se, PL amazon.pl, TR amazon.com.tr, AE amazon.ae, SA
+                amazon.sa, EG amazon.eg, IN amazon.in, JP amazon.co.jp, SG amazon.sg, AU
+                amazon.com.au, ZA amazon.co.za. Each site has its own products, prices and currency
+                (USD, GBP, EUR, JPY, INR...), and writes its labels in its own language (amazon.fr
+                in French: "Le plus bas", "Plus de 500 achetés au cours du mois dernier"); amounts,
+                counts and stars are numbers whatever the language. The delivery is to an address in
+                the country's capital, the same at every call: 20001 Washington on amazon.com, 10115
+                Berlin on amazon.de, 100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be,
+                amazon.ae, amazon.sa, amazon.eg and amazon.co.za, which ask no postal code for it,
+                deliver to their own default address. Default: "US".
+            sort: The list's order, as Amazon's Sort menu names it: Featured (Amazon's own, the
+                default), Price: Low to High, Price: High to Low, Avg. Customer Review, Newest
+                Arrivals, Best Sellers. Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``AmazonProductsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/products/search
+        """
+        run = self._client.run(
+            "amazon/products/search",
+            _options({"query": query, "country": country, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[AmazonProductsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        country: Optional[AmazonProductsSearchOptionsCountry] = None,
+        sort: Optional[AmazonProductsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[AmazonProductsSearchRecord]":
+        """Every page's records of ``amazon/products/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            query: The words to search, as Amazon's search box takes them: "wireless earbuds",
+                "office chair", "lego star wars". Amazon matches them loosely, as its search box
+                does; words nothing matches answer no product (`empty`). Examples: "wireless
+                earbuds", "office chair".
+            country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
+                amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
+                amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
+                amazon.com.be, SE amazon.se, PL amazon.pl, TR amazon.com.tr, AE amazon.ae, SA
+                amazon.sa, EG amazon.eg, IN amazon.in, JP amazon.co.jp, SG amazon.sg, AU
+                amazon.com.au, ZA amazon.co.za. Each site has its own products, prices and currency
+                (USD, GBP, EUR, JPY, INR...), and writes its labels in its own language (amazon.fr
+                in French: "Le plus bas", "Plus de 500 achetés au cours du mois dernier"); amounts,
+                counts and stars are numbers whatever the language. The delivery is to an address in
+                the country's capital, the same at every call: 20001 Washington on amazon.com, 10115
+                Berlin on amazon.de, 100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be,
+                amazon.ae, amazon.sa, amazon.eg and amazon.co.za, which ask no postal code for it,
+                deliver to their own default address. Default: "US".
+            sort: The list's order, as Amazon's Sort menu names it: Featured (Amazon's own, the
+                default), Price: Low to High, Price: High to Low, Avg. Customer Review, Newest
+                Arrivals, Best Sellers. Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "amazon/products/search",
+            _options({"query": query, "country": country, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[AmazonProductsSearchRecord]", records)
+
+
+class _AmazonReviewsListOperation:
+    """``amazon/reviews/list``: An Amazon product's reviews, ten a page, with their rating, text,
+    date, author, photos and videos, read with your own Amazon account.
+    """
+
+    operation = "amazon/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonReviewsListOptionsCountry] = None,
+        sort_by: Optional[AmazonReviewsListOptionsSortBy] = None,
+        filter_by_star: Optional[AmazonReviewsListOptionsFilterByStar] = None,
+        reviewer_type: Optional[AmazonReviewsListOptionsReviewerType] = None,
+        media_type: Optional[AmazonReviewsListOptionsMediaType] = None,
+        format_type: Optional[AmazonReviewsListOptionsFormatType] = None,
+        filter_by_keyword: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[AmazonReviewsListRecord]":
+        """An Amazon product's reviews, ten a page, with their rating, text, date, author, photos
+        and videos, read with your own Amazon account.
+
+        Args:
+            product: The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3;
+                a book's is its ISBN-10, 0735211299), the same on every Amazon site that sells it.
+                It is in the product page's link, after /dp/
+                (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records. A link is not taken: send its ASIN, and the site's
+                country as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the reviews on, by its country (ISO 3166-1): US is
+                amazon.com, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. Your
+                account must be one of that site's: an Amazon account is signed in to one site
+                (`account`). Each site lists its own country's reviews first, then other countries'.
+                Default: "US".
+            sort_by: The list's order, as the page's Sort by menu: helpful (Top reviews, the
+                most helpful first) or recent (the newest first). Default: "helpful".
+            filter_by_star: The reviews of some stars only, as the page's filter names them:
+                five_star to one_star, positive (4 and 5 stars), critical (1 to 3 stars), or
+                all_stars. Default: "all_stars".
+            reviewer_type: avp_only_reviews keeps the verified purchases only (Amazon checked
+                the author bought it there); all_reviews keeps every review. Default: "all_reviews".
+            media_type: media_reviews_only keeps the reviews with photos or videos only (Image
+                and video); all_contents keeps every review. Default: "all_contents".
+            format_type: current_format keeps the reviews of this product's own format or
+                variation only (a book's Hardcover apart from its Paperback, one colour apart from
+                the others); all_formats keeps every variation's. Default: "all_formats".
+            filter_by_keyword: Only the reviews with this word or these words, as the page's
+                search box finds them (battery, gift). Examples: "battery".
+            account: The connected Amazon account to read with (GET /v2/accounts), one of the
+                site `country` names. Left out, the platform takes the first of your Amazon accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product, site and filters it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first review.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``AmazonReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/reviews/list
+        """
+        run = self._client.run(
+            "amazon/reviews/list",
+            _options(
+                {
+                    "product": product,
+                    "country": country,
+                    "sort_by": sort_by,
+                    "filter_by_star": filter_by_star,
+                    "reviewer_type": reviewer_type,
+                    "media_type": media_type,
+                    "format_type": format_type,
+                    "filter_by_keyword": filter_by_keyword,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[AmazonReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonReviewsListOptionsCountry] = None,
+        sort_by: Optional[AmazonReviewsListOptionsSortBy] = None,
+        filter_by_star: Optional[AmazonReviewsListOptionsFilterByStar] = None,
+        reviewer_type: Optional[AmazonReviewsListOptionsReviewerType] = None,
+        media_type: Optional[AmazonReviewsListOptionsMediaType] = None,
+        format_type: Optional[AmazonReviewsListOptionsFormatType] = None,
+        filter_by_keyword: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[AmazonReviewsListRecord]":
+        """Every page's records of ``amazon/reviews/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            product: The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3;
+                a book's is its ISBN-10, 0735211299), the same on every Amazon site that sells it.
+                It is in the product page's link, after /dp/
+                (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records. A link is not taken: send its ASIN, and the site's
+                country as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the reviews on, by its country (ISO 3166-1): US is
+                amazon.com, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. Your
+                account must be one of that site's: an Amazon account is signed in to one site
+                (`account`). Each site lists its own country's reviews first, then other countries'.
+                Default: "US".
+            sort_by: The list's order, as the page's Sort by menu: helpful (Top reviews, the
+                most helpful first) or recent (the newest first). Default: "helpful".
+            filter_by_star: The reviews of some stars only, as the page's filter names them:
+                five_star to one_star, positive (4 and 5 stars), critical (1 to 3 stars), or
+                all_stars. Default: "all_stars".
+            reviewer_type: avp_only_reviews keeps the verified purchases only (Amazon checked
+                the author bought it there); all_reviews keeps every review. Default: "all_reviews".
+            media_type: media_reviews_only keeps the reviews with photos or videos only (Image
+                and video); all_contents keeps every review. Default: "all_contents".
+            format_type: current_format keeps the reviews of this product's own format or
+                variation only (a book's Hardcover apart from its Paperback, one colour apart from
+                the others); all_formats keeps every variation's. Default: "all_formats".
+            filter_by_keyword: Only the reviews with this word or these words, as the page's
+                search box finds them (battery, gift). Examples: "battery".
+            account: The connected Amazon account to read with (GET /v2/accounts), one of the
+                site `country` names. Left out, the platform takes the first of your Amazon accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product, site and filters it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first review.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "amazon/reviews/list",
+            _options(
+                {
+                    "product": product,
+                    "country": country,
+                    "sort_by": sort_by,
+                    "filter_by_star": filter_by_star,
+                    "reviewer_type": reviewer_type,
+                    "media_type": media_type,
+                    "format_type": format_type,
+                    "filter_by_keyword": filter_by_keyword,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[AmazonReviewsListRecord]", records)
 
 
 class _BieniciListingsGetOperation:
@@ -32552,9 +34685,12 @@ class _GoogleFlightsFlightsSearchOperation:
         lists, its price, flights, layovers, emissions and bags.
 
         Args:
-            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
+                station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). Examples: "JFK", "/m/02_286".
+                in its search box). The airports, with their codes:
+                https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
+                "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
                 than it. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
@@ -32651,9 +34787,12 @@ class _GoogleFlightsFlightsSearchOperation:
         is null or a cap is hit.
 
         Args:
-            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
+                station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). Examples: "JFK", "/m/02_286".
+                in its search box). The airports, with their codes:
+                https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
+                "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
                 than it. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
@@ -34362,7 +36501,29 @@ class _LeboncoinListingsSearchOperation:
     def __call__(
         self,
         *,
-        url: str,
+        query: Optional[str] = None,
+        category: Optional[LeboncoinListingsSearchOptionsCategory] = None,
+        locations: Optional[List[str]] = None,
+        radius_km: Optional[int] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        around_budget: Optional[bool] = None,
+        seller_type: Optional[LeboncoinListingsSearchOptionsSellerType] = None,
+        ad_type: Optional[LeboncoinListingsSearchOptionsAdType] = None,
+        shippable: Optional[bool] = None,
+        urgent: Optional[bool] = None,
+        filters: Optional[
+            Dict[
+                str,
+                Union[
+                    Union[str, int],
+                    List[Union[str, int]],
+                    LeboncoinListingsSearchOptionsFiltersValueVariant3,
+                ],
+            ]
+        ] = None,
+        sort: Optional[LeboncoinListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -34373,20 +36534,64 @@ class _LeboncoinListingsSearchOperation:
         descriptions included.
 
         Args:
-            url: A leboncoin.fr search, exactly as the browser shows it once the search is set
-                up (category, place, filters, keywords, sort), its `page` the page to start at
-                (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
-                filter on is refused, never ignored. Examples:
-                "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
-                "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
-                "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
+            query: The words to search, as leboncoin's search box takes them (vélo électrique,
+                clio 4, studio meublé). Leave it out to list a category whole. Examples: "vélo
+                électrique", "clio 4".
+            category: The category, by the name leboncoin gives it in its addresses
+                (leboncoin.fr/c/voitures): voitures for cars, ventes_immobilieres for homes for
+                sale, locations for rentals, offres_d_emploi for jobs. A name between underscores is
+                a whole family (_vehicules_: cars, motorbikes, vans...; _immobilier_). Each
+                category, its name in French and its filters:
+                https://api.lobstr.io/v2/lists/leboncoin/categories.md. Default:
+                "toutes_categories". Examples: "voitures", "ventes_immobilieres".
+            locations: Where to search, up to 10 places, each as a person types it in
+                leboncoin's "Où ?" box: a city (Lyon), a postal code (75011), a district
+                (Oberkampf), a department (Gironde), a region (Bretagne). Each is the suggestion
+                whose label is the text (Saint-Denis (97400), Gironde et départements voisins), else
+                the one whose name is the text (Bordeaux is "Bordeaux (toute la ville)"), else the
+                box's first. Leave it out to search all of France. `place_not_found` when the box
+                suggests nothing. Default: []. Examples: ["Lyon"], ["75011", "Bordeaux"], ["Gironde
+                et départements voisins"].
+            radius_km: How far around the places to search, in km, as leboncoin's distance
+                slider: around each city, postal code, district or place of `locations` (a
+                department or a region is taken whole). Leave it out to search the places
+                themselves; leboncoin's page sets 5 km when one city is chosen. Examples: 10.
+            price_min: The lowest price, in euros, itself included (a rent is a month's rent).
+                Examples: 1000.
+            price_max: The highest price, in euros, itself included (a rent is a month's rent).
+                Examples: 300000.
+            around_budget: With `price_min` or `price_max` on homes for sale or to rent, also
+                the listings within 5% of the budget, as leboncoin's box "Inclure des biens autour
+                du budget (±5 %)". Default: false.
+            seller_type: Only listings of private sellers, or of professionals; any for both.
+                Default: "any".
+            ad_type: Listings that offer something (offer), or that look for something (demand,
+                "Demandes"). Default: "offer".
+            shippable: Only the listings that can be delivered ("Livraison possible"). Default:
+                false.
+            urgent: Only the listings their seller marked urgent. Default: false.
+            filters: The category's own filters, each by the name leboncoin gives it (fuel,
+                gearbox, u_car_brand, u_car_model, mileage, regdate for cars; real_estate_type,
+                square, rooms, energy_rate for homes). A list takes values (one value alone too),
+                each leboncoin's value or the label its panel shows ("Diesel" or "2"); a range takes
+                `min`, `max` or both. A model goes with its brand (u_car_brand with u_car_model).
+                Only the filters of the category's own panel are taken, each value checked:
+                `invalid_input` names the filters or the values closest to what was given. Each
+                category's filters and their values:
+                https://api.lobstr.io/v2/lists/leboncoin/<category>.md (voitures.md,
+                ventes_immobilieres.md). Examples: {"fuel": ["Diesel"], "gearbox": ["Automatique"],
+                "mileage": {"max": 100000}, "regdate": {"min": 2018}}, {"u_car_brand": ["Renault"],
+                "u_car_model": ["Clio"]}, {"real_estate_type": ["Appartement"], "rooms": {"min": 3},
+                "energy_rate": ["a", "b", "c"]}.
+            sort: The list's order, as leboncoin's sort menu: its own (Pertinence), newest first
+                (Plus récentes), oldest first, cheapest first, dearest first; by price a square
+                metre on homes. Default: "relevance".
+            page: The page to start at, 35 listings a page; `next` goes on from it with
+                `cursor`. leboncoin shows 100 pages of a search. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as leboncoin's own next page
-                does: a page reached by its URL alone is read as a link to it shows it, and
-                leboncoin may skip the listings that the featured copies of the page before pushed
-                down.
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`. It goes on where the previous page ended, as leboncoin's own next page does,
+                with the places found for the first page.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -34403,7 +36608,25 @@ class _LeboncoinListingsSearchOperation:
         """
         run = self._client.run(
             "leboncoin/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "query": query,
+                    "category": category,
+                    "locations": locations,
+                    "radius_km": radius_km,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "around_budget": around_budget,
+                    "seller_type": seller_type,
+                    "ad_type": ad_type,
+                    "shippable": shippable,
+                    "urgent": urgent,
+                    "filters": filters,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -34414,7 +36637,29 @@ class _LeboncoinListingsSearchOperation:
     def iterate(
         self,
         *,
-        url: str,
+        query: Optional[str] = None,
+        category: Optional[LeboncoinListingsSearchOptionsCategory] = None,
+        locations: Optional[List[str]] = None,
+        radius_km: Optional[int] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        around_budget: Optional[bool] = None,
+        seller_type: Optional[LeboncoinListingsSearchOptionsSellerType] = None,
+        ad_type: Optional[LeboncoinListingsSearchOptionsAdType] = None,
+        shippable: Optional[bool] = None,
+        urgent: Optional[bool] = None,
+        filters: Optional[
+            Dict[
+                str,
+                Union[
+                    Union[str, int],
+                    List[Union[str, int]],
+                    LeboncoinListingsSearchOptionsFiltersValueVariant3,
+                ],
+            ]
+        ] = None,
+        sort: Optional[LeboncoinListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -34426,20 +36671,64 @@ class _LeboncoinListingsSearchOperation:
         null or a cap is hit.
 
         Args:
-            url: A leboncoin.fr search, exactly as the browser shows it once the search is set
-                up (category, place, filters, keywords, sort), its `page` the page to start at
-                (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
-                filter on is refused, never ignored. Examples:
-                "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
-                "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
-                "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
+            query: The words to search, as leboncoin's search box takes them (vélo électrique,
+                clio 4, studio meublé). Leave it out to list a category whole. Examples: "vélo
+                électrique", "clio 4".
+            category: The category, by the name leboncoin gives it in its addresses
+                (leboncoin.fr/c/voitures): voitures for cars, ventes_immobilieres for homes for
+                sale, locations for rentals, offres_d_emploi for jobs. A name between underscores is
+                a whole family (_vehicules_: cars, motorbikes, vans...; _immobilier_). Each
+                category, its name in French and its filters:
+                https://api.lobstr.io/v2/lists/leboncoin/categories.md. Default:
+                "toutes_categories". Examples: "voitures", "ventes_immobilieres".
+            locations: Where to search, up to 10 places, each as a person types it in
+                leboncoin's "Où ?" box: a city (Lyon), a postal code (75011), a district
+                (Oberkampf), a department (Gironde), a region (Bretagne). Each is the suggestion
+                whose label is the text (Saint-Denis (97400), Gironde et départements voisins), else
+                the one whose name is the text (Bordeaux is "Bordeaux (toute la ville)"), else the
+                box's first. Leave it out to search all of France. `place_not_found` when the box
+                suggests nothing. Default: []. Examples: ["Lyon"], ["75011", "Bordeaux"], ["Gironde
+                et départements voisins"].
+            radius_km: How far around the places to search, in km, as leboncoin's distance
+                slider: around each city, postal code, district or place of `locations` (a
+                department or a region is taken whole). Leave it out to search the places
+                themselves; leboncoin's page sets 5 km when one city is chosen. Examples: 10.
+            price_min: The lowest price, in euros, itself included (a rent is a month's rent).
+                Examples: 1000.
+            price_max: The highest price, in euros, itself included (a rent is a month's rent).
+                Examples: 300000.
+            around_budget: With `price_min` or `price_max` on homes for sale or to rent, also
+                the listings within 5% of the budget, as leboncoin's box "Inclure des biens autour
+                du budget (±5 %)". Default: false.
+            seller_type: Only listings of private sellers, or of professionals; any for both.
+                Default: "any".
+            ad_type: Listings that offer something (offer), or that look for something (demand,
+                "Demandes"). Default: "offer".
+            shippable: Only the listings that can be delivered ("Livraison possible"). Default:
+                false.
+            urgent: Only the listings their seller marked urgent. Default: false.
+            filters: The category's own filters, each by the name leboncoin gives it (fuel,
+                gearbox, u_car_brand, u_car_model, mileage, regdate for cars; real_estate_type,
+                square, rooms, energy_rate for homes). A list takes values (one value alone too),
+                each leboncoin's value or the label its panel shows ("Diesel" or "2"); a range takes
+                `min`, `max` or both. A model goes with its brand (u_car_brand with u_car_model).
+                Only the filters of the category's own panel are taken, each value checked:
+                `invalid_input` names the filters or the values closest to what was given. Each
+                category's filters and their values:
+                https://api.lobstr.io/v2/lists/leboncoin/<category>.md (voitures.md,
+                ventes_immobilieres.md). Examples: {"fuel": ["Diesel"], "gearbox": ["Automatique"],
+                "mileage": {"max": 100000}, "regdate": {"min": 2018}}, {"u_car_brand": ["Renault"],
+                "u_car_model": ["Clio"]}, {"real_estate_type": ["Appartement"], "rooms": {"min": 3},
+                "energy_rate": ["a", "b", "c"]}.
+            sort: The list's order, as leboncoin's sort menu: its own (Pertinence), newest first
+                (Plus récentes), oldest first, cheapest first, dearest first; by price a square
+                metre on homes. Default: "relevance".
+            page: The page to start at, 35 listings a page; `next` goes on from it with
+                `cursor`. leboncoin shows 100 pages of a search. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as leboncoin's own next page
-                does: a page reached by its URL alone is read as a link to it shows it, and
-                leboncoin may skip the listings that the featured copies of the page before pushed
-                down.
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`. It goes on where the previous page ended, as leboncoin's own next page does,
+                with the places found for the first page.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -34451,7 +36740,25 @@ class _LeboncoinListingsSearchOperation:
         """
         records = self._client.iterate(
             "leboncoin/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "query": query,
+                    "category": category,
+                    "locations": locations,
+                    "radius_km": radius_km,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "around_budget": around_budget,
+                    "seller_type": seller_type,
+                    "ad_type": ad_type,
+                    "shippable": shippable,
+                    "urgent": urgent,
+                    "filters": filters,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -42899,13 +45206,37 @@ class _AmazonOffersResource:
         self.list = _AmazonOffersListOperation(client)
 
 
+class _AmazonProductsResource:
+    """``amazon/products/...``"""
+
+    get: _AmazonProductsGetOperation
+    search: _AmazonProductsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _AmazonProductsGetOperation(client)
+        self.search = _AmazonProductsSearchOperation(client)
+
+
+class _AmazonReviewsResource:
+    """``amazon/reviews/...``"""
+
+    list: _AmazonReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _AmazonReviewsListOperation(client)
+
+
 class _AmazonSource:
     """The operations on ``amazon``."""
 
     offers: _AmazonOffersResource
+    products: _AmazonProductsResource
+    reviews: _AmazonReviewsResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.offers = _AmazonOffersResource(client)
+        self.products = _AmazonProductsResource(client)
+        self.reviews = _AmazonReviewsResource(client)
 
 
 class _BieniciListingsResource:
@@ -44359,7 +46690,11 @@ class _AsyncAmazonOffersListOperation:
                 there: sellers who do not ship to it are left out, and the delivery promises and
                 fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
                 delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
-                on amazon.sa. Default: "US".
+                on amazon.sa. The delivery is to an address in the country's capital, the same at
+                every call: 20001 Washington on amazon.com, 10115 Berlin on amazon.de, 100-0001
+                Tokyo on amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg and
+                amazon.co.za, which ask no postal code for it, deliver to their own default address.
+                Default: "US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 product and country it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the first offer.
@@ -44414,7 +46749,11 @@ class _AsyncAmazonOffersListOperation:
                 there: sellers who do not ship to it are left out, and the delivery promises and
                 fees are to it. Prices are in the site's currency, and Amazon's words (conditions,
                 delivery days) in its language: English on amazon.com, French on amazon.fr, Arabic
-                on amazon.sa. Default: "US".
+                on amazon.sa. The delivery is to an address in the country's capital, the same at
+                every call: 20001 Washington on amazon.com, 10115 Berlin on amazon.de, 100-0001
+                Tokyo on amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg and
+                amazon.co.za, which ask no postal code for it, deliver to their own default address.
+                Default: "US".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 product and country it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the first offer.
@@ -44437,6 +46776,388 @@ class _AsyncAmazonOffersListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[AmazonOffersListRecord]", records)
+
+
+class _AsyncAmazonProductsGetOperation:
+    """``amazon/products/get``: One Amazon product whole, by its ASIN, with its prices, offers,
+    delivery, rating, details, images, variations and what customers say.
+    """
+
+    operation = "amazon/products/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonProductsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[AmazonProductsGetRecord]":
+        """One Amazon product whole, by its ASIN, with its prices, offers, delivery, rating,
+        details, images, variations and what customers say.
+
+        Args:
+            product: The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3;
+                a book's is its ISBN-10, 0735211299), the same on every Amazon site that sells it.
+                It is in the product page's link, after /dp/
+                (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records. A link is not taken: send its ASIN, and the site's
+                country as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the product on, by its country (ISO 3166-1): US is
+                amazon.com, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. The
+                product is read as a person in that country sees it, in the site's language: its
+                prices in the site's currency, its delivery, fees and stock for a delivery there.
+                The delivery is to an address in the country's capital, the same at every call:
+                20001 Washington on amazon.com, 10115 Berlin on amazon.de, 100-0001 Tokyo on
+                amazon.co.jp; amazon.nl, amazon.com.be, amazon.ae, amazon.sa, amazon.eg and
+                amazon.co.za, which ask no postal code for it, deliver to their own default address.
+                Default: "US".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``AmazonProductsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/products/get
+        """
+        run = await self._client.run(
+            "amazon/products/get",
+            _options({"product": product, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[AmazonProductsGetRecord]", run)
+
+
+class _AsyncAmazonProductsSearchOperation:
+    """``amazon/products/search``: One page of an Amazon search, its products as the result list
+    shows them, sponsored ones flagged, with price, rating and delivery.
+    """
+
+    operation = "amazon/products/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        country: Optional[AmazonProductsSearchOptionsCountry] = None,
+        sort: Optional[AmazonProductsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[AmazonProductsSearchRecord]":
+        """One page of an Amazon search, its products as the result list shows them, sponsored ones
+        flagged, with price, rating and delivery.
+
+        Args:
+            query: The words to search, as Amazon's search box takes them: "wireless earbuds",
+                "office chair", "lego star wars". Amazon matches them loosely, as its search box
+                does; words nothing matches answer no product (`empty`). Examples: "wireless
+                earbuds", "office chair".
+            country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
+                amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
+                amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
+                amazon.com.be, SE amazon.se, PL amazon.pl, TR amazon.com.tr, AE amazon.ae, SA
+                amazon.sa, EG amazon.eg, IN amazon.in, JP amazon.co.jp, SG amazon.sg, AU
+                amazon.com.au, ZA amazon.co.za. Each site has its own products, prices and currency
+                (USD, GBP, EUR, JPY, INR...), and writes its labels in its own language (amazon.fr
+                in French: "Le plus bas", "Plus de 500 achetés au cours du mois dernier"); amounts,
+                counts and stars are numbers whatever the language. The delivery is to an address in
+                the country's capital, the same at every call: 20001 Washington on amazon.com, 10115
+                Berlin on amazon.de, 100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be,
+                amazon.ae, amazon.sa, amazon.eg and amazon.co.za, which ask no postal code for it,
+                deliver to their own default address. Default: "US".
+            sort: The list's order, as Amazon's Sort menu names it: Featured (Amazon's own, the
+                default), Price: Low to High, Price: High to Low, Avg. Customer Review, Newest
+                Arrivals, Best Sellers. Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``AmazonProductsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/products/search
+        """
+        run = await self._client.run(
+            "amazon/products/search",
+            _options({"query": query, "country": country, "sort": sort, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[AmazonProductsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        country: Optional[AmazonProductsSearchOptionsCountry] = None,
+        sort: Optional[AmazonProductsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[AmazonProductsSearchRecord]":
+        """Every page's records of ``amazon/products/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to search, as Amazon's search box takes them: "wireless earbuds",
+                "office chair", "lego star wars". Amazon matches them loosely, as its search box
+                does; words nothing matches answer no product (`empty`). Examples: "wireless
+                earbuds", "office chair".
+            country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
+                amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
+                amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
+                amazon.com.be, SE amazon.se, PL amazon.pl, TR amazon.com.tr, AE amazon.ae, SA
+                amazon.sa, EG amazon.eg, IN amazon.in, JP amazon.co.jp, SG amazon.sg, AU
+                amazon.com.au, ZA amazon.co.za. Each site has its own products, prices and currency
+                (USD, GBP, EUR, JPY, INR...), and writes its labels in its own language (amazon.fr
+                in French: "Le plus bas", "Plus de 500 achetés au cours du mois dernier"); amounts,
+                counts and stars are numbers whatever the language. The delivery is to an address in
+                the country's capital, the same at every call: 20001 Washington on amazon.com, 10115
+                Berlin on amazon.de, 100-0001 Tokyo on amazon.co.jp; amazon.nl, amazon.com.be,
+                amazon.ae, amazon.sa, amazon.eg and amazon.co.za, which ask no postal code for it,
+                deliver to their own default address. Default: "US".
+            sort: The list's order, as Amazon's Sort menu names it: Featured (Amazon's own, the
+                default), Price: Low to High, Price: High to Low, Avg. Customer Review, Newest
+                Arrivals, Best Sellers. Default: "featured".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "amazon/products/search",
+            _options({"query": query, "country": country, "sort": sort, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[AmazonProductsSearchRecord]", records)
+
+
+class _AsyncAmazonReviewsListOperation:
+    """``amazon/reviews/list``: An Amazon product's reviews, ten a page, with their rating, text,
+    date, author, photos and videos, read with your own Amazon account.
+    """
+
+    operation = "amazon/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonReviewsListOptionsCountry] = None,
+        sort_by: Optional[AmazonReviewsListOptionsSortBy] = None,
+        filter_by_star: Optional[AmazonReviewsListOptionsFilterByStar] = None,
+        reviewer_type: Optional[AmazonReviewsListOptionsReviewerType] = None,
+        media_type: Optional[AmazonReviewsListOptionsMediaType] = None,
+        format_type: Optional[AmazonReviewsListOptionsFormatType] = None,
+        filter_by_keyword: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[AmazonReviewsListRecord]":
+        """An Amazon product's reviews, ten a page, with their rating, text, date, author, photos
+        and videos, read with your own Amazon account.
+
+        Args:
+            product: The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3;
+                a book's is its ISBN-10, 0735211299), the same on every Amazon site that sells it.
+                It is in the product page's link, after /dp/
+                (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records. A link is not taken: send its ASIN, and the site's
+                country as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the reviews on, by its country (ISO 3166-1): US is
+                amazon.com, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. Your
+                account must be one of that site's: an Amazon account is signed in to one site
+                (`account`). Each site lists its own country's reviews first, then other countries'.
+                Default: "US".
+            sort_by: The list's order, as the page's Sort by menu: helpful (Top reviews, the
+                most helpful first) or recent (the newest first). Default: "helpful".
+            filter_by_star: The reviews of some stars only, as the page's filter names them:
+                five_star to one_star, positive (4 and 5 stars), critical (1 to 3 stars), or
+                all_stars. Default: "all_stars".
+            reviewer_type: avp_only_reviews keeps the verified purchases only (Amazon checked
+                the author bought it there); all_reviews keeps every review. Default: "all_reviews".
+            media_type: media_reviews_only keeps the reviews with photos or videos only (Image
+                and video); all_contents keeps every review. Default: "all_contents".
+            format_type: current_format keeps the reviews of this product's own format or
+                variation only (a book's Hardcover apart from its Paperback, one colour apart from
+                the others); all_formats keeps every variation's. Default: "all_formats".
+            filter_by_keyword: Only the reviews with this word or these words, as the page's
+                search box finds them (battery, gift). Examples: "battery".
+            account: The connected Amazon account to read with (GET /v2/accounts), one of the
+                site `country` names. Left out, the platform takes the first of your Amazon accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product, site and filters it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first review.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``AmazonReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/amazon/reviews/list
+        """
+        run = await self._client.run(
+            "amazon/reviews/list",
+            _options(
+                {
+                    "product": product,
+                    "country": country,
+                    "sort_by": sort_by,
+                    "filter_by_star": filter_by_star,
+                    "reviewer_type": reviewer_type,
+                    "media_type": media_type,
+                    "format_type": format_type,
+                    "filter_by_keyword": filter_by_keyword,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[AmazonReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        product: str,
+        country: Optional[AmazonReviewsListOptionsCountry] = None,
+        sort_by: Optional[AmazonReviewsListOptionsSortBy] = None,
+        filter_by_star: Optional[AmazonReviewsListOptionsFilterByStar] = None,
+        reviewer_type: Optional[AmazonReviewsListOptionsReviewerType] = None,
+        media_type: Optional[AmazonReviewsListOptionsMediaType] = None,
+        format_type: Optional[AmazonReviewsListOptionsFormatType] = None,
+        filter_by_keyword: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[AmazonReviewsListRecord]":
+        """Every page's records of ``amazon/reviews/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            product: The product's ASIN, Amazon's id for it: 10 capitals and digits (B0D1XD1ZV3;
+                a book's is its ISBN-10, 0735211299), the same on every Amazon site that sells it.
+                It is in the product page's link, after /dp/
+                (https://www.amazon.com/Apple-AirPods-Pro-2/dp/B0D1XD1ZV3), and in
+                amazon/products/search's records. A link is not taken: send its ASIN, and the site's
+                country as `country`. Examples: "B0D1XD1ZV3", "0735211299".
+            country: The Amazon site to read the reviews on, by its country (ISO 3166-1): US is
+                amazon.com, GB amazon.co.uk, DE amazon.de, FR amazon.fr, JP amazon.co.jp. Your
+                account must be one of that site's: an Amazon account is signed in to one site
+                (`account`). Each site lists its own country's reviews first, then other countries'.
+                Default: "US".
+            sort_by: The list's order, as the page's Sort by menu: helpful (Top reviews, the
+                most helpful first) or recent (the newest first). Default: "helpful".
+            filter_by_star: The reviews of some stars only, as the page's filter names them:
+                five_star to one_star, positive (4 and 5 stars), critical (1 to 3 stars), or
+                all_stars. Default: "all_stars".
+            reviewer_type: avp_only_reviews keeps the verified purchases only (Amazon checked
+                the author bought it there); all_reviews keeps every review. Default: "all_reviews".
+            media_type: media_reviews_only keeps the reviews with photos or videos only (Image
+                and video); all_contents keeps every review. Default: "all_contents".
+            format_type: current_format keeps the reviews of this product's own format or
+                variation only (a book's Hardcover apart from its Paperback, one colour apart from
+                the others); all_formats keeps every variation's. Default: "all_formats".
+            filter_by_keyword: Only the reviews with this word or these words, as the page's
+                search box finds them (battery, gift). Examples: "battery".
+            account: The connected Amazon account to read with (GET /v2/accounts), one of the
+                site `country` names. Left out, the platform takes the first of your Amazon accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                product, site and filters it was given with (otherwise `invalid_cursor`). Leave it
+                out to start at the first review.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "amazon/reviews/list",
+            _options(
+                {
+                    "product": product,
+                    "country": country,
+                    "sort_by": sort_by,
+                    "filter_by_star": filter_by_star,
+                    "reviewer_type": reviewer_type,
+                    "media_type": media_type,
+                    "format_type": format_type,
+                    "filter_by_keyword": filter_by_keyword,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[AmazonReviewsListRecord]", records)
 
 
 class _AsyncBieniciListingsGetOperation:
@@ -46119,9 +48840,12 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
         lists, its price, flights, layovers, emissions and bags.
 
         Args:
-            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
+                station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). Examples: "JFK", "/m/02_286".
+                in its search box). The airports, with their codes:
+                https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
+                "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
                 than it. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
@@ -46218,9 +48942,12 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
         ``next`` until it is null or a cap is hit.
 
         Args:
-            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a city by
+            origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
+                station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). Examples: "JFK", "/m/02_286".
+                in its search box). The airports, with their codes:
+                https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
+                "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
                 than it. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
@@ -47929,7 +50656,29 @@ class _AsyncLeboncoinListingsSearchOperation:
     async def __call__(
         self,
         *,
-        url: str,
+        query: Optional[str] = None,
+        category: Optional[LeboncoinListingsSearchOptionsCategory] = None,
+        locations: Optional[List[str]] = None,
+        radius_km: Optional[int] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        around_budget: Optional[bool] = None,
+        seller_type: Optional[LeboncoinListingsSearchOptionsSellerType] = None,
+        ad_type: Optional[LeboncoinListingsSearchOptionsAdType] = None,
+        shippable: Optional[bool] = None,
+        urgent: Optional[bool] = None,
+        filters: Optional[
+            Dict[
+                str,
+                Union[
+                    Union[str, int],
+                    List[Union[str, int]],
+                    LeboncoinListingsSearchOptionsFiltersValueVariant3,
+                ],
+            ]
+        ] = None,
+        sort: Optional[LeboncoinListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -47940,20 +50689,64 @@ class _AsyncLeboncoinListingsSearchOperation:
         descriptions included.
 
         Args:
-            url: A leboncoin.fr search, exactly as the browser shows it once the search is set
-                up (category, place, filters, keywords, sort), its `page` the page to start at
-                (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
-                filter on is refused, never ignored. Examples:
-                "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
-                "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
-                "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
+            query: The words to search, as leboncoin's search box takes them (vélo électrique,
+                clio 4, studio meublé). Leave it out to list a category whole. Examples: "vélo
+                électrique", "clio 4".
+            category: The category, by the name leboncoin gives it in its addresses
+                (leboncoin.fr/c/voitures): voitures for cars, ventes_immobilieres for homes for
+                sale, locations for rentals, offres_d_emploi for jobs. A name between underscores is
+                a whole family (_vehicules_: cars, motorbikes, vans...; _immobilier_). Each
+                category, its name in French and its filters:
+                https://api.lobstr.io/v2/lists/leboncoin/categories.md. Default:
+                "toutes_categories". Examples: "voitures", "ventes_immobilieres".
+            locations: Where to search, up to 10 places, each as a person types it in
+                leboncoin's "Où ?" box: a city (Lyon), a postal code (75011), a district
+                (Oberkampf), a department (Gironde), a region (Bretagne). Each is the suggestion
+                whose label is the text (Saint-Denis (97400), Gironde et départements voisins), else
+                the one whose name is the text (Bordeaux is "Bordeaux (toute la ville)"), else the
+                box's first. Leave it out to search all of France. `place_not_found` when the box
+                suggests nothing. Default: []. Examples: ["Lyon"], ["75011", "Bordeaux"], ["Gironde
+                et départements voisins"].
+            radius_km: How far around the places to search, in km, as leboncoin's distance
+                slider: around each city, postal code, district or place of `locations` (a
+                department or a region is taken whole). Leave it out to search the places
+                themselves; leboncoin's page sets 5 km when one city is chosen. Examples: 10.
+            price_min: The lowest price, in euros, itself included (a rent is a month's rent).
+                Examples: 1000.
+            price_max: The highest price, in euros, itself included (a rent is a month's rent).
+                Examples: 300000.
+            around_budget: With `price_min` or `price_max` on homes for sale or to rent, also
+                the listings within 5% of the budget, as leboncoin's box "Inclure des biens autour
+                du budget (±5 %)". Default: false.
+            seller_type: Only listings of private sellers, or of professionals; any for both.
+                Default: "any".
+            ad_type: Listings that offer something (offer), or that look for something (demand,
+                "Demandes"). Default: "offer".
+            shippable: Only the listings that can be delivered ("Livraison possible"). Default:
+                false.
+            urgent: Only the listings their seller marked urgent. Default: false.
+            filters: The category's own filters, each by the name leboncoin gives it (fuel,
+                gearbox, u_car_brand, u_car_model, mileage, regdate for cars; real_estate_type,
+                square, rooms, energy_rate for homes). A list takes values (one value alone too),
+                each leboncoin's value or the label its panel shows ("Diesel" or "2"); a range takes
+                `min`, `max` or both. A model goes with its brand (u_car_brand with u_car_model).
+                Only the filters of the category's own panel are taken, each value checked:
+                `invalid_input` names the filters or the values closest to what was given. Each
+                category's filters and their values:
+                https://api.lobstr.io/v2/lists/leboncoin/<category>.md (voitures.md,
+                ventes_immobilieres.md). Examples: {"fuel": ["Diesel"], "gearbox": ["Automatique"],
+                "mileage": {"max": 100000}, "regdate": {"min": 2018}}, {"u_car_brand": ["Renault"],
+                "u_car_model": ["Clio"]}, {"real_estate_type": ["Appartement"], "rooms": {"min": 3},
+                "energy_rate": ["a", "b", "c"]}.
+            sort: The list's order, as leboncoin's sort menu: its own (Pertinence), newest first
+                (Plus récentes), oldest first, cheapest first, dearest first; by price a square
+                metre on homes. Default: "relevance".
+            page: The page to start at, 35 listings a page; `next` goes on from it with
+                `cursor`. leboncoin shows 100 pages of a search. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as leboncoin's own next page
-                does: a page reached by its URL alone is read as a link to it shows it, and
-                leboncoin may skip the listings that the featured copies of the page before pushed
-                down.
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`. It goes on where the previous page ended, as leboncoin's own next page does,
+                with the places found for the first page.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -47970,7 +50763,25 @@ class _AsyncLeboncoinListingsSearchOperation:
         """
         run = await self._client.run(
             "leboncoin/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "query": query,
+                    "category": category,
+                    "locations": locations,
+                    "radius_km": radius_km,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "around_budget": around_budget,
+                    "seller_type": seller_type,
+                    "ad_type": ad_type,
+                    "shippable": shippable,
+                    "urgent": urgent,
+                    "filters": filters,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -47981,7 +50792,29 @@ class _AsyncLeboncoinListingsSearchOperation:
     def iterate(
         self,
         *,
-        url: str,
+        query: Optional[str] = None,
+        category: Optional[LeboncoinListingsSearchOptionsCategory] = None,
+        locations: Optional[List[str]] = None,
+        radius_km: Optional[int] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        around_budget: Optional[bool] = None,
+        seller_type: Optional[LeboncoinListingsSearchOptionsSellerType] = None,
+        ad_type: Optional[LeboncoinListingsSearchOptionsAdType] = None,
+        shippable: Optional[bool] = None,
+        urgent: Optional[bool] = None,
+        filters: Optional[
+            Dict[
+                str,
+                Union[
+                    Union[str, int],
+                    List[Union[str, int]],
+                    LeboncoinListingsSearchOptionsFiltersValueVariant3,
+                ],
+            ]
+        ] = None,
+        sort: Optional[LeboncoinListingsSearchOptionsSort] = None,
+        page: Optional[int] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -47993,20 +50826,64 @@ class _AsyncLeboncoinListingsSearchOperation:
         ``next`` until it is null or a cap is hit.
 
         Args:
-            url: A leboncoin.fr search, exactly as the browser shows it once the search is set
-                up (category, place, filters, keywords, sort), its `page` the page to start at
-                (page=2 is the second page). Sort by date, newest first, with sort=time&order=desc
-                ("Plus récentes"). Every filter of the site is read; a parameter leboncoin does not
-                filter on is refused, never ignored. Examples:
-                "https://www.leboncoin.fr/recherche?category=9&locations=Lyon__45.76_4.83_7308_5000__d69&real_estate_type=2&sort=time&order=desc",
-                "https://www.leboncoin.fr/recherche?category=2&price=min-3000&regdate=2016-max",
-                "https://www.leboncoin.fr/recherche?text=v%C3%A9lo+%C3%A9lectrique&shippable=1".
+            query: The words to search, as leboncoin's search box takes them (vélo électrique,
+                clio 4, studio meublé). Leave it out to list a category whole. Examples: "vélo
+                électrique", "clio 4".
+            category: The category, by the name leboncoin gives it in its addresses
+                (leboncoin.fr/c/voitures): voitures for cars, ventes_immobilieres for homes for
+                sale, locations for rentals, offres_d_emploi for jobs. A name between underscores is
+                a whole family (_vehicules_: cars, motorbikes, vans...; _immobilier_). Each
+                category, its name in French and its filters:
+                https://api.lobstr.io/v2/lists/leboncoin/categories.md. Default:
+                "toutes_categories". Examples: "voitures", "ventes_immobilieres".
+            locations: Where to search, up to 10 places, each as a person types it in
+                leboncoin's "Où ?" box: a city (Lyon), a postal code (75011), a district
+                (Oberkampf), a department (Gironde), a region (Bretagne). Each is the suggestion
+                whose label is the text (Saint-Denis (97400), Gironde et départements voisins), else
+                the one whose name is the text (Bordeaux is "Bordeaux (toute la ville)"), else the
+                box's first. Leave it out to search all of France. `place_not_found` when the box
+                suggests nothing. Default: []. Examples: ["Lyon"], ["75011", "Bordeaux"], ["Gironde
+                et départements voisins"].
+            radius_km: How far around the places to search, in km, as leboncoin's distance
+                slider: around each city, postal code, district or place of `locations` (a
+                department or a region is taken whole). Leave it out to search the places
+                themselves; leboncoin's page sets 5 km when one city is chosen. Examples: 10.
+            price_min: The lowest price, in euros, itself included (a rent is a month's rent).
+                Examples: 1000.
+            price_max: The highest price, in euros, itself included (a rent is a month's rent).
+                Examples: 300000.
+            around_budget: With `price_min` or `price_max` on homes for sale or to rent, also
+                the listings within 5% of the budget, as leboncoin's box "Inclure des biens autour
+                du budget (±5 %)". Default: false.
+            seller_type: Only listings of private sellers, or of professionals; any for both.
+                Default: "any".
+            ad_type: Listings that offer something (offer), or that look for something (demand,
+                "Demandes"). Default: "offer".
+            shippable: Only the listings that can be delivered ("Livraison possible"). Default:
+                false.
+            urgent: Only the listings their seller marked urgent. Default: false.
+            filters: The category's own filters, each by the name leboncoin gives it (fuel,
+                gearbox, u_car_brand, u_car_model, mileage, regdate for cars; real_estate_type,
+                square, rooms, energy_rate for homes). A list takes values (one value alone too),
+                each leboncoin's value or the label its panel shows ("Diesel" or "2"); a range takes
+                `min`, `max` or both. A model goes with its brand (u_car_brand with u_car_model).
+                Only the filters of the category's own panel are taken, each value checked:
+                `invalid_input` names the filters or the values closest to what was given. Each
+                category's filters and their values:
+                https://api.lobstr.io/v2/lists/leboncoin/<category>.md (voitures.md,
+                ventes_immobilieres.md). Examples: {"fuel": ["Diesel"], "gearbox": ["Automatique"],
+                "mileage": {"max": 100000}, "regdate": {"min": 2018}}, {"u_car_brand": ["Renault"],
+                "u_car_model": ["Clio"]}, {"real_estate_type": ["Appartement"], "rooms": {"min": 3},
+                "energy_rate": ["a", "b", "c"]}.
+            sort: The list's order, as leboncoin's sort menu: its own (Pertinence), newest first
+                (Plus récentes), oldest first, cheapest first, dearest first; by price a square
+                metre on homes. Default: "relevance".
+            page: The page to start at, 35 listings a page; `next` goes on from it with
+                `cursor`. leboncoin shows 100 pages of a search. Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                URL's page. It goes on where the previous page ended, as leboncoin's own next page
-                does: a page reached by its URL alone is read as a link to it shows it, and
-                leboncoin may skip the listings that the featured copies of the page before pushed
-                down.
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at
+                `page`. It goes on where the previous page ended, as leboncoin's own next page does,
+                with the places found for the first page.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -48018,7 +50895,25 @@ class _AsyncLeboncoinListingsSearchOperation:
         """
         records = self._client.iterate(
             "leboncoin/listings/search",
-            _options({"url": url, "cursor": cursor}),
+            _options(
+                {
+                    "query": query,
+                    "category": category,
+                    "locations": locations,
+                    "radius_km": radius_km,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "around_budget": around_budget,
+                    "seller_type": seller_type,
+                    "ad_type": ad_type,
+                    "shippable": shippable,
+                    "urgent": urgent,
+                    "filters": filters,
+                    "sort": sort,
+                    "page": page,
+                    "cursor": cursor,
+                }
+            ),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -56466,13 +59361,37 @@ class _AsyncAmazonOffersResource:
         self.list = _AsyncAmazonOffersListOperation(client)
 
 
+class _AsyncAmazonProductsResource:
+    """``amazon/products/...``"""
+
+    get: _AsyncAmazonProductsGetOperation
+    search: _AsyncAmazonProductsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncAmazonProductsGetOperation(client)
+        self.search = _AsyncAmazonProductsSearchOperation(client)
+
+
+class _AsyncAmazonReviewsResource:
+    """``amazon/reviews/...``"""
+
+    list: _AsyncAmazonReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncAmazonReviewsListOperation(client)
+
+
 class _AsyncAmazonSource:
     """The operations on ``amazon``."""
 
     offers: _AsyncAmazonOffersResource
+    products: _AsyncAmazonProductsResource
+    reviews: _AsyncAmazonReviewsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.offers = _AsyncAmazonOffersResource(client)
+        self.products = _AsyncAmazonProductsResource(client)
+        self.reviews = _AsyncAmazonReviewsResource(client)
 
 
 class _AsyncBieniciListingsResource:
