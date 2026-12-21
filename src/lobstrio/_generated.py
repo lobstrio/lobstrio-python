@@ -1424,6 +1424,17 @@ __all__ = [
     "TripadvisorReviewsListRecordReviewerHometown",
     "TripadvisorReviewsListRecordTranslation",
     "TripadvisorReviewsListRecordVisit",
+    "TrustpilotReviewsListOptions",
+    "TrustpilotReviewsListOptionsDate",
+    "TrustpilotReviewsListOptionsSort",
+    "TrustpilotReviewsListRecord",
+    "TrustpilotReviewsListRecordAuthor",
+    "TrustpilotReviewsListRecordBusiness",
+    "TrustpilotReviewsListRecordBusinessRating",
+    "TrustpilotReviewsListRecordBusinessRatingDistribution",
+    "TrustpilotReviewsListRecordIds",
+    "TrustpilotReviewsListRecordRating",
+    "TrustpilotReviewsListRecordReply",
     "User",
     "VintedItemsGetOptions",
     "VintedItemsGetOptionsCountry",
@@ -1862,7 +1873,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (107), as ``source/resource/verb``.
+#: Every operation this module knows (108), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1940,6 +1951,7 @@ OPERATIONS: Tuple[str, ...] = (
     "stackoverflow/questions/get",
     "stackoverflow/questions/search",
     "tripadvisor/reviews/list",
+    "trustpilot/reviews/list",
     "vinted/items/get",
     "vinted/items/list",
     "vinted/items/search",
@@ -7605,7 +7617,9 @@ class FacebookMarketplaceListingsGetOptions(
     """A connected Facebook account to read with (the seller's numeric id, the listing's post and
     its language come back with one), connected with POST /v2/accounts {"site": "facebook",
     "cookies": ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
-    visitor's browser: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+    visitor's browser: never an account taken in silence. Facebook shows a few listings to
+    logged-in visitors only: without an account, those answer `account_required`. Examples:
+    "acc_7Hq2Kd9mX4pL".
     """
     locale: str
     """The language of Facebook's own words: a category and its path, a condition, an attribute's
@@ -23336,8 +23350,7 @@ class SelogerListingsSearchOptions(_SelogerListingsSearchOptionsRequired, total=
     """
     page: int
     """The page to start at, 30 listings a page; `next` goes on from there. SeLoger serves the
-    first 9,990 results of a search (333 pages): narrow it (a price range, a smaller place) for
-    more. Default: 1.
+    first 9,990 results of a search (333 pages). Default: 1.
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
@@ -25162,6 +25175,241 @@ class TripadvisorReviewsListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- trustpilot/reviews/list
+
+
+TrustpilotReviewsListOptionsDate = Literal[
+    "all", "last_30_days", "last_3_months", "last_6_months", "last_12_months"
+]
+
+
+TrustpilotReviewsListOptionsSort = Literal["newest", "relevance"]
+
+
+class _TrustpilotReviewsListOptionsRequired(TypedDict):
+    business: str
+    """The business: its domain as Trustpilot writes it in the address of its page (www.amazon.com,
+    monzo.com), or the address of its review page on any of Trustpilot's sites
+    (https://www.trustpilot.com/review/www.amazon.com,
+    https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another way goes
+    to the page Trustpilot opens for it (amazon.com opens www.amazon.com's). Trustpilot's id of
+    a business (24 letters and digits) is not taken: its pages answer to the domain only. From a
+    page's address only the business is read: its filters and page are this operation's options.
+    Examples: "www.amazon.com", "https://uk.trustpilot.com/review/www.monzo.com".
+    """
+
+
+class TrustpilotReviewsListOptions(_TrustpilotReviewsListOptionsRequired, total=False):
+    """The options of ``trustpilot/reviews/list``."""
+
+    language: str
+    """The reviews written in one language, by its ISO 639-1 code (en, fr, de, es...), as the
+    list's Language filter; `all`, every language. Trustpilot's country sites differ by this
+    alone: www.trustpilot.com lists the English reviews unless asked otherwise,
+    fr.trustpilot.com the French ones. A review's text is as its author wrote it, never
+    translated (`language` says which). Default: "all". Examples: "en".
+    """
+    stars: List[int]
+    """The reviews giving these numbers of stars (any of them), as the list's Rating filter. Every
+    rating by default. Default: [1, 2, 3, 4, 5]. Examples: [1, 2].
+    """
+    date: TrustpilotReviewsListOptionsDate
+    """The reviews posted in this last period, as the list's "Date posted" filter; `all`, whenever
+    they were posted (the filter's "All reviews"). Default: "all".
+    """
+    verified: bool
+    """Only the reviews Trustpilot labels Verified: written by customers the business invited
+    automatically through Trustpilot after their experience. False gives every review, verified
+    or not: Trustpilot has no filter for the others, and `is_verified` tells them apart.
+    Default: false.
+    """
+    replies: bool
+    """Only the reviews the business replied to, as the list's Replies filter. False gives every
+    review, `reply` saying which have one. Default: false.
+    """
+    topic: str
+    """Only the reviews about one topic, as the list's popular mentions, by Trustpilot's name for
+    it: customer_service, delivery_service, product, order, refund, price, payment, website,
+    staff, quality, return_policy, response_time, value_for_money, app... Each business has its
+    own, about 17 of them; a topic it does not have gives no review. None when not set.
+    Examples: "delivery_service".
+    """
+    search: str
+    """A word or a few to search the reviews for, as the list's "Search reviews" box (refund). None
+    when not set. Examples: "refund".
+    """
+    sort: TrustpilotReviewsListOptionsSort
+    """The order of the list: `newest`, the latest posted first ("Most recent", the page's own
+    order); `relevance`, Trustpilot's "Detailed reviews", those it finds more detailed, recent,
+    easy to read and true to the TrustScore first. Default: "newest".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the business,
+    filters and order it was given with (otherwise `invalid_cursor`).
+    """
+
+
+_TrustpilotReviewsListRecordBusinessRatingDistributionRequired = TypedDict(
+    "_TrustpilotReviewsListRecordBusinessRatingDistributionRequired",
+    {
+        "1": int,
+        "2": int,
+        "3": int,
+        "4": int,
+        "5": int,
+    },
+)
+
+
+class TrustpilotReviewsListRecordBusinessRatingDistribution(
+    _TrustpilotReviewsListRecordBusinessRatingDistributionRequired
+):
+    """How many of its reviews give each number of stars, 1 to 5; they add up to `count`."""
+
+
+class TrustpilotReviewsListRecordBusinessRating(TypedDict):
+    value: Optional[float]
+    """Its TrustScore, out of 5 with one decimal (4.6); null for a business without reviews."""
+    stars: Optional[float]
+    """The stars its page draws for that TrustScore, by halves (4.5)."""
+    scale: Literal[5]
+    """The best possible value."""
+    count: Optional[int]
+    """Its reviews on Trustpilot, in every language, as its page counts them (51,250 for Amazon): a
+    little more than its list in every language holds (48,025), which `total` counts.
+    """
+    distribution: Optional[TrustpilotReviewsListRecordBusinessRatingDistribution]
+    """How many of its reviews give each number of stars, 1 to 5; they add up to `count`."""
+
+
+class TrustpilotReviewsListRecordBusiness(TypedDict):
+    """The business reviewed, as Trustpilot's page shows it when the review was read; the same on
+    every review of an answer.
+    """
+
+    id: str
+    """Trustpilot's id of the business (46ad346800006400050092d0)."""
+    name: str
+    """Its name on Trustpilot (Amazon)."""
+    domain: str
+    """Its domain as Trustpilot writes it (www.amazon.com): what `business` takes."""
+    url: str
+    """Its reviews on Trustpilot."""
+    website_url: Optional[str]
+    """Its own website, as Trustpilot links it."""
+    rating: TrustpilotReviewsListRecordBusinessRating
+
+
+class TrustpilotReviewsListRecordRating(TypedDict):
+    value: int
+    """The stars given."""
+    scale: Literal[5]
+    """The best possible value."""
+
+
+class TrustpilotReviewsListRecordAuthor(TypedDict):
+    """The reviewer, as their review shows them."""
+
+    id: Optional[str]
+    """Trustpilot's id of the reviewer."""
+    name: str
+    """The name they show."""
+    country: Optional[str]
+    """Their country, ISO 3166-1 (US, GB)."""
+    review_count: Optional[int]
+    """Reviews they wrote on Trustpilot, every business."""
+    business_review_count: Optional[int]
+    """Their reviews of this business (Trustpilot shows the latest and counts only it in the
+    TrustScore).
+    """
+    is_verified: bool
+    """Trustpilot labels them a Verified user: they confirmed who they are with a photo ID."""
+    photo_url: Optional[str]
+    """Their profile photo; null for a reviewer without one."""
+    url: Optional[str]
+    """Their profile on Trustpilot, with their other reviews."""
+
+
+class TrustpilotReviewsListRecordReply(TypedDict):
+    """The business's reply, when it wrote one."""
+
+    text: str
+    published_at: Optional[str]
+    """When it was posted, UTC."""
+    updated_at: Optional[str]
+    """When the business last edited it, UTC; null when never."""
+
+
+class TrustpilotReviewsListRecordIds(TypedDict):
+    review_id: str
+    """The review's id again."""
+    business_id: str
+    """The business's id."""
+    author_id: Optional[str]
+    """The reviewer's id."""
+
+
+class TrustpilotReviewsListRecord(TypedDict):
+    """A record of ``trustpilot/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    """The kind of record: a review, whichever site it comes from."""
+    id: str
+    """Trustpilot's id of the review (6b23c4b069c4ff8a8c371510): its page is `url`."""
+    position: int
+    """Its rank in the list asked, across pages: 21 is the first of page 2."""
+    business: TrustpilotReviewsListRecordBusiness
+    """The business reviewed, as Trustpilot's page shows it when the review was read; the same on
+    every review of an answer.
+    """
+    rating: TrustpilotReviewsListRecordRating
+    title: Optional[str]
+    """The title as Trustpilot shows it. A short one ending with … that the text begins with is
+    Trustpilot's own, cut from the text's first words.
+    """
+    text: Optional[str]
+    """What the reviewer wrote, whole, in their own words and language (`language`), line breaks as
+    \\n.
+    """
+    language: Optional[str]
+    """The text's language, ISO 639-1 (en, fr, de), as Trustpilot names it."""
+    experienced_on: Optional[str]
+    """The date of the experience, as the reviewer gave it, YYYY-MM-DD."""
+    published_at: str
+    """When the review was posted, UTC."""
+    updated_at: Optional[str]
+    """When its reviewer last edited it, UTC; null when never."""
+    is_verified: bool
+    """Trustpilot labels it Verified: its reviewer was invited automatically by the business
+    through Trustpilot after their experience.
+    """
+    is_invited: bool
+    """The business asked for it: an invitation, or a link it gave to its review form (Trustpilot
+    labels it Invited, or Verified when the invitation was automatic). False for a review its
+    reviewer wrote unprompted.
+    """
+    review_source: Optional[str]
+    """How the review came to Trustpilot, in Trustpilot's words: organic (written on the reviewer's
+    own initiative), business_generated_link (from an invitation link the business sent:
+    Verified), basic_link (from a link to the review form: Invited), or another of its names.
+    """
+    useful_count: Optional[int]
+    """How many people found it useful (its Useful button)."""
+    author: TrustpilotReviewsListRecordAuthor
+    """The reviewer, as their review shows them."""
+    reply: Optional[TrustpilotReviewsListRecordReply]
+    """The business's reply, when it wrote one."""
+    url: str
+    """The review's own page on Trustpilot."""
+    ids: TrustpilotReviewsListRecordIds
+    source_url: str
+    """The business's review page with the filters asked, as a person opens it, these values were
+    read from.
+    """
+    observed_at: str
+    """When they were read, UTC."""
+
+
 # -- vinted/items/get
 
 
@@ -25437,8 +25685,9 @@ class VintedItemsGetRecordSeller(TypedDict):
     vinted/members/get takes it.
     """
     login: Optional[str]
-    """Their login (diyard71); null for a business seller (Pro), whom the item names only by its
-    business's name: `business.name` (TheShoeSpot).
+    """Their login (diyard71), a business seller's (Pro) too, which can differ from its business's
+    name: stylestudi0 sells as TheShoeSpot (`business.name`). Null in the rare case Vinted does
+    not say a business seller's login.
     """
     is_business: bool
     """They sell as a business (Pro on Vinted)."""
@@ -34298,7 +34547,8 @@ class _FacebookMarketplaceListingsGetOperation:
                 listing's post and its language come back with one), connected with POST
                 /v2/accounts {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours).
                 Left out, the call goes out signed out, as a visitor's browser: never an account
-                taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                taken in silence. Facebook shows a few listings to logged-in visitors only: without
+                an account, those answer `account_required`. Examples: "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a category and its path, a condition,
                 an attribute's label, the price as written ($550, 550 $US). A title and a
                 description are the seller's, in their language. Default: "en". Examples: "en".
@@ -41530,8 +41780,7 @@ class _SelogerListingsSearchOperation:
                 fewest or most rooms, the smallest or largest living area first. Default:
                 "relevance".
             page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
-                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
-                smaller place) for more. Default: 1.
+                serves the first 9,990 results of a search (333 pages). Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -41739,8 +41988,7 @@ class _SelogerListingsSearchOperation:
                 fewest or most rooms, the smallest or largest living area first. Default:
                 "relevance".
             page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
-                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
-                smaller place) for more. Default: 1.
+                serves the first 9,990 results of a search (333 pages). Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -42304,6 +42552,205 @@ class _TripadvisorReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[TripadvisorReviewsListRecord]", records)
+
+
+class _TrustpilotReviewsListOperation:
+    """``trustpilot/reviews/list``: One page of a business's reviews on Trustpilot, 20 at most,
+    newest first, with their stars, title, text, dates, reviewer, labels and the business's
+    reply.
+    """
+
+    operation = "trustpilot/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        business: str,
+        language: Optional[str] = None,
+        stars: Optional[List[int]] = None,
+        date: Optional[TrustpilotReviewsListOptionsDate] = None,
+        verified: Optional[bool] = None,
+        replies: Optional[bool] = None,
+        topic: Optional[str] = None,
+        search: Optional[str] = None,
+        sort: Optional[TrustpilotReviewsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[TrustpilotReviewsListRecord]":
+        """One page of a business's reviews on Trustpilot, 20 at most, newest first, with their
+        stars, title, text, dates, reviewer, labels and the business's reply.
+
+        Args:
+            business: The business: its domain as Trustpilot writes it in the address of its
+                page (www.amazon.com, monzo.com), or the address of its review page on any of
+                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
+                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
+                to the domain only. From a page's address only the business is read: its filters and
+                page are this operation's options. Examples: "www.amazon.com",
+                "https://uk.trustpilot.com/review/www.monzo.com".
+            language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
+                es...), as the list's Language filter; `all`, every language. Trustpilot's country
+                sites differ by this alone: www.trustpilot.com lists the English reviews unless
+                asked otherwise, fr.trustpilot.com the French ones. A review's text is as its author
+                wrote it, never translated (`language` says which). Default: "all". Examples: "en".
+            stars: The reviews giving these numbers of stars (any of them), as the list's Rating
+                filter. Every rating by default. Default: [1, 2, 3, 4, 5]. Examples: [1, 2].
+            date: The reviews posted in this last period, as the list's "Date posted" filter;
+                `all`, whenever they were posted (the filter's "All reviews"). Default: "all".
+            verified: Only the reviews Trustpilot labels Verified: written by customers the
+                business invited automatically through Trustpilot after their experience. False
+                gives every review, verified or not: Trustpilot has no filter for the others, and
+                `is_verified` tells them apart. Default: false.
+            replies: Only the reviews the business replied to, as the list's Replies filter.
+                False gives every review, `reply` saying which have one. Default: false.
+            topic: Only the reviews about one topic, as the list's popular mentions, by
+                Trustpilot's name for it: customer_service, delivery_service, product, order,
+                refund, price, payment, website, staff, quality, return_policy, response_time,
+                value_for_money, app... Each business has its own, about 17 of them; a topic it does
+                not have gives no review. None when not set. Examples: "delivery_service".
+            search: A word or a few to search the reviews for, as the list's "Search reviews"
+                box (refund). None when not set. Examples: "refund".
+            sort: The order of the list: `newest`, the latest posted first ("Most recent", the
+                page's own order); `relevance`, Trustpilot's "Detailed reviews", those it finds more
+                detailed, recent, easy to read and true to the TrustScore first. Default: "newest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, filters and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``TrustpilotReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/trustpilot/reviews/list
+        """
+        run = self._client.run(
+            "trustpilot/reviews/list",
+            _options(
+                {
+                    "business": business,
+                    "language": language,
+                    "stars": stars,
+                    "date": date,
+                    "verified": verified,
+                    "replies": replies,
+                    "topic": topic,
+                    "search": search,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[TrustpilotReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        business: str,
+        language: Optional[str] = None,
+        stars: Optional[List[int]] = None,
+        date: Optional[TrustpilotReviewsListOptionsDate] = None,
+        verified: Optional[bool] = None,
+        replies: Optional[bool] = None,
+        topic: Optional[str] = None,
+        search: Optional[str] = None,
+        sort: Optional[TrustpilotReviewsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[TrustpilotReviewsListRecord]":
+        """Every page's records of ``trustpilot/reviews/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            business: The business: its domain as Trustpilot writes it in the address of its
+                page (www.amazon.com, monzo.com), or the address of its review page on any of
+                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
+                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
+                to the domain only. From a page's address only the business is read: its filters and
+                page are this operation's options. Examples: "www.amazon.com",
+                "https://uk.trustpilot.com/review/www.monzo.com".
+            language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
+                es...), as the list's Language filter; `all`, every language. Trustpilot's country
+                sites differ by this alone: www.trustpilot.com lists the English reviews unless
+                asked otherwise, fr.trustpilot.com the French ones. A review's text is as its author
+                wrote it, never translated (`language` says which). Default: "all". Examples: "en".
+            stars: The reviews giving these numbers of stars (any of them), as the list's Rating
+                filter. Every rating by default. Default: [1, 2, 3, 4, 5]. Examples: [1, 2].
+            date: The reviews posted in this last period, as the list's "Date posted" filter;
+                `all`, whenever they were posted (the filter's "All reviews"). Default: "all".
+            verified: Only the reviews Trustpilot labels Verified: written by customers the
+                business invited automatically through Trustpilot after their experience. False
+                gives every review, verified or not: Trustpilot has no filter for the others, and
+                `is_verified` tells them apart. Default: false.
+            replies: Only the reviews the business replied to, as the list's Replies filter.
+                False gives every review, `reply` saying which have one. Default: false.
+            topic: Only the reviews about one topic, as the list's popular mentions, by
+                Trustpilot's name for it: customer_service, delivery_service, product, order,
+                refund, price, payment, website, staff, quality, return_policy, response_time,
+                value_for_money, app... Each business has its own, about 17 of them; a topic it does
+                not have gives no review. None when not set. Examples: "delivery_service".
+            search: A word or a few to search the reviews for, as the list's "Search reviews"
+                box (refund). None when not set. Examples: "refund".
+            sort: The order of the list: `newest`, the latest posted first ("Most recent", the
+                page's own order); `relevance`, Trustpilot's "Detailed reviews", those it finds more
+                detailed, recent, easy to read and true to the TrustScore first. Default: "newest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, filters and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "trustpilot/reviews/list",
+            _options(
+                {
+                    "business": business,
+                    "language": language,
+                    "stars": stars,
+                    "date": date,
+                    "verified": verified,
+                    "replies": replies,
+                    "topic": topic,
+                    "search": search,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[TrustpilotReviewsListRecord]", records)
 
 
 class _VintedItemsGetOperation:
@@ -46273,6 +46720,24 @@ class _TripadvisorSource:
         self.reviews = _TripadvisorReviewsResource(client)
 
 
+class _TrustpilotReviewsResource:
+    """``trustpilot/reviews/...``"""
+
+    list: _TrustpilotReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _TrustpilotReviewsListOperation(client)
+
+
+class _TrustpilotSource:
+    """The operations on ``trustpilot``."""
+
+    reviews: _TrustpilotReviewsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.reviews = _TrustpilotReviewsResource(client)
+
+
 class _VintedItemsResource:
     """``vinted/items/...``"""
 
@@ -46592,6 +47057,7 @@ class SyncOperations:
     seloger: _SelogerSource
     stackoverflow: _StackoverflowSource
     tripadvisor: _TripadvisorSource
+    trustpilot: _TrustpilotSource
     vinted: _VintedSource
     websites: _WebsitesSource
     x: _XSource
@@ -46624,6 +47090,7 @@ class SyncOperations:
         self.seloger = _SelogerSource(client)
         self.stackoverflow = _StackoverflowSource(client)
         self.tripadvisor = _TripadvisorSource(client)
+        self.trustpilot = _TrustpilotSource(client)
         self.vinted = _VintedSource(client)
         self.websites = _WebsitesSource(client)
         self.x = _XSource(client)
@@ -48661,7 +49128,8 @@ class _AsyncFacebookMarketplaceListingsGetOperation:
                 listing's post and its language come back with one), connected with POST
                 /v2/accounts {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours).
                 Left out, the call goes out signed out, as a visitor's browser: never an account
-                taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                taken in silence. Facebook shows a few listings to logged-in visitors only: without
+                an account, those answer `account_required`. Examples: "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a category and its path, a condition,
                 an attribute's label, the price as written ($550, 550 $US). A title and a
                 description are the seller's, in their language. Default: "en". Examples: "en".
@@ -55893,8 +56361,7 @@ class _AsyncSelogerListingsSearchOperation:
                 fewest or most rooms, the smallest or largest living area first. Default:
                 "relevance".
             page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
-                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
-                smaller place) for more. Default: 1.
+                serves the first 9,990 results of a search (333 pages). Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -56102,8 +56569,7 @@ class _AsyncSelogerListingsSearchOperation:
                 fewest or most rooms, the smallest or largest living area first. Default:
                 "relevance".
             page: The page to start at, 30 listings a page; `next` goes on from there. SeLoger
-                serves the first 9,990 results of a search (333 pages): narrow it (a price range, a
-                smaller place) for more. Default: 1.
+                serves the first 9,990 results of a search (333 pages). Default: 1.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 search it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -56667,6 +57133,205 @@ class _AsyncTripadvisorReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[TripadvisorReviewsListRecord]", records)
+
+
+class _AsyncTrustpilotReviewsListOperation:
+    """``trustpilot/reviews/list``: One page of a business's reviews on Trustpilot, 20 at most,
+    newest first, with their stars, title, text, dates, reviewer, labels and the business's
+    reply.
+    """
+
+    operation = "trustpilot/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        business: str,
+        language: Optional[str] = None,
+        stars: Optional[List[int]] = None,
+        date: Optional[TrustpilotReviewsListOptionsDate] = None,
+        verified: Optional[bool] = None,
+        replies: Optional[bool] = None,
+        topic: Optional[str] = None,
+        search: Optional[str] = None,
+        sort: Optional[TrustpilotReviewsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[TrustpilotReviewsListRecord]":
+        """One page of a business's reviews on Trustpilot, 20 at most, newest first, with their
+        stars, title, text, dates, reviewer, labels and the business's reply.
+
+        Args:
+            business: The business: its domain as Trustpilot writes it in the address of its
+                page (www.amazon.com, monzo.com), or the address of its review page on any of
+                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
+                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
+                to the domain only. From a page's address only the business is read: its filters and
+                page are this operation's options. Examples: "www.amazon.com",
+                "https://uk.trustpilot.com/review/www.monzo.com".
+            language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
+                es...), as the list's Language filter; `all`, every language. Trustpilot's country
+                sites differ by this alone: www.trustpilot.com lists the English reviews unless
+                asked otherwise, fr.trustpilot.com the French ones. A review's text is as its author
+                wrote it, never translated (`language` says which). Default: "all". Examples: "en".
+            stars: The reviews giving these numbers of stars (any of them), as the list's Rating
+                filter. Every rating by default. Default: [1, 2, 3, 4, 5]. Examples: [1, 2].
+            date: The reviews posted in this last period, as the list's "Date posted" filter;
+                `all`, whenever they were posted (the filter's "All reviews"). Default: "all".
+            verified: Only the reviews Trustpilot labels Verified: written by customers the
+                business invited automatically through Trustpilot after their experience. False
+                gives every review, verified or not: Trustpilot has no filter for the others, and
+                `is_verified` tells them apart. Default: false.
+            replies: Only the reviews the business replied to, as the list's Replies filter.
+                False gives every review, `reply` saying which have one. Default: false.
+            topic: Only the reviews about one topic, as the list's popular mentions, by
+                Trustpilot's name for it: customer_service, delivery_service, product, order,
+                refund, price, payment, website, staff, quality, return_policy, response_time,
+                value_for_money, app... Each business has its own, about 17 of them; a topic it does
+                not have gives no review. None when not set. Examples: "delivery_service".
+            search: A word or a few to search the reviews for, as the list's "Search reviews"
+                box (refund). None when not set. Examples: "refund".
+            sort: The order of the list: `newest`, the latest posted first ("Most recent", the
+                page's own order); `relevance`, Trustpilot's "Detailed reviews", those it finds more
+                detailed, recent, easy to read and true to the TrustScore first. Default: "newest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, filters and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``TrustpilotReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/trustpilot/reviews/list
+        """
+        run = await self._client.run(
+            "trustpilot/reviews/list",
+            _options(
+                {
+                    "business": business,
+                    "language": language,
+                    "stars": stars,
+                    "date": date,
+                    "verified": verified,
+                    "replies": replies,
+                    "topic": topic,
+                    "search": search,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[TrustpilotReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        business: str,
+        language: Optional[str] = None,
+        stars: Optional[List[int]] = None,
+        date: Optional[TrustpilotReviewsListOptionsDate] = None,
+        verified: Optional[bool] = None,
+        replies: Optional[bool] = None,
+        topic: Optional[str] = None,
+        search: Optional[str] = None,
+        sort: Optional[TrustpilotReviewsListOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[TrustpilotReviewsListRecord]":
+        """Every page's records of ``trustpilot/reviews/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            business: The business: its domain as Trustpilot writes it in the address of its
+                page (www.amazon.com, monzo.com), or the address of its review page on any of
+                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
+                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
+                to the domain only. From a page's address only the business is read: its filters and
+                page are this operation's options. Examples: "www.amazon.com",
+                "https://uk.trustpilot.com/review/www.monzo.com".
+            language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
+                es...), as the list's Language filter; `all`, every language. Trustpilot's country
+                sites differ by this alone: www.trustpilot.com lists the English reviews unless
+                asked otherwise, fr.trustpilot.com the French ones. A review's text is as its author
+                wrote it, never translated (`language` says which). Default: "all". Examples: "en".
+            stars: The reviews giving these numbers of stars (any of them), as the list's Rating
+                filter. Every rating by default. Default: [1, 2, 3, 4, 5]. Examples: [1, 2].
+            date: The reviews posted in this last period, as the list's "Date posted" filter;
+                `all`, whenever they were posted (the filter's "All reviews"). Default: "all".
+            verified: Only the reviews Trustpilot labels Verified: written by customers the
+                business invited automatically through Trustpilot after their experience. False
+                gives every review, verified or not: Trustpilot has no filter for the others, and
+                `is_verified` tells them apart. Default: false.
+            replies: Only the reviews the business replied to, as the list's Replies filter.
+                False gives every review, `reply` saying which have one. Default: false.
+            topic: Only the reviews about one topic, as the list's popular mentions, by
+                Trustpilot's name for it: customer_service, delivery_service, product, order,
+                refund, price, payment, website, staff, quality, return_policy, response_time,
+                value_for_money, app... Each business has its own, about 17 of them; a topic it does
+                not have gives no review. None when not set. Examples: "delivery_service".
+            search: A word or a few to search the reviews for, as the list's "Search reviews"
+                box (refund). None when not set. Examples: "refund".
+            sort: The order of the list: `newest`, the latest posted first ("Most recent", the
+                page's own order); `relevance`, Trustpilot's "Detailed reviews", those it finds more
+                detailed, recent, easy to read and true to the TrustScore first. Default: "newest".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                business, filters and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "trustpilot/reviews/list",
+            _options(
+                {
+                    "business": business,
+                    "language": language,
+                    "stars": stars,
+                    "date": date,
+                    "verified": verified,
+                    "replies": replies,
+                    "topic": topic,
+                    "search": search,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[TrustpilotReviewsListRecord]", records)
 
 
 class _AsyncVintedItemsGetOperation:
@@ -60636,6 +61301,24 @@ class _AsyncTripadvisorSource:
         self.reviews = _AsyncTripadvisorReviewsResource(client)
 
 
+class _AsyncTrustpilotReviewsResource:
+    """``trustpilot/reviews/...``"""
+
+    list: _AsyncTrustpilotReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncTrustpilotReviewsListOperation(client)
+
+
+class _AsyncTrustpilotSource:
+    """The operations on ``trustpilot``."""
+
+    reviews: _AsyncTrustpilotReviewsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.reviews = _AsyncTrustpilotReviewsResource(client)
+
+
 class _AsyncVintedItemsResource:
     """``vinted/items/...``"""
 
@@ -60955,6 +61638,7 @@ class AsyncOperations:
     seloger: _AsyncSelogerSource
     stackoverflow: _AsyncStackoverflowSource
     tripadvisor: _AsyncTripadvisorSource
+    trustpilot: _AsyncTrustpilotSource
     vinted: _AsyncVintedSource
     websites: _AsyncWebsitesSource
     x: _AsyncXSource
@@ -60987,6 +61671,7 @@ class AsyncOperations:
         self.seloger = _AsyncSelogerSource(client)
         self.stackoverflow = _AsyncStackoverflowSource(client)
         self.tripadvisor = _AsyncTripadvisorSource(client)
+        self.trustpilot = _AsyncTrustpilotSource(client)
         self.vinted = _AsyncVintedSource(client)
         self.websites = _AsyncWebsitesSource(client)
         self.x = _AsyncXSource(client)
