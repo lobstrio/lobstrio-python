@@ -337,6 +337,21 @@ __all__ = [
     "BookingReviewsListRecordTraveler",
     "ConnectAccountParams",
     "DeletedAccount",
+    "ExpediaHotelsSearchOptions",
+    "ExpediaHotelsSearchOptionsMinReviewScore",
+    "ExpediaHotelsSearchOptionsPropertyType",
+    "ExpediaHotelsSearchOptionsSort",
+    "ExpediaHotelsSearchOptionsStarsItem",
+    "ExpediaHotelsSearchRecord",
+    "ExpediaHotelsSearchRecordExternalRating",
+    "ExpediaHotelsSearchRecordHighlightedFacilitiesItem",
+    "ExpediaHotelsSearchRecordLocation",
+    "ExpediaHotelsSearchRecordOffer",
+    "ExpediaHotelsSearchRecordPhotosItem",
+    "ExpediaHotelsSearchRecordPrice",
+    "ExpediaHotelsSearchRecordPriceDeal",
+    "ExpediaHotelsSearchRecordRating",
+    "ExpediaHotelsSearchRecordUnit",
     "ExpediaReviewsListOptions",
     "ExpediaReviewsListOptionsRating",
     "ExpediaReviewsListOptionsSort",
@@ -455,6 +470,22 @@ __all__ = [
     "GoogleFlightsFlightsSearchRecordSegmentsItemCodesharesItemAirline",
     "GoogleFlightsFlightsSearchRecordSegmentsItemDeparture",
     "GoogleFlightsFlightsSearchRecordSegmentsItemDepartureAirport",
+    "GoogleFlightsOffersListOptions",
+    "GoogleFlightsOffersListRecord",
+    "GoogleFlightsOffersListRecordFare",
+    "GoogleFlightsOffersListRecordFareBagFees",
+    "GoogleFlightsOffersListRecordFareBagFeesCarryOn",
+    "GoogleFlightsOffersListRecordFareBagFeesCarryOnFee",
+    "GoogleFlightsOffersListRecordFareBagFeesFirstChecked",
+    "GoogleFlightsOffersListRecordFareBagFeesFirstCheckedFee",
+    "GoogleFlightsOffersListRecordFareBagFeesSecondChecked",
+    "GoogleFlightsOffersListRecordFareBagFeesSecondCheckedFee",
+    "GoogleFlightsOffersListRecordFareBags",
+    "GoogleFlightsOffersListRecordFareEmissionsItem",
+    "GoogleFlightsOffersListRecordFareFeaturesItem",
+    "GoogleFlightsOffersListRecordFareFlightsItem",
+    "GoogleFlightsOffersListRecordPrice",
+    "GoogleFlightsOffersListRecordSellersItem",
     "GoogleLensMatchesSearchOptions",
     "GoogleLensMatchesSearchOptionsType",
     "GoogleLensMatchesSearchRecord",
@@ -896,6 +927,46 @@ __all__ = [
     "LinkedinPostsListRecordResharedPollOptionsItem",
     "LinkedinPostsListRecordResharedVideo",
     "LinkedinPostsListRecordVideo",
+    "LinkedinPostsSearchOptions",
+    "LinkedinPostsSearchOptionsContentType",
+    "LinkedinPostsSearchOptionsDatePosted",
+    "LinkedinPostsSearchOptionsPostedByItem",
+    "LinkedinPostsSearchOptionsSort",
+    "LinkedinPostsSearchRecord",
+    "LinkedinPostsSearchRecordArticle",
+    "LinkedinPostsSearchRecordArticleNewsletter",
+    "LinkedinPostsSearchRecordAuthor",
+    "LinkedinPostsSearchRecordAuthorButton",
+    "LinkedinPostsSearchRecordDocument",
+    "LinkedinPostsSearchRecordEvent",
+    "LinkedinPostsSearchRecordGroup",
+    "LinkedinPostsSearchRecordIds",
+    "LinkedinPostsSearchRecordImagesItem",
+    "LinkedinPostsSearchRecordJob",
+    "LinkedinPostsSearchRecordJobInsight",
+    "LinkedinPostsSearchRecordMentionsItem",
+    "LinkedinPostsSearchRecordPoll",
+    "LinkedinPostsSearchRecordPollOptionsItem",
+    "LinkedinPostsSearchRecordReactionsByType",
+    "LinkedinPostsSearchRecordReshared",
+    "LinkedinPostsSearchRecordResharedArticle",
+    "LinkedinPostsSearchRecordResharedArticleNewsletter",
+    "LinkedinPostsSearchRecordResharedAuthor",
+    "LinkedinPostsSearchRecordResharedAuthorButton",
+    "LinkedinPostsSearchRecordResharedDocument",
+    "LinkedinPostsSearchRecordResharedEvent",
+    "LinkedinPostsSearchRecordResharedGroup",
+    "LinkedinPostsSearchRecordResharedIds",
+    "LinkedinPostsSearchRecordResharedImagesItem",
+    "LinkedinPostsSearchRecordResharedJob",
+    "LinkedinPostsSearchRecordResharedJobInsight",
+    "LinkedinPostsSearchRecordResharedMentionsItem",
+    "LinkedinPostsSearchRecordResharedPoll",
+    "LinkedinPostsSearchRecordResharedPollOptionsItem",
+    "LinkedinPostsSearchRecordResharedVideo",
+    "LinkedinPostsSearchRecordSpellCheck",
+    "LinkedinPostsSearchRecordTaggedItem",
+    "LinkedinPostsSearchRecordVideo",
     "LinkedinProfilesGetOptions",
     "LinkedinProfilesGetRecord",
     "LinkedinProfilesGetRecordCertificationsItem",
@@ -1873,7 +1944,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (108), as ``source/resource/verb``.
+#: Every operation this module knows (111), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1887,6 +1958,7 @@ OPERATIONS: Tuple[str, ...] = (
     "booking/hotels/get",
     "booking/hotels/search",
     "booking/reviews/list",
+    "expedia/hotels/search",
     "expedia/reviews/list",
     "facebook_marketplace/conversations/list",
     "facebook_marketplace/listings/get",
@@ -1896,6 +1968,7 @@ OPERATIONS: Tuple[str, ...] = (
     "facebook_marketplace/reviews/list",
     "facebook_marketplace/sellers/get",
     "google_flights/flights/search",
+    "google_flights/offers/list",
     "google_lens/matches/search",
     "google_maps/photos/list",
     "google_maps/places/get",
@@ -1925,6 +1998,7 @@ OPERATIONS: Tuple[str, ...] = (
     "linkedin/messages/list",
     "linkedin/messages/send",
     "linkedin/posts/list",
+    "linkedin/posts/search",
     "linkedin/profiles/get",
     "linkedin/profiles/search",
     "linkedin/reactions/list",
@@ -7298,6 +7372,266 @@ class BookingReviewsListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- expedia/hotels/search
+
+
+ExpediaHotelsSearchOptionsSort = Literal[
+    "recommended",
+    "lowest_price",
+    "highest_price",
+    "distance_from_center",
+    "top_reviewed",
+    "most_stars",
+]
+
+
+ExpediaHotelsSearchOptionsStarsItem = Literal[1, 2, 3, 4, 5]
+
+
+ExpediaHotelsSearchOptionsMinReviewScore = Literal[7, 8, 9]
+
+
+ExpediaHotelsSearchOptionsPropertyType = Literal["hotels", "homes"]
+
+
+class _ExpediaHotelsSearchOptionsRequired(TypedDict):
+    destination: str
+    """Where: a city, a neighborhood, a landmark or an airport as a person types it in Expedia's
+    search box (San Diego; Gaslamp Quarter; San Diego Zoo), which Expedia resolves to the first
+    place its box suggests (New York gives Manhattan, its first suggestion), or Expedia's id for
+    a place, as its search addresses write it (`regionId`: 3073 for San Diego, 2621 for New
+    York, 2734 for Paris). A name Expedia's box suggests no place for answers place_not_found.
+    Examples: "San Diego", "3073".
+    """
+
+
+class ExpediaHotelsSearchOptions(_ExpediaHotelsSearchOptionsRequired, total=False):
+    """The options of ``expedia/hotels/search``."""
+
+    check_in: str
+    """The first night, YYYY-MM-DD, with `check_out`. Without dates, tonight and tomorrow (UTC), as
+    Expedia searches when no dates are given. Examples: "2027-01-15".
+    """
+    check_out: str
+    """The day the guests leave, YYYY-MM-DD, after `check_in`, 28 nights at most. Examples:
+    "2027-01-17".
+    """
+    adults: int
+    """The adults, in all rooms (shared out between them, one room at least each). Default: 2."""
+    children: List[int]
+    """The children's ages, one for each child ([5, 9]), shared out between the rooms as the adults
+    are. Default: []. Examples: [5, 9].
+    """
+    rooms: int
+    """The rooms, 8 at most, one adult at least in each. Default: 1."""
+    sort: ExpediaHotelsSearchOptionsSort
+    """The order, as Expedia's Sort by offers it: recommended (Expedia's own), the lowest or the
+    highest price first, the distance from downtown, the guest rating, the star rating. Default:
+    "recommended".
+    """
+    stars: List[ExpediaHotelsSearchOptionsStarsItem]
+    """The stays of these star ratings only, as Expedia's Star rating filter ([4, 5]); 4 keeps 4.5
+    too. All when empty. Default: []. Examples: [4, 5].
+    """
+    min_review_score: ExpediaHotelsSearchOptionsMinReviewScore
+    """The stays whose guests score them this or more out of 10 only, as Expedia's Guest rating
+    filter: 9 (wonderful), 8 (very good), 7 (good). All when not set.
+    """
+    min_price: int
+    """A room's price a night from this many US dollars, as Expedia's Price per night filter (0 to
+    1,000). Examples: 100.
+    """
+    max_price: int
+    """A room's price a night up to this many US dollars, more than `min_price`; 1000 is the
+    filter's end, $1,000 and more. Without it, with `min_price`, up to the end. Examples: 200.
+    """
+    free_cancellation: bool
+    """The fully refundable stays only, as Expedia's Fully refundable property filter. Default:
+    false.
+    """
+    no_prepayment: bool
+    """The stays that can be booked now and paid later only, as Expedia's Reserve now, pay later
+    filter. Default: false.
+    """
+    breakfast_included: bool
+    """The stays with breakfast included only, as Expedia's Breakfast included filter. Default:
+    false.
+    """
+    property_type: ExpediaHotelsSearchOptionsPropertyType
+    """Hotels only, or homes only (vacation rentals), as Expedia's Type of place filter. Both when
+    not set.
+    """
+    filters: List[str]
+    """Any other of Expedia's filters, as its search addresses write them once picked (id=value):
+    amenities=POOL, amenities=PETS, lodging=HOTEL_RESORT (resorts), lodging=MOTEL,
+    hotel_brand=3587 (a brand), travelerType=family_friendly,
+    availableFilter=SHOW_AVAILABLE_ONLY (no sold out stay), rewards=VIP (VIP Access),
+    bedroomFilter=2 (a home's bedrooms), mealPlan=ALL_INCLUSIVE. They combine with the options
+    above. Default: []. Examples: ["amenities=POOL"].
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`).
+    """
+
+
+class ExpediaHotelsSearchRecordUnit(TypedDict, total=False):
+    """A home's size, when the list says it."""
+
+    text: str
+    """Sleeps 6 · 2 bedrooms."""
+    sleeps: Optional[int]
+    bedrooms: Optional[int]
+
+
+class ExpediaHotelsSearchRecordRating(TypedDict, total=False):
+    """Its guests' score on Expedia, when it has reviews there."""
+
+    value: Optional[float]
+    """From 1 to 10."""
+    scale: Literal[10]
+    count: Optional[int]
+    """The reviews it is from."""
+    label: Optional[str]
+    """Expedia's word for it: Exceptional, Wonderful, Excellent, Very Good, Good."""
+
+
+class ExpediaHotelsSearchRecordExternalRating(TypedDict, total=False):
+    """A score from reviews written on other sites, which Expedia shows for some homes without
+    reviews of its own.
+    """
+
+    value: Optional[float]
+    scale: Literal[10]
+    count: Optional[int]
+    """The external reviews it is from."""
+    label: Optional[str]
+
+
+class ExpediaHotelsSearchRecordLocation(TypedDict, total=False):
+    area: Optional[str]
+    """Where it is, as the list says it: Gaslamp Quarter, Chula Vista."""
+    latitude: Optional[float]
+    longitude: Optional[float]
+    neighborhood_id: Optional[str]
+    """Expedia's id for its neighborhood, a `destination` of its own."""
+
+
+class ExpediaHotelsSearchRecordPhotosItem(TypedDict, total=False):
+    url: str
+    description: Optional[str]
+    """Expedia's words for the photo: Room, Exterior..."""
+
+
+class ExpediaHotelsSearchRecordHighlightedFacilitiesItem(TypedDict, total=False):
+    code: Optional[str]
+    """Expedia's code for it, in any language: bar, pool, hot-tub."""
+    name: str
+    """Its name as the list shows it: Bar and lounge, Outdoor pool."""
+
+
+class ExpediaHotelsSearchRecordPriceDeal(TypedDict, total=False):
+    """The deal's badge, when there is one."""
+
+    text: str
+    """$95 off, Member Price $37 off, Mobile Price $12 off, Member Price available."""
+    amount: Optional[int]
+    """What it takes off, in US dollars, when it says it."""
+
+
+class ExpediaHotelsSearchRecordPrice(TypedDict, total=False):
+    """Its prices for the dates, the travelers and the rooms asked, as the list shows them, in US
+    dollars: none when it has no offer for them (`unavailable` says why).
+    """
+
+    amount: float
+    """The whole stay's total for the rooms asked, taxes and fees included."""
+    currency: str
+    text: str
+    """As Expedia writes it: $381 total."""
+    per_night: Optional[float]
+    """A room's price a night, before taxes and fees."""
+    per_night_text: Optional[str]
+    """As Expedia writes it: $166 nightly."""
+    before_discount: Optional[float]
+    """The total before a discount, struck through, when there is one."""
+    charges: Optional[str]
+    """What the total includes: Total with taxes and fees."""
+    deal: Optional[ExpediaHotelsSearchRecordPriceDeal]
+    """The deal's badge, when there is one."""
+
+
+class ExpediaHotelsSearchRecordOffer(TypedDict, total=False):
+    """The terms of the price, as the list shows them; none without a price."""
+
+    free_cancellation: bool
+    """Fully refundable."""
+    free_cancellation_before: Optional[str]
+    """The day it is fully refundable before, when the list says it: before Jan 13, 2027 is
+    2027-01-13.
+    """
+    no_prepayment: bool
+    """Reserve now, pay later."""
+    no_credit_card: bool
+    """Reserve without credit card."""
+    only_left: Optional[str]
+    """We have 1 left at this price..."""
+    room_type_id: Optional[str]
+    """Expedia's id of the room type the price is for."""
+    rate_plan_id: Optional[str]
+    """Expedia's id of the rate the price is for."""
+
+
+class ExpediaHotelsSearchRecord(TypedDict):
+    """A record of ``expedia/hotels/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["hotel"]
+    id: str
+    """Its id on Expedia, h and a number as its page's address writes it (h16910):
+    expedia/reviews/list's `place`.
+    """
+    position: int
+    """Its rank in the list as Expedia orders it, across pages."""
+    name: Optional[str]
+    """Its name, as the list shows it."""
+    url: str
+    """Its page on expedia.com for the search's dates and rooms (chkin, chkout, rm1=a2)."""
+    type: Optional[str]
+    """A home's kind, when the list says it: Entire home by Vrbo, Entire apartment. Null for a
+    hotel.
+    """
+    vacation_rental: bool
+    """Expedia counts it among homes (vacation rentals), not hotels."""
+    unit: Optional[ExpediaHotelsSearchRecordUnit]
+    """A home's size, when the list says it."""
+    stars: Optional[float]
+    """Its star rating, from 1 to 5 in halves (4.5), when it has one."""
+    rating: Optional[ExpediaHotelsSearchRecordRating]
+    """Its guests' score on Expedia, when it has reviews there."""
+    external_rating: Optional[ExpediaHotelsSearchRecordExternalRating]
+    """A score from reviews written on other sites, which Expedia shows for some homes without
+    reviews of its own.
+    """
+    location: ExpediaHotelsSearchRecordLocation
+    photos: List[ExpediaHotelsSearchRecordPhotosItem]
+    """The photos the list shows, 3 most often."""
+    highlighted_facilities: List[ExpediaHotelsSearchRecordHighlightedFacilitiesItem]
+    """The amenities the list puts forward, up to 3."""
+    badges: List[str]
+    """The badges on its photo: VIP Access, Our pick for you."""
+    price: Optional[ExpediaHotelsSearchRecordPrice]
+    """Its prices for the dates, the travelers and the rooms asked, as the list shows them, in US
+    dollars: none when it has no offer for them (`unavailable` says why).
+    """
+    offer: Optional[ExpediaHotelsSearchRecordOffer]
+    """The terms of the price, as the list shows them; none without a price."""
+    unavailable: Optional[str]
+    """Why it has no price for the dates, as the list says it: We are sold out, 3 nights minimum."""
+    source_url: str
+    """The search on expedia.com, where a person sees it."""
+    observed_at: str
+
+
 # -- expedia/reviews/list
 
 
@@ -7335,23 +7669,27 @@ class ExpediaReviewsListOptions(_ExpediaReviewsListOptionsRequired, total=False)
     """The options of ``expedia/reviews/list``."""
 
     sort: ExpediaReviewsListOptionsSort
-    """The order, as the reviews panel's Sort by menu offers it: the newest first, Expedia's most
-    relevant, the highest or the lowest ratings first. Default: "newest".
+    """The order, as Expedia's Sort by menu offers it: the newest first, Expedia's most relevant,
+    the highest or the lowest ratings first. Default: "newest".
     """
     rating: ExpediaReviewsListOptionsRating
     """One band of ratings only: excellent (10), good (8), okay (6), poor (4), terrible (2). All
     when not set.
     """
     traveler_type: ExpediaReviewsListOptionsTravelerType
-    """The reviews of one kind of traveler only. A hotel's: who traveled, as its panel's Traveler
-    type filter. An activity's: whom the reviewer recommends it for, as its panel's
-    Recommendations filter, which has business_travelers, couples, families, groups and
-    solo_travelers. All when not set.
+    """The reviews of one kind of traveler only. A hotel's: who traveled, as its Traveler type
+    filter. An activity's: whom the reviewer recommends it for, as its Recommendations filter,
+    which has business_travelers, couples, families, groups and solo_travelers. All when not
+    set.
     """
     query: str
-    """A hotel's reviews only: a word or a few to search them for, as the panel's search does
-    (pool); the words found come in `matched`. Expedia searches widely: a word no review has can
-    still match a few. An activity's panel has no search. Examples: "pool".
+    """A hotel's reviews only: a word or a few to search them for, as Expedia's search of its
+    reviews does (pool); the words found come in `matched`. Expedia searches widely: a word no
+    review has can still match a few. An activity's reviews have no search. Examples: "pool".
+    """
+    with_photos: bool
+    """A hotel's reviews with photos only, as its Reviews with photos filter (44 of the DoubleTree
+    San Diego Del Mar's 2,677). All when false. Default: false.
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the place, sort and
@@ -7393,7 +7731,8 @@ class ExpediaReviewsListRecordReviewer(TypedDict, total=False):
     """
     country_code: Optional[str]
     """The reviewer's country as the flag beside a hotel review's name says it, two letters: US,
-    MX. Null where there is no flag (an activity's review, a hotel's before 10/12).
+    MX. Null on an activity's review, which says it in words (country), and on the hotel reviews
+    Expedia showed without their flag (about one page in ten).
     """
 
 
@@ -7454,13 +7793,14 @@ class ExpediaReviewsListRecord(TypedDict):
     title: Optional[str]
     """The title the reviewer gave it, when there is one (older reviews)."""
     text: Optional[str]
-    """What the reviewer wrote, as written. Null for a rating alone."""
+    """What the reviewer wrote, as written. Null for a hotel's rating alone; an activity's rating
+    alone says Expedia's words for it, No written review provided.
+    """
     matched: List[str]
-    """The words of `query` found in the text, as the panel marks them."""
+    """The words of `query` found in the text, as Expedia marks them."""
     created_at: Optional[str]
-    """The day it was written, as the review shows it. Null where Expedia no longer shows it: the
-    layout some visitors get since 10/12 says the stay instead (`visit`); `submitted_at` is
-    always there.
+    """The day it was written, as the review shows it. Null on the few hotel reviews Expedia showed
+    without their day (about one page in thirty); `submitted_at` is always there.
     """
     submitted_at: Optional[str]
     """When the review was created, to the second, UTC, as its id says it. The same day as
@@ -7486,18 +7826,18 @@ class ExpediaReviewsListRecord(TypedDict):
     """The hotel's response, when there is one."""
     photos: List[str]
     """The review's photos, at the size Expedia serves them."""
-    helpful_votes: Optional[int]
-    """How many travelers found it helpful, as its Helpful button shows. Null on an activity's
-    review, which has no such button.
+    photo_captions: List[Optional[str]]
+    """What the reviewer wrote under each photo, in the order of `photos` (View from 4th floor),
+    null for a photo without words: as many as `photos`.
     """
     verified: bool
     """A verified review, as Expedia says it: a hotel's review carries the mark (every one on
-    29/11); an activity's panel says all its reviews are, written by travelers who booked it.
+    21/12); Expedia says all of an activity's reviews are, written by travelers who booked it.
     """
     reviewed_on: Optional[str]
     """Where an activity's review was written, as it says it: Expedia. Null on a hotel's."""
     translatable: bool
-    """Written in another language than the panel's; Expedia offers to translate it."""
+    """Written in another language than the reader's; Expedia offers to translate it."""
     source_url: str
     """The place's page on Expedia, where a person opens its reviews."""
     observed_at: str
@@ -8851,29 +9191,41 @@ GoogleFlightsFlightsSearchOptionsSort = Literal[
 ]
 
 
-class _GoogleFlightsFlightsSearchOptionsRequired(TypedDict):
+class GoogleFlightsFlightsSearchOptions(TypedDict, total=False):
+    """The options of ``google_flights/flights/search``."""
+
+    url: str
+    """A search's link on Google Flights, as the browser shows it
+    (https://www.google.com/travel/flights/search?tfs=...), or a record's `returns_url`: a round
+    trip whose departing flights are chosen, whose return flights are then the records. Give url
+    or origin, destination and dates, not both: url says the trip, its passengers, cabin and
+    stops, and the search's own options are refused with it; its language, country, currency and
+    sort apply unless `language`, `country`, `currency` or `sort` are given. A trip whose
+    flights are all chosen (a `booking_url`) is google_flights/offers/list's, and a link with
+    filters this operation does not search (airlines, times, bags, price, duration, connections)
+    is refused. Examples:
+    "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTEwagcIARIDSkZLcgcIARIDTEFYQAFAAUgDcAGCAQsI____________AZgBAg&hl=en&gl=us&curr=USD".
+    """
     origin: str
     """Where the trip starts: an airport's IATA code (JFK, LAX), or a railway station's that
     airlines sell as a flight (QKL, Cologne's main station), or a city by Google's id for it
-    (/m/02_286 for New York, as Google Flights names a city you pick in its search box). The
-    airports, with their codes: https://api.lobstr.io/v2/lists/google_flights/airports.md
-    Examples: "JFK", "/m/02_286".
+    (/m/02_286 for New York, as Google Flights names a city you pick in its search box).
+    Required unless `url` is given. The airports, with their codes:
+    https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK", "/m/02_286".
     """
     destination: str
-    """Where the trip goes, in the same forms as `origin`, and another place than it. Examples:
-    "LAX", "/m/030qb3t".
+    """Where the trip goes, in the same forms as `origin`, and another place than it. Required with
+    `origin`. Examples: "LAX", "/m/030qb3t".
     """
     departure_date: str
-    """The day of the outbound flight (YYYY-MM-DD), local to its airport. Examples: "2027-02-10"."""
-
-
-class GoogleFlightsFlightsSearchOptions(_GoogleFlightsFlightsSearchOptionsRequired, total=False):
-    """The options of ``google_flights/flights/search``."""
-
+    """The day of the outbound flight (YYYY-MM-DD), local to its airport. Required with `origin`.
+    Examples: "2027-02-10".
+    """
     return_date: str
     """The day of the return flight (YYYY-MM-DD), not before `departure_date`. Leave it out for a
     one-way trip. With it, the records are still the departing flights, each priced for the
-    whole round trip with the cheapest return Google pairs it with. Examples: "2027-02-17".
+    whole round trip with the cheapest return Google pairs it with; each one's `returns_url`
+    lists its return flights. Examples: "2027-02-17".
     """
     adults: int
     """How many adults travel. At most 9 passengers in all, as Google Flights takes them. Default:
@@ -8912,9 +9264,14 @@ class GoogleFlightsFlightsSearchOptions(_GoogleFlightsFlightsSearchOptionsRequir
 
 
 class GoogleFlightsFlightsSearchRecordPrice(TypedDict):
-    """The trip's price for all passengers, taxes and fees included, to the cent (the card rounds
-    it up to the dollar: 1368.80 shows as $1,369). A round trip's is the whole trip's, with the
-    cheapest return Google pairs it with. null when Google shows no price ("Price unavailable").
+    """The trip's lowest price for all passengers, taxes and fees included, to the cent (the card
+    rounds it up to the dollar: 1368.80 shows as $1,369): its cheapest booking option's, the
+    airline's or a travel agency's, as Google Flights' Cheapest tab shows it
+    (google_flights/offers/list lists them; their prices can differ from it by a few cents). Its
+    Best tab can show a higher price for the same flights, leaving some sellers out (JFK to LAX
+    on DL 773, 22/12: $254.40 from a travel agency, $673.77 on the Best tab, Delta's lowest
+    fare). A round trip's is the whole trip's, with the cheapest return Google pairs it with.
+    null when Google shows no price ("Price unavailable"), never 0.
     """
 
     amount: float
@@ -9181,10 +9538,13 @@ class GoogleFlightsFlightsSearchRecordIds(TypedDict):
     """Every id Google gives the itinerary."""
 
     key: str
-    """The record's `id`."""
+    """Google's key of the itinerary: its flights' airline codes and numbers, without their days
+    (TP210|TP1356). The same flights on other days have it too: two itineraries of a list can
+    share it.
+    """
     token: Optional[str]
-    """Google Flights' own reference of this itinerary at this price, the one its return flights
-    and booking options are asked with.
+    """Google Flights' own reference of this itinerary at this price, the one its page writes once
+    the itinerary is chosen.
     """
 
 
@@ -9194,22 +9554,30 @@ class GoogleFlightsFlightsSearchRecord(TypedDict):
     object: Literal["itinerary"]
     """The kind of record: a trip from one place to another, one flight or several."""
     id: str
-    """The itinerary as Google keys it: its flights' airline codes and numbers, joined by "|"
-    (B6123, AS41|AS3182). Unique in a list; the same flights keep it from one search to the
-    next.
+    """The itinerary: each of its flights' airline code and number with the day it leaves, local to
+    its airport, joined by "|" (B6123@2027-02-10, TP210@2027-02-10|TP1356@2027-02-12). Unique in
+    a list; the same flights on the same days keep it from one search to the next. Google's own
+    key, without the days, is `ids.key`.
     """
     position: int
     """Its rank in the list, in the answer's order: the top flights first, then the others."""
     is_best: bool
-    """true for Google's top flights ("Top departing flights"), which it ranks on price and
-    convenience; false for the others and on a sorted list.
+    """true for Google's top flights ("Top departing flights" on its Cheapest tab), which it ranks
+    on price and convenience; false for the others and on a sorted list.
     """
     is_cheapest: bool
-    """true for the itinerary Google marks as the cheapest of the list."""
+    """true for the itineraries Google marks as the cheapest of the list: one or several, at or a
+    few dollars above its lowest price ($145.63 to $150.00 on JFK to LAX, 22/12).
+    """
     price: Optional[GoogleFlightsFlightsSearchRecordPrice]
-    """The trip's price for all passengers, taxes and fees included, to the cent (the card rounds
-    it up to the dollar: 1368.80 shows as $1,369). A round trip's is the whole trip's, with the
-    cheapest return Google pairs it with. null when Google shows no price ("Price unavailable").
+    """The trip's lowest price for all passengers, taxes and fees included, to the cent (the card
+    rounds it up to the dollar: 1368.80 shows as $1,369): its cheapest booking option's, the
+    airline's or a travel agency's, as Google Flights' Cheapest tab shows it
+    (google_flights/offers/list lists them; their prices can differ from it by a few cents). Its
+    Best tab can show a higher price for the same flights, leaving some sellers out (JFK to LAX
+    on DL 773, 22/12: $254.40 from a travel agency, $673.77 on the Best tab, Delta's lowest
+    fare). A round trip's is the whole trip's, with the cheapest return Google pairs it with.
+    null when Google shows no price ("Price unavailable"), never 0.
     """
     departure: GoogleFlightsFlightsSearchRecordDeparture
     """The trip's departure: its first flight's."""
@@ -9236,11 +9604,315 @@ class GoogleFlightsFlightsSearchRecord(TypedDict):
     them.
     """
     has_separate_tickets: bool
-    """true when the trip is sold as separate tickets (booked together or not)."""
+    """true when the trip is sold as separate tickets (booked together or not): a self transfer's
+    are.
+    """
+    returns_url: Optional[str]
+    """On a round trip's departing itinerary, Google Flights' page of its return flights, as the
+    page opens it once this itinerary is chosen on its Cheapest tab; given back as `url`, this
+    operation lists them, each priced for the whole round trip. null on a one-way itinerary and
+    on a return itinerary.
+    """
+    booking_url: Optional[str]
+    """On a one-way itinerary and on a return itinerary (a round trip whose departing flights are
+    chosen), Google Flights' booking page of the trip, its "Booking options" as the Cheapest tab
+    opens them: who sells it, at what fare and price, the itinerary's own price among them.
+    google_flights/offers/list takes it as `url`. null on a round trip's departing itinerary,
+    whose return is still to choose (`returns_url`).
+    """
     ids: GoogleFlightsFlightsSearchRecordIds
     """Every id Google gives the itinerary."""
     source_url: str
-    """The search on Google Flights, as a person opens it."""
+    """The search on Google Flights, as a person opens it, on its Cheapest tab with every flight
+    shown: the page of the return flights when `url` chose departing ones.
+    """
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- google_flights/offers/list
+
+
+class _GoogleFlightsOffersListOptionsRequired(TypedDict):
+    url: str
+    """The trip's booking page on Google Flights, its flights all chosen: a record's `booking_url`
+    from google_flights/flights/search, or the address the browser shows on the page "Booking
+    options" (https://www.google.com/travel/flights/booking?tfs=...). Its passengers and cabin
+    are the link's; its language, country and currency too, unless `language`, `country` or
+    `currency` are given. The records are every seller's options for the trip, the airline's and
+    the agencies', whichever list the address was copied from. A search whose flights are not
+    all chosen is refused. Examples:
+    "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAyLTEwIh8KA0pGSxIKMjAyNy0wMi0xMBoDTEFYKgJaWjIDMTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD".
+    """
+
+
+class GoogleFlightsOffersListOptions(_GoogleFlightsOffersListOptionsRequired, total=False):
+    """The options of ``google_flights/offers/list``."""
+
+    currency: str
+    """The currency of the prices (ISO 4217); the link's (`curr`) when not given, else USD.
+    Examples: "USD".
+    """
+    language: str
+    """The language of Google's words (fare names, legroom), as Google's `hl`; the link's when not
+    given, else en. Examples: "en".
+    """
+    country: str
+    """The country the options are shown for, as Google's `gl` (ISO 3166-1 alpha-2, lower case):
+    the sellers and prices it shows there; the link's when not given, else us. Examples: "us".
+    """
+
+
+class GoogleFlightsOffersListRecordSellersItem(TypedDict):
+    code: str
+    """Google's code of the seller: an airline's IATA code (B6) or an agency's (EXPEDIA, TRAVIX)."""
+    name: Optional[str]
+    """Its name, as shown (JetBlue, Expedia, BudgetAir)."""
+    is_airline: bool
+    """true when the seller is the airline itself, false for a travel agency."""
+
+
+class GoogleFlightsOffersListRecordPrice(TypedDict):
+    """The trip's price at this option, for all passengers, taxes and fees included, to the cent
+    (the page rounds it up to the dollar: 96880 cents shows as $969); a round trip's whole
+    price.
+    """
+
+    amount: float
+    """The amount (968.8)."""
+    currency: str
+    """Its currency (USD), `currency`'s."""
+
+
+class GoogleFlightsOffersListRecordFareFeaturesItem(TypedDict):
+    feature: Literal[
+        "ticket_changes",
+        "refunds",
+        "priority_boarding",
+        "seat_selection",
+        "upgrades",
+        "premium_seat",
+        "mileage",
+        "carry_on_bag",
+        "checked_bag",
+        "standard_boarding",
+        "extra_legroom",
+        "standard_seat",
+        "lie_flat_seat",
+        "alcoholic_drinks",
+        "meals",
+        "lounge_access",
+        "premium_lounge_access",
+    ]
+    """The feature, as the page's line names it (mileage: "Mileage counted")."""
+    availability: Literal["included", "for_a_fee", "not_offered"]
+    """included ("Free seat selection", "Full refunds", "Free change, possible fare difference"),
+    for_a_fee ("Seat selection for a fee"; for refunds "Partial refund", for upgrades "Upgrades
+    available"), or not_offered ("No refunds", for standard_boarding "Last to board").
+    """
+
+
+class GoogleFlightsOffersListRecordFareBags(TypedDict):
+    """The bags the price includes, for all passengers together, as Google counts them."""
+
+    carry_on: Optional[int]
+    """Carry-on bags included; 0 when none is; null when Google does not say."""
+    checked: Optional[int]
+    """Checked bags included; 0 when none is; null when Google does not say."""
+
+
+class GoogleFlightsOffersListRecordFareBagFeesFirstCheckedFee(TypedDict):
+    """Its fee for one bag, per passenger, as Google shows it; null when free, not allowed or not
+    said.
+    """
+
+    amount: float
+    """The amount (35)."""
+    currency: str
+    """Its currency, the price's (USD)."""
+
+
+class GoogleFlightsOffersListRecordFareBagFeesFirstChecked(TypedDict):
+    status: Optional[Literal["free", "for_a_fee", "not_allowed"]]
+    """free, for_a_fee, or not_allowed (the fare takes no such bag); null when Google does not say."""
+    fee: Optional[GoogleFlightsOffersListRecordFareBagFeesFirstCheckedFee]
+    """Its fee for one bag, per passenger, as Google shows it; null when free, not allowed or not
+    said.
+    """
+
+
+class GoogleFlightsOffersListRecordFareBagFeesSecondCheckedFee(TypedDict):
+    """Its fee for one bag, per passenger, as Google shows it; null when free, not allowed or not
+    said.
+    """
+
+    amount: float
+    """The amount (35)."""
+    currency: str
+    """Its currency, the price's (USD)."""
+
+
+class GoogleFlightsOffersListRecordFareBagFeesSecondChecked(TypedDict):
+    status: Optional[Literal["free", "for_a_fee", "not_allowed"]]
+    """free, for_a_fee, or not_allowed (the fare takes no such bag); null when Google does not say."""
+    fee: Optional[GoogleFlightsOffersListRecordFareBagFeesSecondCheckedFee]
+    """Its fee for one bag, per passenger, as Google shows it; null when free, not allowed or not
+    said.
+    """
+
+
+class GoogleFlightsOffersListRecordFareBagFeesCarryOnFee(TypedDict):
+    """Its fee for one bag, per passenger, as Google shows it; null when free, not allowed or not
+    said.
+    """
+
+    amount: float
+    """The amount (35)."""
+    currency: str
+    """Its currency, the price's (USD)."""
+
+
+class GoogleFlightsOffersListRecordFareBagFeesCarryOn(TypedDict):
+    status: Optional[Literal["free", "for_a_fee", "not_allowed"]]
+    """free, for_a_fee, or not_allowed (the fare takes no such bag); null when Google does not say."""
+    fee: Optional[GoogleFlightsOffersListRecordFareBagFeesCarryOnFee]
+    """Its fee for one bag, per passenger, as Google shows it; null when free, not allowed or not
+    said.
+    """
+
+
+class GoogleFlightsOffersListRecordFareBagFees(TypedDict):
+    """What each bag costs with this fare, per passenger, as the page details it ("1st checked bag:
+    $40").
+    """
+
+    first_checked: GoogleFlightsOffersListRecordFareBagFeesFirstChecked
+    second_checked: GoogleFlightsOffersListRecordFareBagFeesSecondChecked
+    carry_on: GoogleFlightsOffersListRecordFareBagFeesCarryOn
+
+
+class GoogleFlightsOffersListRecordFareFlightsItem(TypedDict):
+    flight_number: Optional[str]
+    """The flight (B6 123)."""
+    cabin: Optional[Literal["economy", "premium_economy", "business", "first"]]
+    """The cabin this fare flies in."""
+    seat: Optional[
+        Literal[
+            "average_legroom",
+            "below_average_legroom",
+            "above_average_legroom",
+            "extra_reclining_seat",
+            "lie_flat_seat",
+            "individual_suite",
+            "standard_recliner_seat",
+            "angled_flat_seat",
+        ]
+    ]
+    """The seat, as Google rates it for its cabin ("Below average legroom": 35 in in premium
+    economy, "Lie flat seat"); null when it says nothing.
+    """
+    legroom: Optional[str]
+    """The legroom, as Google writes it (31 in); null when not said."""
+    amenities: List[str]
+    """The amenities on board, as flights/search's segments name them (in_seat_power_and_usb,
+    free_wifi).
+    """
+    emissions_kg: Optional[float]
+    """The flight's estimated CO2e for this fare's seats, in kg."""
+    contrail_warming: Optional[Literal["low", "medium", "high"]]
+    """The warming effect Google estimates for its contrails."""
+
+
+class GoogleFlightsOffersListRecordFareEmissionsItem(TypedDict):
+    kg: float
+    """Its estimated CO2e, in kg."""
+    typical_kg: Optional[float]
+    """The typical CO2e of this route, in kg."""
+    difference_percent: Optional[int]
+    """How much more (or less, negative) than typical, in percent."""
+    level: Optional[Literal["lower", "typical", "higher"]]
+    """Google's level against typical; null where Google names none (a first-class fare 74% above
+    typical).
+    """
+    contrail_warming: Optional[Literal["low", "medium", "high"]]
+    """The warming effect Google estimates for its contrails."""
+
+
+class GoogleFlightsOffersListRecordFare(TypedDict):
+    """The fare sold, as the page details it."""
+
+    name: Optional[str]
+    """The fare's name, as the airline names it (Even More Flex, Basic Economy); null on an
+    agency's option, which says none.
+    """
+    code: Optional[str]
+    """The fare's code (EVEN MORE FLEX, BASIC ECONOMY), in `id`; null when it has no name."""
+    features: List[GoogleFlightsOffersListRecordFareFeaturesItem]
+    """What the fare includes, as the page lists it ("Free seat selection", "No refunds"), an
+    airline's fares; empty on an agency's.
+    """
+    bags: GoogleFlightsOffersListRecordFareBags
+    """The bags the price includes, for all passengers together, as Google counts them."""
+    bag_fees: GoogleFlightsOffersListRecordFareBagFees
+    """What each bag costs with this fare, per passenger, as the page details it ("1st checked bag:
+    $40").
+    """
+    not_included: Optional[str]
+    """What Google warns the fare does not include of the search: carry_on_bag ("Not included:
+    carry-on bag"), or the cabin searched (business: "Not included: Business") when the fare is
+    sold in another one; null otherwise.
+    """
+    flights: List[GoogleFlightsOffersListRecordFareFlightsItem]
+    """The fare on each flight, in order."""
+    emissions: List[Optional[GoogleFlightsOffersListRecordFareEmissionsItem]]
+    """The estimate of each way (a round trip's departure then return), as flights/search's records
+    give it.
+    """
+
+
+class GoogleFlightsOffersListRecord(TypedDict):
+    """A record of ``google_flights/offers/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["offer"]
+    """The kind of record: one way to buy a trip, from one seller at one fare."""
+    id: str
+    """The seller's code, and the fare's for an airline's fares (B6/MINT, AA/MAIN CABIN, EXPEDIA):
+    unique in a list. The same seller and fare keep it from one call to the next.
+    """
+    position: int
+    """Its rank in the list, in the page's order: the airline's fares first, then the agencies by
+    price.
+    """
+    sellers: List[GoogleFlightsOffersListRecordSellersItem]
+    """Who sells it, as the page names it ("Book with JetBlue"): one seller on every option seen."""
+    site: Optional[str]
+    """The seller's site, as Google shows it beside the option (www.jetblue.com)."""
+    price: Optional[GoogleFlightsOffersListRecordPrice]
+    """The trip's price at this option, for all passengers, taxes and fees included, to the cent
+    (the page rounds it up to the dollar: 96880 cents shows as $969); a round trip's whole
+    price.
+    """
+    is_low_price: bool
+    """true when Google shows its price in green, among the lowest of the list."""
+    flight_numbers: List[str]
+    """The flights it sells, in order (B6 123), the trip's: a round trip's departing then return
+    flights. An option that sells them under another airline's numbers gives those, as Google
+    writes "Marketed as" (LA 6816 for Delta's DL 773, sold by a travel agency).
+    """
+    fare: GoogleFlightsOffersListRecordFare
+    """The fare sold, as the page details it."""
+    has_separate_tickets: bool
+    """true when this option sells the trip as separate tickets (booked together or not)."""
+    is_self_transfer: bool
+    """true for a self transfer: separate tickets, the bags collected and checked again between
+    them.
+    """
+    url: Optional[str]
+    """Google Flights' link to book this option on the seller's site, as its "Continue" button
+    leads there; null when Google gives none.
+    """
+    source_url: str
+    """The booking page on Google Flights, as a person opens it from its Cheapest tab."""
     observed_at: str
     """When it was read, UTC."""
 
@@ -12830,7 +13502,9 @@ class LacentraleListingsGetRecord(TypedDict):
     lender calculator settings are excluded.
     """
     photos: List[LacentraleListingsGetRecordPhotosItem]
-    """The vehicle's photos in display order. The seller's videos are in `videos`."""
+    """The vehicle's photos in display order, including each frame of an exterior 360-degree view
+    in sequence. The seller's videos are in `videos`.
+    """
     videos: List[LacentraleListingsGetRecordVideosItem]
     """The seller's videos of the vehicle, in display order, as the listing's gallery shows them
     before its photos.
@@ -16406,6 +17080,699 @@ class LinkedinPostsListRecord(TypedDict):
     """The page where a person sees the list: the profile's activity or its tab
     (recent-activity/videos/), the company's Posts tab (?feedView=all, or the type it shows:
     ?feedView=videos).
+    """
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- linkedin/posts/search
+
+
+LinkedinPostsSearchOptionsSort = Literal["top_match", "latest"]
+
+
+LinkedinPostsSearchOptionsDatePosted = Literal["any_time", "past_24h", "past_week", "past_month"]
+
+
+LinkedinPostsSearchOptionsContentType = Literal[
+    "all", "images", "videos", "documents", "job_posts", "live_videos"
+]
+
+
+LinkedinPostsSearchOptionsPostedByItem = Literal["me", "first_connections", "people_you_follow"]
+
+
+class _LinkedinPostsSearchOptionsRequired(TypedDict):
+    keywords: str
+    """The words of the search, as typed in LinkedIn's search box: words (commercial real estate
+    for sale), a phrase in quotes for those words in that order ("office space for lease"), a
+    hashtag (#proptech). LinkedIn finds the posts that hold them or words near them, as its own
+    search does, and can suggest other words (`spell_check`). Examples: "commercial real estate
+    for sale", "\\"office space for lease\\"".
+    """
+
+
+class LinkedinPostsSearchOptions(_LinkedinPostsSearchOptionsRequired, total=False):
+    """The options of ``linkedin/posts/search``."""
+
+    sort: LinkedinPostsSearchOptionsSort
+    """The order of the posts, LinkedIn's Sort by: top_match (Top Match, LinkedIn's own order and
+    its default) or latest (Latest, the newest first). Default: "top_match". Examples: "latest".
+    """
+    date_posted: LinkedinPostsSearchOptionsDatePosted
+    """When they were posted, LinkedIn's Date posted: in the past 24 hours, week or month; any_time
+    for all. Default: "any_time". Examples: "past_week".
+    """
+    content_type: LinkedinPostsSearchOptionsContentType
+    """Which posts, LinkedIn's Content type, one of its choices: those with images, videos or
+    documents, those sharing a job (job_posts), LinkedIn Live videos; all of them when all.
+    Default: "all". Examples: "images".
+    """
+    posted_by: List[LinkedinPostsSearchOptionsPostedByItem]
+    """Whose posts, LinkedIn's Posted by: the connected account's own (me), its 1st-degree
+    connections' (first_connections), the people it follows (people_you_follow). Several are
+    searched together; everyone's when empty. Default: []. Examples: ["first_connections",
+    "people_you_follow"].
+    """
+    from_members: List[str]
+    """The people who posted them, LinkedIn's From member: names as you would type them in its box,
+    each the first person LinkedIn suggests for it (Bill Gates is the chair of the Gates
+    Foundation), or their profile id (ACoAA..., a record's `author.profile_id`,
+    linkedin/profiles/search's `id`), used as it is. Several are searched together. A name
+    LinkedIn suggests no one for is `filter_not_found`. Default: []. Examples: ["Bill Gates"],
+    ["ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5"].
+    """
+    from_companies: List[str]
+    """The company pages that posted them, LinkedIn's From company: names as you would type them in
+    its box, each the first company LinkedIn suggests (Microsoft), or LinkedIn's id of a
+    company, digits (1035), used as it is: a record's `author.company_id`,
+    linkedin/companies/search's `id`. Default: []. Examples: ["Microsoft"], ["1035"].
+    """
+    mentions_members: List[str]
+    """The people the posts name (mention), LinkedIn's Mentioning member: names or profile ids, as
+    `from_members`. Default: []. Examples: ["Satya Nadella"].
+    """
+    mentions_companies: List[str]
+    """The companies the posts name (mention), LinkedIn's Mentioning company: names or ids, as
+    `from_companies`. Default: []. Examples: ["JLL"].
+    """
+    author_companies: List[str]
+    """The companies the posts' authors work at, LinkedIn's Author company: names or ids, as
+    `from_companies` (CBRE finds the posts of CBRE's people). Default: []. Examples: ["CBRE"].
+    """
+    author_industries: List[str]
+    """The industry of the posts' authors, LinkedIn's Author industry: LinkedIn's industries by
+    their English name exactly as LinkedIn lists them (Real Estate; any case or spacing, `&` and
+    `and` alike) or their id (44), whatever the language of the account: the same as
+    linkedin/companies/search's `industries`. Several are searched together. A name or an id
+    that is not one is `invalid_input`, with the nearest names. The 494, with their ids:
+    https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples: ["Real
+    Estate"], ["Real Estate", "Leasing Non-residential Real Estate"].
+    """
+    author_keywords: str
+    """Words of the posts' authors' headline, LinkedIn's Author keywords: broker finds the posts of
+    people whose headline says broker. Examples: "broker".
+    """
+    account: str
+    """The connected LinkedIn account to search with (GET /v2/accounts). Left out, the platform
+    takes the first of your LinkedIn accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). The names of a search are read on its first call;
+    the cursor keeps what LinkedIn read them as.
+    """
+
+
+class LinkedinPostsSearchRecordIds(TypedDict):
+    activity_urn: str
+    """The post as a LinkedIn activity: urn:li:activity:<id>."""
+    share_urn: Optional[str]
+    """The post's own urn, which its comments and reactions belong to: urn:li:share:<id> (a text or
+    an image), urn:li:ugcPost:<id> (a video, a document, several images),
+    urn:li:groupPost:<group id>-<id> (a post in a group). Null for a repost made without words
+    of its own: the urns are the reposted post's (`reshared`).
+    """
+
+
+class LinkedinPostsSearchRecordAuthorButton(TypedDict):
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+    text: str
+    """The label the author chose among LinkedIn's, in your account's language: Visit my website."""
+    url: Optional[str]
+    """Where it goes, without LinkedIn's link check."""
+
+
+class LinkedinPostsSearchRecordAuthor(TypedDict):
+    """Who posted it, as the post shows them. In a group, the post shows the group where another
+    shows its author, then the member's name only: their link and ids are null. A repost made
+    without words of its own names who reposted above the post it shares: their name, picture,
+    profile and ids only. Its `profile_id` is what `from_members` and `mentions_members` take,
+    its `company_id` what `from_companies` takes.
+    """
+
+    type: Optional[Literal["person", "company"]]
+    """A person or a company page."""
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe, Microsoft."""
+    description: Optional[str]
+    """The line under their name, in the account's language: a person's headline (Account Executive
+    at Acme), a company's followers (12,345 followers).
+    """
+    url: Optional[str]
+    """Their profile or company page on LinkedIn."""
+    public_id: Optional[str]
+    """The name in that address: jane-doe, microsoft."""
+    profile_id: Optional[str]
+    """A person's profile id on LinkedIn (ACoAA...)."""
+    member_id: Optional[str]
+    """A person's member id on LinkedIn, a number."""
+    company_id: Optional[str]
+    """A company's id on LinkedIn, a number: 1035."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far a person is from the connected account: 1, 2, or 3 (3rd and beyond)."""
+    premium: Optional[bool]
+    """Whether LinkedIn's Premium icon is beside a person's name."""
+    button: Optional[LinkedinPostsSearchRecordAuthorButton]
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+
+class LinkedinPostsSearchRecordGroup(TypedDict):
+    """The LinkedIn group the post was posted in, when it was."""
+
+    id: str
+    """The group's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: str
+    """The group's page on LinkedIn."""
+
+
+class LinkedinPostsSearchRecordMentionsItem(TypedDict):
+    name: str
+    """As the text writes it."""
+    type: Literal["person", "company"]
+    url: Optional[str]
+    """Their profile or page on LinkedIn."""
+
+
+class LinkedinPostsSearchRecordImagesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class LinkedinPostsSearchRecordTaggedItem(TypedDict):
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe."""
+    type: Optional[Literal["person", "company"]]
+    """A person or a company page."""
+    url: str
+    """Their profile or company page on LinkedIn."""
+    description: Optional[str]
+    """The line under their name, in the account's language: a person's headline (Broker at Acme
+    Realty).
+    """
+    degree: Optional[int]
+    """How far a person is from the connected account: 1, 2, or 3 (3rd and beyond)."""
+    picture_url: Optional[str]
+    """Their picture at its largest size; LinkedIn's link expires."""
+
+
+class LinkedinPostsSearchRecordVideo(TypedDict):
+    """Its video: the file (MP4, at its largest size), its length, its cover, its captions and its
+    title. LinkedIn's links expire.
+    """
+
+    url: Optional[str]
+    duration_s: Optional[int]
+    """Its length, in seconds."""
+    thumbnail_url: Optional[str]
+    captions_url: Optional[str]
+    """Its captions (WebVTT), when the player has them."""
+    title: Optional[str]
+    """The title its author gave it, when LinkedIn shows one."""
+
+
+class LinkedinPostsSearchRecordDocument(TypedDict):
+    """A document it shares (a PDF, slides), as LinkedIn shows it page by page."""
+
+    title: Optional[str]
+    url: Optional[str]
+    """The document's file as LinkedIn serves it (a PDF); its link expires."""
+    pages: Optional[int]
+    cover_url: Optional[str]
+    """Its first page, as an image."""
+
+
+class LinkedinPostsSearchRecordArticleNewsletter(TypedDict):
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+    id: Optional[str]
+    """The newsletter's id on LinkedIn, a number."""
+    name: Optional[str]
+    """Creating Your Ageless Career."""
+    url: Optional[str]
+    """The newsletter's page on LinkedIn."""
+    logo_url: Optional[str]
+
+
+class LinkedinPostsSearchRecordArticle(TypedDict):
+    """The preview of a link it shares (a page, a LinkedIn article): its address, title, site and
+    image.
+    """
+
+    url: Optional[str]
+    """The page, without LinkedIn's link check."""
+    title: Optional[str]
+    source: Optional[str]
+    """The site, as the preview names it (youtube.com); a LinkedIn article's author."""
+    image_url: Optional[str]
+    newsletter: Optional[LinkedinPostsSearchRecordArticleNewsletter]
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+
+class LinkedinPostsSearchRecordEvent(TypedDict):
+    """A LinkedIn event it shares, as its card shows it."""
+
+    id: Optional[str]
+    """The event's id on LinkedIn, a number."""
+    url: Optional[str]
+    """The event's page on LinkedIn."""
+    name: Optional[str]
+    when: Optional[str]
+    """As the card writes it, in the account's language and time zone: Thu, Nov 16, 2:30 PM - 3:30
+    PM.
+    """
+    place: Optional[str]
+    """As the card writes it: Online."""
+    attendance: Optional[str]
+    """As the card writes it: 13 registered."""
+    image_url: Optional[str]
+
+
+class LinkedinPostsSearchRecordJobInsight(TypedDict):
+    """The line the card writes under the job about its company and the connected account, in the
+    account's language, with the picture beside it (a school's logo): 7 school alumni work here.
+    """
+
+    text: str
+    image_url: Optional[str]
+
+
+class LinkedinPostsSearchRecordJob(TypedDict):
+    """A LinkedIn job it shares, as its card shows it."""
+
+    id: Optional[str]
+    """The job's id on LinkedIn, a number: linkedin/jobs/get takes it."""
+    url: Optional[str]
+    """The job on LinkedIn."""
+    title: Optional[str]
+    """Marketing Intern."""
+    company: Optional[str]
+    place: Optional[str]
+    """As the card writes it: Austin, TX (On-site)."""
+    logo_url: Optional[str]
+    """The company's logo."""
+    insight: Optional[LinkedinPostsSearchRecordJobInsight]
+    """The line the card writes under the job about its company and the connected account, in the
+    account's language, with the picture beside it (a school's logo): 7 school alumni work here.
+    """
+
+
+class LinkedinPostsSearchRecordPollOptionsItem(TypedDict):
+    id: Optional[str]
+    """The option's id on LinkedIn, a number."""
+    text: Optional[str]
+    """Finding a job/layoffs."""
+    votes: Optional[int]
+    """The votes it got: 1530."""
+    voted: Optional[bool]
+    """Whether your account voted for it."""
+
+
+class LinkedinPostsSearchRecordPoll(TypedDict):
+    """A poll it holds, as LinkedIn gives it to your account whether it voted or not: its question,
+    each option with its votes, its votes in all, whether it is closed and the time left to
+    vote.
+    """
+
+    id: Optional[str]
+    """The poll's id on LinkedIn, a number."""
+    question: Optional[str]
+    """Your #1 career concern for 2027 is:"""
+    options: List[LinkedinPostsSearchRecordPollOptionsItem]
+    """Its options, in their order."""
+    votes: Optional[int]
+    """Its votes in all: 2055."""
+    closed: Optional[bool]
+    """Whether it is closed. Null on a profile's post your account voted on: its card shows the
+    results either way.
+    """
+    time_left: Optional[str]
+    """The time left to vote, as LinkedIn writes it in your account's language: 2d left, 23h left;
+    null once closed.
+    """
+
+
+class LinkedinPostsSearchRecordResharedIds(TypedDict):
+    """Its urns: both for a post reposted as it is; its share or ugcPost for one reposted with
+    words, when the repost links it (null when it links the event the post shares instead).
+    """
+
+    activity_urn: Optional[str]
+    share_urn: Optional[str]
+
+
+class LinkedinPostsSearchRecordResharedAuthorButton(TypedDict):
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+    text: str
+    """The label the author chose among LinkedIn's, in your account's language: Visit my website."""
+    url: Optional[str]
+    """Where it goes, without LinkedIn's link check."""
+
+
+class LinkedinPostsSearchRecordResharedAuthor(TypedDict):
+    """Its author, with the record's `author` fields."""
+
+    type: Optional[Literal["person", "company"]]
+    """A person or a company page."""
+    name: Optional[str]
+    """As LinkedIn shows it: Jane Doe, Microsoft."""
+    description: Optional[str]
+    """The line under their name, in the account's language: a person's headline (Account Executive
+    at Acme), a company's followers (12,345 followers).
+    """
+    url: Optional[str]
+    """Their profile or company page on LinkedIn."""
+    public_id: Optional[str]
+    """The name in that address: jane-doe, microsoft."""
+    profile_id: Optional[str]
+    """A person's profile id on LinkedIn (ACoAA...)."""
+    member_id: Optional[str]
+    """A person's member id on LinkedIn, a number."""
+    company_id: Optional[str]
+    """A company's id on LinkedIn, a number: 1035."""
+    picture_url: Optional[str]
+    """Their picture or logo at its largest size; LinkedIn's link expires."""
+    degree: Optional[int]
+    """How far a person is from the connected account: 1, 2, or 3 (3rd and beyond)."""
+    premium: Optional[bool]
+    """Whether LinkedIn's Premium icon is beside a person's name."""
+    button: Optional[LinkedinPostsSearchRecordResharedAuthorButton]
+    """A button of the author's own under their name, with where it goes: Visit my website."""
+
+
+class LinkedinPostsSearchRecordResharedGroup(TypedDict):
+    """Its group, as the record's `group`."""
+
+    id: str
+    """The group's id on LinkedIn, a number."""
+    name: Optional[str]
+    url: str
+    """The group's page on LinkedIn."""
+
+
+class LinkedinPostsSearchRecordResharedMentionsItem(TypedDict):
+    name: str
+    """As the text writes it."""
+    type: Literal["person", "company"]
+    url: Optional[str]
+    """Their profile or page on LinkedIn."""
+
+
+class LinkedinPostsSearchRecordResharedImagesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class LinkedinPostsSearchRecordResharedVideo(TypedDict):
+    """As the record's `video`."""
+
+    url: Optional[str]
+    duration_s: Optional[int]
+    """Its length, in seconds."""
+    thumbnail_url: Optional[str]
+    captions_url: Optional[str]
+    """Its captions (WebVTT), when the player has them."""
+    title: Optional[str]
+    """The title its author gave it, when LinkedIn shows one."""
+
+
+class LinkedinPostsSearchRecordResharedDocument(TypedDict):
+    """As the record's `document`."""
+
+    title: Optional[str]
+    url: Optional[str]
+    """The document's file as LinkedIn serves it (a PDF); its link expires."""
+    pages: Optional[int]
+    cover_url: Optional[str]
+    """Its first page, as an image."""
+
+
+class LinkedinPostsSearchRecordResharedArticleNewsletter(TypedDict):
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+    id: Optional[str]
+    """The newsletter's id on LinkedIn, a number."""
+    name: Optional[str]
+    """Creating Your Ageless Career."""
+    url: Optional[str]
+    """The newsletter's page on LinkedIn."""
+    logo_url: Optional[str]
+
+
+class LinkedinPostsSearchRecordResharedArticle(TypedDict):
+    """As the record's `article`."""
+
+    url: Optional[str]
+    """The page, without LinkedIn's link check."""
+    title: Optional[str]
+    source: Optional[str]
+    """The site, as the preview names it (youtube.com); a LinkedIn article's author."""
+    image_url: Optional[str]
+    newsletter: Optional[LinkedinPostsSearchRecordResharedArticleNewsletter]
+    """The LinkedIn newsletter a LinkedIn article belongs to, as a profile's preview names it."""
+
+
+class LinkedinPostsSearchRecordResharedEvent(TypedDict):
+    """As the record's `event`."""
+
+    id: Optional[str]
+    """The event's id on LinkedIn, a number."""
+    url: Optional[str]
+    """The event's page on LinkedIn."""
+    name: Optional[str]
+    when: Optional[str]
+    """As the card writes it, in the account's language and time zone: Thu, Nov 16, 2:30 PM - 3:30
+    PM.
+    """
+    place: Optional[str]
+    """As the card writes it: Online."""
+    attendance: Optional[str]
+    """As the card writes it: 13 registered."""
+    image_url: Optional[str]
+
+
+class LinkedinPostsSearchRecordResharedJobInsight(TypedDict):
+    """The line the card writes under the job about its company and the connected account, in the
+    account's language, with the picture beside it (a school's logo): 7 school alumni work here.
+    """
+
+    text: str
+    image_url: Optional[str]
+
+
+class LinkedinPostsSearchRecordResharedJob(TypedDict):
+    """As the record's `job`."""
+
+    id: Optional[str]
+    """The job's id on LinkedIn, a number: linkedin/jobs/get takes it."""
+    url: Optional[str]
+    """The job on LinkedIn."""
+    title: Optional[str]
+    """Marketing Intern."""
+    company: Optional[str]
+    place: Optional[str]
+    """As the card writes it: Austin, TX (On-site)."""
+    logo_url: Optional[str]
+    """The company's logo."""
+    insight: Optional[LinkedinPostsSearchRecordResharedJobInsight]
+    """The line the card writes under the job about its company and the connected account, in the
+    account's language, with the picture beside it (a school's logo): 7 school alumni work here.
+    """
+
+
+class LinkedinPostsSearchRecordResharedPollOptionsItem(TypedDict):
+    id: Optional[str]
+    """The option's id on LinkedIn, a number."""
+    text: Optional[str]
+    """Finding a job/layoffs."""
+    votes: Optional[int]
+    """The votes it got: 1530."""
+    voted: Optional[bool]
+    """Whether your account voted for it."""
+
+
+class LinkedinPostsSearchRecordResharedPoll(TypedDict):
+    """As the record's `poll`."""
+
+    id: Optional[str]
+    """The poll's id on LinkedIn, a number."""
+    question: Optional[str]
+    """Your #1 career concern for 2027 is:"""
+    options: List[LinkedinPostsSearchRecordResharedPollOptionsItem]
+    """Its options, in their order."""
+    votes: Optional[int]
+    """Its votes in all: 2055."""
+    closed: Optional[bool]
+    """Whether it is closed. Null on a profile's post your account voted on: its card shows the
+    results either way.
+    """
+    time_left: Optional[str]
+    """The time left to vote, as LinkedIn writes it in your account's language: 2d left, 23h left;
+    null once closed.
+    """
+
+
+class LinkedinPostsSearchRecordReshared(TypedDict):
+    """The post a repost shares, as the repost shows it: with the words of the person who reposts
+    above it, or alone (reposted as it is: its counts are then the record's). Null for a post of
+    the author's own.
+    """
+
+    ids: LinkedinPostsSearchRecordResharedIds
+    """Its urns: both for a post reposted as it is; its share or ugcPost for one reposted with
+    words, when the repost links it (null when it links the event the post shares instead).
+    """
+    url: Optional[str]
+    """The post on LinkedIn, by its urn."""
+    author: LinkedinPostsSearchRecordResharedAuthor
+    """Its author, with the record's `author` fields."""
+    group: Optional[LinkedinPostsSearchRecordResharedGroup]
+    """Its group, as the record's `group`."""
+    text: Optional[str]
+    hashtags: List[str]
+    mentions: List[LinkedinPostsSearchRecordResharedMentionsItem]
+    """As the record's `mentions`."""
+    links: List[str]
+    posted_at: Optional[str]
+    """When it was posted, UTC: the time in its urn."""
+    edited: bool
+    images: List[LinkedinPostsSearchRecordResharedImagesItem]
+    """As the record's `images`."""
+    more_images: int
+    video: Optional[LinkedinPostsSearchRecordResharedVideo]
+    """As the record's `video`."""
+    document: Optional[LinkedinPostsSearchRecordResharedDocument]
+    """As the record's `document`."""
+    article: Optional[LinkedinPostsSearchRecordResharedArticle]
+    """As the record's `article`."""
+    event: Optional[LinkedinPostsSearchRecordResharedEvent]
+    """As the record's `event`."""
+    job: Optional[LinkedinPostsSearchRecordResharedJob]
+    """As the record's `job`."""
+    poll: Optional[LinkedinPostsSearchRecordResharedPoll]
+    """As the record's `poll`."""
+
+
+class LinkedinPostsSearchRecordReactionsByType(TypedDict):
+    """Its reactions by kind, as LinkedIn names its buttons."""
+
+    like: int
+    celebrate: int
+    support: int
+    love: int
+    insightful: int
+    funny: int
+
+
+class LinkedinPostsSearchRecordSpellCheck(TypedDict):
+    """LinkedIn's spell check of the search's words, as the page says it above the posts, the same
+    on each of them. Null when it says nothing of the words.
+    """
+
+    did_you_mean: str
+    """Words LinkedIn suggests while it shows the posts of yours ("Did you mean commercial real
+    estate?" where comercial real estate was asked).
+    """
+
+
+class LinkedinPostsSearchRecord(TypedDict):
+    """A record of ``linkedin/posts/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    position: int
+    """The post's rank in the search, across calls, in LinkedIn's order."""
+    id: str
+    """The post's activity id on LinkedIn, a number in a string: its address is
+    linkedin.com/feed/update/urn:li:activity:<id>/.
+    """
+    ids: LinkedinPostsSearchRecordIds
+    url: str
+    """The post on LinkedIn: linkedin.com/feed/update/urn:li:activity:<id>/."""
+    author: LinkedinPostsSearchRecordAuthor
+    """Who posted it, as the post shows them. In a group, the post shows the group where another
+    shows its author, then the member's name only: their link and ids are null. A repost made
+    without words of its own names who reposted above the post it shares: their name, picture,
+    profile and ids only. Its `profile_id` is what `from_members` and `mentions_members` take,
+    its `company_id` what `from_companies` takes.
+    """
+    group: Optional[LinkedinPostsSearchRecordGroup]
+    """The LinkedIn group the post was posted in, when it was."""
+    text: Optional[str]
+    """The post's text as its author wrote it, its line breaks and empty lines kept, its hashtags,
+    mentions and links as they read. Null for a post without text.
+    """
+    hashtags: List[str]
+    """The hashtags the text links, as written, without #: B2BSales."""
+    mentions: List[LinkedinPostsSearchRecordMentionsItem]
+    """The people and companies the text names, with their page."""
+    links: List[str]
+    """The other addresses the text links (a LinkedIn short link, lnkd.in/..., as written), without
+    LinkedIn's link check.
+    """
+    posted_at: str
+    """When it was posted, UTC, to the second: the time in its activity id (the page says 1mo, 3d)."""
+    edited: bool
+    """Whether LinkedIn says it was edited after it was posted."""
+    celebration: Optional[str]
+    """The occasion a celebration post marks, as LinkedIn titles it in the account's language:
+    Starting a new position. Null for any other post.
+    """
+    images: List[LinkedinPostsSearchRecordImagesItem]
+    """Its images at their largest size; LinkedIn's links expire."""
+    more_images: int
+    """The images LinkedIn's grid does not show and the post holds (+2 on the fourth image): 0 when
+    it shows them all.
+    """
+    tagged: List[LinkedinPostsSearchRecordTaggedItem]
+    """The people and companies tagged in its images, each once, as the image's Tagged list names
+    them; empty when no one is.
+    """
+    video: Optional[LinkedinPostsSearchRecordVideo]
+    """Its video: the file (MP4, at its largest size), its length, its cover, its captions and its
+    title. LinkedIn's links expire.
+    """
+    document: Optional[LinkedinPostsSearchRecordDocument]
+    """A document it shares (a PDF, slides), as LinkedIn shows it page by page."""
+    article: Optional[LinkedinPostsSearchRecordArticle]
+    """The preview of a link it shares (a page, a LinkedIn article): its address, title, site and
+    image.
+    """
+    event: Optional[LinkedinPostsSearchRecordEvent]
+    """A LinkedIn event it shares, as its card shows it."""
+    job: Optional[LinkedinPostsSearchRecordJob]
+    """A LinkedIn job it shares, as its card shows it."""
+    poll: Optional[LinkedinPostsSearchRecordPoll]
+    """A poll it holds, as LinkedIn gives it to your account whether it voted or not: its question,
+    each option with its votes, its votes in all, whether it is closed and the time left to
+    vote.
+    """
+    reshared: Optional[LinkedinPostsSearchRecordReshared]
+    """The post a repost shares, as the repost shows it: with the words of the person who reposts
+    above it, or alone (reposted as it is: its counts are then the record's). Null for a post of
+    the author's own.
+    """
+    reactions: Optional[int]
+    """Its reactions, of every kind."""
+    reactions_by_type: Optional[LinkedinPostsSearchRecordReactionsByType]
+    """Its reactions by kind, as LinkedIn names its buttons."""
+    comments: Optional[int]
+    """Its comments."""
+    reposts: Optional[int]
+    """How many times it was reposted."""
+    spell_check: Optional[LinkedinPostsSearchRecordSpellCheck]
+    """LinkedIn's spell check of the search's words, as the page says it above the posts, the same
+    on each of them. Null when it says nothing of the words.
+    """
+    source_url: str
+    """The search's page on linkedin.com, each name given as the id LinkedIn read it as
+    (fromOrganization=["1035"] for Microsoft), so that it opens the same search.
     """
     observed_at: str
     """When it was read, UTC."""
@@ -34217,11 +35584,259 @@ class _BookingReviewsListOperation:
         return cast("Iterator[BookingReviewsListRecord]", records)
 
 
+class _ExpediaHotelsSearchOperation:
+    """``expedia/hotels/search``: Expedia's hotels and homes for a destination and dates, 100 a
+    page, each with its prices (a room's nightly price, the stay's total with taxes and fees,
+    the price before a discount, the deal), stars, guests' score, coordinates, photos,
+    amenities, cancellation and payment terms.
+    """
+
+    operation = "expedia/hotels/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[ExpediaHotelsSearchOptionsSort] = None,
+        stars: Optional[List[ExpediaHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[ExpediaHotelsSearchOptionsMinReviewScore] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        free_cancellation: Optional[bool] = None,
+        no_prepayment: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        property_type: Optional[ExpediaHotelsSearchOptionsPropertyType] = None,
+        filters: Optional[List[str]] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[ExpediaHotelsSearchRecord]":
+        """Expedia's hotels and homes for a destination and dates, 100 a page, each with its prices
+        (a room's nightly price, the stay's total with taxes and fees, the price before a
+        discount, the deal), stars, guests' score, coordinates, photos, amenities, cancellation
+        and payment terms.
+
+        Args:
+            destination: Where: a city, a neighborhood, a landmark or an airport as a person
+                types it in Expedia's search box (San Diego; Gaslamp Quarter; San Diego Zoo), which
+                Expedia resolves to the first place its box suggests (New York gives Manhattan, its
+                first suggestion), or Expedia's id for a place, as its search addresses write it
+                (`regionId`: 3073 for San Diego, 2621 for New York, 2734 for Paris). A name
+                Expedia's box suggests no place for answers place_not_found. Examples: "San Diego",
+                "3073".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, tonight and
+                tomorrow (UTC), as Expedia searches when no dates are given. Examples: "2027-01-15".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`, 28 nights at
+                most. Examples: "2027-01-17".
+            adults: The adults, in all rooms (shared out between them, one room at least each).
+                Default: 2.
+            children: The children's ages, one for each child ([5, 9]), shared out between the
+                rooms as the adults are. Default: []. Examples: [5, 9].
+            rooms: The rooms, 8 at most, one adult at least in each. Default: 1.
+            sort: The order, as Expedia's Sort by offers it: recommended (Expedia's own), the
+                lowest or the highest price first, the distance from downtown, the guest rating, the
+                star rating. Default: "recommended".
+            stars: The stays of these star ratings only, as Expedia's Star rating filter ([4,
+                5]); 4 keeps 4.5 too. All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                Expedia's Guest rating filter: 9 (wonderful), 8 (very good), 7 (good). All when not
+                set.
+            min_price: A room's price a night from this many US dollars, as Expedia's Price per
+                night filter (0 to 1,000). Examples: 100.
+            max_price: A room's price a night up to this many US dollars, more than `min_price`;
+                1000 is the filter's end, $1,000 and more. Without it, with `min_price`, up to the
+                end. Examples: 200.
+            free_cancellation: The fully refundable stays only, as Expedia's Fully refundable
+                property filter. Default: false.
+            no_prepayment: The stays that can be booked now and paid later only, as Expedia's
+                Reserve now, pay later filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as Expedia's Breakfast
+                included filter. Default: false.
+            property_type: Hotels only, or homes only (vacation rentals), as Expedia's Type of
+                place filter. Both when not set.
+            filters: Any other of Expedia's filters, as its search addresses write them once
+                picked (id=value): amenities=POOL, amenities=PETS, lodging=HOTEL_RESORT (resorts),
+                lodging=MOTEL, hotel_brand=3587 (a brand), travelerType=family_friendly,
+                availableFilter=SHOW_AVAILABLE_ONLY (no sold out stay), rewards=VIP (VIP Access),
+                bedroomFilter=2 (a home's bedrooms), mealPlan=ALL_INCLUSIVE. They combine with the
+                options above. Default: []. Examples: ["amenities=POOL"].
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ExpediaHotelsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/expedia/hotels/search
+        """
+        run = self._client.run(
+            "expedia/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "min_price": min_price,
+                    "max_price": max_price,
+                    "free_cancellation": free_cancellation,
+                    "no_prepayment": no_prepayment,
+                    "breakfast_included": breakfast_included,
+                    "property_type": property_type,
+                    "filters": filters,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[ExpediaHotelsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[ExpediaHotelsSearchOptionsSort] = None,
+        stars: Optional[List[ExpediaHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[ExpediaHotelsSearchOptionsMinReviewScore] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        free_cancellation: Optional[bool] = None,
+        no_prepayment: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        property_type: Optional[ExpediaHotelsSearchOptionsPropertyType] = None,
+        filters: Optional[List[str]] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[ExpediaHotelsSearchRecord]":
+        """Every page's records of ``expedia/hotels/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            destination: Where: a city, a neighborhood, a landmark or an airport as a person
+                types it in Expedia's search box (San Diego; Gaslamp Quarter; San Diego Zoo), which
+                Expedia resolves to the first place its box suggests (New York gives Manhattan, its
+                first suggestion), or Expedia's id for a place, as its search addresses write it
+                (`regionId`: 3073 for San Diego, 2621 for New York, 2734 for Paris). A name
+                Expedia's box suggests no place for answers place_not_found. Examples: "San Diego",
+                "3073".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, tonight and
+                tomorrow (UTC), as Expedia searches when no dates are given. Examples: "2027-01-15".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`, 28 nights at
+                most. Examples: "2027-01-17".
+            adults: The adults, in all rooms (shared out between them, one room at least each).
+                Default: 2.
+            children: The children's ages, one for each child ([5, 9]), shared out between the
+                rooms as the adults are. Default: []. Examples: [5, 9].
+            rooms: The rooms, 8 at most, one adult at least in each. Default: 1.
+            sort: The order, as Expedia's Sort by offers it: recommended (Expedia's own), the
+                lowest or the highest price first, the distance from downtown, the guest rating, the
+                star rating. Default: "recommended".
+            stars: The stays of these star ratings only, as Expedia's Star rating filter ([4,
+                5]); 4 keeps 4.5 too. All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                Expedia's Guest rating filter: 9 (wonderful), 8 (very good), 7 (good). All when not
+                set.
+            min_price: A room's price a night from this many US dollars, as Expedia's Price per
+                night filter (0 to 1,000). Examples: 100.
+            max_price: A room's price a night up to this many US dollars, more than `min_price`;
+                1000 is the filter's end, $1,000 and more. Without it, with `min_price`, up to the
+                end. Examples: 200.
+            free_cancellation: The fully refundable stays only, as Expedia's Fully refundable
+                property filter. Default: false.
+            no_prepayment: The stays that can be booked now and paid later only, as Expedia's
+                Reserve now, pay later filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as Expedia's Breakfast
+                included filter. Default: false.
+            property_type: Hotels only, or homes only (vacation rentals), as Expedia's Type of
+                place filter. Both when not set.
+            filters: Any other of Expedia's filters, as its search addresses write them once
+                picked (id=value): amenities=POOL, amenities=PETS, lodging=HOTEL_RESORT (resorts),
+                lodging=MOTEL, hotel_brand=3587 (a brand), travelerType=family_friendly,
+                availableFilter=SHOW_AVAILABLE_ONLY (no sold out stay), rewards=VIP (VIP Access),
+                bedroomFilter=2 (a home's bedrooms), mealPlan=ALL_INCLUSIVE. They combine with the
+                options above. Default: []. Examples: ["amenities=POOL"].
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "expedia/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "min_price": min_price,
+                    "max_price": max_price,
+                    "free_cancellation": free_cancellation,
+                    "no_prepayment": no_prepayment,
+                    "breakfast_included": breakfast_included,
+                    "property_type": property_type,
+                    "filters": filters,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[ExpediaHotelsSearchRecord]", records)
+
+
 class _ExpediaReviewsListOperation:
     """``expedia/reviews/list``: One page of the verified reviews of an Expedia hotel or activity
     (a tour, a ticket, an attraction), 50 at most, each with its rating out of 10, text, date,
     the visit, what the reviewer liked and disliked, who traveled or whom they recommend it for,
-    the reviewer's country, the hotel's response and photos.
+    the reviewer's country, the hotel's response and the photos with their captions.
     """
 
     operation = "expedia/reviews/list"
@@ -34237,6 +35852,7 @@ class _ExpediaReviewsListOperation:
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
         query: Optional[str] = None,
+        with_photos: Optional[bool] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -34246,7 +35862,7 @@ class _ExpediaReviewsListOperation:
         """One page of the verified reviews of an Expedia hotel or activity (a tour, a ticket, an
         attraction), 50 at most, each with its rating out of 10, text, date, the visit, what the
         reviewer liked and disliked, who traveled or whom they recommend it for, the reviewer's
-        country, the hotel's response and photos.
+        country, the hotel's response and the photos with their captions.
 
         Args:
             place: The hotel or the activity: its page's address on expedia.com, as the browser
@@ -34259,18 +35875,20 @@ class _ExpediaReviewsListOperation:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
                 "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
                 "h15236".
-            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
-                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            sort: The order, as Expedia's Sort by menu offers it: the newest first, Expedia's
+                most relevant, the highest or the lowest ratings first. Default: "newest".
             rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
                 terrible (2). All when not set.
             traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
-                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
-                for, as its panel's Recommendations filter, which has business_travelers, couples,
-                families, groups and solo_travelers. All when not set.
-            query: A hotel's reviews only: a word or a few to search them for, as the panel's
-                search does (pool); the words found come in `matched`. Expedia searches widely: a
-                word no review has can still match a few. An activity's panel has no search.
-                Examples: "pool".
+                its Traveler type filter. An activity's: whom the reviewer recommends it for, as its
+                Recommendations filter, which has business_travelers, couples, families, groups and
+                solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as Expedia's
+                search of its reviews does (pool); the words found come in `matched`. Expedia
+                searches widely: a word no review has can still match a few. An activity's reviews
+                have no search. Examples: "pool".
+            with_photos: A hotel's reviews with photos only, as its Reviews with photos filter
+                (44 of the DoubleTree San Diego Del Mar's 2,677). All when false. Default: false.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -34296,6 +35914,7 @@ class _ExpediaReviewsListOperation:
                     "rating": rating,
                     "traveler_type": traveler_type,
                     "query": query,
+                    "with_photos": with_photos,
                     "cursor": cursor,
                 }
             ),
@@ -34314,6 +35933,7 @@ class _ExpediaReviewsListOperation:
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
         query: Optional[str] = None,
+        with_photos: Optional[bool] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -34335,18 +35955,20 @@ class _ExpediaReviewsListOperation:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
                 "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
                 "h15236".
-            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
-                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            sort: The order, as Expedia's Sort by menu offers it: the newest first, Expedia's
+                most relevant, the highest or the lowest ratings first. Default: "newest".
             rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
                 terrible (2). All when not set.
             traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
-                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
-                for, as its panel's Recommendations filter, which has business_travelers, couples,
-                families, groups and solo_travelers. All when not set.
-            query: A hotel's reviews only: a word or a few to search them for, as the panel's
-                search does (pool); the words found come in `matched`. Expedia searches widely: a
-                word no review has can still match a few. An activity's panel has no search.
-                Examples: "pool".
+                its Traveler type filter. An activity's: whom the reviewer recommends it for, as its
+                Recommendations filter, which has business_travelers, couples, families, groups and
+                solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as Expedia's
+                search of its reviews does (pool); the words found come in `matched`. Expedia
+                searches widely: a word no review has can still match a few. An activity's reviews
+                have no search. Examples: "pool".
+            with_photos: A hotel's reviews with photos only, as its Reviews with photos filter
+                (44 of the DoubleTree San Diego Del Mar's 2,677). All when false. Default: false.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -34367,6 +35989,7 @@ class _ExpediaReviewsListOperation:
                     "rating": rating,
                     "traveler_type": traveler_type,
                     "query": query,
+                    "with_photos": with_photos,
                     "cursor": cursor,
                 }
             ),
@@ -35254,7 +36877,8 @@ class _FacebookMarketplaceSellersGetOperation:
 
 class _GoogleFlightsFlightsSearchOperation:
     """``google_flights/flights/search``: One Google Flights search, one way or round trip, with
-    every departing flight Google lists, its price, flights, layovers, emissions and bags.
+    every itinerary Google lists, self transfers included, at its lowest price, with its
+    flights, layovers, emissions, bags and the link to its next step.
     """
 
     operation = "google_flights/flights/search"
@@ -35265,9 +36889,10 @@ class _GoogleFlightsFlightsSearchOperation:
     def __call__(
         self,
         *,
-        origin: str,
-        destination: str,
-        departure_date: str,
+        url: Optional[str] = None,
+        origin: Optional[str] = None,
+        destination: Optional[str] = None,
+        departure_date: Optional[str] = None,
         return_date: Optional[str] = None,
         adults: Optional[int] = None,
         children: Optional[int] = None,
@@ -35284,24 +36909,35 @@ class _GoogleFlightsFlightsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[GoogleFlightsFlightsSearchRecord]":
-        """One Google Flights search, one way or round trip, with every departing flight Google
-        lists, its price, flights, layovers, emissions and bags.
+        """One Google Flights search, one way or round trip, with every itinerary Google lists,
+        self transfers included, at its lowest price, with its flights, layovers, emissions,
+        bags and the link to its next step.
 
         Args:
+            url: A search's link on Google Flights, as the browser shows it
+                (https://www.google.com/travel/flights/search?tfs=...), or a record's `returns_url`:
+                a round trip whose departing flights are chosen, whose return flights are then the
+                records. Give url or origin, destination and dates, not both: url says the trip, its
+                passengers, cabin and stops, and the search's own options are refused with it; its
+                language, country, currency and sort apply unless `language`, `country`, `currency`
+                or `sort` are given. A trip whose flights are all chosen (a `booking_url`) is
+                google_flights/offers/list's, and a link with filters this operation does not search
+                (airlines, times, bags, price, duration, connections) is refused. Examples:
+                "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTEwagcIARIDSkZLcgcIARIDTEFYQAFAAUgDcAGCAQsI____________AZgBAg&hl=en&gl=us&curr=USD".
             origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
                 station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). The airports, with their codes:
+                in its search box). Required unless `url` is given. The airports, with their codes:
                 https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
                 "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
-                than it. Examples: "LAX", "/m/030qb3t".
+                than it. Required with `origin`. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
-                Examples: "2027-02-10".
+                Required with `origin`. Examples: "2027-02-10".
             return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
                 Leave it out for a one-way trip. With it, the records are still the departing
                 flights, each priced for the whole round trip with the cheapest return Google pairs
-                it with. Examples: "2027-02-17".
+                it with; each one's `returns_url` lists its return flights. Examples: "2027-02-17".
             adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
                 them. Default: 1. Examples: 2.
             children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
@@ -35340,6 +36976,7 @@ class _GoogleFlightsFlightsSearchOperation:
             "google_flights/flights/search",
             _options(
                 {
+                    "url": url,
                     "origin": origin,
                     "destination": destination,
                     "departure_date": departure_date,
@@ -35366,9 +37003,10 @@ class _GoogleFlightsFlightsSearchOperation:
     def iterate(
         self,
         *,
-        origin: str,
-        destination: str,
-        departure_date: str,
+        url: Optional[str] = None,
+        origin: Optional[str] = None,
+        destination: Optional[str] = None,
+        departure_date: Optional[str] = None,
         return_date: Optional[str] = None,
         adults: Optional[int] = None,
         children: Optional[int] = None,
@@ -35390,20 +37028,30 @@ class _GoogleFlightsFlightsSearchOperation:
         is null or a cap is hit.
 
         Args:
+            url: A search's link on Google Flights, as the browser shows it
+                (https://www.google.com/travel/flights/search?tfs=...), or a record's `returns_url`:
+                a round trip whose departing flights are chosen, whose return flights are then the
+                records. Give url or origin, destination and dates, not both: url says the trip, its
+                passengers, cabin and stops, and the search's own options are refused with it; its
+                language, country, currency and sort apply unless `language`, `country`, `currency`
+                or `sort` are given. A trip whose flights are all chosen (a `booking_url`) is
+                google_flights/offers/list's, and a link with filters this operation does not search
+                (airlines, times, bags, price, duration, connections) is refused. Examples:
+                "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTEwagcIARIDSkZLcgcIARIDTEFYQAFAAUgDcAGCAQsI____________AZgBAg&hl=en&gl=us&curr=USD".
             origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
                 station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). The airports, with their codes:
+                in its search box). Required unless `url` is given. The airports, with their codes:
                 https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
                 "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
-                than it. Examples: "LAX", "/m/030qb3t".
+                than it. Required with `origin`. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
-                Examples: "2027-02-10".
+                Required with `origin`. Examples: "2027-02-10".
             return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
                 Leave it out for a one-way trip. With it, the records are still the departing
                 flights, each priced for the whole round trip with the cheapest return Google pairs
-                it with. Examples: "2027-02-17".
+                it with; each one's `returns_url` lists its return flights. Examples: "2027-02-17".
             adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
                 them. Default: 1. Examples: 2.
             children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
@@ -35437,6 +37085,7 @@ class _GoogleFlightsFlightsSearchOperation:
             "google_flights/flights/search",
             _options(
                 {
+                    "url": url,
                     "origin": origin,
                     "destination": destination,
                     "departure_date": departure_date,
@@ -35460,6 +37109,128 @@ class _GoogleFlightsFlightsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[GoogleFlightsFlightsSearchRecord]", records)
+
+
+class _GoogleFlightsOffersListOperation:
+    """``google_flights/offers/list``: Every booking option Google Flights shows for a trip, the
+    airline's own fares and the travel agencies', with the price, the fare's features and bag
+    fees, and the link to book it.
+    """
+
+    operation = "google_flights/offers/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        url: str,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[GoogleFlightsOffersListRecord]":
+        """Every booking option Google Flights shows for a trip, the airline's own fares and the
+        travel agencies', with the price, the fare's features and bag fees, and the link to book
+        it.
+
+        Args:
+            url: The trip's booking page on Google Flights, its flights all chosen: a record's
+                `booking_url` from google_flights/flights/search, or the address the browser shows
+                on the page "Booking options"
+                (https://www.google.com/travel/flights/booking?tfs=...). Its passengers and cabin
+                are the link's; its language, country and currency too, unless `language`, `country`
+                or `currency` are given. The records are every seller's options for the trip, the
+                airline's and the agencies', whichever list the address was copied from. A search
+                whose flights are not all chosen is refused. Examples:
+                "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAyLTEwIh8KA0pGSxIKMjAyNy0wMi0xMBoDTEFYKgJaWjIDMTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD".
+            currency: The currency of the prices (ISO 4217); the link's (`curr`) when not given,
+                else USD. Examples: "USD".
+            language: The language of Google's words (fare names, legroom), as Google's `hl`;
+                the link's when not given, else en. Examples: "en".
+            country: The country the options are shown for, as Google's `gl` (ISO 3166-1
+                alpha-2, lower case): the sellers and prices it shows there; the link's when not
+                given, else us. Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleFlightsOffersListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_flights/offers/list
+        """
+        run = self._client.run(
+            "google_flights/offers/list",
+            _options({"url": url, "currency": currency, "language": language, "country": country}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[GoogleFlightsOffersListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        url: str,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[GoogleFlightsOffersListRecord]":
+        """Every page's records of ``google_flights/offers/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            url: The trip's booking page on Google Flights, its flights all chosen: a record's
+                `booking_url` from google_flights/flights/search, or the address the browser shows
+                on the page "Booking options"
+                (https://www.google.com/travel/flights/booking?tfs=...). Its passengers and cabin
+                are the link's; its language, country and currency too, unless `language`, `country`
+                or `currency` are given. The records are every seller's options for the trip, the
+                airline's and the agencies', whichever list the address was copied from. A search
+                whose flights are not all chosen is refused. Examples:
+                "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAyLTEwIh8KA0pGSxIKMjAyNy0wMi0xMBoDTEFYKgJaWjIDMTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD".
+            currency: The currency of the prices (ISO 4217); the link's (`curr`) when not given,
+                else USD. Examples: "USD".
+            language: The language of Google's words (fare names, legroom), as Google's `hl`;
+                the link's when not given, else en. Examples: "en".
+            country: The country the options are shown for, as Google's `gl` (ISO 3166-1
+                alpha-2, lower case): the sellers and prices it shows there; the link's when not
+                given, else us. Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_flights/offers/list",
+            _options({"url": url, "currency": currency, "language": language, "country": country}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[GoogleFlightsOffersListRecord]", records)
 
 
 class _GoogleLensMatchesSearchOperation:
@@ -38754,6 +40525,260 @@ class _LinkedinPostsListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[LinkedinPostsListRecord]", records)
+
+
+class _LinkedinPostsSearchOperation:
+    """``linkedin/posts/search``: The posts a LinkedIn search finds by words, as LinkedIn's search
+    shows them under its Posts filter, narrowed by LinkedIn's Posts filters (sort, date posted,
+    content type, who posted, people and companies posting or mentioned, the author's company,
+    industry and headline), 9 at a time, each post whole: its author, text, images and the
+    people tagged in them, video, document, job, and its reactions, comments and reposts, read
+    with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/posts/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        keywords: str,
+        sort: Optional[LinkedinPostsSearchOptionsSort] = None,
+        date_posted: Optional[LinkedinPostsSearchOptionsDatePosted] = None,
+        content_type: Optional[LinkedinPostsSearchOptionsContentType] = None,
+        posted_by: Optional[List[LinkedinPostsSearchOptionsPostedByItem]] = None,
+        from_members: Optional[List[str]] = None,
+        from_companies: Optional[List[str]] = None,
+        mentions_members: Optional[List[str]] = None,
+        mentions_companies: Optional[List[str]] = None,
+        author_companies: Optional[List[str]] = None,
+        author_industries: Optional[List[str]] = None,
+        author_keywords: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[LinkedinPostsSearchRecord]":
+        """The posts a LinkedIn search finds by words, as LinkedIn's search shows them under its
+        Posts filter, narrowed by LinkedIn's Posts filters (sort, date posted, content type, who
+        posted, people and companies posting or mentioned, the author's company, industry and
+        headline), 9 at a time, each post whole: its author, text, images and the people tagged
+        in them, video, document, job, and its reactions, comments and reposts, read with your
+        connected LinkedIn account.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: words
+                (commercial real estate for sale), a phrase in quotes for those words in that order
+                ("office space for lease"), a hashtag (#proptech). LinkedIn finds the posts that
+                hold them or words near them, as its own search does, and can suggest other words
+                (`spell_check`). Examples: "commercial real estate for sale", "\\"office space for
+                lease\\"".
+            sort: The order of the posts, LinkedIn's Sort by: top_match (Top Match, LinkedIn's
+                own order and its default) or latest (Latest, the newest first). Default:
+                "top_match". Examples: "latest".
+            date_posted: When they were posted, LinkedIn's Date posted: in the past 24 hours,
+                week or month; any_time for all. Default: "any_time". Examples: "past_week".
+            content_type: Which posts, LinkedIn's Content type, one of its choices: those with
+                images, videos or documents, those sharing a job (job_posts), LinkedIn Live videos;
+                all of them when all. Default: "all". Examples: "images".
+            posted_by: Whose posts, LinkedIn's Posted by: the connected account's own (me), its
+                1st-degree connections' (first_connections), the people it follows
+                (people_you_follow). Several are searched together; everyone's when empty. Default:
+                []. Examples: ["first_connections", "people_you_follow"].
+            from_members: The people who posted them, LinkedIn's From member: names as you would
+                type them in its box, each the first person LinkedIn suggests for it (Bill Gates is
+                the chair of the Gates Foundation), or their profile id (ACoAA..., a record's
+                `author.profile_id`, linkedin/profiles/search's `id`), used as it is. Several are
+                searched together. A name LinkedIn suggests no one for is `filter_not_found`.
+                Default: []. Examples: ["Bill Gates"], ["ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5"].
+            from_companies: The company pages that posted them, LinkedIn's From company: names
+                as you would type them in its box, each the first company LinkedIn suggests
+                (Microsoft), or LinkedIn's id of a company, digits (1035), used as it is: a record's
+                `author.company_id`, linkedin/companies/search's `id`. Default: []. Examples:
+                ["Microsoft"], ["1035"].
+            mentions_members: The people the posts name (mention), LinkedIn's Mentioning member:
+                names or profile ids, as `from_members`. Default: []. Examples: ["Satya Nadella"].
+            mentions_companies: The companies the posts name (mention), LinkedIn's Mentioning
+                company: names or ids, as `from_companies`. Default: []. Examples: ["JLL"].
+            author_companies: The companies the posts' authors work at, LinkedIn's Author
+                company: names or ids, as `from_companies` (CBRE finds the posts of CBRE's people).
+                Default: []. Examples: ["CBRE"].
+            author_industries: The industry of the posts' authors, LinkedIn's Author industry:
+                LinkedIn's industries by their English name exactly as LinkedIn lists them (Real
+                Estate; any case or spacing, `&` and `and` alike) or their id (44), whatever the
+                language of the account: the same as linkedin/companies/search's `industries`.
+                Several are searched together. A name or an id that is not one is `invalid_input`,
+                with the nearest names. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples: ["Real
+                Estate"], ["Real Estate", "Leasing Non-residential Real Estate"].
+            author_keywords: Words of the posts' authors' headline, LinkedIn's Author keywords:
+                broker finds the posts of people whose headline says broker. Examples: "broker".
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first call; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinPostsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/posts/search
+        """
+        run = self._client.run(
+            "linkedin/posts/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "sort": sort,
+                    "date_posted": date_posted,
+                    "content_type": content_type,
+                    "posted_by": posted_by,
+                    "from_members": from_members,
+                    "from_companies": from_companies,
+                    "mentions_members": mentions_members,
+                    "mentions_companies": mentions_companies,
+                    "author_companies": author_companies,
+                    "author_industries": author_industries,
+                    "author_keywords": author_keywords,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[LinkedinPostsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: str,
+        sort: Optional[LinkedinPostsSearchOptionsSort] = None,
+        date_posted: Optional[LinkedinPostsSearchOptionsDatePosted] = None,
+        content_type: Optional[LinkedinPostsSearchOptionsContentType] = None,
+        posted_by: Optional[List[LinkedinPostsSearchOptionsPostedByItem]] = None,
+        from_members: Optional[List[str]] = None,
+        from_companies: Optional[List[str]] = None,
+        mentions_members: Optional[List[str]] = None,
+        mentions_companies: Optional[List[str]] = None,
+        author_companies: Optional[List[str]] = None,
+        author_industries: Optional[List[str]] = None,
+        author_keywords: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[LinkedinPostsSearchRecord]":
+        """Every page's records of ``linkedin/posts/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: words
+                (commercial real estate for sale), a phrase in quotes for those words in that order
+                ("office space for lease"), a hashtag (#proptech). LinkedIn finds the posts that
+                hold them or words near them, as its own search does, and can suggest other words
+                (`spell_check`). Examples: "commercial real estate for sale", "\\"office space for
+                lease\\"".
+            sort: The order of the posts, LinkedIn's Sort by: top_match (Top Match, LinkedIn's
+                own order and its default) or latest (Latest, the newest first). Default:
+                "top_match". Examples: "latest".
+            date_posted: When they were posted, LinkedIn's Date posted: in the past 24 hours,
+                week or month; any_time for all. Default: "any_time". Examples: "past_week".
+            content_type: Which posts, LinkedIn's Content type, one of its choices: those with
+                images, videos or documents, those sharing a job (job_posts), LinkedIn Live videos;
+                all of them when all. Default: "all". Examples: "images".
+            posted_by: Whose posts, LinkedIn's Posted by: the connected account's own (me), its
+                1st-degree connections' (first_connections), the people it follows
+                (people_you_follow). Several are searched together; everyone's when empty. Default:
+                []. Examples: ["first_connections", "people_you_follow"].
+            from_members: The people who posted them, LinkedIn's From member: names as you would
+                type them in its box, each the first person LinkedIn suggests for it (Bill Gates is
+                the chair of the Gates Foundation), or their profile id (ACoAA..., a record's
+                `author.profile_id`, linkedin/profiles/search's `id`), used as it is. Several are
+                searched together. A name LinkedIn suggests no one for is `filter_not_found`.
+                Default: []. Examples: ["Bill Gates"], ["ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5"].
+            from_companies: The company pages that posted them, LinkedIn's From company: names
+                as you would type them in its box, each the first company LinkedIn suggests
+                (Microsoft), or LinkedIn's id of a company, digits (1035), used as it is: a record's
+                `author.company_id`, linkedin/companies/search's `id`. Default: []. Examples:
+                ["Microsoft"], ["1035"].
+            mentions_members: The people the posts name (mention), LinkedIn's Mentioning member:
+                names or profile ids, as `from_members`. Default: []. Examples: ["Satya Nadella"].
+            mentions_companies: The companies the posts name (mention), LinkedIn's Mentioning
+                company: names or ids, as `from_companies`. Default: []. Examples: ["JLL"].
+            author_companies: The companies the posts' authors work at, LinkedIn's Author
+                company: names or ids, as `from_companies` (CBRE finds the posts of CBRE's people).
+                Default: []. Examples: ["CBRE"].
+            author_industries: The industry of the posts' authors, LinkedIn's Author industry:
+                LinkedIn's industries by their English name exactly as LinkedIn lists them (Real
+                Estate; any case or spacing, `&` and `and` alike) or their id (44), whatever the
+                language of the account: the same as linkedin/companies/search's `industries`.
+                Several are searched together. A name or an id that is not one is `invalid_input`,
+                with the nearest names. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples: ["Real
+                Estate"], ["Real Estate", "Leasing Non-residential Real Estate"].
+            author_keywords: Words of the posts' authors' headline, LinkedIn's Author keywords:
+                broker finds the posts of people whose headline says broker. Examples: "broker".
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first call; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/posts/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "sort": sort,
+                    "date_posted": date_posted,
+                    "content_type": content_type,
+                    "posted_by": posted_by,
+                    "from_members": from_members,
+                    "from_companies": from_companies,
+                    "mentions_members": mentions_members,
+                    "mentions_companies": mentions_companies,
+                    "author_companies": author_companies,
+                    "author_industries": author_industries,
+                    "author_keywords": author_keywords,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[LinkedinPostsSearchRecord]", records)
 
 
 class _LinkedinProfilesGetOperation:
@@ -46090,6 +48115,15 @@ class _BookingSource:
         self.reviews = _BookingReviewsResource(client)
 
 
+class _ExpediaHotelsResource:
+    """``expedia/hotels/...``"""
+
+    search: _ExpediaHotelsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.search = _ExpediaHotelsSearchOperation(client)
+
+
 class _ExpediaReviewsResource:
     """``expedia/reviews/...``"""
 
@@ -46102,9 +48136,11 @@ class _ExpediaReviewsResource:
 class _ExpediaSource:
     """The operations on ``expedia``."""
 
+    hotels: _ExpediaHotelsResource
     reviews: _ExpediaReviewsResource
 
     def __init__(self, client: "Lobstr") -> None:
+        self.hotels = _ExpediaHotelsResource(client)
         self.reviews = _ExpediaReviewsResource(client)
 
 
@@ -46183,13 +48219,24 @@ class _GoogleFlightsFlightsResource:
         self.search = _GoogleFlightsFlightsSearchOperation(client)
 
 
+class _GoogleFlightsOffersResource:
+    """``google_flights/offers/...``"""
+
+    list: _GoogleFlightsOffersListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _GoogleFlightsOffersListOperation(client)
+
+
 class _GoogleFlightsSource:
     """The operations on ``google_flights``."""
 
     flights: _GoogleFlightsFlightsResource
+    offers: _GoogleFlightsOffersResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.flights = _GoogleFlightsFlightsResource(client)
+        self.offers = _GoogleFlightsOffersResource(client)
 
 
 class _GoogleLensMatchesResource:
@@ -46451,9 +48498,11 @@ class _LinkedinPostsResource:
     """``linkedin/posts/...``"""
 
     list: _LinkedinPostsListOperation
+    search: _LinkedinPostsSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
         self.list = _LinkedinPostsListOperation(client)
+        self.search = _LinkedinPostsSearchOperation(client)
 
 
 class _LinkedinProfilesResource:
@@ -48798,11 +50847,259 @@ class _AsyncBookingReviewsListOperation:
         return cast("AsyncIterator[BookingReviewsListRecord]", records)
 
 
+class _AsyncExpediaHotelsSearchOperation:
+    """``expedia/hotels/search``: Expedia's hotels and homes for a destination and dates, 100 a
+    page, each with its prices (a room's nightly price, the stay's total with taxes and fees,
+    the price before a discount, the deal), stars, guests' score, coordinates, photos,
+    amenities, cancellation and payment terms.
+    """
+
+    operation = "expedia/hotels/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[ExpediaHotelsSearchOptionsSort] = None,
+        stars: Optional[List[ExpediaHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[ExpediaHotelsSearchOptionsMinReviewScore] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        free_cancellation: Optional[bool] = None,
+        no_prepayment: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        property_type: Optional[ExpediaHotelsSearchOptionsPropertyType] = None,
+        filters: Optional[List[str]] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[ExpediaHotelsSearchRecord]":
+        """Expedia's hotels and homes for a destination and dates, 100 a page, each with its prices
+        (a room's nightly price, the stay's total with taxes and fees, the price before a
+        discount, the deal), stars, guests' score, coordinates, photos, amenities, cancellation
+        and payment terms.
+
+        Args:
+            destination: Where: a city, a neighborhood, a landmark or an airport as a person
+                types it in Expedia's search box (San Diego; Gaslamp Quarter; San Diego Zoo), which
+                Expedia resolves to the first place its box suggests (New York gives Manhattan, its
+                first suggestion), or Expedia's id for a place, as its search addresses write it
+                (`regionId`: 3073 for San Diego, 2621 for New York, 2734 for Paris). A name
+                Expedia's box suggests no place for answers place_not_found. Examples: "San Diego",
+                "3073".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, tonight and
+                tomorrow (UTC), as Expedia searches when no dates are given. Examples: "2027-01-15".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`, 28 nights at
+                most. Examples: "2027-01-17".
+            adults: The adults, in all rooms (shared out between them, one room at least each).
+                Default: 2.
+            children: The children's ages, one for each child ([5, 9]), shared out between the
+                rooms as the adults are. Default: []. Examples: [5, 9].
+            rooms: The rooms, 8 at most, one adult at least in each. Default: 1.
+            sort: The order, as Expedia's Sort by offers it: recommended (Expedia's own), the
+                lowest or the highest price first, the distance from downtown, the guest rating, the
+                star rating. Default: "recommended".
+            stars: The stays of these star ratings only, as Expedia's Star rating filter ([4,
+                5]); 4 keeps 4.5 too. All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                Expedia's Guest rating filter: 9 (wonderful), 8 (very good), 7 (good). All when not
+                set.
+            min_price: A room's price a night from this many US dollars, as Expedia's Price per
+                night filter (0 to 1,000). Examples: 100.
+            max_price: A room's price a night up to this many US dollars, more than `min_price`;
+                1000 is the filter's end, $1,000 and more. Without it, with `min_price`, up to the
+                end. Examples: 200.
+            free_cancellation: The fully refundable stays only, as Expedia's Fully refundable
+                property filter. Default: false.
+            no_prepayment: The stays that can be booked now and paid later only, as Expedia's
+                Reserve now, pay later filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as Expedia's Breakfast
+                included filter. Default: false.
+            property_type: Hotels only, or homes only (vacation rentals), as Expedia's Type of
+                place filter. Both when not set.
+            filters: Any other of Expedia's filters, as its search addresses write them once
+                picked (id=value): amenities=POOL, amenities=PETS, lodging=HOTEL_RESORT (resorts),
+                lodging=MOTEL, hotel_brand=3587 (a brand), travelerType=family_friendly,
+                availableFilter=SHOW_AVAILABLE_ONLY (no sold out stay), rewards=VIP (VIP Access),
+                bedroomFilter=2 (a home's bedrooms), mealPlan=ALL_INCLUSIVE. They combine with the
+                options above. Default: []. Examples: ["amenities=POOL"].
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``ExpediaHotelsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/expedia/hotels/search
+        """
+        run = await self._client.run(
+            "expedia/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "min_price": min_price,
+                    "max_price": max_price,
+                    "free_cancellation": free_cancellation,
+                    "no_prepayment": no_prepayment,
+                    "breakfast_included": breakfast_included,
+                    "property_type": property_type,
+                    "filters": filters,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[ExpediaHotelsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        destination: str,
+        check_in: Optional[str] = None,
+        check_out: Optional[str] = None,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        sort: Optional[ExpediaHotelsSearchOptionsSort] = None,
+        stars: Optional[List[ExpediaHotelsSearchOptionsStarsItem]] = None,
+        min_review_score: Optional[ExpediaHotelsSearchOptionsMinReviewScore] = None,
+        min_price: Optional[int] = None,
+        max_price: Optional[int] = None,
+        free_cancellation: Optional[bool] = None,
+        no_prepayment: Optional[bool] = None,
+        breakfast_included: Optional[bool] = None,
+        property_type: Optional[ExpediaHotelsSearchOptionsPropertyType] = None,
+        filters: Optional[List[str]] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[ExpediaHotelsSearchRecord]":
+        """Every page's records of ``expedia/hotels/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            destination: Where: a city, a neighborhood, a landmark or an airport as a person
+                types it in Expedia's search box (San Diego; Gaslamp Quarter; San Diego Zoo), which
+                Expedia resolves to the first place its box suggests (New York gives Manhattan, its
+                first suggestion), or Expedia's id for a place, as its search addresses write it
+                (`regionId`: 3073 for San Diego, 2621 for New York, 2734 for Paris). A name
+                Expedia's box suggests no place for answers place_not_found. Examples: "San Diego",
+                "3073".
+            check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, tonight and
+                tomorrow (UTC), as Expedia searches when no dates are given. Examples: "2027-01-15".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`, 28 nights at
+                most. Examples: "2027-01-17".
+            adults: The adults, in all rooms (shared out between them, one room at least each).
+                Default: 2.
+            children: The children's ages, one for each child ([5, 9]), shared out between the
+                rooms as the adults are. Default: []. Examples: [5, 9].
+            rooms: The rooms, 8 at most, one adult at least in each. Default: 1.
+            sort: The order, as Expedia's Sort by offers it: recommended (Expedia's own), the
+                lowest or the highest price first, the distance from downtown, the guest rating, the
+                star rating. Default: "recommended".
+            stars: The stays of these star ratings only, as Expedia's Star rating filter ([4,
+                5]); 4 keeps 4.5 too. All when empty. Default: []. Examples: [4, 5].
+            min_review_score: The stays whose guests score them this or more out of 10 only, as
+                Expedia's Guest rating filter: 9 (wonderful), 8 (very good), 7 (good). All when not
+                set.
+            min_price: A room's price a night from this many US dollars, as Expedia's Price per
+                night filter (0 to 1,000). Examples: 100.
+            max_price: A room's price a night up to this many US dollars, more than `min_price`;
+                1000 is the filter's end, $1,000 and more. Without it, with `min_price`, up to the
+                end. Examples: 200.
+            free_cancellation: The fully refundable stays only, as Expedia's Fully refundable
+                property filter. Default: false.
+            no_prepayment: The stays that can be booked now and paid later only, as Expedia's
+                Reserve now, pay later filter. Default: false.
+            breakfast_included: The stays with breakfast included only, as Expedia's Breakfast
+                included filter. Default: false.
+            property_type: Hotels only, or homes only (vacation rentals), as Expedia's Type of
+                place filter. Both when not set.
+            filters: Any other of Expedia's filters, as its search addresses write them once
+                picked (id=value): amenities=POOL, amenities=PETS, lodging=HOTEL_RESORT (resorts),
+                lodging=MOTEL, hotel_brand=3587 (a brand), travelerType=family_friendly,
+                availableFilter=SHOW_AVAILABLE_ONLY (no sold out stay), rewards=VIP (VIP Access),
+                bedroomFilter=2 (a home's bedrooms), mealPlan=ALL_INCLUSIVE. They combine with the
+                options above. Default: []. Examples: ["amenities=POOL"].
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "expedia/hotels/search",
+            _options(
+                {
+                    "destination": destination,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "sort": sort,
+                    "stars": stars,
+                    "min_review_score": min_review_score,
+                    "min_price": min_price,
+                    "max_price": max_price,
+                    "free_cancellation": free_cancellation,
+                    "no_prepayment": no_prepayment,
+                    "breakfast_included": breakfast_included,
+                    "property_type": property_type,
+                    "filters": filters,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[ExpediaHotelsSearchRecord]", records)
+
+
 class _AsyncExpediaReviewsListOperation:
     """``expedia/reviews/list``: One page of the verified reviews of an Expedia hotel or activity
     (a tour, a ticket, an attraction), 50 at most, each with its rating out of 10, text, date,
     the visit, what the reviewer liked and disliked, who traveled or whom they recommend it for,
-    the reviewer's country, the hotel's response and photos.
+    the reviewer's country, the hotel's response and the photos with their captions.
     """
 
     operation = "expedia/reviews/list"
@@ -48818,6 +51115,7 @@ class _AsyncExpediaReviewsListOperation:
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
         query: Optional[str] = None,
+        with_photos: Optional[bool] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -48827,7 +51125,7 @@ class _AsyncExpediaReviewsListOperation:
         """One page of the verified reviews of an Expedia hotel or activity (a tour, a ticket, an
         attraction), 50 at most, each with its rating out of 10, text, date, the visit, what the
         reviewer liked and disliked, who traveled or whom they recommend it for, the reviewer's
-        country, the hotel's response and photos.
+        country, the hotel's response and the photos with their captions.
 
         Args:
             place: The hotel or the activity: its page's address on expedia.com, as the browser
@@ -48840,18 +51138,20 @@ class _AsyncExpediaReviewsListOperation:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
                 "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
                 "h15236".
-            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
-                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            sort: The order, as Expedia's Sort by menu offers it: the newest first, Expedia's
+                most relevant, the highest or the lowest ratings first. Default: "newest".
             rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
                 terrible (2). All when not set.
             traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
-                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
-                for, as its panel's Recommendations filter, which has business_travelers, couples,
-                families, groups and solo_travelers. All when not set.
-            query: A hotel's reviews only: a word or a few to search them for, as the panel's
-                search does (pool); the words found come in `matched`. Expedia searches widely: a
-                word no review has can still match a few. An activity's panel has no search.
-                Examples: "pool".
+                its Traveler type filter. An activity's: whom the reviewer recommends it for, as its
+                Recommendations filter, which has business_travelers, couples, families, groups and
+                solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as Expedia's
+                search of its reviews does (pool); the words found come in `matched`. Expedia
+                searches widely: a word no review has can still match a few. An activity's reviews
+                have no search. Examples: "pool".
+            with_photos: A hotel's reviews with photos only, as its Reviews with photos filter
+                (44 of the DoubleTree San Diego Del Mar's 2,677). All when false. Default: false.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -48877,6 +51177,7 @@ class _AsyncExpediaReviewsListOperation:
                     "rating": rating,
                     "traveler_type": traveler_type,
                     "query": query,
+                    "with_photos": with_photos,
                     "cursor": cursor,
                 }
             ),
@@ -48895,6 +51196,7 @@ class _AsyncExpediaReviewsListOperation:
         rating: Optional[ExpediaReviewsListOptionsRating] = None,
         traveler_type: Optional[ExpediaReviewsListOptionsTravelerType] = None,
         query: Optional[str] = None,
+        with_photos: Optional[bool] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -48916,18 +51218,20 @@ class _AsyncExpediaReviewsListOperation:
                 "https://www.expedia.com/San-Diego-Hotels-DoubleTree-By-Hilton-San-Diego-Del-Mar.h15236.Hotel-Information",
                 "https://www.expedia.com/things-to-do/empire-state-building-observation-deck-museum-ticket.a183589.activity-details",
                 "h15236".
-            sort: The order, as the reviews panel's Sort by menu offers it: the newest first,
-                Expedia's most relevant, the highest or the lowest ratings first. Default: "newest".
+            sort: The order, as Expedia's Sort by menu offers it: the newest first, Expedia's
+                most relevant, the highest or the lowest ratings first. Default: "newest".
             rating: One band of ratings only: excellent (10), good (8), okay (6), poor (4),
                 terrible (2). All when not set.
             traveler_type: The reviews of one kind of traveler only. A hotel's: who traveled, as
-                its panel's Traveler type filter. An activity's: whom the reviewer recommends it
-                for, as its panel's Recommendations filter, which has business_travelers, couples,
-                families, groups and solo_travelers. All when not set.
-            query: A hotel's reviews only: a word or a few to search them for, as the panel's
-                search does (pool); the words found come in `matched`. Expedia searches widely: a
-                word no review has can still match a few. An activity's panel has no search.
-                Examples: "pool".
+                its Traveler type filter. An activity's: whom the reviewer recommends it for, as its
+                Recommendations filter, which has business_travelers, couples, families, groups and
+                solo_travelers. All when not set.
+            query: A hotel's reviews only: a word or a few to search them for, as Expedia's
+                search of its reviews does (pool); the words found come in `matched`. Expedia
+                searches widely: a word no review has can still match a few. An activity's reviews
+                have no search. Examples: "pool".
+            with_photos: A hotel's reviews with photos only, as its Reviews with photos filter
+                (44 of the DoubleTree San Diego Del Mar's 2,677). All when false. Default: false.
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 place, sort and filters it was given with (otherwise `invalid_cursor`).
             fields: Only these fields of each record, by path (``name``, ``address.city``);
@@ -48948,6 +51252,7 @@ class _AsyncExpediaReviewsListOperation:
                     "rating": rating,
                     "traveler_type": traveler_type,
                     "query": query,
+                    "with_photos": with_photos,
                     "cursor": cursor,
                 }
             ),
@@ -49835,7 +52140,8 @@ class _AsyncFacebookMarketplaceSellersGetOperation:
 
 class _AsyncGoogleFlightsFlightsSearchOperation:
     """``google_flights/flights/search``: One Google Flights search, one way or round trip, with
-    every departing flight Google lists, its price, flights, layovers, emissions and bags.
+    every itinerary Google lists, self transfers included, at its lowest price, with its
+    flights, layovers, emissions, bags and the link to its next step.
     """
 
     operation = "google_flights/flights/search"
@@ -49846,9 +52152,10 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
     async def __call__(
         self,
         *,
-        origin: str,
-        destination: str,
-        departure_date: str,
+        url: Optional[str] = None,
+        origin: Optional[str] = None,
+        destination: Optional[str] = None,
+        departure_date: Optional[str] = None,
         return_date: Optional[str] = None,
         adults: Optional[int] = None,
         children: Optional[int] = None,
@@ -49865,24 +52172,35 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[GoogleFlightsFlightsSearchRecord]":
-        """One Google Flights search, one way or round trip, with every departing flight Google
-        lists, its price, flights, layovers, emissions and bags.
+        """One Google Flights search, one way or round trip, with every itinerary Google lists,
+        self transfers included, at its lowest price, with its flights, layovers, emissions,
+        bags and the link to its next step.
 
         Args:
+            url: A search's link on Google Flights, as the browser shows it
+                (https://www.google.com/travel/flights/search?tfs=...), or a record's `returns_url`:
+                a round trip whose departing flights are chosen, whose return flights are then the
+                records. Give url or origin, destination and dates, not both: url says the trip, its
+                passengers, cabin and stops, and the search's own options are refused with it; its
+                language, country, currency and sort apply unless `language`, `country`, `currency`
+                or `sort` are given. A trip whose flights are all chosen (a `booking_url`) is
+                google_flights/offers/list's, and a link with filters this operation does not search
+                (airlines, times, bags, price, duration, connections) is refused. Examples:
+                "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTEwagcIARIDSkZLcgcIARIDTEFYQAFAAUgDcAGCAQsI____________AZgBAg&hl=en&gl=us&curr=USD".
             origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
                 station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). The airports, with their codes:
+                in its search box). Required unless `url` is given. The airports, with their codes:
                 https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
                 "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
-                than it. Examples: "LAX", "/m/030qb3t".
+                than it. Required with `origin`. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
-                Examples: "2027-02-10".
+                Required with `origin`. Examples: "2027-02-10".
             return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
                 Leave it out for a one-way trip. With it, the records are still the departing
                 flights, each priced for the whole round trip with the cheapest return Google pairs
-                it with. Examples: "2027-02-17".
+                it with; each one's `returns_url` lists its return flights. Examples: "2027-02-17".
             adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
                 them. Default: 1. Examples: 2.
             children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
@@ -49921,6 +52239,7 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
             "google_flights/flights/search",
             _options(
                 {
+                    "url": url,
                     "origin": origin,
                     "destination": destination,
                     "departure_date": departure_date,
@@ -49947,9 +52266,10 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
     def iterate(
         self,
         *,
-        origin: str,
-        destination: str,
-        departure_date: str,
+        url: Optional[str] = None,
+        origin: Optional[str] = None,
+        destination: Optional[str] = None,
+        departure_date: Optional[str] = None,
         return_date: Optional[str] = None,
         adults: Optional[int] = None,
         children: Optional[int] = None,
@@ -49971,20 +52291,30 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
         ``next`` until it is null or a cap is hit.
 
         Args:
+            url: A search's link on Google Flights, as the browser shows it
+                (https://www.google.com/travel/flights/search?tfs=...), or a record's `returns_url`:
+                a round trip whose departing flights are chosen, whose return flights are then the
+                records. Give url or origin, destination and dates, not both: url says the trip, its
+                passengers, cabin and stops, and the search's own options are refused with it; its
+                language, country, currency and sort apply unless `language`, `country`, `currency`
+                or `sort` are given. A trip whose flights are all chosen (a `booking_url`) is
+                google_flights/offers/list's, and a link with filters this operation does not search
+                (airlines, times, bags, price, duration, connections) is refused. Examples:
+                "https://www.google.com/travel/flights/search?tfs=CBwQAhoeEgoyMDI3LTAyLTEwagcIARIDSkZLcgcIARIDTEFYQAFAAUgDcAGCAQsI____________AZgBAg&hl=en&gl=us&curr=USD".
             origin: Where the trip starts: an airport's IATA code (JFK, LAX), or a railway
                 station's that airlines sell as a flight (QKL, Cologne's main station), or a city by
                 Google's id for it (/m/02_286 for New York, as Google Flights names a city you pick
-                in its search box). The airports, with their codes:
+                in its search box). Required unless `url` is given. The airports, with their codes:
                 https://api.lobstr.io/v2/lists/google_flights/airports.md Examples: "JFK",
                 "/m/02_286".
             destination: Where the trip goes, in the same forms as `origin`, and another place
-                than it. Examples: "LAX", "/m/030qb3t".
+                than it. Required with `origin`. Examples: "LAX", "/m/030qb3t".
             departure_date: The day of the outbound flight (YYYY-MM-DD), local to its airport.
-                Examples: "2027-02-10".
+                Required with `origin`. Examples: "2027-02-10".
             return_date: The day of the return flight (YYYY-MM-DD), not before `departure_date`.
                 Leave it out for a one-way trip. With it, the records are still the departing
                 flights, each priced for the whole round trip with the cheapest return Google pairs
-                it with. Examples: "2027-02-17".
+                it with; each one's `returns_url` lists its return flights. Examples: "2027-02-17".
             adults: How many adults travel. At most 9 passengers in all, as Google Flights takes
                 them. Default: 1. Examples: 2.
             children: How many children aged 2 to 11 travel. Default: 0. Examples: 1.
@@ -50018,6 +52348,7 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
             "google_flights/flights/search",
             _options(
                 {
+                    "url": url,
                     "origin": origin,
                     "destination": destination,
                     "departure_date": departure_date,
@@ -50041,6 +52372,128 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[GoogleFlightsFlightsSearchRecord]", records)
+
+
+class _AsyncGoogleFlightsOffersListOperation:
+    """``google_flights/offers/list``: Every booking option Google Flights shows for a trip, the
+    airline's own fares and the travel agencies', with the price, the fare's features and bag
+    fees, and the link to book it.
+    """
+
+    operation = "google_flights/offers/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        url: str,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[GoogleFlightsOffersListRecord]":
+        """Every booking option Google Flights shows for a trip, the airline's own fares and the
+        travel agencies', with the price, the fare's features and bag fees, and the link to book
+        it.
+
+        Args:
+            url: The trip's booking page on Google Flights, its flights all chosen: a record's
+                `booking_url` from google_flights/flights/search, or the address the browser shows
+                on the page "Booking options"
+                (https://www.google.com/travel/flights/booking?tfs=...). Its passengers and cabin
+                are the link's; its language, country and currency too, unless `language`, `country`
+                or `currency` are given. The records are every seller's options for the trip, the
+                airline's and the agencies', whichever list the address was copied from. A search
+                whose flights are not all chosen is refused. Examples:
+                "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAyLTEwIh8KA0pGSxIKMjAyNy0wMi0xMBoDTEFYKgJaWjIDMTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD".
+            currency: The currency of the prices (ISO 4217); the link's (`curr`) when not given,
+                else USD. Examples: "USD".
+            language: The language of Google's words (fare names, legroom), as Google's `hl`;
+                the link's when not given, else en. Examples: "en".
+            country: The country the options are shown for, as Google's `gl` (ISO 3166-1
+                alpha-2, lower case): the sellers and prices it shows there; the link's when not
+                given, else us. Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleFlightsOffersListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_flights/offers/list
+        """
+        run = await self._client.run(
+            "google_flights/offers/list",
+            _options({"url": url, "currency": currency, "language": language, "country": country}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[GoogleFlightsOffersListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        url: str,
+        currency: Optional[str] = None,
+        language: Optional[str] = None,
+        country: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[GoogleFlightsOffersListRecord]":
+        """Every page's records of ``google_flights/offers/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            url: The trip's booking page on Google Flights, its flights all chosen: a record's
+                `booking_url` from google_flights/flights/search, or the address the browser shows
+                on the page "Booking options"
+                (https://www.google.com/travel/flights/booking?tfs=...). Its passengers and cabin
+                are the link's; its language, country and currency too, unless `language`, `country`
+                or `currency` are given. The records are every seller's options for the trip, the
+                airline's and the agencies', whichever list the address was copied from. A search
+                whose flights are not all chosen is refused. Examples:
+                "https://www.google.com/travel/flights/booking?tfs=CBwQAho_EgoyMDI3LTAyLTEwIh8KA0pGSxIKMjAyNy0wMi0xMBoDTEFYKgJaWjIDMTIzagcIARIDSkZLcgcIARIDTEFYQAFIAXABggELCP___________wGYAQI&hl=en&gl=us&curr=USD".
+            currency: The currency of the prices (ISO 4217); the link's (`curr`) when not given,
+                else USD. Examples: "USD".
+            language: The language of Google's words (fare names, legroom), as Google's `hl`;
+                the link's when not given, else en. Examples: "en".
+            country: The country the options are shown for, as Google's `gl` (ISO 3166-1
+                alpha-2, lower case): the sellers and prices it shows there; the link's when not
+                given, else us. Examples: "us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_flights/offers/list",
+            _options({"url": url, "currency": currency, "language": language, "country": country}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[GoogleFlightsOffersListRecord]", records)
 
 
 class _AsyncGoogleLensMatchesSearchOperation:
@@ -53335,6 +55788,260 @@ class _AsyncLinkedinPostsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[LinkedinPostsListRecord]", records)
+
+
+class _AsyncLinkedinPostsSearchOperation:
+    """``linkedin/posts/search``: The posts a LinkedIn search finds by words, as LinkedIn's search
+    shows them under its Posts filter, narrowed by LinkedIn's Posts filters (sort, date posted,
+    content type, who posted, people and companies posting or mentioned, the author's company,
+    industry and headline), 9 at a time, each post whole: its author, text, images and the
+    people tagged in them, video, document, job, and its reactions, comments and reposts, read
+    with your connected LinkedIn account.
+    """
+
+    operation = "linkedin/posts/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        keywords: str,
+        sort: Optional[LinkedinPostsSearchOptionsSort] = None,
+        date_posted: Optional[LinkedinPostsSearchOptionsDatePosted] = None,
+        content_type: Optional[LinkedinPostsSearchOptionsContentType] = None,
+        posted_by: Optional[List[LinkedinPostsSearchOptionsPostedByItem]] = None,
+        from_members: Optional[List[str]] = None,
+        from_companies: Optional[List[str]] = None,
+        mentions_members: Optional[List[str]] = None,
+        mentions_companies: Optional[List[str]] = None,
+        author_companies: Optional[List[str]] = None,
+        author_industries: Optional[List[str]] = None,
+        author_keywords: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[LinkedinPostsSearchRecord]":
+        """The posts a LinkedIn search finds by words, as LinkedIn's search shows them under its
+        Posts filter, narrowed by LinkedIn's Posts filters (sort, date posted, content type, who
+        posted, people and companies posting or mentioned, the author's company, industry and
+        headline), 9 at a time, each post whole: its author, text, images and the people tagged
+        in them, video, document, job, and its reactions, comments and reposts, read with your
+        connected LinkedIn account.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: words
+                (commercial real estate for sale), a phrase in quotes for those words in that order
+                ("office space for lease"), a hashtag (#proptech). LinkedIn finds the posts that
+                hold them or words near them, as its own search does, and can suggest other words
+                (`spell_check`). Examples: "commercial real estate for sale", "\\"office space for
+                lease\\"".
+            sort: The order of the posts, LinkedIn's Sort by: top_match (Top Match, LinkedIn's
+                own order and its default) or latest (Latest, the newest first). Default:
+                "top_match". Examples: "latest".
+            date_posted: When they were posted, LinkedIn's Date posted: in the past 24 hours,
+                week or month; any_time for all. Default: "any_time". Examples: "past_week".
+            content_type: Which posts, LinkedIn's Content type, one of its choices: those with
+                images, videos or documents, those sharing a job (job_posts), LinkedIn Live videos;
+                all of them when all. Default: "all". Examples: "images".
+            posted_by: Whose posts, LinkedIn's Posted by: the connected account's own (me), its
+                1st-degree connections' (first_connections), the people it follows
+                (people_you_follow). Several are searched together; everyone's when empty. Default:
+                []. Examples: ["first_connections", "people_you_follow"].
+            from_members: The people who posted them, LinkedIn's From member: names as you would
+                type them in its box, each the first person LinkedIn suggests for it (Bill Gates is
+                the chair of the Gates Foundation), or their profile id (ACoAA..., a record's
+                `author.profile_id`, linkedin/profiles/search's `id`), used as it is. Several are
+                searched together. A name LinkedIn suggests no one for is `filter_not_found`.
+                Default: []. Examples: ["Bill Gates"], ["ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5"].
+            from_companies: The company pages that posted them, LinkedIn's From company: names
+                as you would type them in its box, each the first company LinkedIn suggests
+                (Microsoft), or LinkedIn's id of a company, digits (1035), used as it is: a record's
+                `author.company_id`, linkedin/companies/search's `id`. Default: []. Examples:
+                ["Microsoft"], ["1035"].
+            mentions_members: The people the posts name (mention), LinkedIn's Mentioning member:
+                names or profile ids, as `from_members`. Default: []. Examples: ["Satya Nadella"].
+            mentions_companies: The companies the posts name (mention), LinkedIn's Mentioning
+                company: names or ids, as `from_companies`. Default: []. Examples: ["JLL"].
+            author_companies: The companies the posts' authors work at, LinkedIn's Author
+                company: names or ids, as `from_companies` (CBRE finds the posts of CBRE's people).
+                Default: []. Examples: ["CBRE"].
+            author_industries: The industry of the posts' authors, LinkedIn's Author industry:
+                LinkedIn's industries by their English name exactly as LinkedIn lists them (Real
+                Estate; any case or spacing, `&` and `and` alike) or their id (44), whatever the
+                language of the account: the same as linkedin/companies/search's `industries`.
+                Several are searched together. A name or an id that is not one is `invalid_input`,
+                with the nearest names. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples: ["Real
+                Estate"], ["Real Estate", "Leasing Non-residential Real Estate"].
+            author_keywords: Words of the posts' authors' headline, LinkedIn's Author keywords:
+                broker finds the posts of people whose headline says broker. Examples: "broker".
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first call; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``LinkedinPostsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/linkedin/posts/search
+        """
+        run = await self._client.run(
+            "linkedin/posts/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "sort": sort,
+                    "date_posted": date_posted,
+                    "content_type": content_type,
+                    "posted_by": posted_by,
+                    "from_members": from_members,
+                    "from_companies": from_companies,
+                    "mentions_members": mentions_members,
+                    "mentions_companies": mentions_companies,
+                    "author_companies": author_companies,
+                    "author_industries": author_industries,
+                    "author_keywords": author_keywords,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[LinkedinPostsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        keywords: str,
+        sort: Optional[LinkedinPostsSearchOptionsSort] = None,
+        date_posted: Optional[LinkedinPostsSearchOptionsDatePosted] = None,
+        content_type: Optional[LinkedinPostsSearchOptionsContentType] = None,
+        posted_by: Optional[List[LinkedinPostsSearchOptionsPostedByItem]] = None,
+        from_members: Optional[List[str]] = None,
+        from_companies: Optional[List[str]] = None,
+        mentions_members: Optional[List[str]] = None,
+        mentions_companies: Optional[List[str]] = None,
+        author_companies: Optional[List[str]] = None,
+        author_industries: Optional[List[str]] = None,
+        author_keywords: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[LinkedinPostsSearchRecord]":
+        """Every page's records of ``linkedin/posts/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            keywords: The words of the search, as typed in LinkedIn's search box: words
+                (commercial real estate for sale), a phrase in quotes for those words in that order
+                ("office space for lease"), a hashtag (#proptech). LinkedIn finds the posts that
+                hold them or words near them, as its own search does, and can suggest other words
+                (`spell_check`). Examples: "commercial real estate for sale", "\\"office space for
+                lease\\"".
+            sort: The order of the posts, LinkedIn's Sort by: top_match (Top Match, LinkedIn's
+                own order and its default) or latest (Latest, the newest first). Default:
+                "top_match". Examples: "latest".
+            date_posted: When they were posted, LinkedIn's Date posted: in the past 24 hours,
+                week or month; any_time for all. Default: "any_time". Examples: "past_week".
+            content_type: Which posts, LinkedIn's Content type, one of its choices: those with
+                images, videos or documents, those sharing a job (job_posts), LinkedIn Live videos;
+                all of them when all. Default: "all". Examples: "images".
+            posted_by: Whose posts, LinkedIn's Posted by: the connected account's own (me), its
+                1st-degree connections' (first_connections), the people it follows
+                (people_you_follow). Several are searched together; everyone's when empty. Default:
+                []. Examples: ["first_connections", "people_you_follow"].
+            from_members: The people who posted them, LinkedIn's From member: names as you would
+                type them in its box, each the first person LinkedIn suggests for it (Bill Gates is
+                the chair of the Gates Foundation), or their profile id (ACoAA..., a record's
+                `author.profile_id`, linkedin/profiles/search's `id`), used as it is. Several are
+                searched together. A name LinkedIn suggests no one for is `filter_not_found`.
+                Default: []. Examples: ["Bill Gates"], ["ACoAAB1example2Kd9mX4pLq7Zt0Vw3Yb8Nc5"].
+            from_companies: The company pages that posted them, LinkedIn's From company: names
+                as you would type them in its box, each the first company LinkedIn suggests
+                (Microsoft), or LinkedIn's id of a company, digits (1035), used as it is: a record's
+                `author.company_id`, linkedin/companies/search's `id`. Default: []. Examples:
+                ["Microsoft"], ["1035"].
+            mentions_members: The people the posts name (mention), LinkedIn's Mentioning member:
+                names or profile ids, as `from_members`. Default: []. Examples: ["Satya Nadella"].
+            mentions_companies: The companies the posts name (mention), LinkedIn's Mentioning
+                company: names or ids, as `from_companies`. Default: []. Examples: ["JLL"].
+            author_companies: The companies the posts' authors work at, LinkedIn's Author
+                company: names or ids, as `from_companies` (CBRE finds the posts of CBRE's people).
+                Default: []. Examples: ["CBRE"].
+            author_industries: The industry of the posts' authors, LinkedIn's Author industry:
+                LinkedIn's industries by their English name exactly as LinkedIn lists them (Real
+                Estate; any case or spacing, `&` and `and` alike) or their id (44), whatever the
+                language of the account: the same as linkedin/companies/search's `industries`.
+                Several are searched together. A name or an id that is not one is `invalid_input`,
+                with the nearest names. The 494, with their ids:
+                https://api.lobstr.io/v2/lists/linkedin/industries.md Default: []. Examples: ["Real
+                Estate"], ["Real Estate", "Leasing Non-residential Real Estate"].
+            author_keywords: Words of the posts' authors' headline, LinkedIn's Author keywords:
+                broker finds the posts of people whose headline says broker. Examples: "broker".
+            account: The connected LinkedIn account to search with (GET /v2/accounts). Left out,
+                the platform takes the first of your LinkedIn accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). The names of a search are
+                read on its first call; the cursor keeps what LinkedIn read them as.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "linkedin/posts/search",
+            _options(
+                {
+                    "keywords": keywords,
+                    "sort": sort,
+                    "date_posted": date_posted,
+                    "content_type": content_type,
+                    "posted_by": posted_by,
+                    "from_members": from_members,
+                    "from_companies": from_companies,
+                    "mentions_members": mentions_members,
+                    "mentions_companies": mentions_companies,
+                    "author_companies": author_companies,
+                    "author_industries": author_industries,
+                    "author_keywords": author_keywords,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[LinkedinPostsSearchRecord]", records)
 
 
 class _AsyncLinkedinProfilesGetOperation:
@@ -60671,6 +63378,15 @@ class _AsyncBookingSource:
         self.reviews = _AsyncBookingReviewsResource(client)
 
 
+class _AsyncExpediaHotelsResource:
+    """``expedia/hotels/...``"""
+
+    search: _AsyncExpediaHotelsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.search = _AsyncExpediaHotelsSearchOperation(client)
+
+
 class _AsyncExpediaReviewsResource:
     """``expedia/reviews/...``"""
 
@@ -60683,9 +63399,11 @@ class _AsyncExpediaReviewsResource:
 class _AsyncExpediaSource:
     """The operations on ``expedia``."""
 
+    hotels: _AsyncExpediaHotelsResource
     reviews: _AsyncExpediaReviewsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.hotels = _AsyncExpediaHotelsResource(client)
         self.reviews = _AsyncExpediaReviewsResource(client)
 
 
@@ -60764,13 +63482,24 @@ class _AsyncGoogleFlightsFlightsResource:
         self.search = _AsyncGoogleFlightsFlightsSearchOperation(client)
 
 
+class _AsyncGoogleFlightsOffersResource:
+    """``google_flights/offers/...``"""
+
+    list: _AsyncGoogleFlightsOffersListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncGoogleFlightsOffersListOperation(client)
+
+
 class _AsyncGoogleFlightsSource:
     """The operations on ``google_flights``."""
 
     flights: _AsyncGoogleFlightsFlightsResource
+    offers: _AsyncGoogleFlightsOffersResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.flights = _AsyncGoogleFlightsFlightsResource(client)
+        self.offers = _AsyncGoogleFlightsOffersResource(client)
 
 
 class _AsyncGoogleLensMatchesResource:
@@ -61032,9 +63761,11 @@ class _AsyncLinkedinPostsResource:
     """``linkedin/posts/...``"""
 
     list: _AsyncLinkedinPostsListOperation
+    search: _AsyncLinkedinPostsSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.list = _AsyncLinkedinPostsListOperation(client)
+        self.search = _AsyncLinkedinPostsSearchOperation(client)
 
 
 class _AsyncLinkedinProfilesResource:
