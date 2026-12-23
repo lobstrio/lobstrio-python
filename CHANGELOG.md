@@ -4,6 +4,16 @@ All notable changes to `lobstrio`, the Python SDK and CLI of lobstr.io's API v2,
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.22.0] - 2026-12-23
+
+### Added
+
+- `ebay/listings/get`: its typed method, options and record.
+- `ebay/listings/search`: its typed method, options and record.
+- `ebay/reviews/list`: its typed method, options and record.
+- `ebay/sellers/get`: its typed method, options and record.
+- `reddit/subreddits/get`: its typed method, options and record.
+
 ## [1.21.0] - 2026-12-22
 
 ### Added
@@ -255,6 +265,7 @@ The SDK of the API v2. It replaces the archived v1 CLI published as `lobstrio` 0
 - `scripts/generate.py`, which writes `src/lobstrio/_generated.py` from the OpenAPI, joining back the
   descriptions the OpenAPI cuts at a comma.
 
+[1.22.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.22.0
 [1.21.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.21.0
 [1.20.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.20.0
 [1.19.1]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.19.1

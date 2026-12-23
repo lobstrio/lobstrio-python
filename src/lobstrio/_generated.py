@@ -337,6 +337,53 @@ __all__ = [
     "BookingReviewsListRecordTraveler",
     "ConnectAccountParams",
     "DeletedAccount",
+    "EbayListingsGetOptions",
+    "EbayListingsGetOptionsCountry",
+    "EbayListingsGetRecord",
+    "EbayListingsGetRecordIds",
+    "EbayListingsGetRecordOriginalPrice",
+    "EbayListingsGetRecordPrice",
+    "EbayListingsGetRecordPriceMax",
+    "EbayListingsGetRecordProductRating",
+    "EbayListingsGetRecordSeller",
+    "EbayListingsSearchOptions",
+    "EbayListingsSearchOptionsBuyingFormat",
+    "EbayListingsSearchOptionsCondition",
+    "EbayListingsSearchOptionsCountry",
+    "EbayListingsSearchOptionsItemLocation",
+    "EbayListingsSearchOptionsSort",
+    "EbayListingsSearchRecord",
+    "EbayListingsSearchRecordIds",
+    "EbayListingsSearchRecordOriginalPrice",
+    "EbayListingsSearchRecordPrice",
+    "EbayListingsSearchRecordPriceMax",
+    "EbayListingsSearchRecordProductRating",
+    "EbayListingsSearchRecordSeller",
+    "EbayReviewsListOptions",
+    "EbayReviewsListOptionsCountry",
+    "EbayReviewsListOptionsRatingType",
+    "EbayReviewsListOptionsSort",
+    "EbayReviewsListRecord",
+    "EbayReviewsListRecordBuyer",
+    "EbayReviewsListRecordFollowUp",
+    "EbayReviewsListRecordIds",
+    "EbayReviewsListRecordItem",
+    "EbayReviewsListRecordReply",
+    "EbayReviewsListRecordSeller",
+    "EbaySellersGetOptions",
+    "EbaySellersGetOptionsCountry",
+    "EbaySellersGetRecord",
+    "EbaySellersGetRecordBusinessDetailsItem",
+    "EbaySellersGetRecordCharity",
+    "EbaySellersGetRecordDetailedRatings",
+    "EbaySellersGetRecordDetailedRatingsAccurateDescription",
+    "EbaySellersGetRecordDetailedRatingsCommunication",
+    "EbaySellersGetRecordDetailedRatingsShippingCost",
+    "EbaySellersGetRecordDetailedRatingsShippingSpeed",
+    "EbaySellersGetRecordFeedback",
+    "EbaySellersGetRecordFeedbackLast12Months",
+    "EbaySellersGetRecordIds",
+    "EbaySellersGetRecordVideo",
     "ExpediaHotelsSearchOptions",
     "ExpediaHotelsSearchOptionsMinReviewScore",
     "ExpediaHotelsSearchOptionsPropertyType",
@@ -446,6 +493,7 @@ __all__ = [
     "Feedback",
     "GoogleFlightsFlightsSearchOptions",
     "GoogleFlightsFlightsSearchOptionsCabin",
+    "GoogleFlightsFlightsSearchOptionsResults",
     "GoogleFlightsFlightsSearchOptionsSort",
     "GoogleFlightsFlightsSearchOptionsStops",
     "GoogleFlightsFlightsSearchRecord",
@@ -1281,6 +1329,20 @@ __all__ = [
     "RedditPostsSearchRecordTextImagesItem",
     "RedditPostsSearchRecordTextVideosItem",
     "RedditPostsSearchRecordThumbnail",
+    "RedditSubredditsGetOptions",
+    "RedditSubredditsGetRecord",
+    "RedditSubredditsGetRecordAppsItem",
+    "RedditSubredditsGetRecordIds",
+    "RedditSubredditsGetRecordRulesItem",
+    "RedditSubredditsGetRecordStatus",
+    "RedditSubredditsGetRecordStatusEmoji",
+    "RedditSubredditsGetRecordTopicsItem",
+    "RedditSubredditsGetRecordWidgetsItem",
+    "RedditSubredditsGetRecordWidgetsItemCommunitiesItem",
+    "RedditSubredditsGetRecordWidgetsItemEventsItem",
+    "RedditSubredditsGetRecordWidgetsItemImagesItem",
+    "RedditSubredditsGetRecordWidgetsItemLinksItem",
+    "RedditSubredditsGetRecordWidgetsItemLinksItemLinksItem",
     "RedditSubredditsSearchOptions",
     "RedditSubredditsSearchRecord",
     "RedditSubredditsSearchRecordIds",
@@ -1944,7 +2006,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (111), as ``source/resource/verb``.
+#: Every operation this module knows (116), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -1958,6 +2020,10 @@ OPERATIONS: Tuple[str, ...] = (
     "booking/hotels/get",
     "booking/hotels/search",
     "booking/reviews/list",
+    "ebay/listings/get",
+    "ebay/listings/search",
+    "ebay/reviews/list",
+    "ebay/sellers/get",
     "expedia/hotels/search",
     "expedia/reviews/list",
     "facebook_marketplace/conversations/list",
@@ -2015,6 +2081,7 @@ OPERATIONS: Tuple[str, ...] = (
     "reddit/posts/get",
     "reddit/posts/list",
     "reddit/posts/search",
+    "reddit/subreddits/get",
     "reddit/subreddits/search",
     "sales_navigator/companies/get",
     "sales_navigator/companies/search",
@@ -7372,6 +7439,788 @@ class BookingReviewsListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- ebay/listings/get
+
+
+EbayListingsGetOptionsCountry = Literal[
+    "US", "GB", "DE", "FR", "IT", "ES", "CA", "AU", "AT", "CH", "NL", "IE", "PL"
+]
+
+
+class _EbayListingsGetOptionsRequired(TypedDict):
+    listing: Union[str, int]
+    """The listing: its item number, as eBay shows it on the listing's page and
+    ebay/listings/search gives it as `id` (285090601008), or its page's link on one of the 13
+    eBay sites, as the browser shows it (https://www.ebay.com/itm/285090601008,
+    https://www.ebay.co.uk/itm/314995021956, older links with the title before the number
+    included). A link's site is the site read, unless `country` names another. Examples:
+    "285090601008", "https://www.ebay.co.uk/itm/314995021956".
+    """
+
+
+class EbayListingsGetOptions(_EbayListingsGetOptionsRequired, total=False):
+    """The options of ``ebay/listings/get``."""
+
+    country: EbayListingsGetOptionsCountry
+    """The eBay site to read the listing on, by its country (ISO 3166-1 alpha-2): US ebay.com, GB
+    ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU ebay.com.au, AT
+    ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. Left out: the site of `listing`'s
+    link, and US (ebay.com) for a number. A listing has one number on every site, but each site
+    shows it to its own buyers: its price in the site's currency (a UK listing reads 10.95 GBP
+    on ebay.co.uk, 13.99 USD on ebay.com), its delivery there, its texts in the site's language;
+    on a site whose buyers it is not offered to, it is not found.
+    """
+
+
+class EbayListingsGetRecordIds(TypedDict):
+    """Every id eBay gives with the listing."""
+
+    listing: str
+    """The item number, as id."""
+    epid: Optional[str]
+    """The eBay product id (ePID) of the catalog product listed, or null when the listing is not
+    tied to one.
+    """
+    variation: Optional[str]
+    """For a listing with variations, the id of the variation eBay shows (it can change from one
+    call to the next); null otherwise.
+    """
+
+
+class EbayListingsGetRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The price shown (an auction's current bid), the lowest when the listing shows a range, or
+    null when it is not shown.
+    """
+    currency: Optional[str]
+    """The currency of the site read, ISO 4217 (USD on ebay.com, whatever the seller's country)."""
+    hidden: bool
+    """Whether eBay does not show a price."""
+
+
+class EbayListingsGetRecordPriceMax(TypedDict):
+    """The highest price, when eBay shows the listing's price as a range ("$12.95 to $188.95"): its
+    variations are priced differently.
+    """
+
+    amount: float
+    currency: str
+
+
+class EbayListingsGetRecordOriginalPrice(TypedDict):
+    """The struck-through price eBay shows above a reduced one."""
+
+    amount: float
+    currency: str
+
+
+class EbayListingsGetRecordSeller(TypedDict):
+    """The seller, as eBay shows them with the listing."""
+
+    username: str
+    """The seller's eBay user name."""
+    feedback_count: int
+    """The seller's feedback score."""
+    positive_feedback_percent: float
+    """The share of positive feedback, in percent."""
+
+
+class EbayListingsGetRecordProductRating(TypedDict):
+    """The catalog product's rating by buyers, when eBay shows it."""
+
+    value: float
+    scale: Literal[5]
+    count: Optional[int]
+    """How many ratings."""
+
+
+class EbayListingsGetRecord(TypedDict):
+    """A record of ``ebay/listings/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["listing"]
+    """The kind of record."""
+    id: str
+    """The eBay item number of the listing (285090601008), as asked."""
+    ids: EbayListingsGetRecordIds
+    """Every id eBay gives with the listing."""
+    url: str
+    """The listing's public page on the site read (https://www.ebay.com/itm/285090601008)."""
+    country: str
+    """The site read, by its country, as `country` names it (US for ebay.com, GB for ebay.co.uk)."""
+    title: str
+    """The listing's title."""
+    image_url: Optional[str]
+    """The listing's main picture, 300 pixels on its longer side."""
+    price: EbayListingsGetRecordPrice
+    price_max: Optional[EbayListingsGetRecordPriceMax]
+    """The highest price, when eBay shows the listing's price as a range ("$12.95 to $188.95"): its
+    variations are priced differently.
+    """
+    original_price: Optional[EbayListingsGetRecordOriginalPrice]
+    """The struck-through price eBay shows above a reduced one."""
+    discount_percent: Optional[int]
+    """The discount eBay shows ("29% off"), in percent."""
+    condition: Optional[str]
+    """The condition label eBay shows, in the site's language ("Brand New", "Pre-Owned"; "Occasion"
+    on ebay.fr).
+    """
+    is_auction: bool
+    """Whether the listing is an auction."""
+    bid_count: Optional[int]
+    """An auction's bids so far; null for a fixed price listing."""
+    ends_at: Optional[str]
+    """When an auction ends, UTC; null for a fixed price listing."""
+    has_buy_it_now: bool
+    """Whether the item can be bought at once: a fixed price listing, or an auction with Buy It
+    Now.
+    """
+    has_best_offer: bool
+    """Whether the seller accepts a Best Offer."""
+    has_variations: bool
+    """Whether the listing has variations (sizes, colors, sets) under one item number."""
+    quantity_available: Optional[int]
+    """How many are still for sale."""
+    sold_count: Optional[int]
+    """How many have sold, when eBay shows it ("1,901 sold"), its exact number."""
+    watcher_count: Optional[int]
+    """How many people watch the listing, when eBay shows it."""
+    shipping: Optional[str]
+    """The delivery as eBay writes it to a buyer of the site read, in its language ("+$8.49
+    delivery", "Free delivery").
+    """
+    has_free_returns: bool
+    """Whether eBay shows free returns."""
+    item_location: Optional[str]
+    """Where the item is, as eBay writes it ("Located in United States"); the sites outside the US
+    say it only for an item abroad.
+    """
+    seller: Optional[EbayListingsGetRecordSeller]
+    """The seller, as eBay shows them with the listing."""
+    product_rating: Optional[EbayListingsGetRecordProductRating]
+    """The catalog product's rating by buyers, when eBay shows it."""
+    source_url: str
+    """The listing's public page these values were read for, on the site read, as url."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- ebay/listings/search
+
+
+EbayListingsSearchOptionsCountry = Literal[
+    "US", "GB", "DE", "FR", "IT", "ES", "CA", "AU", "AT", "CH", "NL", "IE", "PL"
+]
+
+
+EbayListingsSearchOptionsSort = Literal[
+    "best_match",
+    "ending_soonest",
+    "newly_listed",
+    "price_shipping_lowest",
+    "price_shipping_highest",
+]
+
+
+EbayListingsSearchOptionsBuyingFormat = Literal["all", "auction", "buy_it_now", "best_offer"]
+
+
+EbayListingsSearchOptionsCondition = Literal["any", "new", "used", "not_specified"]
+
+
+EbayListingsSearchOptionsItemLocation = Literal["default", "domestic", "region", "worldwide"]
+
+
+class _EbayListingsSearchOptionsRequired(TypedDict):
+    query: str
+    """The words to find, as in the eBay search box. Examples: "vintage watch", "lego"."""
+
+
+class EbayListingsSearchOptions(_EbayListingsSearchOptionsRequired, total=False):
+    """The options of ``ebay/listings/search``."""
+
+    country: EbayListingsSearchOptionsCountry
+    """The eBay site to search, by its country (ISO 3166-1 alpha-2): US ebay.com, GB ebay.co.uk, DE
+    ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU ebay.com.au, AT ebay.at, CH
+    ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. Each site has its own listings, prices in its
+    currency (USD, GBP, EUR, CAD, AUD, CHF, PLN), and writes its texts in its language (ebay.fr:
+    "Occasion", "+15,00 € pour la livraison"); amounts and counts are numbers whatever the
+    language. Default: "US".
+    """
+    sort: EbayListingsSearchOptionsSort
+    """The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the default), Time:
+    ending soonest, Time: newly listed, Price + Shipping: lowest first, Price + Shipping:
+    highest first. Default: "best_match".
+    """
+    buying_format: EbayListingsSearchOptionsBuyingFormat
+    """Only auctions, only Buy It Now listings, or only listings that accept a Best Offer; all of
+    them by default. Default: "all".
+    """
+    condition: EbayListingsSearchOptionsCondition
+    """Only new items, only used ones, or only listings whose seller gave no condition, as eBay's
+    Condition filter groups them; any condition by default. Default: "any".
+    """
+    price_min: float
+    """The lowest price, in the site's currency (dollars on ebay.com, euros on ebay.de). A listing
+    whose variations are priced differently is kept when part of its price range is within.
+    Examples: 50.
+    """
+    price_max: float
+    """The highest price, in the site's currency; not below price_min. Examples: 100."""
+    category: int
+    """Only listings of one eBay category, by its id: the number in a category page's address on
+    the site (ebay.com/b/.../19006). Ids are the site's own. Examples: 19006.
+    """
+    item_location: EbayListingsSearchOptionsItemLocation
+    """Where the items are, as eBay's Item location filter offers it: in the site's own country
+    (domestic: US Only on ebay.com, UK Only on ebay.co.uk), in its region (North America from
+    ebay.com and ebay.ca, the European Union from the European sites), or worldwide. default is
+    eBay's own choice for the site. Default: "default".
+    """
+    free_shipping: bool
+    """Only listings with free delivery. Default: false."""
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the first page.
+    """
+
+
+class EbayListingsSearchRecordIds(TypedDict):
+    """Every id eBay gives with the listing."""
+
+    listing: str
+    """The listing id, as id."""
+    epid: Optional[str]
+    """The eBay product id (ePID) of the catalog product listed, or null when the listing is not
+    tied to one.
+    """
+    variation: Optional[str]
+    """The id of the variation shown, for a listing with variations."""
+
+
+class EbayListingsSearchRecordPrice(TypedDict):
+    amount: Optional[float]
+    """The displayed amount (an auction's current bid), the lowest when the listing shows a range,
+    or null when it is not shown.
+    """
+    currency: Optional[str]
+    """The displayed currency, ISO 4217."""
+    hidden: bool
+    """Whether eBay does not show a price."""
+
+
+class EbayListingsSearchRecordPriceMax(TypedDict):
+    """The highest price, when eBay shows the listing's price as a range ("$12.95 to $188.95"): its
+    variations are priced differently.
+    """
+
+    amount: float
+    currency: str
+
+
+class EbayListingsSearchRecordOriginalPrice(TypedDict):
+    """The struck-through price eBay shows above a reduced one."""
+
+    amount: float
+    currency: str
+
+
+class EbayListingsSearchRecordSeller(TypedDict):
+    """The seller, as the card shows them."""
+
+    username: str
+    """The seller's eBay user name."""
+    feedback_count: int
+    """The seller's feedback score."""
+    positive_feedback_percent: float
+    """The share of positive feedback, in percent."""
+
+
+class EbayListingsSearchRecordProductRating(TypedDict):
+    """The catalog product's rating by buyers, when eBay shows it."""
+
+    value: float
+    scale: Literal[5]
+    count: Optional[int]
+    """How many ratings."""
+
+
+class EbayListingsSearchRecord(TypedDict):
+    """A record of ``ebay/listings/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["listing"]
+    """The kind of record."""
+    id: str
+    """The eBay listing id."""
+    ids: EbayListingsSearchRecordIds
+    """Every id eBay gives with the listing."""
+    url: str
+    """The public listing page, on the site searched."""
+    country: str
+    """The site searched, by its country, as `country` names it (US for ebay.com, GB for
+    ebay.co.uk).
+    """
+    position: Optional[int]
+    """Its rank among eBay's listings for the search, across pages: the first of page 2 follows the
+    last of page 1. null for a sponsored listing, which eBay shows between its listings without
+    a rank.
+    """
+    title: str
+    """The title shown on the listing card."""
+    image_url: Optional[str]
+    """The listing's main picture, as the search shows it."""
+    price: EbayListingsSearchRecordPrice
+    price_max: Optional[EbayListingsSearchRecordPriceMax]
+    """The highest price, when eBay shows the listing's price as a range ("$12.95 to $188.95"): its
+    variations are priced differently.
+    """
+    original_price: Optional[EbayListingsSearchRecordOriginalPrice]
+    """The struck-through price eBay shows above a reduced one."""
+    discount_percent: Optional[int]
+    """The discount eBay shows ("31% off"), in percent."""
+    condition: Optional[str]
+    """The condition label shown with the listing, in the site's language ("Pre-Owned",
+    "Occasion").
+    """
+    brand: Optional[str]
+    """The brand eBay shows with the listing."""
+    is_auction: bool
+    """Whether the listing is an auction."""
+    bid_count: Optional[int]
+    """An auction's bids so far; null for a fixed price listing."""
+    ends_at: Optional[str]
+    """When the listing ends, as eBay shows it for auctions."""
+    has_buy_it_now: bool
+    """Whether the item can be bought at once: a fixed price listing, or an auction with Buy It
+    Now.
+    """
+    has_best_offer: bool
+    """Whether the seller accepts a Best Offer."""
+    has_variations: bool
+    """Whether the listing has variations (sizes, colors, sets) under one listing."""
+    quantity_available: Optional[int]
+    """How many are still for sale."""
+    sold_count: Optional[int]
+    """How many have sold, as eBay shows it ("163+ sold"), its exact number."""
+    watcher_count: Optional[int]
+    """How many people watch the listing, as eBay shows it."""
+    shipping: Optional[str]
+    """The delivery as the card writes it, in the site's language ("+$15.00 delivery", "Free
+    delivery").
+    """
+    has_free_returns: bool
+    """Whether eBay shows free returns."""
+    item_location: Optional[str]
+    """Where the item is, as the card writes it ("Located in United States", "from Germany"); the
+    sites outside the US say it only for an item abroad.
+    """
+    seller: Optional[EbayListingsSearchRecordSeller]
+    """The seller, as the card shows them."""
+    product_rating: Optional[EbayListingsSearchRecordProductRating]
+    """The catalog product's rating by buyers, when eBay shows it."""
+    sponsored: Optional[bool]
+    """True for a sponsored/promoted card; false for a search listing; null if eBay gives no
+    marker.
+    """
+    source_url: str
+    """The public search page for this result, with its filters, on the site searched."""
+    observed_at: str
+    """When the public response was read."""
+
+
+# -- ebay/reviews/list
+
+
+EbayReviewsListOptionsCountry = Literal[
+    "US", "GB", "DE", "FR", "IT", "ES", "CA", "AU", "AT", "CH", "NL", "IE", "PL"
+]
+
+
+EbayReviewsListOptionsRatingType = Literal["all", "positive", "neutral", "negative"]
+
+
+EbayReviewsListOptionsSort = Literal["most_relevant", "most_recent"]
+
+
+class _EbayReviewsListOptionsRequired(TypedDict):
+    seller: str
+    """The seller's eBay user name, as ebay/listings/search gives it in `seller.username`
+    (omaha-bricks), in any case; or the link of their profile or feedback page, on any eBay site
+    (https://www.ebay.com/usr/omaha-bricks). A store's name, in ebay.com/str/..., can differ
+    from its seller's user name (omahabricks, omaha-bricks). A name eBay does not know answers
+    `seller_not_found` (free). Examples: "omaha-bricks",
+    "https://www.ebay.com/usr/omaha-bricks".
+    """
+
+
+class EbayReviewsListOptions(_EbayReviewsListOptionsRequired, total=False):
+    """The options of ``ebay/reviews/list``."""
+
+    country: EbayReviewsListOptionsCountry
+    """The eBay site read, by its country (ISO 3166-1 alpha-2): US ebay.com, GB ebay.co.uk, DE
+    ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU ebay.com.au, AT ebay.at, CH
+    ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. A seller's feedback is the same on every site,
+    in the same order, and comments are never translated: `country` says the language of eBay's
+    own words (`period`: "Past 6 months", "Letzte 6 Monate") and the site the links open on.
+    Default: "US".
+    """
+    rating_type: EbayReviewsListOptionsRatingType
+    """Only positive, neutral or negative feedback, as eBay's Rating type filter offers it; all of
+    them by default. Default: "all".
+    """
+    sort: EbayReviewsListOptionsSort
+    """The order, as eBay's Sort menu names it: Most Relevant (eBay's own, the default; its
+    automated feedback comes last) or Most Recent. Default: "most_relevant".
+    """
+    photos_only: bool
+    """Only feedback with photos from the buyer, as eBay's "With photos only" filter. Default:
+    false.
+    """
+    include_automated: bool
+    """Whether eBay's automated feedback is included, as its "Show automated feedback" switch: the
+    positive feedback eBay leaves itself when an order went well and the buyer left none ("Order
+    delivered on time with no issues"). false keeps the feedback buyers wrote (194 of 527 for
+    one seller). Default: true.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the seller and
+    options it was given with (otherwise `invalid_cursor`). Leave it out to start at the first
+    page.
+    """
+
+
+class EbayReviewsListRecordIds(TypedDict):
+    """Every id eBay gives with the feedback."""
+
+    review: str
+    """The feedback id, as id."""
+    listing: Optional[str]
+    """The id of the listing the item was bought from, as item.id."""
+
+
+class EbayReviewsListRecordSeller(TypedDict):
+    """The seller the feedback was left for, as `seller` named them, so several sellers' feedback
+    can be told apart.
+    """
+
+    username: str
+    """Their eBay user name, as `seller` gave it."""
+    url: str
+    """Their profile, on the site read."""
+
+
+class EbayReviewsListRecordBuyer(TypedDict):
+    """The buyer who left it, as eBay shows them; null for automated feedback."""
+
+    name: str
+    """Their user name as eBay shows it, all but its first and last characters hidden (n***a)."""
+    feedback_score: int
+    """Their own feedback score, in brackets after their name."""
+
+
+class EbayReviewsListRecordItem(TypedDict):
+    """The item bought, as the feedback names it."""
+
+    id: str
+    """The listing id."""
+    title: str
+    """The listing's title, as the feedback shows it."""
+    url: str
+    """The listing's page on the site read; the listing may have ended since."""
+
+
+class EbayReviewsListRecordReply(TypedDict):
+    """The seller's reply to the feedback, when they wrote one."""
+
+    text: str
+    period: Optional[str]
+    """When it was written, as `period` says it."""
+
+
+class EbayReviewsListRecordFollowUp(TypedDict):
+    """The buyer's follow-up, added later under their feedback, when they wrote one."""
+
+    text: str
+    period: Optional[str]
+    """When it was written, as `period` says it."""
+
+
+class EbayReviewsListRecord(TypedDict):
+    """A record of ``ebay/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    """The kind of record: a review, whichever site it comes from."""
+    id: str
+    """eBay's id of the feedback (2770003622012)."""
+    ids: EbayReviewsListRecordIds
+    """Every id eBay gives with the feedback."""
+    position: int
+    """Its place in the list asked, across pages: 26 is the first of page 2."""
+    country: str
+    """The eBay site read, by its country, as `country` names it (US for ebay.com)."""
+    seller: EbayReviewsListRecordSeller
+    """The seller the feedback was left for, as `seller` named them, so several sellers' feedback
+    can be told apart.
+    """
+    rating_type: Optional[Literal["positive", "neutral", "negative"]]
+    """The rating the buyer gave: positive, neutral or negative."""
+    text: Optional[str]
+    """The buyer's comment, whole (eBay keeps 500 characters), in their own words and language."""
+    period: Optional[str]
+    """When it was left, as eBay says it, in the site's language: Past month, Past 6 months, Past
+    year ("Letzte 6 Monate" on ebay.de). eBay gives no date.
+    """
+    is_automated: bool
+    """True for the feedback eBay left itself when an order went well and the buyer left none
+    ("eBay automated feedback"): it has no buyer.
+    """
+    is_verified_purchase: bool
+    """Whether eBay marks it a Verified purchase."""
+    buyer: Optional[EbayReviewsListRecordBuyer]
+    """The buyer who left it, as eBay shows them; null for automated feedback."""
+    item: Optional[EbayReviewsListRecordItem]
+    """The item bought, as the feedback names it."""
+    photo_count: Optional[int]
+    """How many photos the buyer added; 0 when none."""
+    photo_url: Optional[str]
+    """The first of those photos; null when none."""
+    reply: Optional[EbayReviewsListRecordReply]
+    """The seller's reply to the feedback, when they wrote one."""
+    follow_up: Optional[EbayReviewsListRecordFollowUp]
+    """The buyer's follow-up, added later under their feedback, when they wrote one."""
+    source_url: str
+    """The seller's feedback page on the site read, where a person sees these feedback."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- ebay/sellers/get
+
+
+EbaySellersGetOptionsCountry = Literal[
+    "US", "GB", "DE", "FR", "IT", "ES", "CA", "AU", "AT", "CH", "NL", "IE", "PL"
+]
+
+
+class _EbaySellersGetOptionsRequired(TypedDict):
+    seller: str
+    """The seller: their eBay user name, as ebay/listings/search gives it in seller.username
+    (goodwillkc), the link of their profile (ebay.com/usr/goodwillkc) or the link of their store
+    (ebay.com/str/goodwillkansascity), from any eBay site; the site read is the one `country`
+    names. A store's name is not its seller's user name: give the user name, or the store's
+    link. Examples: "goodwillkc", "https://www.ebay.com/str/goodwillkansascity".
+    """
+
+
+class EbaySellersGetOptions(_EbaySellersGetOptionsRequired, total=False):
+    """The options of ``ebay/sellers/get``."""
+
+    country: EbaySellersGetOptionsCountry
+    """The eBay site to read the seller on, by its country (ISO 3166-1 alpha-2): US ebay.com, GB
+    ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU ebay.com.au, AT
+    ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. A seller is the same on every site,
+    with the same counts and ratings; the site sets `url`, writes `location` in its language and
+    may translate the seller's `description` into it (ebay.de shows an American store's words in
+    German). ebay.co.uk and eBay's European sites show a business seller's details
+    (`business_details`), ebay.com does not. ebay.com and ebay.co.uk round followers and items
+    sold from a thousand on (9.5K), ebay.fr gives them whole. Default: "US".
+    """
+
+
+class EbaySellersGetRecordIds(TypedDict):
+    """Every id eBay gives with the seller."""
+
+    username: str
+    """The user name, as id."""
+    user: Optional[str]
+    """eBay's number for the seller's account (2267183249)."""
+    store: Optional[str]
+    """The store's name, as its link writes it (ebay.com/str/goodwillkansascity); null for a seller
+    without a store.
+    """
+
+
+class EbaySellersGetRecordFeedbackLast12Months(TypedDict):
+    """The feedback ratings of the last 12 months, by kind, as the seller's page counts them (the
+    store's Feedback tab, or the profile's); positive_percent is positive / (positive +
+    negative) of them. null when eBay shows none.
+    """
+
+    positive: Optional[int]
+    neutral: Optional[int]
+    negative: Optional[int]
+
+
+class EbaySellersGetRecordFeedback(TypedDict):
+    """The feedback the seller received, as eBay counts it."""
+
+    positive_percent: Optional[float]
+    """The share of positive feedback, in percent, as eBay shows it (99.8)."""
+    score: Optional[int]
+    """The seller's feedback score, as eBay shows it next to a seller without a store ("100%
+    positive feedback (2)"); eBay does not show it with a store.
+    """
+    count: Optional[int]
+    """How many feedback the seller received as a seller, as their feedback page lists them (Seller
+    feedback (18,682)), the ones eBay left itself included.
+    """
+    all_count: Optional[int]
+    """How many feedback the member received in all, as a seller and as a buyer, as the profile of
+    a seller without a store counts them (All feedback (734), where count is 10); null for a
+    store, whose page counts the seller feedback only.
+    """
+    automated_count: Optional[int]
+    """How many of them eBay left itself, for orders completed without the buyer's feedback (eBay
+    automated feedback).
+    """
+    last_12_months: Optional[EbaySellersGetRecordFeedbackLast12Months]
+    """The feedback ratings of the last 12 months, by kind, as the seller's page counts them (the
+    store's Feedback tab, or the profile's); positive_percent is positive / (positive +
+    negative) of them. null when eBay shows none.
+    """
+
+
+class EbaySellersGetRecordDetailedRatingsAccurateDescription(TypedDict):
+    """Accurate description."""
+
+    value: float
+    scale: Literal[5]
+
+
+class EbaySellersGetRecordDetailedRatingsShippingCost(TypedDict):
+    """Reasonable shipping cost."""
+
+    value: float
+    scale: Literal[5]
+
+
+class EbaySellersGetRecordDetailedRatingsShippingSpeed(TypedDict):
+    """Shipping speed."""
+
+    value: float
+    scale: Literal[5]
+
+
+class EbaySellersGetRecordDetailedRatingsCommunication(TypedDict):
+    """Communication."""
+
+    value: float
+    scale: Literal[5]
+
+
+class EbaySellersGetRecordDetailedRatings(TypedDict):
+    """The detailed seller ratings, each the average of the last 12 months out of 5; null when eBay
+    shows none (none seen for a seller without a store, 22/12).
+    """
+
+    accurate_description: Optional[EbaySellersGetRecordDetailedRatingsAccurateDescription]
+    """Accurate description."""
+    shipping_cost: Optional[EbaySellersGetRecordDetailedRatingsShippingCost]
+    """Reasonable shipping cost."""
+    shipping_speed: Optional[EbaySellersGetRecordDetailedRatingsShippingSpeed]
+    """Shipping speed."""
+    communication: Optional[EbaySellersGetRecordDetailedRatingsCommunication]
+    """Communication."""
+
+
+class EbaySellersGetRecordBusinessDetailsItem(TypedDict):
+    label: Optional[str]
+    """The site's label (Business name, Address, Phone number, Email, VAT number)."""
+    value: str
+
+
+class EbaySellersGetRecordCharity(TypedDict):
+    """The nonprofit that runs the store, when eBay for Charity says one does; null otherwise."""
+
+    name: Optional[str]
+    """The nonprofit's name."""
+    description: Optional[str]
+    """Its mission, as eBay shows it."""
+    url: Optional[str]
+    """Its page on eBay for Charity."""
+
+
+class EbaySellersGetRecordVideo(TypedDict):
+    """The store's video, when it has one."""
+
+    url: str
+    """The video's stream (HLS, .m3u8)."""
+    thumbnail_url: Optional[str]
+    """Its picture."""
+
+
+class EbaySellersGetRecord(TypedDict):
+    """A record of ``ebay/sellers/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["seller"]
+    """The kind of record: a seller on eBay."""
+    id: str
+    """The seller's eBay user name, their id on every eBay site."""
+    ids: EbaySellersGetRecordIds
+    """Every id eBay gives with the seller."""
+    url: str
+    """The seller's page on the site read: their store (ebay.com/str/<store>) when they have one,
+    else their profile (ebay.com/usr/<user name>).
+    """
+    country: str
+    """The site read, by its country, as `country` names it (US for ebay.com)."""
+    username: str
+    """The seller's eBay user name, as listings show it."""
+    name: str
+    """The name the seller shows: their store's (Goodwill Kansas City), or their user name without
+    a store.
+    """
+    has_store: bool
+    """Whether the seller has an eBay store."""
+    description: Optional[str]
+    """What the seller wrote about themselves or their store (About), as they wrote it, lines
+    included; eBay may translate it into the site's language (ebay.de shows an American store's
+    words in German). null when they wrote nothing.
+    """
+    location: Optional[str]
+    """Where the seller is, as the site writes it in its language (United States; USA on ebay.de,
+    États-Unis on ebay.fr). null when eBay shows none.
+    """
+    member_since: Optional[str]
+    """The day the seller joined eBay (Member since), YYYY-MM-DD. null when eBay shows none."""
+    logo_url: Optional[str]
+    """The store's logo, or the seller's picture without a store."""
+    banner_url: Optional[str]
+    """The store's banner, when it has one."""
+    follower_count: Optional[int]
+    """How many people follow the seller, as eBay shows it: ebay.com and ebay.co.uk round it from a
+    thousand on (9.5K, given as 9500), ebay.fr gives it whole. null when eBay shows none.
+    """
+    sold_count: Optional[int]
+    """How many items the seller sold, as eBay shows it, rounded the same way (35K, given as
+    35000).
+    """
+    feedback: EbaySellersGetRecordFeedback
+    """The feedback the seller received, as eBay counts it."""
+    detailed_ratings: Optional[EbaySellersGetRecordDetailedRatings]
+    """The detailed seller ratings, each the average of the last 12 months out of 5; null when eBay
+    shows none (none seen for a seller without a store, 22/12).
+    """
+    is_top_rated: Optional[bool]
+    """Whether eBay shows its Top Rated Seller badge on the seller's page (the store's About, or
+    the profile's).
+    """
+    business_details: Optional[List[EbaySellersGetRecordBusinessDetailsItem]]
+    """A business seller's details as the site shows them, each with the site's own label, in its
+    language: its name, the name of the person behind it, its address, phone number, email, and
+    its registration and VAT numbers (Business name: Acme Ltd; Email: hello@acme.example).
+    ebay.co.uk and eBay's European sites show them, ebay.com does not; null there and for a
+    seller who does not sell as a business.
+    """
+    charity: Optional[EbaySellersGetRecordCharity]
+    """The nonprofit that runs the store, when eBay for Charity says one does; null otherwise."""
+    video: Optional[EbaySellersGetRecordVideo]
+    """The store's video, when it has one."""
+    source_url: str
+    """The seller's page these values were read from, as url."""
+    observed_at: str
+    """When the seller was read, UTC."""
+
+
 # -- expedia/hotels/search
 
 
@@ -7726,14 +8575,7 @@ class ExpediaReviewsListRecordReviewer(TypedDict, total=False):
     (Jane D), or Verified traveler when the reviewer gave none.
     """
     country: Optional[str]
-    """The reviewer's country, as an activity's review says it: United States. Null on a hotel's,
-    which says it by a flag (country_code).
-    """
-    country_code: Optional[str]
-    """The reviewer's country as the flag beside a hotel review's name says it, two letters: US,
-    MX. Null on an activity's review, which says it in words (country), and on the hotel reviews
-    Expedia showed without their flag (about one page in ten).
-    """
+    """The reviewer's country, as an activity's review says it: United States. Null on a hotel's."""
 
 
 class ExpediaReviewsListRecordTraveler(TypedDict, total=False):
@@ -7799,8 +8641,8 @@ class ExpediaReviewsListRecord(TypedDict):
     matched: List[str]
     """The words of `query` found in the text, as Expedia marks them."""
     created_at: Optional[str]
-    """The day it was written, as the review shows it. Null on the few hotel reviews Expedia showed
-    without their day (about one page in thirty); `submitted_at` is always there.
+    """The day it was written, as the review shows it. Null on the hotel reviews of the rare page
+    Expedia showed without their day; `submitted_at` is always there.
     """
     submitted_at: Optional[str]
     """When the review was created, to the second, UTC, as its id says it. The same day as
@@ -9191,6 +10033,9 @@ GoogleFlightsFlightsSearchOptionsSort = Literal[
 ]
 
 
+GoogleFlightsFlightsSearchOptionsResults = Literal["complete", "normal"]
+
+
 class GoogleFlightsFlightsSearchOptions(TypedDict, total=False):
     """The options of ``google_flights/flights/search``."""
 
@@ -9261,17 +10106,26 @@ class GoogleFlightsFlightsSearchOptions(TypedDict, total=False):
     """The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2, lower case): the
     prices it shows there. Default: "us". Examples: "us".
     """
+    results: GoogleFlightsFlightsSearchOptionsResults
+    """Which list the records are. `complete`: the whole list, once Google has searched every
+    seller: about 200 itineraries, self transfers, the lowest prices; slower. `normal`: Google's
+    first list, as the page shows it after "View more flights": about 100 itineraries at their
+    usual prices, no self transfers; faster. Default: "complete". Examples: "normal".
+    """
 
 
 class GoogleFlightsFlightsSearchRecordPrice(TypedDict):
     """The trip's lowest price for all passengers, taxes and fees included, to the cent (the card
     rounds it up to the dollar: 1368.80 shows as $1,369): its cheapest booking option's, the
-    airline's or a travel agency's, as Google Flights' Cheapest tab shows it
-    (google_flights/offers/list lists them; their prices can differ from it by a few cents). Its
-    Best tab can show a higher price for the same flights, leaving some sellers out (JFK to LAX
-    on DL 773, 22/12: $254.40 from a travel agency, $673.77 on the Best tab, Delta's lowest
-    fare). A round trip's is the whole trip's, with the cheapest return Google pairs it with.
-    null when Google shows no price ("Price unavailable"), never 0.
+    airline's or a travel agency's, as Google Flights' Cheapest tab shows it. Google prices the
+    booking options again when their page opens, so their lowest (google_flights/offers/list)
+    can differ from it (JFK to LAX on B6 323, 22/12: $149.62 in the list, $158.47 the lowest on
+    its booking page, the same on Google's page). With `results` normal, it is the price of
+    Google's first list, its Best tab's, which can be higher for the same flights, leaving some
+    sellers out (JFK to LAX on DL 773, 22/12: $254.40 from a travel agency in the whole list,
+    $673.77 in the first, Delta's lowest fare). A round trip's is the whole trip's, with the
+    cheapest return Google pairs it with. null when Google shows no price ("Price unavailable"),
+    never 0.
     """
 
     amount: float
@@ -9572,12 +10426,15 @@ class GoogleFlightsFlightsSearchRecord(TypedDict):
     price: Optional[GoogleFlightsFlightsSearchRecordPrice]
     """The trip's lowest price for all passengers, taxes and fees included, to the cent (the card
     rounds it up to the dollar: 1368.80 shows as $1,369): its cheapest booking option's, the
-    airline's or a travel agency's, as Google Flights' Cheapest tab shows it
-    (google_flights/offers/list lists them; their prices can differ from it by a few cents). Its
-    Best tab can show a higher price for the same flights, leaving some sellers out (JFK to LAX
-    on DL 773, 22/12: $254.40 from a travel agency, $673.77 on the Best tab, Delta's lowest
-    fare). A round trip's is the whole trip's, with the cheapest return Google pairs it with.
-    null when Google shows no price ("Price unavailable"), never 0.
+    airline's or a travel agency's, as Google Flights' Cheapest tab shows it. Google prices the
+    booking options again when their page opens, so their lowest (google_flights/offers/list)
+    can differ from it (JFK to LAX on B6 323, 22/12: $149.62 in the list, $158.47 the lowest on
+    its booking page, the same on Google's page). With `results` normal, it is the price of
+    Google's first list, its Best tab's, which can be higher for the same flights, leaving some
+    sellers out (JFK to LAX on DL 773, 22/12: $254.40 from a travel agency in the whole list,
+    $673.77 in the first, Delta's lowest fare). A round trip's is the whole trip's, with the
+    cheapest return Google pairs it with. null when Google shows no price ("Price unavailable"),
+    never 0.
     """
     departure: GoogleFlightsFlightsSearchRecordDeparture
     """The trip's departure: its first flight's."""
@@ -9609,22 +10466,23 @@ class GoogleFlightsFlightsSearchRecord(TypedDict):
     """
     returns_url: Optional[str]
     """On a round trip's departing itinerary, Google Flights' page of its return flights, as the
-    page opens it once this itinerary is chosen on its Cheapest tab; given back as `url`, this
-    operation lists them, each priced for the whole round trip. null on a one-way itinerary and
-    on a return itinerary.
+    page opens it once this itinerary is chosen in the list the records are (its Cheapest tab,
+    or its Best tab with `results` normal); given back as `url`, this operation lists them, each
+    priced for the whole round trip. null on a one-way itinerary and on a return itinerary.
     """
     booking_url: Optional[str]
     """On a one-way itinerary and on a return itinerary (a round trip whose departing flights are
     chosen), Google Flights' booking page of the trip, its "Booking options" as the Cheapest tab
-    opens them: who sells it, at what fare and price, the itinerary's own price among them.
+    opens them: who sells it, at what fare and price, priced again when the page opens.
     google_flights/offers/list takes it as `url`. null on a round trip's departing itinerary,
     whose return is still to choose (`returns_url`).
     """
     ids: GoogleFlightsFlightsSearchRecordIds
     """Every id Google gives the itinerary."""
     source_url: str
-    """The search on Google Flights, as a person opens it, on its Cheapest tab with every flight
-    shown: the page of the return flights when `url` chose departing ones.
+    """The search on Google Flights, as a person opens it, with every flight shown, on its Cheapest
+    tab (on its Best tab with `results` normal): the page of the return flights when `url` chose
+    departing ones.
     """
     observed_at: str
     """When it was read, UTC."""
@@ -22886,6 +23744,227 @@ class RedditPostsSearchRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- reddit/subreddits/get
+
+
+class RedditSubredditsGetOptions(TypedDict):
+    """The options of ``reddit/subreddits/get``."""
+
+    subreddit: str
+    """The subreddit: its name (webscraping), r/<name>, or the address of any of its pages
+    (https://www.reddit.com/r/webscraping/, old.reddit.com's). Examples: "webscraping",
+    "r/AskReddit", "https://www.reddit.com/r/Python/".
+    """
+
+
+class RedditSubredditsGetRecordTopicsItem(TypedDict):
+    name: Optional[str]
+    """The topic, in Reddit's words: Programming."""
+    ranking: Optional[str]
+    """Its place among the communities of that topic, as Reddit words it."""
+
+
+class RedditSubredditsGetRecordStatusEmoji(TypedDict):
+    name: Optional[str]
+    url: str
+
+
+class RedditSubredditsGetRecordStatus(TypedDict):
+    """The short status line its moderators set, with its emoji. Null when none."""
+
+    text: Optional[str]
+    emoji: Optional[RedditSubredditsGetRecordStatusEmoji]
+
+
+class RedditSubredditsGetRecordAppsItem(TypedDict):
+    name: Optional[str]
+    slug: Optional[str]
+    """The app's id on Reddit: bot-bouncer."""
+
+
+class RedditSubredditsGetRecordRulesItem(TypedDict):
+    id: Optional[str]
+    """Reddit's id for the rule."""
+    position: int
+    """Its number in the list: 1 is the first rule."""
+    name: Optional[str]
+    """Its short name, the line the list shows."""
+    description: Optional[str]
+    """What it says in full (Markdown); null when only its name is set."""
+    description_html: Optional[str]
+    """The same, as Reddit renders it (HTML)."""
+    applies_to: Optional[str]
+    """posts, comments, or posts_and_comments."""
+    violation_reason: Optional[str]
+    """The reason a member picks to report a post or comment that breaks it, written by the
+    moderators apart from the rule (its name when they wrote none).
+    """
+
+
+class RedditSubredditsGetRecordWidgetsItemLinksItemLinksItem(TypedDict):
+    text: Optional[str]
+    url: Optional[str]
+
+
+class RedditSubredditsGetRecordWidgetsItemLinksItem(TypedDict):
+    text: Optional[str]
+    url: Optional[str]
+    links: List[RedditSubredditsGetRecordWidgetsItemLinksItemLinksItem]
+
+
+class RedditSubredditsGetRecordWidgetsItemCommunitiesItem(TypedDict):
+    name: Optional[str]
+    url: Optional[str]
+    type: Optional[str]
+    subscriber_count: Optional[int]
+    icon_url: Optional[str]
+
+
+class RedditSubredditsGetRecordWidgetsItemEventsItem(TypedDict):
+    title: Optional[str]
+    description: Optional[str]
+    starts_at: Optional[str]
+    ends_at: Optional[str]
+
+
+class RedditSubredditsGetRecordWidgetsItemImagesItem(TypedDict):
+    url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+    link_url: Optional[str]
+
+
+class RedditSubredditsGetRecordWidgetsItem(TypedDict):
+    type: str
+    """rules (where the rules show: they are in `rules`); text; buttons; menu; communities (related
+    communities); calendar (events); images; community_details (the card with its members).
+    """
+    id: Optional[str]
+    title: Optional[str]
+    """The title its moderators gave the widget."""
+    placement: str
+    """sidebar, or top_bar (the menu above its posts)."""
+    text: Optional[str]
+    """A text widget's text, a buttons widget's line (Markdown)."""
+    text_html: Optional[str]
+    """A text widget's text as Reddit renders it (HTML)."""
+    links: List[RedditSubredditsGetRecordWidgetsItemLinksItem]
+    """A buttons widget's buttons, a menu's links (a menu's entry can hold links of its own)."""
+    communities: List[RedditSubredditsGetRecordWidgetsItemCommunitiesItem]
+    """The communities a communities widget lists."""
+    events: List[RedditSubredditsGetRecordWidgetsItemEventsItem]
+    """A calendar's events."""
+    images: List[RedditSubredditsGetRecordWidgetsItemImagesItem]
+    """An images widget's images, each with the link it opens."""
+    members_label: Optional[str]
+    """What the community calls its members, on its card: Scrapers."""
+    active_label: Optional[str]
+    """The label of its card's second count, when it set one."""
+
+
+class RedditSubredditsGetRecordIds(TypedDict):
+    subreddit_id: str
+    """Reddit's id, as `id`."""
+    name: str
+    """Its name, as `name`: reddit/posts/list takes it as `subreddit`."""
+
+
+class RedditSubredditsGetRecord(TypedDict):
+    """A record of ``reddit/subreddits/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["subreddit"]
+    """The kind of record: a community on Reddit, a subreddit."""
+    id: str
+    """Reddit's id for the community: t5_318ly."""
+    name: str
+    """Its name, as in its address and with its capitals: webscraping for reddit.com/r/webscraping."""
+    title: Optional[str]
+    """The title its moderators gave it, as its page shows it at the top."""
+    description: Optional[str]
+    """Its public description, the short text under its name; null when it has none."""
+    sidebar: Optional[str]
+    """The longer text its moderators wrote for its sidebar (Markdown), which old.reddit.com shows
+    whole beside its posts; null when they wrote none.
+    """
+    type: Optional[str]
+    """public; restricted (anyone reads, approved members post); archived (read only);
+    employees_only... as Reddit names it, in lower case.
+    """
+    subscriber_count: Optional[int]
+    """Its members: how many people joined it."""
+    weekly_visitor_count: Optional[int]
+    """Reddit's count of the people who visited it in the last 7 days, the "weekly visitors" its
+    page shows.
+    """
+    weekly_contribution_count: Optional[int]
+    """Reddit's count of the posts and comments made in it in the last 7 days, its page's "weekly
+    contributions".
+    """
+    created_at: Optional[str]
+    """When it was created, UTC."""
+    is_nsfw: bool
+    """Whether Reddit marks it NSFW (18+, adult content)."""
+    topics: List[RedditSubredditsGetRecordTopicsItem]
+    """The topics Reddit files it under, each with its ranking there as its page shows it ("Top 100
+    in Programming", "#3 in Startups & Entrepreneurship"); empty when none.
+    """
+    status: Optional[RedditSubredditsGetRecordStatus]
+    """The short status line its moderators set, with its emoji. Null when none."""
+    icon_url: Optional[str]
+    """Its icon; null when it has none."""
+    banner_url: Optional[str]
+    """The banner across the top of its page; null when none."""
+    mobile_banner_url: Optional[str]
+    """The banner it set for phones, when it set one apart."""
+    primary_color: Optional[str]
+    """Its main color, #RRGGBB."""
+    whitelist_status: Optional[str]
+    """Reddit's rating of it for advertisers: all_ads, some_ads, no_ads..."""
+    is_spoiler_enabled: Optional[bool]
+    """Whether posts can be marked as spoilers in it."""
+    is_crossposting_allowed: Optional[bool]
+    """Whether its posts can be crossposted to other communities."""
+    allowed_comment_media: List[str]
+    """What a comment may hold beside text: giphy, static (images), animated (GIFs), video,
+    expression...
+    """
+    has_user_flair: Optional[bool]
+    """Whether its members wear flairs (user flair) in it."""
+    is_user_flair_self_assignable: Optional[bool]
+    """Whether members pick their flair themselves."""
+    has_post_flair: Optional[bool]
+    """Whether posts carry flairs (tags) in it."""
+    has_wiki: Optional[bool]
+    """Whether it has a wiki a visitor can read (reddit.com/r/<name>/wiki/)."""
+    has_chat_channels: Optional[bool]
+    """Whether it has chat channels."""
+    has_leaderboard: Optional[bool]
+    """Whether it shows a leaderboard of its top contributors."""
+    has_welcome_message: Optional[bool]
+    """Whether it greets newcomers with a welcome message."""
+    is_welcome_message_shown_on_join: Optional[bool]
+    """Whether that message shows when one joins."""
+    apps: List[RedditSubredditsGetRecordAppsItem]
+    """The apps its moderators added to it (Reddit Developer Platform), as Bot Bouncer; empty when
+    none.
+    """
+    rules: List[RedditSubredditsGetRecordRulesItem]
+    """Its rules in Reddit's order, as its About tab lists them; empty when it has none
+    (r/announcements).
+    """
+    widgets: List[RedditSubredditsGetRecordWidgetsItem]
+    """The widgets of its About tab, its sidebar's in their order, then its top bar's menus. Every
+    widget has all of the fields below; what its type does not hold is null or empty.
+    """
+    ids: RedditSubredditsGetRecordIds
+    url: str
+    """Its page on Reddit."""
+    source_url: str
+    """Its page on Reddit, where a person sees its About sidebar."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- reddit/subreddits/search
 
 
@@ -35584,6 +36663,495 @@ class _BookingReviewsListOperation:
         return cast("Iterator[BookingReviewsListRecord]", records)
 
 
+class _EbayListingsGetOperation:
+    """``ebay/listings/get``: One public eBay listing by its item number or its page's link, on one
+    of 13 eBay sites: its price, condition, auction bids and end, quantities sold and available,
+    watchers, shipping, seller and feedback.
+    """
+
+    operation = "ebay/listings/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        listing: Union[str, int],
+        country: Optional[EbayListingsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[EbayListingsGetRecord]":
+        """One public eBay listing by its item number or its page's link, on one of 13 eBay sites:
+        its price, condition, auction bids and end, quantities sold and available, watchers,
+        shipping, seller and feedback.
+
+        Args:
+            listing: The listing: its item number, as eBay shows it on the listing's page and
+                ebay/listings/search gives it as `id` (285090601008), or its page's link on one of
+                the 13 eBay sites, as the browser shows it (https://www.ebay.com/itm/285090601008,
+                https://www.ebay.co.uk/itm/314995021956, older links with the title before the
+                number included). A link's site is the site read, unless `country` names another.
+                Examples: "285090601008", "https://www.ebay.co.uk/itm/314995021956".
+            country: The eBay site to read the listing on, by its country (ISO 3166-1 alpha-2):
+                US ebay.com, GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA
+                ebay.ca, AU ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl.
+                Left out: the site of `listing`'s link, and US (ebay.com) for a number. A listing
+                has one number on every site, but each site shows it to its own buyers: its price in
+                the site's currency (a UK listing reads 10.95 GBP on ebay.co.uk, 13.99 USD on
+                ebay.com), its delivery there, its texts in the site's language; on a site whose
+                buyers it is not offered to, it is not found.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``EbayListingsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/listings/get
+        """
+        run = self._client.run(
+            "ebay/listings/get",
+            _options({"listing": listing, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[EbayListingsGetRecord]", run)
+
+
+class _EbayListingsSearchOperation:
+    """``ebay/listings/search``: One page of public eBay listings for a search on one of 13 eBay
+    sites, with eBay's own filters and sorts: each listing's price, condition, auction bids and
+    end, seller and feedback, shipping, sales and watchers.
+    """
+
+    operation = "ebay/listings/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        country: Optional[EbayListingsSearchOptionsCountry] = None,
+        sort: Optional[EbayListingsSearchOptionsSort] = None,
+        buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
+        condition: Optional[EbayListingsSearchOptionsCondition] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        category: Optional[int] = None,
+        item_location: Optional[EbayListingsSearchOptionsItemLocation] = None,
+        free_shipping: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[EbayListingsSearchRecord]":
+        """One page of public eBay listings for a search on one of 13 eBay sites, with eBay's own
+        filters and sorts: each listing's price, condition, auction bids and end, seller and
+        feedback, shipping, sales and watchers.
+
+        Args:
+            query: The words to find, as in the eBay search box. Examples: "vintage watch",
+                "lego".
+            country: The eBay site to search, by its country (ISO 3166-1 alpha-2): US ebay.com,
+                GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. Each site
+                has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
+                and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
+                livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
+                default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
+                Price + Shipping: highest first. Default: "best_match".
+            buying_format: Only auctions, only Buy It Now listings, or only listings that accept
+                a Best Offer; all of them by default. Default: "all".
+            condition: Only new items, only used ones, or only listings whose seller gave no
+                condition, as eBay's Condition filter groups them; any condition by default.
+                Default: "any".
+            price_min: The lowest price, in the site's currency (dollars on ebay.com, euros on
+                ebay.de). A listing whose variations are priced differently is kept when part of its
+                price range is within. Examples: 50.
+            price_max: The highest price, in the site's currency; not below price_min. Examples:
+                100.
+            category: Only listings of one eBay category, by its id: the number in a category
+                page's address on the site (ebay.com/b/.../19006). Ids are the site's own. Examples:
+                19006.
+            item_location: Where the items are, as eBay's Item location filter offers it: in the
+                site's own country (domestic: US Only on ebay.com, UK Only on ebay.co.uk), in its
+                region (North America from ebay.com and ebay.ca, the European Union from the
+                European sites), or worldwide. default is eBay's own choice for the site. Default:
+                "default".
+            free_shipping: Only listings with free delivery. Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``EbayListingsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/listings/search
+        """
+        run = self._client.run(
+            "ebay/listings/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "sort": sort,
+                    "buying_format": buying_format,
+                    "condition": condition,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "category": category,
+                    "item_location": item_location,
+                    "free_shipping": free_shipping,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[EbayListingsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        country: Optional[EbayListingsSearchOptionsCountry] = None,
+        sort: Optional[EbayListingsSearchOptionsSort] = None,
+        buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
+        condition: Optional[EbayListingsSearchOptionsCondition] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        category: Optional[int] = None,
+        item_location: Optional[EbayListingsSearchOptionsItemLocation] = None,
+        free_shipping: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[EbayListingsSearchRecord]":
+        """Every page's records of ``ebay/listings/search``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            query: The words to find, as in the eBay search box. Examples: "vintage watch",
+                "lego".
+            country: The eBay site to search, by its country (ISO 3166-1 alpha-2): US ebay.com,
+                GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. Each site
+                has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
+                and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
+                livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
+                default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
+                Price + Shipping: highest first. Default: "best_match".
+            buying_format: Only auctions, only Buy It Now listings, or only listings that accept
+                a Best Offer; all of them by default. Default: "all".
+            condition: Only new items, only used ones, or only listings whose seller gave no
+                condition, as eBay's Condition filter groups them; any condition by default.
+                Default: "any".
+            price_min: The lowest price, in the site's currency (dollars on ebay.com, euros on
+                ebay.de). A listing whose variations are priced differently is kept when part of its
+                price range is within. Examples: 50.
+            price_max: The highest price, in the site's currency; not below price_min. Examples:
+                100.
+            category: Only listings of one eBay category, by its id: the number in a category
+                page's address on the site (ebay.com/b/.../19006). Ids are the site's own. Examples:
+                19006.
+            item_location: Where the items are, as eBay's Item location filter offers it: in the
+                site's own country (domestic: US Only on ebay.com, UK Only on ebay.co.uk), in its
+                region (North America from ebay.com and ebay.ca, the European Union from the
+                European sites), or worldwide. default is eBay's own choice for the site. Default:
+                "default".
+            free_shipping: Only listings with free delivery. Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "ebay/listings/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "sort": sort,
+                    "buying_format": buying_format,
+                    "condition": condition,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "category": category,
+                    "item_location": item_location,
+                    "free_shipping": free_shipping,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[EbayListingsSearchRecord]", records)
+
+
+class _EbayReviewsListOperation:
+    """``ebay/reviews/list``: One page of 25 feedback buyers left an eBay seller, with eBay's own
+    filters and sorts: each one's rating (positive, neutral or negative), comment, buyer and
+    their feedback score, the item bought, photos, and the seller's reply.
+    """
+
+    operation = "ebay/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        seller: str,
+        country: Optional[EbayReviewsListOptionsCountry] = None,
+        rating_type: Optional[EbayReviewsListOptionsRatingType] = None,
+        sort: Optional[EbayReviewsListOptionsSort] = None,
+        photos_only: Optional[bool] = None,
+        include_automated: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[EbayReviewsListRecord]":
+        """One page of 25 feedback buyers left an eBay seller, with eBay's own filters and sorts:
+        each one's rating (positive, neutral or negative), comment, buyer and their feedback
+        score, the item bought, photos, and the seller's reply.
+
+        Args:
+            seller: The seller's eBay user name, as ebay/listings/search gives it in
+                `seller.username` (omaha-bricks), in any case; or the link of their profile or
+                feedback page, on any eBay site (https://www.ebay.com/usr/omaha-bricks). A store's
+                name, in ebay.com/str/..., can differ from its seller's user name (omahabricks,
+                omaha-bricks). A name eBay does not know answers `seller_not_found` (free).
+                Examples: "omaha-bricks", "https://www.ebay.com/usr/omaha-bricks".
+            country: The eBay site read, by its country (ISO 3166-1 alpha-2): US ebay.com, GB
+                ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. A seller's
+                feedback is the same on every site, in the same order, and comments are never
+                translated: `country` says the language of eBay's own words (`period`: "Past 6
+                months", "Letzte 6 Monate") and the site the links open on. Default: "US".
+            rating_type: Only positive, neutral or negative feedback, as eBay's Rating type
+                filter offers it; all of them by default. Default: "all".
+            sort: The order, as eBay's Sort menu names it: Most Relevant (eBay's own, the
+                default; its automated feedback comes last) or Most Recent. Default:
+                "most_relevant".
+            photos_only: Only feedback with photos from the buyer, as eBay's "With photos only"
+                filter. Default: false.
+            include_automated: Whether eBay's automated feedback is included, as its "Show
+                automated feedback" switch: the positive feedback eBay leaves itself when an order
+                went well and the buyer left none ("Order delivered on time with no issues"). false
+                keeps the feedback buyers wrote (194 of 527 for one seller). Default: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                seller and options it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``EbayReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/reviews/list
+        """
+        run = self._client.run(
+            "ebay/reviews/list",
+            _options(
+                {
+                    "seller": seller,
+                    "country": country,
+                    "rating_type": rating_type,
+                    "sort": sort,
+                    "photos_only": photos_only,
+                    "include_automated": include_automated,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[EbayReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        seller: str,
+        country: Optional[EbayReviewsListOptionsCountry] = None,
+        rating_type: Optional[EbayReviewsListOptionsRatingType] = None,
+        sort: Optional[EbayReviewsListOptionsSort] = None,
+        photos_only: Optional[bool] = None,
+        include_automated: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[EbayReviewsListRecord]":
+        """Every page's records of ``ebay/reviews/list``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            seller: The seller's eBay user name, as ebay/listings/search gives it in
+                `seller.username` (omaha-bricks), in any case; or the link of their profile or
+                feedback page, on any eBay site (https://www.ebay.com/usr/omaha-bricks). A store's
+                name, in ebay.com/str/..., can differ from its seller's user name (omahabricks,
+                omaha-bricks). A name eBay does not know answers `seller_not_found` (free).
+                Examples: "omaha-bricks", "https://www.ebay.com/usr/omaha-bricks".
+            country: The eBay site read, by its country (ISO 3166-1 alpha-2): US ebay.com, GB
+                ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. A seller's
+                feedback is the same on every site, in the same order, and comments are never
+                translated: `country` says the language of eBay's own words (`period`: "Past 6
+                months", "Letzte 6 Monate") and the site the links open on. Default: "US".
+            rating_type: Only positive, neutral or negative feedback, as eBay's Rating type
+                filter offers it; all of them by default. Default: "all".
+            sort: The order, as eBay's Sort menu names it: Most Relevant (eBay's own, the
+                default; its automated feedback comes last) or Most Recent. Default:
+                "most_relevant".
+            photos_only: Only feedback with photos from the buyer, as eBay's "With photos only"
+                filter. Default: false.
+            include_automated: Whether eBay's automated feedback is included, as its "Show
+                automated feedback" switch: the positive feedback eBay leaves itself when an order
+                went well and the buyer left none ("Order delivered on time with no issues"). false
+                keeps the feedback buyers wrote (194 of 527 for one seller). Default: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                seller and options it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "ebay/reviews/list",
+            _options(
+                {
+                    "seller": seller,
+                    "country": country,
+                    "rating_type": rating_type,
+                    "sort": sort,
+                    "photos_only": photos_only,
+                    "include_automated": include_automated,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[EbayReviewsListRecord]", records)
+
+
+class _EbaySellersGetOperation:
+    """``ebay/sellers/get``: One eBay seller's public profile by their user name, with a store or
+    without: what they wrote, location, member since, followers, items sold, positive feedback,
+    the last 12 months' ratings, detailed seller ratings and a business seller's details.
+    """
+
+    operation = "ebay/sellers/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        seller: str,
+        country: Optional[EbaySellersGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[EbaySellersGetRecord]":
+        """One eBay seller's public profile by their user name, with a store or without: what they
+        wrote, location, member since, followers, items sold, positive feedback, the last 12
+        months' ratings, detailed seller ratings and a business seller's details.
+
+        Args:
+            seller: The seller: their eBay user name, as ebay/listings/search gives it in
+                seller.username (goodwillkc), the link of their profile (ebay.com/usr/goodwillkc) or
+                the link of their store (ebay.com/str/goodwillkansascity), from any eBay site; the
+                site read is the one `country` names. A store's name is not its seller's user name:
+                give the user name, or the store's link. Examples: "goodwillkc",
+                "https://www.ebay.com/str/goodwillkansascity".
+            country: The eBay site to read the seller on, by its country (ISO 3166-1 alpha-2):
+                US ebay.com, GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA
+                ebay.ca, AU ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl.
+                A seller is the same on every site, with the same counts and ratings; the site sets
+                `url`, writes `location` in its language and may translate the seller's
+                `description` into it (ebay.de shows an American store's words in German).
+                ebay.co.uk and eBay's European sites show a business seller's details
+                (`business_details`), ebay.com does not. ebay.com and ebay.co.uk round followers and
+                items sold from a thousand on (9.5K), ebay.fr gives them whole. Default: "US".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``EbaySellersGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/sellers/get
+        """
+        run = self._client.run(
+            "ebay/sellers/get",
+            _options({"seller": seller, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[EbaySellersGetRecord]", run)
+
+
 class _ExpediaHotelsSearchOperation:
     """``expedia/hotels/search``: Expedia's hotels and homes for a destination and dates, 100 a
     page, each with its prices (a room's nightly price, the stay's total with taxes and fees,
@@ -35836,7 +37404,7 @@ class _ExpediaReviewsListOperation:
     """``expedia/reviews/list``: One page of the verified reviews of an Expedia hotel or activity
     (a tour, a ticket, an attraction), 50 at most, each with its rating out of 10, text, date,
     the visit, what the reviewer liked and disliked, who traveled or whom they recommend it for,
-    the reviewer's country, the hotel's response and the photos with their captions.
+    an activity reviewer's country, the hotel's response and the photos with their captions.
     """
 
     operation = "expedia/reviews/list"
@@ -35861,8 +37429,8 @@ class _ExpediaReviewsListOperation:
     ) -> "Run[ExpediaReviewsListRecord]":
         """One page of the verified reviews of an Expedia hotel or activity (a tour, a ticket, an
         attraction), 50 at most, each with its rating out of 10, text, date, the visit, what the
-        reviewer liked and disliked, who traveled or whom they recommend it for, the reviewer's
-        country, the hotel's response and the photos with their captions.
+        reviewer liked and disliked, who traveled or whom they recommend it for, an activity
+        reviewer's country, the hotel's response and the photos with their captions.
 
         Args:
             place: The hotel or the activity: its page's address on expedia.com, as the browser
@@ -36904,6 +38472,7 @@ class _GoogleFlightsFlightsSearchOperation:
         currency: Optional[str] = None,
         language: Optional[str] = None,
         country: Optional[str] = None,
+        results: Optional[GoogleFlightsFlightsSearchOptionsResults] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
@@ -36958,6 +38527,11 @@ class _GoogleFlightsFlightsSearchOperation:
                 by), as Google's `hl`. Default: "en". Examples: "en".
             country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
                 lower case): the prices it shows there. Default: "us". Examples: "us".
+            results: Which list the records are. `complete`: the whole list, once Google has
+                searched every seller: about 200 itineraries, self transfers, the lowest prices;
+                slower. `normal`: Google's first list, as the page shows it after "View more
+                flights": about 100 itineraries at their usual prices, no self transfers; faster.
+                Default: "complete". Examples: "normal".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -36991,6 +38565,7 @@ class _GoogleFlightsFlightsSearchOperation:
                     "currency": currency,
                     "language": language,
                     "country": country,
+                    "results": results,
                 }
             ),
             fields=fields,
@@ -37018,6 +38593,7 @@ class _GoogleFlightsFlightsSearchOperation:
         currency: Optional[str] = None,
         language: Optional[str] = None,
         country: Optional[str] = None,
+        results: Optional[GoogleFlightsFlightsSearchOptionsResults] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
@@ -37072,6 +38648,11 @@ class _GoogleFlightsFlightsSearchOperation:
                 by), as Google's `hl`. Default: "en". Examples: "en".
             country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
                 lower case): the prices it shows there. Default: "us". Examples: "us".
+            results: Which list the records are. `complete`: the whole list, once Google has
+                searched every seller: about 200 itineraries, self transfers, the lowest prices;
+                slower. `normal`: Google's first list, as the page shows it after "View more
+                flights": about 100 itineraries at their usual prices, no self transfers; faster.
+                Default: "complete". Examples: "normal".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -37100,6 +38681,7 @@ class _GoogleFlightsFlightsSearchOperation:
                     "currency": currency,
                     "language": language,
                     "country": country,
+                    "results": results,
                 }
             ),
             max_records=max_records,
@@ -42566,6 +44148,57 @@ class _RedditPostsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[RedditPostsSearchRecord]", records)
+
+
+class _RedditSubredditsGetOperation:
+    """``reddit/subreddits/get``: A subreddit's About page whole, as Reddit's app shows it: its
+    rules in order, each with what it applies to and the reason members give to report a break
+    of it, its title, description, members, weekly visitors and contributions, creation date,
+    type, topics, icon and banner, its settings, and the widgets of its sidebar.
+    """
+
+    operation = "reddit/subreddits/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        subreddit: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[RedditSubredditsGetRecord]":
+        """A subreddit's About page whole, as Reddit's app shows it: its rules in order, each with
+        what it applies to and the reason members give to report a break of it, its title,
+        description, members, weekly visitors and contributions, creation date, type, topics,
+        icon and banner, its settings, and the widgets of its sidebar.
+
+        Args:
+            subreddit: The subreddit: its name (webscraping), r/<name>, or the address of any of
+                its pages (https://www.reddit.com/r/webscraping/, old.reddit.com's). Examples:
+                "webscraping", "r/AskReddit", "https://www.reddit.com/r/Python/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``RedditSubredditsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/subreddits/get
+        """
+        run = self._client.run(
+            "reddit/subreddits/get",
+            _options({"subreddit": subreddit}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[RedditSubredditsGetRecord]", run)
 
 
 class _RedditSubredditsSearchOperation:
@@ -48115,6 +49748,48 @@ class _BookingSource:
         self.reviews = _BookingReviewsResource(client)
 
 
+class _EbayListingsResource:
+    """``ebay/listings/...``"""
+
+    get: _EbayListingsGetOperation
+    search: _EbayListingsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _EbayListingsGetOperation(client)
+        self.search = _EbayListingsSearchOperation(client)
+
+
+class _EbayReviewsResource:
+    """``ebay/reviews/...``"""
+
+    list: _EbayReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _EbayReviewsListOperation(client)
+
+
+class _EbaySellersResource:
+    """``ebay/sellers/...``"""
+
+    get: _EbaySellersGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _EbaySellersGetOperation(client)
+
+
+class _EbaySource:
+    """The operations on ``ebay``."""
+
+    listings: _EbayListingsResource
+    reviews: _EbayReviewsResource
+    sellers: _EbaySellersResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.listings = _EbayListingsResource(client)
+        self.reviews = _EbayReviewsResource(client)
+        self.sellers = _EbaySellersResource(client)
+
+
 class _ExpediaHotelsResource:
     """``expedia/hotels/...``"""
 
@@ -48659,9 +50334,11 @@ class _RedditPostsResource:
 class _RedditSubredditsResource:
     """``reddit/subreddits/...``"""
 
+    get: _RedditSubredditsGetOperation
     search: _RedditSubredditsSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
+        self.get = _RedditSubredditsGetOperation(client)
         self.search = _RedditSubredditsSearchOperation(client)
 
 
@@ -49087,6 +50764,7 @@ class SyncOperations:
     amazon: _AmazonSource
     bienici: _BieniciSource
     booking: _BookingSource
+    ebay: _EbaySource
     expedia: _ExpediaSource
     facebook_marketplace: _FacebookMarketplaceSource
     google_flights: _GoogleFlightsSource
@@ -49120,6 +50798,7 @@ class SyncOperations:
         self.amazon = _AmazonSource(client)
         self.bienici = _BieniciSource(client)
         self.booking = _BookingSource(client)
+        self.ebay = _EbaySource(client)
         self.expedia = _ExpediaSource(client)
         self.facebook_marketplace = _FacebookMarketplaceSource(client)
         self.google_flights = _GoogleFlightsSource(client)
@@ -50847,6 +52526,495 @@ class _AsyncBookingReviewsListOperation:
         return cast("AsyncIterator[BookingReviewsListRecord]", records)
 
 
+class _AsyncEbayListingsGetOperation:
+    """``ebay/listings/get``: One public eBay listing by its item number or its page's link, on one
+    of 13 eBay sites: its price, condition, auction bids and end, quantities sold and available,
+    watchers, shipping, seller and feedback.
+    """
+
+    operation = "ebay/listings/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        listing: Union[str, int],
+        country: Optional[EbayListingsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[EbayListingsGetRecord]":
+        """One public eBay listing by its item number or its page's link, on one of 13 eBay sites:
+        its price, condition, auction bids and end, quantities sold and available, watchers,
+        shipping, seller and feedback.
+
+        Args:
+            listing: The listing: its item number, as eBay shows it on the listing's page and
+                ebay/listings/search gives it as `id` (285090601008), or its page's link on one of
+                the 13 eBay sites, as the browser shows it (https://www.ebay.com/itm/285090601008,
+                https://www.ebay.co.uk/itm/314995021956, older links with the title before the
+                number included). A link's site is the site read, unless `country` names another.
+                Examples: "285090601008", "https://www.ebay.co.uk/itm/314995021956".
+            country: The eBay site to read the listing on, by its country (ISO 3166-1 alpha-2):
+                US ebay.com, GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA
+                ebay.ca, AU ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl.
+                Left out: the site of `listing`'s link, and US (ebay.com) for a number. A listing
+                has one number on every site, but each site shows it to its own buyers: its price in
+                the site's currency (a UK listing reads 10.95 GBP on ebay.co.uk, 13.99 USD on
+                ebay.com), its delivery there, its texts in the site's language; on a site whose
+                buyers it is not offered to, it is not found.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``EbayListingsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/listings/get
+        """
+        run = await self._client.run(
+            "ebay/listings/get",
+            _options({"listing": listing, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[EbayListingsGetRecord]", run)
+
+
+class _AsyncEbayListingsSearchOperation:
+    """``ebay/listings/search``: One page of public eBay listings for a search on one of 13 eBay
+    sites, with eBay's own filters and sorts: each listing's price, condition, auction bids and
+    end, seller and feedback, shipping, sales and watchers.
+    """
+
+    operation = "ebay/listings/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        country: Optional[EbayListingsSearchOptionsCountry] = None,
+        sort: Optional[EbayListingsSearchOptionsSort] = None,
+        buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
+        condition: Optional[EbayListingsSearchOptionsCondition] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        category: Optional[int] = None,
+        item_location: Optional[EbayListingsSearchOptionsItemLocation] = None,
+        free_shipping: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[EbayListingsSearchRecord]":
+        """One page of public eBay listings for a search on one of 13 eBay sites, with eBay's own
+        filters and sorts: each listing's price, condition, auction bids and end, seller and
+        feedback, shipping, sales and watchers.
+
+        Args:
+            query: The words to find, as in the eBay search box. Examples: "vintage watch",
+                "lego".
+            country: The eBay site to search, by its country (ISO 3166-1 alpha-2): US ebay.com,
+                GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. Each site
+                has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
+                and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
+                livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
+                default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
+                Price + Shipping: highest first. Default: "best_match".
+            buying_format: Only auctions, only Buy It Now listings, or only listings that accept
+                a Best Offer; all of them by default. Default: "all".
+            condition: Only new items, only used ones, or only listings whose seller gave no
+                condition, as eBay's Condition filter groups them; any condition by default.
+                Default: "any".
+            price_min: The lowest price, in the site's currency (dollars on ebay.com, euros on
+                ebay.de). A listing whose variations are priced differently is kept when part of its
+                price range is within. Examples: 50.
+            price_max: The highest price, in the site's currency; not below price_min. Examples:
+                100.
+            category: Only listings of one eBay category, by its id: the number in a category
+                page's address on the site (ebay.com/b/.../19006). Ids are the site's own. Examples:
+                19006.
+            item_location: Where the items are, as eBay's Item location filter offers it: in the
+                site's own country (domestic: US Only on ebay.com, UK Only on ebay.co.uk), in its
+                region (North America from ebay.com and ebay.ca, the European Union from the
+                European sites), or worldwide. default is eBay's own choice for the site. Default:
+                "default".
+            free_shipping: Only listings with free delivery. Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``EbayListingsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/listings/search
+        """
+        run = await self._client.run(
+            "ebay/listings/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "sort": sort,
+                    "buying_format": buying_format,
+                    "condition": condition,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "category": category,
+                    "item_location": item_location,
+                    "free_shipping": free_shipping,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[EbayListingsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        country: Optional[EbayListingsSearchOptionsCountry] = None,
+        sort: Optional[EbayListingsSearchOptionsSort] = None,
+        buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
+        condition: Optional[EbayListingsSearchOptionsCondition] = None,
+        price_min: Optional[float] = None,
+        price_max: Optional[float] = None,
+        category: Optional[int] = None,
+        item_location: Optional[EbayListingsSearchOptionsItemLocation] = None,
+        free_shipping: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[EbayListingsSearchRecord]":
+        """Every page's records of ``ebay/listings/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to find, as in the eBay search box. Examples: "vintage watch",
+                "lego".
+            country: The eBay site to search, by its country (ISO 3166-1 alpha-2): US ebay.com,
+                GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. Each site
+                has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
+                and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
+                livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
+                default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
+                Price + Shipping: highest first. Default: "best_match".
+            buying_format: Only auctions, only Buy It Now listings, or only listings that accept
+                a Best Offer; all of them by default. Default: "all".
+            condition: Only new items, only used ones, or only listings whose seller gave no
+                condition, as eBay's Condition filter groups them; any condition by default.
+                Default: "any".
+            price_min: The lowest price, in the site's currency (dollars on ebay.com, euros on
+                ebay.de). A listing whose variations are priced differently is kept when part of its
+                price range is within. Examples: 50.
+            price_max: The highest price, in the site's currency; not below price_min. Examples:
+                100.
+            category: Only listings of one eBay category, by its id: the number in a category
+                page's address on the site (ebay.com/b/.../19006). Ids are the site's own. Examples:
+                19006.
+            item_location: Where the items are, as eBay's Item location filter offers it: in the
+                site's own country (domestic: US Only on ebay.com, UK Only on ebay.co.uk), in its
+                region (North America from ebay.com and ebay.ca, the European Union from the
+                European sites), or worldwide. default is eBay's own choice for the site. Default:
+                "default".
+            free_shipping: Only listings with free delivery. Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "ebay/listings/search",
+            _options(
+                {
+                    "query": query,
+                    "country": country,
+                    "sort": sort,
+                    "buying_format": buying_format,
+                    "condition": condition,
+                    "price_min": price_min,
+                    "price_max": price_max,
+                    "category": category,
+                    "item_location": item_location,
+                    "free_shipping": free_shipping,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[EbayListingsSearchRecord]", records)
+
+
+class _AsyncEbayReviewsListOperation:
+    """``ebay/reviews/list``: One page of 25 feedback buyers left an eBay seller, with eBay's own
+    filters and sorts: each one's rating (positive, neutral or negative), comment, buyer and
+    their feedback score, the item bought, photos, and the seller's reply.
+    """
+
+    operation = "ebay/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        seller: str,
+        country: Optional[EbayReviewsListOptionsCountry] = None,
+        rating_type: Optional[EbayReviewsListOptionsRatingType] = None,
+        sort: Optional[EbayReviewsListOptionsSort] = None,
+        photos_only: Optional[bool] = None,
+        include_automated: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[EbayReviewsListRecord]":
+        """One page of 25 feedback buyers left an eBay seller, with eBay's own filters and sorts:
+        each one's rating (positive, neutral or negative), comment, buyer and their feedback
+        score, the item bought, photos, and the seller's reply.
+
+        Args:
+            seller: The seller's eBay user name, as ebay/listings/search gives it in
+                `seller.username` (omaha-bricks), in any case; or the link of their profile or
+                feedback page, on any eBay site (https://www.ebay.com/usr/omaha-bricks). A store's
+                name, in ebay.com/str/..., can differ from its seller's user name (omahabricks,
+                omaha-bricks). A name eBay does not know answers `seller_not_found` (free).
+                Examples: "omaha-bricks", "https://www.ebay.com/usr/omaha-bricks".
+            country: The eBay site read, by its country (ISO 3166-1 alpha-2): US ebay.com, GB
+                ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. A seller's
+                feedback is the same on every site, in the same order, and comments are never
+                translated: `country` says the language of eBay's own words (`period`: "Past 6
+                months", "Letzte 6 Monate") and the site the links open on. Default: "US".
+            rating_type: Only positive, neutral or negative feedback, as eBay's Rating type
+                filter offers it; all of them by default. Default: "all".
+            sort: The order, as eBay's Sort menu names it: Most Relevant (eBay's own, the
+                default; its automated feedback comes last) or Most Recent. Default:
+                "most_relevant".
+            photos_only: Only feedback with photos from the buyer, as eBay's "With photos only"
+                filter. Default: false.
+            include_automated: Whether eBay's automated feedback is included, as its "Show
+                automated feedback" switch: the positive feedback eBay leaves itself when an order
+                went well and the buyer left none ("Order delivered on time with no issues"). false
+                keeps the feedback buyers wrote (194 of 527 for one seller). Default: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                seller and options it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``EbayReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/reviews/list
+        """
+        run = await self._client.run(
+            "ebay/reviews/list",
+            _options(
+                {
+                    "seller": seller,
+                    "country": country,
+                    "rating_type": rating_type,
+                    "sort": sort,
+                    "photos_only": photos_only,
+                    "include_automated": include_automated,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[EbayReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        seller: str,
+        country: Optional[EbayReviewsListOptionsCountry] = None,
+        rating_type: Optional[EbayReviewsListOptionsRatingType] = None,
+        sort: Optional[EbayReviewsListOptionsSort] = None,
+        photos_only: Optional[bool] = None,
+        include_automated: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[EbayReviewsListRecord]":
+        """Every page's records of ``ebay/reviews/list`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            seller: The seller's eBay user name, as ebay/listings/search gives it in
+                `seller.username` (omaha-bricks), in any case; or the link of their profile or
+                feedback page, on any eBay site (https://www.ebay.com/usr/omaha-bricks). A store's
+                name, in ebay.com/str/..., can differ from its seller's user name (omahabricks,
+                omaha-bricks). A name eBay does not know answers `seller_not_found` (free).
+                Examples: "omaha-bricks", "https://www.ebay.com/usr/omaha-bricks".
+            country: The eBay site read, by its country (ISO 3166-1 alpha-2): US ebay.com, GB
+                ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA ebay.ca, AU
+                ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl. A seller's
+                feedback is the same on every site, in the same order, and comments are never
+                translated: `country` says the language of eBay's own words (`period`: "Past 6
+                months", "Letzte 6 Monate") and the site the links open on. Default: "US".
+            rating_type: Only positive, neutral or negative feedback, as eBay's Rating type
+                filter offers it; all of them by default. Default: "all".
+            sort: The order, as eBay's Sort menu names it: Most Relevant (eBay's own, the
+                default; its automated feedback comes last) or Most Recent. Default:
+                "most_relevant".
+            photos_only: Only feedback with photos from the buyer, as eBay's "With photos only"
+                filter. Default: false.
+            include_automated: Whether eBay's automated feedback is included, as its "Show
+                automated feedback" switch: the positive feedback eBay leaves itself when an order
+                went well and the buyer left none ("Order delivered on time with no issues"). false
+                keeps the feedback buyers wrote (194 of 527 for one seller). Default: true.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                seller and options it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "ebay/reviews/list",
+            _options(
+                {
+                    "seller": seller,
+                    "country": country,
+                    "rating_type": rating_type,
+                    "sort": sort,
+                    "photos_only": photos_only,
+                    "include_automated": include_automated,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[EbayReviewsListRecord]", records)
+
+
+class _AsyncEbaySellersGetOperation:
+    """``ebay/sellers/get``: One eBay seller's public profile by their user name, with a store or
+    without: what they wrote, location, member since, followers, items sold, positive feedback,
+    the last 12 months' ratings, detailed seller ratings and a business seller's details.
+    """
+
+    operation = "ebay/sellers/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        seller: str,
+        country: Optional[EbaySellersGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[EbaySellersGetRecord]":
+        """One eBay seller's public profile by their user name, with a store or without: what they
+        wrote, location, member since, followers, items sold, positive feedback, the last 12
+        months' ratings, detailed seller ratings and a business seller's details.
+
+        Args:
+            seller: The seller: their eBay user name, as ebay/listings/search gives it in
+                seller.username (goodwillkc), the link of their profile (ebay.com/usr/goodwillkc) or
+                the link of their store (ebay.com/str/goodwillkansascity), from any eBay site; the
+                site read is the one `country` names. A store's name is not its seller's user name:
+                give the user name, or the store's link. Examples: "goodwillkc",
+                "https://www.ebay.com/str/goodwillkansascity".
+            country: The eBay site to read the seller on, by its country (ISO 3166-1 alpha-2):
+                US ebay.com, GB ebay.co.uk, DE ebay.de, FR ebay.fr, IT ebay.it, ES ebay.es, CA
+                ebay.ca, AU ebay.com.au, AT ebay.at, CH ebay.ch, NL ebay.nl, IE ebay.ie, PL ebay.pl.
+                A seller is the same on every site, with the same counts and ratings; the site sets
+                `url`, writes `location` in its language and may translate the seller's
+                `description` into it (ebay.de shows an American store's words in German).
+                ebay.co.uk and eBay's European sites show a business seller's details
+                (`business_details`), ebay.com does not. ebay.com and ebay.co.uk round followers and
+                items sold from a thousand on (9.5K), ebay.fr gives them whole. Default: "US".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``EbaySellersGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/ebay/sellers/get
+        """
+        run = await self._client.run(
+            "ebay/sellers/get",
+            _options({"seller": seller, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[EbaySellersGetRecord]", run)
+
+
 class _AsyncExpediaHotelsSearchOperation:
     """``expedia/hotels/search``: Expedia's hotels and homes for a destination and dates, 100 a
     page, each with its prices (a room's nightly price, the stay's total with taxes and fees,
@@ -51099,7 +53267,7 @@ class _AsyncExpediaReviewsListOperation:
     """``expedia/reviews/list``: One page of the verified reviews of an Expedia hotel or activity
     (a tour, a ticket, an attraction), 50 at most, each with its rating out of 10, text, date,
     the visit, what the reviewer liked and disliked, who traveled or whom they recommend it for,
-    the reviewer's country, the hotel's response and the photos with their captions.
+    an activity reviewer's country, the hotel's response and the photos with their captions.
     """
 
     operation = "expedia/reviews/list"
@@ -51124,8 +53292,8 @@ class _AsyncExpediaReviewsListOperation:
     ) -> "AsyncRun[ExpediaReviewsListRecord]":
         """One page of the verified reviews of an Expedia hotel or activity (a tour, a ticket, an
         attraction), 50 at most, each with its rating out of 10, text, date, the visit, what the
-        reviewer liked and disliked, who traveled or whom they recommend it for, the reviewer's
-        country, the hotel's response and the photos with their captions.
+        reviewer liked and disliked, who traveled or whom they recommend it for, an activity
+        reviewer's country, the hotel's response and the photos with their captions.
 
         Args:
             place: The hotel or the activity: its page's address on expedia.com, as the browser
@@ -52167,6 +54335,7 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
         currency: Optional[str] = None,
         language: Optional[str] = None,
         country: Optional[str] = None,
+        results: Optional[GoogleFlightsFlightsSearchOptionsResults] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
@@ -52221,6 +54390,11 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
                 by), as Google's `hl`. Default: "en". Examples: "en".
             country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
                 lower case): the prices it shows there. Default: "us". Examples: "us".
+            results: Which list the records are. `complete`: the whole list, once Google has
+                searched every seller: about 200 itineraries, self transfers, the lowest prices;
+                slower. `normal`: Google's first list, as the page shows it after "View more
+                flights": about 100 itineraries at their usual prices, no self transfers; faster.
+                Default: "complete". Examples: "normal".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -52254,6 +54428,7 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
                     "currency": currency,
                     "language": language,
                     "country": country,
+                    "results": results,
                 }
             ),
             fields=fields,
@@ -52281,6 +54456,7 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
         currency: Optional[str] = None,
         language: Optional[str] = None,
         country: Optional[str] = None,
+        results: Optional[GoogleFlightsFlightsSearchOptionsResults] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
@@ -52335,6 +54511,11 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
                 by), as Google's `hl`. Default: "en". Examples: "en".
             country: The country the search is made for, as Google's `gl` (ISO 3166-1 alpha-2,
                 lower case): the prices it shows there. Default: "us". Examples: "us".
+            results: Which list the records are. `complete`: the whole list, once Google has
+                searched every seller: about 200 itineraries, self transfers, the lowest prices;
+                slower. `normal`: Google's first list, as the page shows it after "View more
+                flights": about 100 itineraries at their usual prices, no self transfers; faster.
+                Default: "complete". Examples: "normal".
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -52363,6 +54544,7 @@ class _AsyncGoogleFlightsFlightsSearchOperation:
                     "currency": currency,
                     "language": language,
                     "country": country,
+                    "results": results,
                 }
             ),
             max_records=max_records,
@@ -57829,6 +60011,57 @@ class _AsyncRedditPostsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[RedditPostsSearchRecord]", records)
+
+
+class _AsyncRedditSubredditsGetOperation:
+    """``reddit/subreddits/get``: A subreddit's About page whole, as Reddit's app shows it: its
+    rules in order, each with what it applies to and the reason members give to report a break
+    of it, its title, description, members, weekly visitors and contributions, creation date,
+    type, topics, icon and banner, its settings, and the widgets of its sidebar.
+    """
+
+    operation = "reddit/subreddits/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        subreddit: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[RedditSubredditsGetRecord]":
+        """A subreddit's About page whole, as Reddit's app shows it: its rules in order, each with
+        what it applies to and the reason members give to report a break of it, its title,
+        description, members, weekly visitors and contributions, creation date, type, topics,
+        icon and banner, its settings, and the widgets of its sidebar.
+
+        Args:
+            subreddit: The subreddit: its name (webscraping), r/<name>, or the address of any of
+                its pages (https://www.reddit.com/r/webscraping/, old.reddit.com's). Examples:
+                "webscraping", "r/AskReddit", "https://www.reddit.com/r/Python/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``RedditSubredditsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/reddit/subreddits/get
+        """
+        run = await self._client.run(
+            "reddit/subreddits/get",
+            _options({"subreddit": subreddit}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[RedditSubredditsGetRecord]", run)
 
 
 class _AsyncRedditSubredditsSearchOperation:
@@ -63378,6 +65611,48 @@ class _AsyncBookingSource:
         self.reviews = _AsyncBookingReviewsResource(client)
 
 
+class _AsyncEbayListingsResource:
+    """``ebay/listings/...``"""
+
+    get: _AsyncEbayListingsGetOperation
+    search: _AsyncEbayListingsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncEbayListingsGetOperation(client)
+        self.search = _AsyncEbayListingsSearchOperation(client)
+
+
+class _AsyncEbayReviewsResource:
+    """``ebay/reviews/...``"""
+
+    list: _AsyncEbayReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncEbayReviewsListOperation(client)
+
+
+class _AsyncEbaySellersResource:
+    """``ebay/sellers/...``"""
+
+    get: _AsyncEbaySellersGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncEbaySellersGetOperation(client)
+
+
+class _AsyncEbaySource:
+    """The operations on ``ebay``."""
+
+    listings: _AsyncEbayListingsResource
+    reviews: _AsyncEbayReviewsResource
+    sellers: _AsyncEbaySellersResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.listings = _AsyncEbayListingsResource(client)
+        self.reviews = _AsyncEbayReviewsResource(client)
+        self.sellers = _AsyncEbaySellersResource(client)
+
+
 class _AsyncExpediaHotelsResource:
     """``expedia/hotels/...``"""
 
@@ -63922,9 +66197,11 @@ class _AsyncRedditPostsResource:
 class _AsyncRedditSubredditsResource:
     """``reddit/subreddits/...``"""
 
+    get: _AsyncRedditSubredditsGetOperation
     search: _AsyncRedditSubredditsSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncRedditSubredditsGetOperation(client)
         self.search = _AsyncRedditSubredditsSearchOperation(client)
 
 
@@ -64350,6 +66627,7 @@ class AsyncOperations:
     amazon: _AsyncAmazonSource
     bienici: _AsyncBieniciSource
     booking: _AsyncBookingSource
+    ebay: _AsyncEbaySource
     expedia: _AsyncExpediaSource
     facebook_marketplace: _AsyncFacebookMarketplaceSource
     google_flights: _AsyncGoogleFlightsSource
@@ -64383,6 +66661,7 @@ class AsyncOperations:
         self.amazon = _AsyncAmazonSource(client)
         self.bienici = _AsyncBieniciSource(client)
         self.booking = _AsyncBookingSource(client)
+        self.ebay = _AsyncEbaySource(client)
         self.expedia = _AsyncExpediaSource(client)
         self.facebook_marketplace = _AsyncFacebookMarketplaceSource(client)
         self.google_flights = _AsyncGoogleFlightsSource(client)
