@@ -340,6 +340,7 @@ __all__ = [
     "EbayListingsGetOptions",
     "EbayListingsGetOptionsCountry",
     "EbayListingsGetRecord",
+    "EbayListingsGetRecordAspectsItem",
     "EbayListingsGetRecordIds",
     "EbayListingsGetRecordOriginalPrice",
     "EbayListingsGetRecordPrice",
@@ -352,6 +353,7 @@ __all__ = [
     "EbayListingsSearchOptionsCountry",
     "EbayListingsSearchOptionsItemLocation",
     "EbayListingsSearchOptionsSort",
+    "EbayListingsSearchOptionsStatus",
     "EbayListingsSearchRecord",
     "EbayListingsSearchRecordIds",
     "EbayListingsSearchRecordOriginalPrice",
@@ -655,6 +657,12 @@ __all__ = [
     "GoogleShoppingProductsSearchRecordRating",
     "GoogleShoppingProductsSearchRecordReviewHighlight",
     "GoogleShoppingProductsSearchRecordTypicalPrice",
+    "GoogleTrendsTrendsListOptions",
+    "GoogleTrendsTrendsListOptionsCategory",
+    "GoogleTrendsTrendsListOptionsHours",
+    "GoogleTrendsTrendsListRecord",
+    "GoogleTrendsTrendsListRecordCategoriesItem",
+    "GoogleTrendsTrendsListRecordGeo",
     "IdealistaListingsGetOptions",
     "IdealistaListingsGetOptionsCountry",
     "IdealistaListingsGetOptionsLanguage",
@@ -2006,7 +2014,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (116), as ``source/resource/verb``.
+#: Every operation this module knows (117), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2042,6 +2050,7 @@ OPERATIONS: Tuple[str, ...] = (
     "google_maps/reviews/list",
     "google_news/articles/search",
     "google_shopping/products/search",
+    "google_trends/trends/list",
     "idealista/listings/get",
     "idealista/listings/search",
     "lacentrale/listings/check",
@@ -7534,9 +7543,14 @@ class EbayListingsGetRecordProductRating(TypedDict):
     """How many ratings."""
 
 
-class EbayListingsGetRecord(TypedDict):
-    """A record of ``ebay/listings/get``. With ``fields``, only the fields asked come."""
+class EbayListingsGetRecordAspectsItem(TypedDict):
+    name: str
+    """The item-specific name."""
+    values: List[str]
+    """The values shown for that name."""
 
+
+class _EbayListingsGetRecordRequired(TypedDict):
     object: Literal["listing"]
     """The kind of record."""
     id: str
@@ -7604,6 +7618,15 @@ class EbayListingsGetRecord(TypedDict):
     """When they were read, UTC."""
 
 
+class EbayListingsGetRecord(_EbayListingsGetRecordRequired, total=False):
+    """A record of ``ebay/listings/get``. With ``fields``, only the fields asked come."""
+
+    description: Optional[str]
+    """The seller's full description of the listing, as HTML; null when eBay does not give it."""
+    aspects: List[EbayListingsGetRecordAspectsItem]
+    images: List[str]
+
+
 # -- ebay/listings/search
 
 
@@ -7612,12 +7635,16 @@ EbayListingsSearchOptionsCountry = Literal[
 ]
 
 
+EbayListingsSearchOptionsStatus = Literal["active", "sold", "completed"]
+
+
 EbayListingsSearchOptionsSort = Literal[
     "best_match",
     "ending_soonest",
     "newly_listed",
     "price_shipping_lowest",
     "price_shipping_highest",
+    "ended_recently",
 ]
 
 
@@ -7646,10 +7673,18 @@ class EbayListingsSearchOptions(_EbayListingsSearchOptionsRequired, total=False)
     "Occasion", "+15,00 € pour la livraison"); amounts and counts are numbers whatever the
     language. Default: "US".
     """
+    status: EbayListingsSearchOptionsStatus
+    """Which listings, as eBay's Sold items and Completed items filters choose them: those for sale
+    (active, the default), those sold (sold: each with its sale date in sold_on), or every
+    listing that ended, sold or not (completed: sold_on for those sold, ended_on for the
+    others). eBay's site shows sold and completed listings to a signed-in visitor only; no eBay
+    account is needed here. Default: "active". Examples: "sold".
+    """
     sort: EbayListingsSearchOptionsSort
     """The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the default), Time:
     ending soonest, Time: newly listed, Price + Shipping: lowest first, Price + Shipping:
-    highest first. Default: "best_match".
+    highest first, and for sold or completed listings only, Time: ended recently. Default:
+    "best_match".
     """
     buying_format: EbayListingsSearchOptionsBuyingFormat
     """Only auctions, only Buy It Now listings, or only listings that accept a Best Offer; all of
@@ -7699,8 +7734,9 @@ class EbayListingsSearchRecordIds(TypedDict):
 
 class EbayListingsSearchRecordPrice(TypedDict):
     amount: Optional[float]
-    """The displayed amount (an auction's current bid), the lowest when the listing shows a range,
-    or null when it is not shown.
+    """The displayed amount (an auction's current bid; a sold listing's sale price, or its asking
+    price when best_offer_accepted), the lowest when the listing shows a range, or null when it
+    is not shown.
     """
     currency: Optional[str]
     """The displayed currency, ISO 4217."""
@@ -7794,7 +7830,7 @@ class EbayListingsSearchRecord(TypedDict):
     Now.
     """
     has_best_offer: bool
-    """Whether the seller accepts a Best Offer."""
+    """Whether the seller accepts a Best Offer, on a listing for sale."""
     has_variations: bool
     """Whether the listing has variations (sizes, colors, sets) under one listing."""
     quantity_available: Optional[int]
@@ -7817,6 +7853,20 @@ class EbayListingsSearchRecord(TypedDict):
     """The seller, as the card shows them."""
     product_rating: Optional[EbayListingsSearchRecordProductRating]
     """The catalog product's rating by buyers, when eBay shows it."""
+    is_ended: bool
+    """Whether the listing has ended, sold or not."""
+    is_sold: bool
+    """Whether the listing ended with a sale ("Sold" on the card)."""
+    sold_on: Optional[str]
+    """The day it sold, as eBay shows it ("Sold Dec 22, 2026"), YYYY-MM-DD; null for a listing not
+    sold.
+    """
+    ended_on: Optional[str]
+    """The day an unsold listing ended ("Ended Dec 22, 2026"), YYYY-MM-DD; null otherwise."""
+    best_offer_accepted: bool
+    """Whether the sale was a Best Offer the seller accepted: the price is then the asking price,
+    which eBay shows struck through, as it does not show the offer.
+    """
     sponsored: Optional[bool]
     """True for a sponsored/promoted card; false for a search listing; null if eBay gives no
     marker.
@@ -8800,7 +8850,9 @@ class FacebookMarketplaceListingsGetOptions(
     its language come back with one), connected with POST /v2/accounts {"site": "facebook",
     "cookies": ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
     visitor's browser: never an account taken in silence. Facebook shows a few listings to
-    logged-in visitors only: without an account, those answer `account_required`. Examples:
+    logged-in visitors only: without an account, those answer `account_required`. Facebook can
+    show a connected account the listings of its own country only (seen 24/12/2026): another
+    country's listing then answers `listing_not_found` with it, and reads without. Examples:
     "acc_7Hq2Kd9mX4pL".
     """
     locale: str
@@ -9220,10 +9272,11 @@ class FacebookMarketplaceListingsSearchOptions(TypedDict, total=False):
     country in full (Phoenix, Arizona; London, United Kingdom), a ZIP code (85012), a
     neighborhood. It is the box's suggestion the text names: the city of that name first
     (Phoenix is Phoenix, Arizona, not a Phoenix the box lists before it), else a ZIP code, else
-    a suggestion named so, else the box's first. Facebook's box knows no state written short
-    (Phoenix, AZ): `place_not_found`, as for a text it suggests nothing for. A ZIP code is
-    searched around its own point. Give `location` or `location_id`, one of them. Examples:
-    "Phoenix, Arizona", "85012".
+    a suggestion named so, else the box's first. Facebook's box knows no state written short: a
+    US state's postal code (Charlotte, NC) is asked again in full (Charlotte, North Carolina),
+    and only that state's city of that name is taken; a text the box suggests nothing for is
+    `place_not_found`. A ZIP code is searched around its own point. Give `location` or
+    `location_id`, one of them. Examples: "Phoenix, Arizona", "85012", "Charlotte, NC".
     """
     location_id: str
     """Where to search, as Marketplace names the place in its addresses: a city's name there (nyc,
@@ -9232,9 +9285,10 @@ class FacebookMarketplaceListingsSearchOptions(TypedDict, total=False):
     it with another place's listings. Give `location` or `location_id`, one of them. Examples:
     "nyc", "112817172065857".
     """
-    radius_km: int
-    """How far around the place, in km (805 km is 500 miles), as Facebook's own filter. Leave it
-    out for Facebook's own: 65 km (40 miles) signed out. Facebook does not keep to it as a
+    radius_km: float
+    """How far around the place, in km (805 km is 500 miles), as Facebook's own filter, which takes
+    whole km: a number with decimals is rounded to the nearest (128.75, 80 miles, is 129). Leave
+    it out for Facebook's own: 65 km (40 miles) signed out. Facebook does not keep to it as a
     circle, measured on 18/12/2026 around Phoenix (pinball machines from $3,000): signed out,
     the same listings of the metro for every radius from 1 to 1,000 km, and for a few searches
     listings on and on beyond it, as far as Los Angeles; with an account, 40 and 500 km gave the
@@ -9305,7 +9359,9 @@ class FacebookMarketplaceListingsSearchOptions(TypedDict, total=False):
     """A connected Facebook account to read with (partner listings come back marked with one),
     connected with POST /v2/accounts {"site": "facebook", "cookies": ...} (GET /v2/accounts
     lists yours). Left out, the call goes out signed out, as a visitor's browser: never an
-    account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+    account taken in silence. Facebook can show a connected account the listings of its own
+    country only (seen 24/12/2026): around a place in another country, the search comes back
+    empty with it and full without. Examples: "acc_7Hq2Kd9mX4pL".
     """
     locale: str
     """The language of Facebook's own words: a price as written ($11,000, 11 000 $US). A title is
@@ -12528,6 +12584,110 @@ class GoogleShoppingProductsSearchRecord(TypedDict):
     """Every id Google gives the card: the one another call or another tool may need."""
     source_url: str
     """The search these values were read from."""
+    observed_at: str
+    """When they were read, UTC."""
+
+
+# -- google_trends/trends/list
+
+
+GoogleTrendsTrendsListOptionsHours = Literal[4, 24, 48, 168]
+
+
+GoogleTrendsTrendsListOptionsCategory = Literal[
+    "Autos and Vehicles",
+    "Beauty and Fashion",
+    "Business and Finance",
+    "Climate",
+    "Entertainment",
+    "Food and Drink",
+    "Games",
+    "Health",
+    "Hobbies and Leisure",
+    "Jobs and Education",
+    "Law and Government",
+    "Other",
+    "Pets and Animals",
+    "Politics",
+    "Science",
+    "Shopping",
+    "Sports",
+    "Technology",
+    "Travel and Transportation",
+]
+
+
+class GoogleTrendsTrendsListOptions(TypedDict, total=False):
+    """The options of ``google_trends/trends/list``."""
+
+    geo: str
+    """The place: a country by its two-letter code (US, GB, JP) or one of its regions as Google
+    Trends writes it (US-CA for California, US-NY for New York). One of the 125 countries and
+    1,013 regions Trending Now offers. Default: "US". Examples: "US", "US-CA", "GB".
+    """
+    hours: GoogleTrendsTrendsListOptionsHours
+    """The trends of the past 4 hours, 24 hours, 48 hours or 7 days (168). Default: 24. Examples:
+    24, 4, 168.
+    """
+    category: GoogleTrendsTrendsListOptionsCategory
+    """Only the trends Google puts in this category, one of its 19 (a trend can be in several). All
+    of them when left out. Examples: "Sports", "Entertainment".
+    """
+    active_only: bool
+    """Only the trends still rising (`is_active`), as the page's "Show active trends only".
+    Default: false. Examples: true.
+    """
+
+
+class GoogleTrendsTrendsListRecordGeo(TypedDict):
+    code: str
+    """The place: US, or a region such as US-CA."""
+    name: Optional[str]
+    """Its name, in English: United States, California."""
+
+
+class GoogleTrendsTrendsListRecordCategoriesItem(TypedDict):
+    id: int
+    """Google's id of the category (17: Sports)."""
+    name: Optional[str]
+    """Its name: Sports, Entertainment."""
+
+
+class GoogleTrendsTrendsListRecord(TypedDict):
+    """A record of ``google_trends/trends/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["trend"]
+    id: str
+    """The trend's id: 16 characters, the same for a query in a place from one call to the next."""
+    position: int
+    """Its place in the list, in Google's order (the page's "By relevance")."""
+    query: str
+    """The search that trends, as people type it, in the language of the place."""
+    geo: GoogleTrendsTrendsListRecordGeo
+    started_at: str
+    """When it started trending, UTC (the page's "Started")."""
+    ended_at: Optional[str]
+    """When it stopped rising, UTC; null while it is active."""
+    is_active: bool
+    """Whether it is still rising (the page's "Active")."""
+    search_volume: int
+    """Searches since it started, as Google rounds them down: 500000 is the page's "500K+"."""
+    increase_percent: int
+    """How much its searches grew, in percent, as Google rounds it: 1000 is the page's "1,000%"."""
+    queries: List[str]
+    """The searches Google groups in the trend (the page's "Trend breakdown"), the trend's own
+    query first.
+    """
+    categories: List[GoogleTrendsTrendsListRecordCategoriesItem]
+    """Its categories, in Google's menu's names; a trend can be in several."""
+    explore_url: str
+    """The query's page in Google Trends' Explore, for the place and the list's time (the page's
+    "Explore").
+    """
+    url: str
+    """The list with the trend's panel open, on trends.google.com."""
+    source_url: str
+    """The Trending now page these values were read from, with its filters."""
     observed_at: str
     """When they were read, UTC."""
 
@@ -27635,13 +27795,15 @@ TrustpilotReviewsListOptionsSort = Literal["newest", "relevance"]
 class _TrustpilotReviewsListOptionsRequired(TypedDict):
     business: str
     """The business: its domain as Trustpilot writes it in the address of its page (www.amazon.com,
-    monzo.com), or the address of its review page on any of Trustpilot's sites
+    monzo.com), the address of its own site (https://www.amazon.com, whose domain is read), or
+    the address of its review page on any of Trustpilot's sites
     (https://www.trustpilot.com/review/www.amazon.com,
     https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another way goes
-    to the page Trustpilot opens for it (amazon.com opens www.amazon.com's). Trustpilot's id of
-    a business (24 letters and digits) is not taken: its pages answer to the domain only. From a
-    page's address only the business is read: its filters and page are this operation's options.
-    Examples: "www.amazon.com", "https://uk.trustpilot.com/review/www.monzo.com".
+    to the page Trustpilot opens for it (amazon.com opens www.amazon.com's, www.n26.com
+    n26.com's). Trustpilot's id of a business (24 letters and digits) is not taken: its pages
+    answer to the domain only. From a page's address only the business is read: its filters and
+    page are this operation's options. Examples: "www.amazon.com", "https://www.amazon.com",
+    "https://uk.trustpilot.com/review/www.monzo.com".
     """
 
 
@@ -36725,9 +36887,9 @@ class _EbayListingsGetOperation:
 
 
 class _EbayListingsSearchOperation:
-    """``ebay/listings/search``: One page of public eBay listings for a search on one of 13 eBay
-    sites, with eBay's own filters and sorts: each listing's price, condition, auction bids and
-    end, seller and feedback, shipping, sales and watchers.
+    """``ebay/listings/search``: One page of eBay listings for a search on one of 13 eBay sites,
+    for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition,
+    auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
     """
 
     operation = "ebay/listings/search"
@@ -36740,6 +36902,7 @@ class _EbayListingsSearchOperation:
         *,
         query: str,
         country: Optional[EbayListingsSearchOptionsCountry] = None,
+        status: Optional[EbayListingsSearchOptionsStatus] = None,
         sort: Optional[EbayListingsSearchOptionsSort] = None,
         buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
         condition: Optional[EbayListingsSearchOptionsCondition] = None,
@@ -36754,9 +36917,9 @@ class _EbayListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[EbayListingsSearchRecord]":
-        """One page of public eBay listings for a search on one of 13 eBay sites, with eBay's own
-        filters and sorts: each listing's price, condition, auction bids and end, seller and
-        feedback, shipping, sales and watchers.
+        """One page of eBay listings for a search on one of 13 eBay sites, for sale, sold or ended,
+        with eBay's own filters and sorts: each listing's price, condition, auction bids and
+        end, sale date, seller and feedback, shipping, sales and watchers.
 
         Args:
             query: The words to find, as in the eBay search box. Examples: "vintage watch",
@@ -36767,9 +36930,16 @@ class _EbayListingsSearchOperation:
                 has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
                 and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
                 livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            status: Which listings, as eBay's Sold items and Completed items filters choose
+                them: those for sale (active, the default), those sold (sold: each with its sale
+                date in sold_on), or every listing that ended, sold or not (completed: sold_on for
+                those sold, ended_on for the others). eBay's site shows sold and completed listings
+                to a signed-in visitor only; no eBay account is needed here. Default: "active".
+                Examples: "sold".
             sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
                 default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
-                Price + Shipping: highest first. Default: "best_match".
+                Price + Shipping: highest first, and for sold or completed listings only, Time:
+                ended recently. Default: "best_match".
             buying_format: Only auctions, only Buy It Now listings, or only listings that accept
                 a Best Offer; all of them by default. Default: "all".
             condition: Only new items, only used ones, or only listings whose seller gave no
@@ -36812,6 +36982,7 @@ class _EbayListingsSearchOperation:
                 {
                     "query": query,
                     "country": country,
+                    "status": status,
                     "sort": sort,
                     "buying_format": buying_format,
                     "condition": condition,
@@ -36835,6 +37006,7 @@ class _EbayListingsSearchOperation:
         *,
         query: str,
         country: Optional[EbayListingsSearchOptionsCountry] = None,
+        status: Optional[EbayListingsSearchOptionsStatus] = None,
         sort: Optional[EbayListingsSearchOptionsSort] = None,
         buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
         condition: Optional[EbayListingsSearchOptionsCondition] = None,
@@ -36862,9 +37034,16 @@ class _EbayListingsSearchOperation:
                 has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
                 and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
                 livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            status: Which listings, as eBay's Sold items and Completed items filters choose
+                them: those for sale (active, the default), those sold (sold: each with its sale
+                date in sold_on), or every listing that ended, sold or not (completed: sold_on for
+                those sold, ended_on for the others). eBay's site shows sold and completed listings
+                to a signed-in visitor only; no eBay account is needed here. Default: "active".
+                Examples: "sold".
             sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
                 default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
-                Price + Shipping: highest first. Default: "best_match".
+                Price + Shipping: highest first, and for sold or completed listings only, Time:
+                ended recently. Default: "best_match".
             buying_format: Only auctions, only Buy It Now listings, or only listings that accept
                 a Best Offer; all of them by default. Default: "all".
             condition: Only new items, only used ones, or only listings whose seller gave no
@@ -36902,6 +37081,7 @@ class _EbayListingsSearchOperation:
                 {
                     "query": query,
                     "country": country,
+                    "status": status,
                     "sort": sort,
                     "buying_format": buying_format,
                     "condition": condition,
@@ -37739,7 +37919,10 @@ class _FacebookMarketplaceListingsGetOperation:
                 /v2/accounts {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours).
                 Left out, the call goes out signed out, as a visitor's browser: never an account
                 taken in silence. Facebook shows a few listings to logged-in visitors only: without
-                an account, those answer `account_required`. Examples: "acc_7Hq2Kd9mX4pL".
+                an account, those answer `account_required`. Facebook can show a connected account
+                the listings of its own country only (seen 24/12/2026): another country's listing
+                then answers `listing_not_found` with it, and reads without. Examples:
+                "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a category and its path, a condition,
                 an attribute's label, the price as written ($550, 550 $US). A title and a
                 description are the seller's, in their language. Default: "en". Examples: "en".
@@ -37783,7 +37966,7 @@ class _FacebookMarketplaceListingsSearchOperation:
         category: Optional[FacebookMarketplaceListingsSearchOptionsCategory] = None,
         location: Optional[str] = None,
         location_id: Optional[str] = None,
-        radius_km: Optional[int] = None,
+        radius_km: Optional[float] = None,
         price_min: Optional[int] = None,
         price_max: Optional[int] = None,
         condition: Optional[List[FacebookMarketplaceListingsSearchOptionsConditionItem]] = None,
@@ -37830,9 +38013,11 @@ class _FacebookMarketplaceListingsSearchOperation:
                 code (85012), a neighborhood. It is the box's suggestion the text names: the city of
                 that name first (Phoenix is Phoenix, Arizona, not a Phoenix the box lists before
                 it), else a ZIP code, else a suggestion named so, else the box's first. Facebook's
-                box knows no state written short (Phoenix, AZ): `place_not_found`, as for a text it
-                suggests nothing for. A ZIP code is searched around its own point. Give `location`
-                or `location_id`, one of them. Examples: "Phoenix, Arizona", "85012".
+                box knows no state written short: a US state's postal code (Charlotte, NC) is asked
+                again in full (Charlotte, North Carolina), and only that state's city of that name
+                is taken; a text the box suggests nothing for is `place_not_found`. A ZIP code is
+                searched around its own point. Give `location` or `location_id`, one of them.
+                Examples: "Phoenix, Arizona", "85012", "Charlotte, NC".
             location_id: Where to search, as Marketplace names the place in its addresses: a
                 city's name there (nyc, la, vegas, phoenix, blythe-ca) or its number
                 (112817172065857). A name Facebook does not know (lasvegas, where its own is vegas)
@@ -37840,14 +38025,15 @@ class _FacebookMarketplaceListingsSearchOperation:
                 listings. Give `location` or `location_id`, one of them. Examples: "nyc",
                 "112817172065857".
             radius_km: How far around the place, in km (805 km is 500 miles), as Facebook's own
-                filter. Leave it out for Facebook's own: 65 km (40 miles) signed out. Facebook does
-                not keep to it as a circle, measured on 18/12/2026 around Phoenix (pinball machines
-                from $3,000): signed out, the same listings of the metro for every radius from 1 to
-                1,000 km, and for a few searches listings on and on beyond it, as far as Los
-                Angeles; with an account, 40 and 500 km gave the same 33 listings. To cover several
-                cities, search each. Rentals (`propertyrentals`) are shown to a visitor around the
-                place without a radius: leave it out for them, unless with an `account`. Examples:
-                65.
+                filter, which takes whole km: a number with decimals is rounded to the nearest
+                (128.75, 80 miles, is 129). Leave it out for Facebook's own: 65 km (40 miles) signed
+                out. Facebook does not keep to it as a circle, measured on 18/12/2026 around Phoenix
+                (pinball machines from $3,000): signed out, the same listings of the metro for every
+                radius from 1 to 1,000 km, and for a few searches listings on and on beyond it, as
+                far as Los Angeles; with an account, 40 and 500 km gave the same 33 listings. To
+                cover several cities, search each. Rentals (`propertyrentals`) are shown to a
+                visitor around the place without a radius: leave it out for them, unless with an
+                `account`. Examples: 65.
             price_min: The lowest price, itself included, in the currency of the listings around
                 the place (dollars in the US). Examples: 3000.
             price_max: The highest price, itself included, in the currency of the listings
@@ -37892,7 +38078,10 @@ class _FacebookMarketplaceListingsSearchOperation:
             account: A connected Facebook account to read with (partner listings come back
                 marked with one), connected with POST /v2/accounts {"site": "facebook", "cookies":
                 ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
-                visitor's browser: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                visitor's browser: never an account taken in silence. Facebook can show a connected
+                account the listings of its own country only (seen 24/12/2026): around a place in
+                another country, the search comes back empty with it and full without. Examples:
+                "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a price as written ($11,000, 11 000
                 $US). A title is its seller's. Default: "en". Examples: "en".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
@@ -37947,7 +38136,7 @@ class _FacebookMarketplaceListingsSearchOperation:
         category: Optional[FacebookMarketplaceListingsSearchOptionsCategory] = None,
         location: Optional[str] = None,
         location_id: Optional[str] = None,
-        radius_km: Optional[int] = None,
+        radius_km: Optional[float] = None,
         price_min: Optional[int] = None,
         price_max: Optional[int] = None,
         condition: Optional[List[FacebookMarketplaceListingsSearchOptionsConditionItem]] = None,
@@ -37995,9 +38184,11 @@ class _FacebookMarketplaceListingsSearchOperation:
                 code (85012), a neighborhood. It is the box's suggestion the text names: the city of
                 that name first (Phoenix is Phoenix, Arizona, not a Phoenix the box lists before
                 it), else a ZIP code, else a suggestion named so, else the box's first. Facebook's
-                box knows no state written short (Phoenix, AZ): `place_not_found`, as for a text it
-                suggests nothing for. A ZIP code is searched around its own point. Give `location`
-                or `location_id`, one of them. Examples: "Phoenix, Arizona", "85012".
+                box knows no state written short: a US state's postal code (Charlotte, NC) is asked
+                again in full (Charlotte, North Carolina), and only that state's city of that name
+                is taken; a text the box suggests nothing for is `place_not_found`. A ZIP code is
+                searched around its own point. Give `location` or `location_id`, one of them.
+                Examples: "Phoenix, Arizona", "85012", "Charlotte, NC".
             location_id: Where to search, as Marketplace names the place in its addresses: a
                 city's name there (nyc, la, vegas, phoenix, blythe-ca) or its number
                 (112817172065857). A name Facebook does not know (lasvegas, where its own is vegas)
@@ -38005,14 +38196,15 @@ class _FacebookMarketplaceListingsSearchOperation:
                 listings. Give `location` or `location_id`, one of them. Examples: "nyc",
                 "112817172065857".
             radius_km: How far around the place, in km (805 km is 500 miles), as Facebook's own
-                filter. Leave it out for Facebook's own: 65 km (40 miles) signed out. Facebook does
-                not keep to it as a circle, measured on 18/12/2026 around Phoenix (pinball machines
-                from $3,000): signed out, the same listings of the metro for every radius from 1 to
-                1,000 km, and for a few searches listings on and on beyond it, as far as Los
-                Angeles; with an account, 40 and 500 km gave the same 33 listings. To cover several
-                cities, search each. Rentals (`propertyrentals`) are shown to a visitor around the
-                place without a radius: leave it out for them, unless with an `account`. Examples:
-                65.
+                filter, which takes whole km: a number with decimals is rounded to the nearest
+                (128.75, 80 miles, is 129). Leave it out for Facebook's own: 65 km (40 miles) signed
+                out. Facebook does not keep to it as a circle, measured on 18/12/2026 around Phoenix
+                (pinball machines from $3,000): signed out, the same listings of the metro for every
+                radius from 1 to 1,000 km, and for a few searches listings on and on beyond it, as
+                far as Los Angeles; with an account, 40 and 500 km gave the same 33 listings. To
+                cover several cities, search each. Rentals (`propertyrentals`) are shown to a
+                visitor around the place without a radius: leave it out for them, unless with an
+                `account`. Examples: 65.
             price_min: The lowest price, itself included, in the currency of the listings around
                 the place (dollars in the US). Examples: 3000.
             price_max: The highest price, itself included, in the currency of the listings
@@ -38057,7 +38249,10 @@ class _FacebookMarketplaceListingsSearchOperation:
             account: A connected Facebook account to read with (partner listings come back
                 marked with one), connected with POST /v2/accounts {"site": "facebook", "cookies":
                 ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
-                visitor's browser: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                visitor's browser: never an account taken in silence. Facebook can show a connected
+                account the listings of its own country only (seen 24/12/2026): around a place in
+                another country, the search comes back empty with it and full without. Examples:
+                "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a price as written ($11,000, 11 000
                 $US). A title is its seller's. Default: "en". Examples: "en".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
@@ -39696,6 +39891,118 @@ class _GoogleShoppingProductsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[GoogleShoppingProductsSearchRecord]", records)
+
+
+class _GoogleTrendsTrendsListOperation:
+    """``google_trends/trends/list``: The searches trending on Google right now in a country or
+    region, as Google Trends lists them.
+    """
+
+    operation = "google_trends/trends/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        geo: Optional[str] = None,
+        hours: Optional[GoogleTrendsTrendsListOptionsHours] = None,
+        category: Optional[GoogleTrendsTrendsListOptionsCategory] = None,
+        active_only: Optional[bool] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[GoogleTrendsTrendsListRecord]":
+        """The searches trending on Google right now in a country or region, as Google Trends lists
+        them.
+
+        Args:
+            geo: The place: a country by its two-letter code (US, GB, JP) or one of its regions
+                as Google Trends writes it (US-CA for California, US-NY for New York). One of the
+                125 countries and 1,013 regions Trending Now offers. Default: "US". Examples: "US",
+                "US-CA", "GB".
+            hours: The trends of the past 4 hours, 24 hours, 48 hours or 7 days (168). Default:
+                24. Examples: 24, 4, 168.
+            category: Only the trends Google puts in this category, one of its 19 (a trend can
+                be in several). All of them when left out. Examples: "Sports", "Entertainment".
+            active_only: Only the trends still rising (`is_active`), as the page's "Show active
+                trends only". Default: false. Examples: true.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleTrendsTrendsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_trends/trends/list
+        """
+        run = self._client.run(
+            "google_trends/trends/list",
+            _options(
+                {"geo": geo, "hours": hours, "category": category, "active_only": active_only}
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[GoogleTrendsTrendsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        geo: Optional[str] = None,
+        hours: Optional[GoogleTrendsTrendsListOptionsHours] = None,
+        category: Optional[GoogleTrendsTrendsListOptionsCategory] = None,
+        active_only: Optional[bool] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[GoogleTrendsTrendsListRecord]":
+        """Every page's records of ``google_trends/trends/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            geo: The place: a country by its two-letter code (US, GB, JP) or one of its regions
+                as Google Trends writes it (US-CA for California, US-NY for New York). One of the
+                125 countries and 1,013 regions Trending Now offers. Default: "US". Examples: "US",
+                "US-CA", "GB".
+            hours: The trends of the past 4 hours, 24 hours, 48 hours or 7 days (168). Default:
+                24. Examples: 24, 4, 168.
+            category: Only the trends Google puts in this category, one of its 19 (a trend can
+                be in several). All of them when left out. Examples: "Sports", "Entertainment".
+            active_only: Only the trends still rising (`is_active`), as the page's "Show active
+                trends only". Default: false. Examples: true.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_trends/trends/list",
+            _options(
+                {"geo": geo, "hours": hours, "category": category, "active_only": active_only}
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[GoogleTrendsTrendsListRecord]", records)
 
 
 class _IdealistaListingsGetOperation:
@@ -46246,13 +46553,15 @@ class _TrustpilotReviewsListOperation:
 
         Args:
             business: The business: its domain as Trustpilot writes it in the address of its
-                page (www.amazon.com, monzo.com), or the address of its review page on any of
-                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                page (www.amazon.com, monzo.com), the address of its own site
+                (https://www.amazon.com, whose domain is read), or the address of its review page on
+                any of Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
                 https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
-                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
-                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
-                to the domain only. From a page's address only the business is read: its filters and
-                page are this operation's options. Examples: "www.amazon.com",
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's,
+                www.n26.com n26.com's). Trustpilot's id of a business (24 letters and digits) is not
+                taken: its pages answer to the domain only. From a page's address only the business
+                is read: its filters and page are this operation's options. Examples:
+                "www.amazon.com", "https://www.amazon.com",
                 "https://uk.trustpilot.com/review/www.monzo.com".
             language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
                 es...), as the list's Language filter; `all`, every language. Trustpilot's country
@@ -46342,13 +46651,15 @@ class _TrustpilotReviewsListOperation:
 
         Args:
             business: The business: its domain as Trustpilot writes it in the address of its
-                page (www.amazon.com, monzo.com), or the address of its review page on any of
-                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                page (www.amazon.com, monzo.com), the address of its own site
+                (https://www.amazon.com, whose domain is read), or the address of its review page on
+                any of Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
                 https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
-                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
-                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
-                to the domain only. From a page's address only the business is read: its filters and
-                page are this operation's options. Examples: "www.amazon.com",
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's,
+                www.n26.com n26.com's). Trustpilot's id of a business (24 letters and digits) is not
+                taken: its pages answer to the domain only. From a page's address only the business
+                is read: its filters and page are this operation's options. Examples:
+                "www.amazon.com", "https://www.amazon.com",
                 "https://uk.trustpilot.com/review/www.monzo.com".
             language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
                 es...), as the list's Language filter; `all`, every language. Trustpilot's country
@@ -50010,6 +50321,24 @@ class _GoogleShoppingSource:
         self.products = _GoogleShoppingProductsResource(client)
 
 
+class _GoogleTrendsTrendsResource:
+    """``google_trends/trends/...``"""
+
+    list: _GoogleTrendsTrendsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _GoogleTrendsTrendsListOperation(client)
+
+
+class _GoogleTrendsSource:
+    """The operations on ``google_trends``."""
+
+    trends: _GoogleTrendsTrendsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.trends = _GoogleTrendsTrendsResource(client)
+
+
 class _IdealistaListingsResource:
     """``idealista/listings/...``"""
 
@@ -50772,6 +51101,7 @@ class SyncOperations:
     google_maps: _GoogleMapsSource
     google_news: _GoogleNewsSource
     google_shopping: _GoogleShoppingSource
+    google_trends: _GoogleTrendsSource
     idealista: _IdealistaSource
     lacentrale: _LacentraleSource
     leboncoin: _LeboncoinSource
@@ -50806,6 +51136,7 @@ class SyncOperations:
         self.google_maps = _GoogleMapsSource(client)
         self.google_news = _GoogleNewsSource(client)
         self.google_shopping = _GoogleShoppingSource(client)
+        self.google_trends = _GoogleTrendsSource(client)
         self.idealista = _IdealistaSource(client)
         self.lacentrale = _LacentraleSource(client)
         self.leboncoin = _LeboncoinSource(client)
@@ -52588,9 +52919,9 @@ class _AsyncEbayListingsGetOperation:
 
 
 class _AsyncEbayListingsSearchOperation:
-    """``ebay/listings/search``: One page of public eBay listings for a search on one of 13 eBay
-    sites, with eBay's own filters and sorts: each listing's price, condition, auction bids and
-    end, seller and feedback, shipping, sales and watchers.
+    """``ebay/listings/search``: One page of eBay listings for a search on one of 13 eBay sites,
+    for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition,
+    auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
     """
 
     operation = "ebay/listings/search"
@@ -52603,6 +52934,7 @@ class _AsyncEbayListingsSearchOperation:
         *,
         query: str,
         country: Optional[EbayListingsSearchOptionsCountry] = None,
+        status: Optional[EbayListingsSearchOptionsStatus] = None,
         sort: Optional[EbayListingsSearchOptionsSort] = None,
         buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
         condition: Optional[EbayListingsSearchOptionsCondition] = None,
@@ -52617,9 +52949,9 @@ class _AsyncEbayListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[EbayListingsSearchRecord]":
-        """One page of public eBay listings for a search on one of 13 eBay sites, with eBay's own
-        filters and sorts: each listing's price, condition, auction bids and end, seller and
-        feedback, shipping, sales and watchers.
+        """One page of eBay listings for a search on one of 13 eBay sites, for sale, sold or ended,
+        with eBay's own filters and sorts: each listing's price, condition, auction bids and
+        end, sale date, seller and feedback, shipping, sales and watchers.
 
         Args:
             query: The words to find, as in the eBay search box. Examples: "vintage watch",
@@ -52630,9 +52962,16 @@ class _AsyncEbayListingsSearchOperation:
                 has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
                 and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
                 livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            status: Which listings, as eBay's Sold items and Completed items filters choose
+                them: those for sale (active, the default), those sold (sold: each with its sale
+                date in sold_on), or every listing that ended, sold or not (completed: sold_on for
+                those sold, ended_on for the others). eBay's site shows sold and completed listings
+                to a signed-in visitor only; no eBay account is needed here. Default: "active".
+                Examples: "sold".
             sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
                 default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
-                Price + Shipping: highest first. Default: "best_match".
+                Price + Shipping: highest first, and for sold or completed listings only, Time:
+                ended recently. Default: "best_match".
             buying_format: Only auctions, only Buy It Now listings, or only listings that accept
                 a Best Offer; all of them by default. Default: "all".
             condition: Only new items, only used ones, or only listings whose seller gave no
@@ -52675,6 +53014,7 @@ class _AsyncEbayListingsSearchOperation:
                 {
                     "query": query,
                     "country": country,
+                    "status": status,
                     "sort": sort,
                     "buying_format": buying_format,
                     "condition": condition,
@@ -52698,6 +53038,7 @@ class _AsyncEbayListingsSearchOperation:
         *,
         query: str,
         country: Optional[EbayListingsSearchOptionsCountry] = None,
+        status: Optional[EbayListingsSearchOptionsStatus] = None,
         sort: Optional[EbayListingsSearchOptionsSort] = None,
         buying_format: Optional[EbayListingsSearchOptionsBuyingFormat] = None,
         condition: Optional[EbayListingsSearchOptionsCondition] = None,
@@ -52725,9 +53066,16 @@ class _AsyncEbayListingsSearchOperation:
                 has its own listings, prices in its currency (USD, GBP, EUR, CAD, AUD, CHF, PLN),
                 and writes its texts in its language (ebay.fr: "Occasion", "+15,00 € pour la
                 livraison"); amounts and counts are numbers whatever the language. Default: "US".
+            status: Which listings, as eBay's Sold items and Completed items filters choose
+                them: those for sale (active, the default), those sold (sold: each with its sale
+                date in sold_on), or every listing that ended, sold or not (completed: sold_on for
+                those sold, ended_on for the others). eBay's site shows sold and completed listings
+                to a signed-in visitor only; no eBay account is needed here. Default: "active".
+                Examples: "sold".
             sort: The list's order, as eBay's Sort menu names it: Best Match (eBay's own, the
                 default), Time: ending soonest, Time: newly listed, Price + Shipping: lowest first,
-                Price + Shipping: highest first. Default: "best_match".
+                Price + Shipping: highest first, and for sold or completed listings only, Time:
+                ended recently. Default: "best_match".
             buying_format: Only auctions, only Buy It Now listings, or only listings that accept
                 a Best Offer; all of them by default. Default: "all".
             condition: Only new items, only used ones, or only listings whose seller gave no
@@ -52765,6 +53113,7 @@ class _AsyncEbayListingsSearchOperation:
                 {
                     "query": query,
                     "country": country,
+                    "status": status,
                     "sort": sort,
                     "buying_format": buying_format,
                     "condition": condition,
@@ -53602,7 +53951,10 @@ class _AsyncFacebookMarketplaceListingsGetOperation:
                 /v2/accounts {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours).
                 Left out, the call goes out signed out, as a visitor's browser: never an account
                 taken in silence. Facebook shows a few listings to logged-in visitors only: without
-                an account, those answer `account_required`. Examples: "acc_7Hq2Kd9mX4pL".
+                an account, those answer `account_required`. Facebook can show a connected account
+                the listings of its own country only (seen 24/12/2026): another country's listing
+                then answers `listing_not_found` with it, and reads without. Examples:
+                "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a category and its path, a condition,
                 an attribute's label, the price as written ($550, 550 $US). A title and a
                 description are the seller's, in their language. Default: "en". Examples: "en".
@@ -53646,7 +53998,7 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
         category: Optional[FacebookMarketplaceListingsSearchOptionsCategory] = None,
         location: Optional[str] = None,
         location_id: Optional[str] = None,
-        radius_km: Optional[int] = None,
+        radius_km: Optional[float] = None,
         price_min: Optional[int] = None,
         price_max: Optional[int] = None,
         condition: Optional[List[FacebookMarketplaceListingsSearchOptionsConditionItem]] = None,
@@ -53693,9 +54045,11 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
                 code (85012), a neighborhood. It is the box's suggestion the text names: the city of
                 that name first (Phoenix is Phoenix, Arizona, not a Phoenix the box lists before
                 it), else a ZIP code, else a suggestion named so, else the box's first. Facebook's
-                box knows no state written short (Phoenix, AZ): `place_not_found`, as for a text it
-                suggests nothing for. A ZIP code is searched around its own point. Give `location`
-                or `location_id`, one of them. Examples: "Phoenix, Arizona", "85012".
+                box knows no state written short: a US state's postal code (Charlotte, NC) is asked
+                again in full (Charlotte, North Carolina), and only that state's city of that name
+                is taken; a text the box suggests nothing for is `place_not_found`. A ZIP code is
+                searched around its own point. Give `location` or `location_id`, one of them.
+                Examples: "Phoenix, Arizona", "85012", "Charlotte, NC".
             location_id: Where to search, as Marketplace names the place in its addresses: a
                 city's name there (nyc, la, vegas, phoenix, blythe-ca) or its number
                 (112817172065857). A name Facebook does not know (lasvegas, where its own is vegas)
@@ -53703,14 +54057,15 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
                 listings. Give `location` or `location_id`, one of them. Examples: "nyc",
                 "112817172065857".
             radius_km: How far around the place, in km (805 km is 500 miles), as Facebook's own
-                filter. Leave it out for Facebook's own: 65 km (40 miles) signed out. Facebook does
-                not keep to it as a circle, measured on 18/12/2026 around Phoenix (pinball machines
-                from $3,000): signed out, the same listings of the metro for every radius from 1 to
-                1,000 km, and for a few searches listings on and on beyond it, as far as Los
-                Angeles; with an account, 40 and 500 km gave the same 33 listings. To cover several
-                cities, search each. Rentals (`propertyrentals`) are shown to a visitor around the
-                place without a radius: leave it out for them, unless with an `account`. Examples:
-                65.
+                filter, which takes whole km: a number with decimals is rounded to the nearest
+                (128.75, 80 miles, is 129). Leave it out for Facebook's own: 65 km (40 miles) signed
+                out. Facebook does not keep to it as a circle, measured on 18/12/2026 around Phoenix
+                (pinball machines from $3,000): signed out, the same listings of the metro for every
+                radius from 1 to 1,000 km, and for a few searches listings on and on beyond it, as
+                far as Los Angeles; with an account, 40 and 500 km gave the same 33 listings. To
+                cover several cities, search each. Rentals (`propertyrentals`) are shown to a
+                visitor around the place without a radius: leave it out for them, unless with an
+                `account`. Examples: 65.
             price_min: The lowest price, itself included, in the currency of the listings around
                 the place (dollars in the US). Examples: 3000.
             price_max: The highest price, itself included, in the currency of the listings
@@ -53755,7 +54110,10 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
             account: A connected Facebook account to read with (partner listings come back
                 marked with one), connected with POST /v2/accounts {"site": "facebook", "cookies":
                 ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
-                visitor's browser: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                visitor's browser: never an account taken in silence. Facebook can show a connected
+                account the listings of its own country only (seen 24/12/2026): around a place in
+                another country, the search comes back empty with it and full without. Examples:
+                "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a price as written ($11,000, 11 000
                 $US). A title is its seller's. Default: "en". Examples: "en".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
@@ -53810,7 +54168,7 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
         category: Optional[FacebookMarketplaceListingsSearchOptionsCategory] = None,
         location: Optional[str] = None,
         location_id: Optional[str] = None,
-        radius_km: Optional[int] = None,
+        radius_km: Optional[float] = None,
         price_min: Optional[int] = None,
         price_max: Optional[int] = None,
         condition: Optional[List[FacebookMarketplaceListingsSearchOptionsConditionItem]] = None,
@@ -53858,9 +54216,11 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
                 code (85012), a neighborhood. It is the box's suggestion the text names: the city of
                 that name first (Phoenix is Phoenix, Arizona, not a Phoenix the box lists before
                 it), else a ZIP code, else a suggestion named so, else the box's first. Facebook's
-                box knows no state written short (Phoenix, AZ): `place_not_found`, as for a text it
-                suggests nothing for. A ZIP code is searched around its own point. Give `location`
-                or `location_id`, one of them. Examples: "Phoenix, Arizona", "85012".
+                box knows no state written short: a US state's postal code (Charlotte, NC) is asked
+                again in full (Charlotte, North Carolina), and only that state's city of that name
+                is taken; a text the box suggests nothing for is `place_not_found`. A ZIP code is
+                searched around its own point. Give `location` or `location_id`, one of them.
+                Examples: "Phoenix, Arizona", "85012", "Charlotte, NC".
             location_id: Where to search, as Marketplace names the place in its addresses: a
                 city's name there (nyc, la, vegas, phoenix, blythe-ca) or its number
                 (112817172065857). A name Facebook does not know (lasvegas, where its own is vegas)
@@ -53868,14 +54228,15 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
                 listings. Give `location` or `location_id`, one of them. Examples: "nyc",
                 "112817172065857".
             radius_km: How far around the place, in km (805 km is 500 miles), as Facebook's own
-                filter. Leave it out for Facebook's own: 65 km (40 miles) signed out. Facebook does
-                not keep to it as a circle, measured on 18/12/2026 around Phoenix (pinball machines
-                from $3,000): signed out, the same listings of the metro for every radius from 1 to
-                1,000 km, and for a few searches listings on and on beyond it, as far as Los
-                Angeles; with an account, 40 and 500 km gave the same 33 listings. To cover several
-                cities, search each. Rentals (`propertyrentals`) are shown to a visitor around the
-                place without a radius: leave it out for them, unless with an `account`. Examples:
-                65.
+                filter, which takes whole km: a number with decimals is rounded to the nearest
+                (128.75, 80 miles, is 129). Leave it out for Facebook's own: 65 km (40 miles) signed
+                out. Facebook does not keep to it as a circle, measured on 18/12/2026 around Phoenix
+                (pinball machines from $3,000): signed out, the same listings of the metro for every
+                radius from 1 to 1,000 km, and for a few searches listings on and on beyond it, as
+                far as Los Angeles; with an account, 40 and 500 km gave the same 33 listings. To
+                cover several cities, search each. Rentals (`propertyrentals`) are shown to a
+                visitor around the place without a radius: leave it out for them, unless with an
+                `account`. Examples: 65.
             price_min: The lowest price, itself included, in the currency of the listings around
                 the place (dollars in the US). Examples: 3000.
             price_max: The highest price, itself included, in the currency of the listings
@@ -53920,7 +54281,10 @@ class _AsyncFacebookMarketplaceListingsSearchOperation:
             account: A connected Facebook account to read with (partner listings come back
                 marked with one), connected with POST /v2/accounts {"site": "facebook", "cookies":
                 ...} (GET /v2/accounts lists yours). Left out, the call goes out signed out, as a
-                visitor's browser: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
+                visitor's browser: never an account taken in silence. Facebook can show a connected
+                account the listings of its own country only (seen 24/12/2026): around a place in
+                another country, the search comes back empty with it and full without. Examples:
+                "acc_7Hq2Kd9mX4pL".
             locale: The language of Facebook's own words: a price as written ($11,000, 11 000
                 $US). A title is its seller's. Default: "en". Examples: "en".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
@@ -55559,6 +55923,118 @@ class _AsyncGoogleShoppingProductsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[GoogleShoppingProductsSearchRecord]", records)
+
+
+class _AsyncGoogleTrendsTrendsListOperation:
+    """``google_trends/trends/list``: The searches trending on Google right now in a country or
+    region, as Google Trends lists them.
+    """
+
+    operation = "google_trends/trends/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        geo: Optional[str] = None,
+        hours: Optional[GoogleTrendsTrendsListOptionsHours] = None,
+        category: Optional[GoogleTrendsTrendsListOptionsCategory] = None,
+        active_only: Optional[bool] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[GoogleTrendsTrendsListRecord]":
+        """The searches trending on Google right now in a country or region, as Google Trends lists
+        them.
+
+        Args:
+            geo: The place: a country by its two-letter code (US, GB, JP) or one of its regions
+                as Google Trends writes it (US-CA for California, US-NY for New York). One of the
+                125 countries and 1,013 regions Trending Now offers. Default: "US". Examples: "US",
+                "US-CA", "GB".
+            hours: The trends of the past 4 hours, 24 hours, 48 hours or 7 days (168). Default:
+                24. Examples: 24, 4, 168.
+            category: Only the trends Google puts in this category, one of its 19 (a trend can
+                be in several). All of them when left out. Examples: "Sports", "Entertainment".
+            active_only: Only the trends still rising (`is_active`), as the page's "Show active
+                trends only". Default: false. Examples: true.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``GoogleTrendsTrendsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/google_trends/trends/list
+        """
+        run = await self._client.run(
+            "google_trends/trends/list",
+            _options(
+                {"geo": geo, "hours": hours, "category": category, "active_only": active_only}
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[GoogleTrendsTrendsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        geo: Optional[str] = None,
+        hours: Optional[GoogleTrendsTrendsListOptionsHours] = None,
+        category: Optional[GoogleTrendsTrendsListOptionsCategory] = None,
+        active_only: Optional[bool] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[GoogleTrendsTrendsListRecord]":
+        """Every page's records of ``google_trends/trends/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            geo: The place: a country by its two-letter code (US, GB, JP) or one of its regions
+                as Google Trends writes it (US-CA for California, US-NY for New York). One of the
+                125 countries and 1,013 regions Trending Now offers. Default: "US". Examples: "US",
+                "US-CA", "GB".
+            hours: The trends of the past 4 hours, 24 hours, 48 hours or 7 days (168). Default:
+                24. Examples: 24, 4, 168.
+            category: Only the trends Google puts in this category, one of its 19 (a trend can
+                be in several). All of them when left out. Examples: "Sports", "Entertainment".
+            active_only: Only the trends still rising (`is_active`), as the page's "Show active
+                trends only". Default: false. Examples: true.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "google_trends/trends/list",
+            _options(
+                {"geo": geo, "hours": hours, "category": category, "active_only": active_only}
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[GoogleTrendsTrendsListRecord]", records)
 
 
 class _AsyncIdealistaListingsGetOperation:
@@ -62109,13 +62585,15 @@ class _AsyncTrustpilotReviewsListOperation:
 
         Args:
             business: The business: its domain as Trustpilot writes it in the address of its
-                page (www.amazon.com, monzo.com), or the address of its review page on any of
-                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                page (www.amazon.com, monzo.com), the address of its own site
+                (https://www.amazon.com, whose domain is read), or the address of its review page on
+                any of Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
                 https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
-                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
-                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
-                to the domain only. From a page's address only the business is read: its filters and
-                page are this operation's options. Examples: "www.amazon.com",
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's,
+                www.n26.com n26.com's). Trustpilot's id of a business (24 letters and digits) is not
+                taken: its pages answer to the domain only. From a page's address only the business
+                is read: its filters and page are this operation's options. Examples:
+                "www.amazon.com", "https://www.amazon.com",
                 "https://uk.trustpilot.com/review/www.monzo.com".
             language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
                 es...), as the list's Language filter; `all`, every language. Trustpilot's country
@@ -62205,13 +62683,15 @@ class _AsyncTrustpilotReviewsListOperation:
 
         Args:
             business: The business: its domain as Trustpilot writes it in the address of its
-                page (www.amazon.com, monzo.com), or the address of its review page on any of
-                Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
+                page (www.amazon.com, monzo.com), the address of its own site
+                (https://www.amazon.com, whose domain is read), or the address of its review page on
+                any of Trustpilot's sites (https://www.trustpilot.com/review/www.amazon.com,
                 https://uk.trustpilot.com/review/www.monzo.com). A domain Trustpilot writes another
-                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's).
-                Trustpilot's id of a business (24 letters and digits) is not taken: its pages answer
-                to the domain only. From a page's address only the business is read: its filters and
-                page are this operation's options. Examples: "www.amazon.com",
+                way goes to the page Trustpilot opens for it (amazon.com opens www.amazon.com's,
+                www.n26.com n26.com's). Trustpilot's id of a business (24 letters and digits) is not
+                taken: its pages answer to the domain only. From a page's address only the business
+                is read: its filters and page are this operation's options. Examples:
+                "www.amazon.com", "https://www.amazon.com",
                 "https://uk.trustpilot.com/review/www.monzo.com".
             language: The reviews written in one language, by its ISO 639-1 code (en, fr, de,
                 es...), as the list's Language filter; `all`, every language. Trustpilot's country
@@ -65873,6 +66353,24 @@ class _AsyncGoogleShoppingSource:
         self.products = _AsyncGoogleShoppingProductsResource(client)
 
 
+class _AsyncGoogleTrendsTrendsResource:
+    """``google_trends/trends/...``"""
+
+    list: _AsyncGoogleTrendsTrendsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncGoogleTrendsTrendsListOperation(client)
+
+
+class _AsyncGoogleTrendsSource:
+    """The operations on ``google_trends``."""
+
+    trends: _AsyncGoogleTrendsTrendsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.trends = _AsyncGoogleTrendsTrendsResource(client)
+
+
 class _AsyncIdealistaListingsResource:
     """``idealista/listings/...``"""
 
@@ -66635,6 +67133,7 @@ class AsyncOperations:
     google_maps: _AsyncGoogleMapsSource
     google_news: _AsyncGoogleNewsSource
     google_shopping: _AsyncGoogleShoppingSource
+    google_trends: _AsyncGoogleTrendsSource
     idealista: _AsyncIdealistaSource
     lacentrale: _AsyncLacentraleSource
     leboncoin: _AsyncLeboncoinSource
@@ -66669,6 +67168,7 @@ class AsyncOperations:
         self.google_maps = _AsyncGoogleMapsSource(client)
         self.google_news = _AsyncGoogleNewsSource(client)
         self.google_shopping = _AsyncGoogleShoppingSource(client)
+        self.google_trends = _AsyncGoogleTrendsSource(client)
         self.idealista = _AsyncIdealistaSource(client)
         self.lacentrale = _AsyncLacentraleSource(client)
         self.leboncoin = _AsyncLeboncoinSource(client)
