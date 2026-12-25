@@ -729,6 +729,11 @@ __all__ = [
     "IdealistaListingsSearchRecordSellerPhone",
     "IdealistaListingsSearchRecordSituation",
     "IdealistaListingsSearchRecordTransferPrice",
+    "InstagramProfilesGetOptions",
+    "InstagramProfilesGetRecord",
+    "InstagramProfilesGetRecordBioLinksItem",
+    "InstagramProfilesGetRecordHighlightsItem",
+    "InstagramProfilesGetRecordRelatedProfilesItem",
     "LacentraleListingsCheckOptions",
     "LacentraleListingsCheckRecord",
     "LacentraleListingsGetOptions",
@@ -2014,7 +2019,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (117), as ``source/resource/verb``.
+#: Every operation this module knows (118), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2053,6 +2058,7 @@ OPERATIONS: Tuple[str, ...] = (
     "google_trends/trends/list",
     "idealista/listings/get",
     "idealista/listings/search",
+    "instagram/profiles/get",
     "lacentrale/listings/check",
     "lacentrale/listings/get",
     "lacentrale/listings/search",
@@ -7624,6 +7630,10 @@ class EbayListingsGetRecord(_EbayListingsGetRecordRequired, total=False):
     description: Optional[str]
     """The seller's full description of the listing, as HTML; null when eBay does not give it."""
     aspects: List[EbayListingsGetRecordAspectsItem]
+    """The item specifics as the listing's page shows them: the seller's, then those eBay adds
+    itself (Country of Origin). The condition, quantities, item number and category are their
+    own fields.
+    """
     images: List[str]
 
 
@@ -7767,8 +7777,10 @@ class EbayListingsSearchRecordSeller(TypedDict):
     """The seller's eBay user name."""
     feedback_count: int
     """The seller's feedback score."""
-    positive_feedback_percent: float
-    """The share of positive feedback, in percent."""
+    positive_feedback_percent: Optional[float]
+    """The share of positive feedback over the last 12 months, in percent, or null when the seller
+    has no rating in that time (the card writes 0%).
+    """
 
 
 class EbayListingsSearchRecordProductRating(TypedDict):
@@ -13805,6 +13817,100 @@ class IdealistaListingsSearchRecord(TypedDict):
     """The listing's page on the site, as `url`."""
     observed_at: str
     """When lobstr.io read it (UTC)."""
+
+
+# -- instagram/profiles/get
+
+
+class InstagramProfilesGetOptions(TypedDict):
+    """The options of ``instagram/profiles/get``."""
+
+    profile: str
+    """The profile: its username, with or without the @ (nasa, @nasa), or its link on instagram.com
+    (https://www.instagram.com/nasa/). Not its display name. Examples: "nasa", "@nasa",
+    "https://www.instagram.com/nasa/".
+    """
+
+
+class InstagramProfilesGetRecordBioLinksItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    """The title the account gave the link; null without one."""
+    url: Optional[str]
+    """Where the link goes, in full."""
+    type: Optional[str]
+    """Instagram's kind of link: external for a website."""
+    is_pinned: bool
+    image_url: Optional[str]
+    """The link's thumbnail, when the account gave one."""
+
+
+class InstagramProfilesGetRecordHighlightsItem(TypedDict):
+    id: Optional[str]
+    title: Optional[str]
+    cover_url: Optional[str]
+    """The highlight's cover, 150 pixels wide."""
+
+
+class InstagramProfilesGetRecordRelatedProfilesItem(TypedDict):
+    id: Optional[str]
+    graph_id: Optional[str]
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+
+
+class InstagramProfilesGetRecord(TypedDict):
+    """A record of ``instagram/profiles/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    id: str
+    """The account's id on Instagram (528817151): it stays when the username changes."""
+    graph_id: Optional[str]
+    """The account's id in Meta's Graph API (17841401474538262), the one Meta's business tools
+    give.
+    """
+    username: Optional[str]
+    """Its username, without the @, in lower case as Instagram writes it."""
+    name: Optional[str]
+    """The display name."""
+    url: Optional[str]
+    """The profile's page."""
+    bio: Optional[str]
+    """The bio, as the account wrote it."""
+    bio_links: List[InstagramProfilesGetRecordBioLinksItem]
+    """The links under the bio, in their order."""
+    is_verified: bool
+    """The blue check next to the name."""
+    is_private: bool
+    """Whether only its followers see its posts."""
+    is_memorialized: bool
+    """Whether Instagram turned it into a memorial (Remembering)."""
+    follower_count: Optional[int]
+    following_count: Optional[int]
+    avatar_url: Optional[str]
+    """The profile picture, 150 pixels wide."""
+    pronouns: List[str]
+    """The pronouns the profile shows (she/her)."""
+    threads_username: Optional[str]
+    """Its username on Threads, as the profile's Threads badge says it; null without the badge."""
+    has_reels: bool
+    """Whether the profile has a Reels tab."""
+    latest_story_at: Optional[str]
+    """When it last posted a story, in UTC; null when Instagram says none."""
+    highlights: List[InstagramProfilesGetRecordHighlightsItem]
+    """The story highlights under the bio, in their order: the first 10, as Instagram shows a
+    visitor no more.
+    """
+    related_profiles: List[InstagramProfilesGetRecordRelatedProfilesItem]
+    """The accounts Instagram suggests next to the profile (Accounts you might like), in its order:
+    about 50 for a known account.
+    """
+    source_url: Optional[str]
+    """The profile's page, where it was read."""
+    observed_at: str
 
 
 # -- lacentrale/listings/check
@@ -36887,9 +36993,10 @@ class _EbayListingsGetOperation:
 
 
 class _EbayListingsSearchOperation:
-    """``ebay/listings/search``: One page of eBay listings for a search on one of 13 eBay sites,
-    for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition,
-    auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
+    """``ebay/listings/search``: Up to 200 eBay listings a call for a search on one of 13 eBay
+    sites, for sale, sold or ended, with eBay's own filters and sorts: each listing's price,
+    condition, auction bids and end, sale date, seller and feedback, shipping, sales and
+    watchers.
     """
 
     operation = "ebay/listings/search"
@@ -36917,9 +37024,9 @@ class _EbayListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[EbayListingsSearchRecord]":
-        """One page of eBay listings for a search on one of 13 eBay sites, for sale, sold or ended,
-        with eBay's own filters and sorts: each listing's price, condition, auction bids and
-        end, sale date, seller and feedback, shipping, sales and watchers.
+        """Up to 200 eBay listings a call for a search on one of 13 eBay sites, for sale, sold or
+        ended, with eBay's own filters and sorts: each listing's price, condition, auction bids
+        and end, sale date, seller and feedback, shipping, sales and watchers.
 
         Args:
             query: The words to find, as in the eBay search box. Examples: "vintage watch",
@@ -40330,6 +40437,55 @@ class _IdealistaListingsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[IdealistaListingsSearchRecord]", records)
+
+
+class _InstagramProfilesGetOperation:
+    """``instagram/profiles/get``: A profile on Instagram by its username: its name, bio and links,
+    follower and following counts, whether it is verified or private, its story highlights and
+    the accounts Instagram suggests next to it. No Instagram account needed.
+    """
+
+    operation = "instagram/profiles/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramProfilesGetRecord]":
+        """A profile on Instagram by its username: its name, bio and links, follower and following
+        counts, whether it is verified or private, its story highlights and the accounts
+        Instagram suggests next to it. No Instagram account needed.
+
+        Args:
+            profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
+                on instagram.com (https://www.instagram.com/nasa/). Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``InstagramProfilesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/profiles/get
+        """
+        run = self._client.run(
+            "instagram/profiles/get",
+            _options({"profile": profile}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramProfilesGetRecord]", run)
 
 
 class _LacentraleListingsCheckOperation:
@@ -50359,6 +50515,24 @@ class _IdealistaSource:
         self.listings = _IdealistaListingsResource(client)
 
 
+class _InstagramProfilesResource:
+    """``instagram/profiles/...``"""
+
+    get: _InstagramProfilesGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _InstagramProfilesGetOperation(client)
+
+
+class _InstagramSource:
+    """The operations on ``instagram``."""
+
+    profiles: _InstagramProfilesResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.profiles = _InstagramProfilesResource(client)
+
+
 class _LacentraleListingsResource:
     """``lacentrale/listings/...``"""
 
@@ -51103,6 +51277,7 @@ class SyncOperations:
     google_shopping: _GoogleShoppingSource
     google_trends: _GoogleTrendsSource
     idealista: _IdealistaSource
+    instagram: _InstagramSource
     lacentrale: _LacentraleSource
     leboncoin: _LeboncoinSource
     linkedin: _LinkedinSource
@@ -51138,6 +51313,7 @@ class SyncOperations:
         self.google_shopping = _GoogleShoppingSource(client)
         self.google_trends = _GoogleTrendsSource(client)
         self.idealista = _IdealistaSource(client)
+        self.instagram = _InstagramSource(client)
         self.lacentrale = _LacentraleSource(client)
         self.leboncoin = _LeboncoinSource(client)
         self.linkedin = _LinkedinSource(client)
@@ -52919,9 +53095,10 @@ class _AsyncEbayListingsGetOperation:
 
 
 class _AsyncEbayListingsSearchOperation:
-    """``ebay/listings/search``: One page of eBay listings for a search on one of 13 eBay sites,
-    for sale, sold or ended, with eBay's own filters and sorts: each listing's price, condition,
-    auction bids and end, sale date, seller and feedback, shipping, sales and watchers.
+    """``ebay/listings/search``: Up to 200 eBay listings a call for a search on one of 13 eBay
+    sites, for sale, sold or ended, with eBay's own filters and sorts: each listing's price,
+    condition, auction bids and end, sale date, seller and feedback, shipping, sales and
+    watchers.
     """
 
     operation = "ebay/listings/search"
@@ -52949,9 +53126,9 @@ class _AsyncEbayListingsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[EbayListingsSearchRecord]":
-        """One page of eBay listings for a search on one of 13 eBay sites, for sale, sold or ended,
-        with eBay's own filters and sorts: each listing's price, condition, auction bids and
-        end, sale date, seller and feedback, shipping, sales and watchers.
+        """Up to 200 eBay listings a call for a search on one of 13 eBay sites, for sale, sold or
+        ended, with eBay's own filters and sorts: each listing's price, condition, auction bids
+        and end, sale date, seller and feedback, shipping, sales and watchers.
 
         Args:
             query: The words to find, as in the eBay search box. Examples: "vintage watch",
@@ -56362,6 +56539,55 @@ class _AsyncIdealistaListingsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[IdealistaListingsSearchRecord]", records)
+
+
+class _AsyncInstagramProfilesGetOperation:
+    """``instagram/profiles/get``: A profile on Instagram by its username: its name, bio and links,
+    follower and following counts, whether it is verified or private, its story highlights and
+    the accounts Instagram suggests next to it. No Instagram account needed.
+    """
+
+    operation = "instagram/profiles/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramProfilesGetRecord]":
+        """A profile on Instagram by its username: its name, bio and links, follower and following
+        counts, whether it is verified or private, its story highlights and the accounts
+        Instagram suggests next to it. No Instagram account needed.
+
+        Args:
+            profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
+                on instagram.com (https://www.instagram.com/nasa/). Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``InstagramProfilesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/profiles/get
+        """
+        run = await self._client.run(
+            "instagram/profiles/get",
+            _options({"profile": profile}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramProfilesGetRecord]", run)
 
 
 class _AsyncLacentraleListingsCheckOperation:
@@ -66391,6 +66617,24 @@ class _AsyncIdealistaSource:
         self.listings = _AsyncIdealistaListingsResource(client)
 
 
+class _AsyncInstagramProfilesResource:
+    """``instagram/profiles/...``"""
+
+    get: _AsyncInstagramProfilesGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncInstagramProfilesGetOperation(client)
+
+
+class _AsyncInstagramSource:
+    """The operations on ``instagram``."""
+
+    profiles: _AsyncInstagramProfilesResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.profiles = _AsyncInstagramProfilesResource(client)
+
+
 class _AsyncLacentraleListingsResource:
     """``lacentrale/listings/...``"""
 
@@ -67135,6 +67379,7 @@ class AsyncOperations:
     google_shopping: _AsyncGoogleShoppingSource
     google_trends: _AsyncGoogleTrendsSource
     idealista: _AsyncIdealistaSource
+    instagram: _AsyncInstagramSource
     lacentrale: _AsyncLacentraleSource
     leboncoin: _AsyncLeboncoinSource
     linkedin: _AsyncLinkedinSource
@@ -67170,6 +67415,7 @@ class AsyncOperations:
         self.google_shopping = _AsyncGoogleShoppingSource(client)
         self.google_trends = _AsyncGoogleTrendsSource(client)
         self.idealista = _AsyncIdealistaSource(client)
+        self.instagram = _AsyncInstagramSource(client)
         self.lacentrale = _AsyncLacentraleSource(client)
         self.leboncoin = _AsyncLeboncoinSource(client)
         self.linkedin = _AsyncLinkedinSource(client)
