@@ -734,6 +734,36 @@ __all__ = [
     "InstagramCommentsListRecordAuthor",
     "InstagramCommentsListRecordGif",
     "InstagramCommentsListRecordPost",
+    "InstagramExploreListOptions",
+    "InstagramExploreListRecord",
+    "InstagramExploreListRecordAudio",
+    "InstagramExploreListRecordAudioArtist",
+    "InstagramExploreListRecordCarouselItemsItem",
+    "InstagramExploreListRecordCarouselItemsItemImage",
+    "InstagramExploreListRecordCarouselItemsItemTaggedUsersItem",
+    "InstagramExploreListRecordCarouselItemsItemTaggedUsersItemPosition",
+    "InstagramExploreListRecordCarouselItemsItemVideo",
+    "InstagramExploreListRecordCarouselItemsItemVideoStreamsItem",
+    "InstagramExploreListRecordCoauthorsItem",
+    "InstagramExploreListRecordImage",
+    "InstagramExploreListRecordLikedBy",
+    "InstagramExploreListRecordLikedByUsersItem",
+    "InstagramExploreListRecordOwner",
+    "InstagramExploreListRecordPlace",
+    "InstagramExploreListRecordPlaceLocation",
+    "InstagramExploreListRecordReader",
+    "InstagramExploreListRecordSong",
+    "InstagramExploreListRecordSongArtistAccount",
+    "InstagramExploreListRecordTaggedUsersItem",
+    "InstagramExploreListRecordTaggedUsersItemPosition",
+    "InstagramExploreListRecordVideo",
+    "InstagramExploreListRecordVideoStreamsItem",
+    "InstagramFollowersListOptions",
+    "InstagramFollowersListRecord",
+    "InstagramFollowersListRecordRelation",
+    "InstagramFollowingListOptions",
+    "InstagramFollowingListRecord",
+    "InstagramFollowingListRecordRelation",
     "InstagramPostsGetOptions",
     "InstagramPostsGetRecord",
     "InstagramPostsGetRecordAudio",
@@ -754,8 +784,11 @@ __all__ = [
     "InstagramPostsGetRecordVideo",
     "InstagramPostsGetRecordVideoStreamsItem",
     "InstagramPostsListOptions",
+    "InstagramPostsListOptionsTab",
     "InstagramPostsListRecord",
+    "InstagramPostsListRecordCoauthorsItem",
     "InstagramPostsListRecordOwner",
+    "InstagramPostsListRecordReader",
     "InstagramPostsSearchOptions",
     "InstagramPostsSearchRecord",
     "InstagramPostsSearchRecordOwner",
@@ -764,9 +797,77 @@ __all__ = [
     "InstagramProfilesGetRecordBioLinksItem",
     "InstagramProfilesGetRecordHighlightsItem",
     "InstagramProfilesGetRecordRelatedProfilesItem",
+    "InstagramProfilesSearchOptions",
+    "InstagramProfilesSearchRecord",
+    "InstagramProfilesSearchRecordSocialContext",
     "InstagramReelsListOptions",
     "InstagramReelsListRecord",
     "InstagramReelsListRecordOwner",
+    "InstagramStoriesGetOptions",
+    "InstagramStoriesGetRecord",
+    "InstagramStoriesGetRecordHighlight",
+    "InstagramStoriesGetRecordImage",
+    "InstagramStoriesGetRecordLinksItem",
+    "InstagramStoriesGetRecordLinksItemPosition",
+    "InstagramStoriesGetRecordMentionsItem",
+    "InstagramStoriesGetRecordMentionsItemPosition",
+    "InstagramStoriesGetRecordMusic",
+    "InstagramStoriesGetRecordOwner",
+    "InstagramStoriesGetRecordPlacesItem",
+    "InstagramStoriesGetRecordPlacesItemPosition",
+    "InstagramStoriesGetRecordReader",
+    "InstagramStoriesGetRecordSharedPostsItem",
+    "InstagramStoriesGetRecordSharedPostsItemPosition",
+    "InstagramStoriesGetRecordStickersItem",
+    "InstagramStoriesGetRecordStickersItemPosition",
+    "InstagramStoriesGetRecordVideo",
+    "InstagramStoriesGetRecordVideoStreamsItem",
+    "InstagramStoriesListOptions",
+    "InstagramStoriesListOptionsType",
+    "InstagramStoriesListRecord",
+    "InstagramStoriesListRecordHighlight",
+    "InstagramStoriesListRecordImage",
+    "InstagramStoriesListRecordLinksItem",
+    "InstagramStoriesListRecordLinksItemPosition",
+    "InstagramStoriesListRecordMentionsItem",
+    "InstagramStoriesListRecordMentionsItemPosition",
+    "InstagramStoriesListRecordMusic",
+    "InstagramStoriesListRecordOwner",
+    "InstagramStoriesListRecordPlacesItem",
+    "InstagramStoriesListRecordPlacesItemPosition",
+    "InstagramStoriesListRecordReader",
+    "InstagramStoriesListRecordSharedPostsItem",
+    "InstagramStoriesListRecordSharedPostsItemPosition",
+    "InstagramStoriesListRecordStickersItem",
+    "InstagramStoriesListRecordStickersItemPosition",
+    "InstagramStoriesListRecordVideo",
+    "InstagramStoriesListRecordVideoStreamsItem",
+    "InstagramTimelineListOptions",
+    "InstagramTimelineListOptionsFeed",
+    "InstagramTimelineListRecord",
+    "InstagramTimelineListRecordAd",
+    "InstagramTimelineListRecordAudio",
+    "InstagramTimelineListRecordAudioArtist",
+    "InstagramTimelineListRecordCarouselItemsItem",
+    "InstagramTimelineListRecordCarouselItemsItemImage",
+    "InstagramTimelineListRecordCarouselItemsItemTaggedUsersItem",
+    "InstagramTimelineListRecordCarouselItemsItemTaggedUsersItemPosition",
+    "InstagramTimelineListRecordCarouselItemsItemVideo",
+    "InstagramTimelineListRecordCarouselItemsItemVideoStreamsItem",
+    "InstagramTimelineListRecordCoauthorsItem",
+    "InstagramTimelineListRecordImage",
+    "InstagramTimelineListRecordLikedBy",
+    "InstagramTimelineListRecordLikedByUsersItem",
+    "InstagramTimelineListRecordMusic",
+    "InstagramTimelineListRecordOwner",
+    "InstagramTimelineListRecordPlace",
+    "InstagramTimelineListRecordPlaceLocation",
+    "InstagramTimelineListRecordReader",
+    "InstagramTimelineListRecordRepostedByItem",
+    "InstagramTimelineListRecordTaggedUsersItem",
+    "InstagramTimelineListRecordTaggedUsersItemPosition",
+    "InstagramTimelineListRecordVideo",
+    "InstagramTimelineListRecordVideoStreamsItem",
     "LacentraleListingsCheckOptions",
     "LacentraleListingsCheckRecord",
     "LacentraleListingsGetOptions",
@@ -1588,6 +1689,34 @@ __all__ = [
     "StackoverflowQuestionsSearchRecordNotice",
     "StackoverflowQuestionsSearchRecordOwner",
     "StackoverflowQuestionsSearchRecordOwnerBadges",
+    "TiktokCommentsListOptions",
+    "TiktokCommentsListRecord",
+    "TiktokCommentsListRecordAuthor",
+    "TiktokCommentsListRecordIds",
+    "TiktokCommentsListRecordImagesItem",
+    "TiktokCommentsListRecordMentionsItem",
+    "TiktokCommentsListRecordReplyTo",
+    "TiktokCommentsListRecordSticker",
+    "TiktokProfilesGetOptions",
+    "TiktokProfilesGetRecord",
+    "TiktokProfilesGetRecordIds",
+    "TiktokTranscriptsGetOptions",
+    "TiktokTranscriptsGetRecord",
+    "TiktokTranscriptsGetRecordAuthor",
+    "TiktokTranscriptsGetRecordIds",
+    "TiktokTranscriptsGetRecordSegmentsItem",
+    "TiktokVideosGetOptions",
+    "TiktokVideosGetRecord",
+    "TiktokVideosGetRecordAnchorsItem",
+    "TiktokVideosGetRecordAuthor",
+    "TiktokVideosGetRecordCaptionsItem",
+    "TiktokVideosGetRecordEffectsItem",
+    "TiktokVideosGetRecordHashtagsItem",
+    "TiktokVideosGetRecordIds",
+    "TiktokVideosGetRecordImagesItem",
+    "TiktokVideosGetRecordMentionsItem",
+    "TiktokVideosGetRecordMusic",
+    "TiktokVideosGetRecordRenditionsItem",
     "TripadvisorReviewsListOptions",
     "TripadvisorReviewsListOptionsSort",
     "TripadvisorReviewsListOptionsTravelerTypesItem",
@@ -2052,7 +2181,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (123), as ``source/resource/verb``.
+#: Every operation this module knows (134), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2092,11 +2221,18 @@ OPERATIONS: Tuple[str, ...] = (
     "idealista/listings/get",
     "idealista/listings/search",
     "instagram/comments/list",
+    "instagram/explore/list",
+    "instagram/followers/list",
+    "instagram/following/list",
     "instagram/posts/get",
     "instagram/posts/list",
     "instagram/posts/search",
     "instagram/profiles/get",
+    "instagram/profiles/search",
     "instagram/reels/list",
+    "instagram/stories/get",
+    "instagram/stories/list",
+    "instagram/timeline/list",
     "lacentrale/listings/check",
     "lacentrale/listings/get",
     "lacentrale/listings/search",
@@ -2144,6 +2280,10 @@ OPERATIONS: Tuple[str, ...] = (
     "seloger/listings/search",
     "stackoverflow/questions/get",
     "stackoverflow/questions/search",
+    "tiktok/comments/list",
+    "tiktok/profiles/get",
+    "tiktok/transcripts/get",
+    "tiktok/videos/get",
     "tripadvisor/reviews/list",
     "trustpilot/reviews/list",
     "vinted/items/get",
@@ -2195,7 +2335,14 @@ class _AccountRequired(TypedDict):
     id: str
     """acc_..."""
     site: Literal[
-        "amazon", "facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"
+        "amazon",
+        "facebook",
+        "instagram",
+        "leboncoin",
+        "linkedin",
+        "pinterest",
+        "sales_navigator",
+        "x",
     ]
     name: str
     """The login as the site shows it."""
@@ -2265,7 +2412,14 @@ class Balance(_BalanceRequired, total=False):
 
 class _ConnectAccountParamsRequired(TypedDict):
     site: Literal[
-        "amazon", "facebook", "leboncoin", "linkedin", "pinterest", "sales_navigator", "x"
+        "amazon",
+        "facebook",
+        "instagram",
+        "leboncoin",
+        "linkedin",
+        "pinterest",
+        "sales_navigator",
+        "x",
     ]
     cookies: Union[Dict[str, str], List[Dict[str, Any]]]
     """The site's cookies from a browser where you are logged in: {name: value}, or a cookie
@@ -13948,6 +14102,636 @@ class InstagramCommentsListRecord(TypedDict):
     observed_at: str
 
 
+# -- instagram/explore/list
+
+
+class InstagramExploreListOptions(TypedDict, total=False):
+    """The options of ``instagram/explore/list``."""
+
+    account: str
+    """The connected Instagram account whose Explore page is read (GET /v2/accounts). Left out, the
+    platform takes the first of your Instagram accounts with a free slot. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque. Leave it out to start at the top
+    of the page.
+    """
+
+
+class InstagramExploreListRecordOwner(TypedDict):
+    """The account that posted it."""
+
+    id: Optional[str]
+    """The account's id on Instagram (70234031420), as instagram/profiles/get gives it."""
+    graph_id: Optional[str]
+    """The account's id in Meta's Graph API (17841470302619253)."""
+    username: Optional[str]
+    name: Optional[str]
+    """Its display name."""
+    url: Optional[str]
+    """Its profile's page."""
+    is_verified: bool
+    avatar_url: Optional[str]
+    """Its profile picture, 150 pixels wide."""
+    is_private: bool
+
+
+class InstagramExploreListRecordCoauthorsItem(TypedDict):
+    id: Optional[str]
+    """The account's id on Instagram."""
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    is_private: bool
+    avatar_url: Optional[str]
+
+
+class InstagramExploreListRecordTaggedUsersItemPosition(TypedDict):
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+    x: float
+    y: float
+
+
+class InstagramExploreListRecordTaggedUsersItem(TypedDict):
+    id: Optional[str]
+    """The account's id on Instagram."""
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+    position: Optional[InstagramExploreListRecordTaggedUsersItemPosition]
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+
+class InstagramExploreListRecordImage(TypedDict):
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramExploreListRecordVideoStreamsItem(TypedDict):
+    kind: Optional[str]
+    """video or audio."""
+    quality: Optional[str]
+    """Instagram's label of a picture's quality (1080p); null for the sound."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """In bits per second."""
+    codec: Optional[str]
+    """vp09... for the picture, mp4a... for the sound."""
+    url: Optional[str]
+
+
+class InstagramExploreListRecordVideo(TypedDict):
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+
+    url: Optional[str]
+    """The video as one MP4 file, with its sound."""
+    duration_s: Optional[float]
+    """Its length in seconds."""
+    has_audio: Optional[bool]
+    first_frame_url: Optional[str]
+    """Its first frame, as an image."""
+    streams: List[InstagramExploreListRecordVideoStreamsItem]
+    """The same video in each of its qualities, the picture alone (up to 1080p), and its sound
+    apart, as Instagram streams it: the largest picture and the sound together make the best
+    copy.
+    """
+    subtitles_url: Optional[str]
+    """The file of the subtitles Instagram made for the video, when it made one (rare); null
+    otherwise.
+    """
+
+
+class InstagramExploreListRecordAudioArtist(TypedDict):
+    """The account the sound belongs to."""
+
+    id: Optional[str]
+    username: Optional[str]
+    url: Optional[str]
+
+
+class InstagramExploreListRecordAudio(TypedDict):
+    """A reel's own sound, as Instagram names it under the reel (Original audio); null for other
+    posts.
+    """
+
+    id: Optional[str]
+    """The sound's id on Instagram."""
+    title: Optional[str]
+    """Its title; Instagram's own words for an original sound are in your account's language."""
+    artist: Optional[InstagramExploreListRecordAudioArtist]
+    """The account the sound belongs to."""
+    is_explicit: bool
+    is_muted: bool
+    """Whether Instagram plays the reel without its sound."""
+    is_trending: bool
+    """Whether Instagram marks the sound as trending in Reels."""
+
+
+class InstagramExploreListRecordPlaceLocation(TypedDict):
+    """The place's point, as Instagram gives it."""
+
+    latitude: float
+    longitude: float
+
+
+class InstagramExploreListRecordPlace(TypedDict):
+    """The place its author tagged it at (Orlando, Florida); null without one, which is most posts."""
+
+    id: Optional[str]
+    """The place's id on Instagram."""
+    name: Optional[str]
+    location: Optional[InstagramExploreListRecordPlaceLocation]
+    """The place's point, as Instagram gives it."""
+    address: Optional[str]
+    """The place's address, when Instagram has one (most places have none)."""
+    city: Optional[str]
+    """The place's city, when Instagram has one."""
+
+
+class InstagramExploreListRecordCarouselItemsItemImage(TypedDict):
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramExploreListRecordCarouselItemsItemVideoStreamsItem(TypedDict):
+    kind: Optional[str]
+    """video or audio."""
+    quality: Optional[str]
+    """Instagram's label of a picture's quality (1080p); null for the sound."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """In bits per second."""
+    codec: Optional[str]
+    """vp09... for the picture, mp4a... for the sound."""
+    url: Optional[str]
+
+
+class InstagramExploreListRecordCarouselItemsItemVideo(TypedDict):
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+
+    url: Optional[str]
+    """The video as one MP4 file, with its sound."""
+    duration_s: Optional[float]
+    """Its length in seconds."""
+    has_audio: Optional[bool]
+    first_frame_url: Optional[str]
+    """Its first frame, as an image."""
+    streams: List[InstagramExploreListRecordCarouselItemsItemVideoStreamsItem]
+    """The same video in each of its qualities, the picture alone (up to 1080p), and its sound
+    apart, as Instagram streams it: the largest picture and the sound together make the best
+    copy.
+    """
+    subtitles_url: Optional[str]
+    """The file of the subtitles Instagram made for the video, when it made one (rare); null
+    otherwise.
+    """
+
+
+class InstagramExploreListRecordCarouselItemsItemTaggedUsersItemPosition(TypedDict):
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+    x: float
+    y: float
+
+
+class InstagramExploreListRecordCarouselItemsItemTaggedUsersItem(TypedDict):
+    id: Optional[str]
+    """The account's id on Instagram."""
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+    position: Optional[InstagramExploreListRecordCarouselItemsItemTaggedUsersItemPosition]
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+
+class InstagramExploreListRecordCarouselItemsItem(TypedDict):
+    id: Optional[str]
+    shortcode: Optional[str]
+    """The item's own shortcode."""
+    type: Optional[Literal["photo", "video"]]
+    caption: Optional[str]
+    """The item's own caption, when its author gave it one."""
+    alt_text: Optional[str]
+    image: Optional[InstagramExploreListRecordCarouselItemsItemImage]
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+    video: Optional[InstagramExploreListRecordCarouselItemsItemVideo]
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+    tagged_users: List[InstagramExploreListRecordCarouselItemsItemTaggedUsersItem]
+
+
+class InstagramExploreListRecordSongArtistAccount(TypedDict):
+    """The artist's own Instagram account, when Instagram links one."""
+
+    id: Optional[str]
+    username: Optional[str]
+    url: Optional[str]
+
+
+class InstagramExploreListRecordSong(TypedDict):
+    """The song of Instagram's music library the post is set to (a reel's or a photo's); null
+    without one.
+    """
+
+    id: Optional[str]
+    """The song's id on Instagram."""
+    title: Optional[str]
+    """Its title (Who's That Girl)."""
+    artist: Optional[str]
+    """Its artists, as Instagram writes them (Gorillaz, De La Soul)."""
+    artist_account: Optional[InstagramExploreListRecordSongArtistAccount]
+    """The artist's own Instagram account, when Instagram links one."""
+    duration_s: Optional[float]
+    """The whole song's length, in seconds."""
+    start_s: Optional[float]
+    """Where the part the post plays starts in the song, in seconds."""
+    is_explicit: bool
+    has_lyrics: bool
+    """Whether Instagram has the song's lyrics."""
+    is_trending: bool
+    """Whether Instagram marks the song as trending in Reels."""
+    cover_url: Optional[str]
+    """The song's cover art."""
+
+
+class InstagramExploreListRecordLikedByUsersItem(TypedDict):
+    id: Optional[str]
+    username: str
+    url: str
+    avatar_url: Optional[str]
+
+
+class InstagramExploreListRecordLikedBy(TypedDict):
+    """The accounts Instagram names under the post as having liked it (Liked by ... and others),
+    often accounts your account knows, and the like count it gives beside them; null when it
+    names none.
+    """
+
+    users: List[InstagramExploreListRecordLikedByUsersItem]
+    count: Optional[int]
+
+
+class InstagramExploreListRecordReader(TypedDict):
+    """Your connected account's relation to the post's author, and what it did with the post or may
+    do, as Instagram tells it; null where it says nothing.
+    """
+
+    follows_owner: Optional[bool]
+    """Whether your account follows its author."""
+    is_followed_by_owner: Optional[bool]
+    """Whether its author follows your account."""
+    is_owner_favorite: Optional[bool]
+    """Whether your account has its author among its Favorites."""
+    is_owner_close_friend: Optional[bool]
+    """Whether your account has its author among its Close Friends."""
+    is_owner_restricted: Optional[bool]
+    """Whether your account restricts its author."""
+    is_muting_owner_stories: Optional[bool]
+    """Whether your account mutes its author's stories."""
+    has_liked: Optional[bool]
+    can_comment: Optional[bool]
+    """False when your account cannot comment on it (its author turned comments off); null when
+    Instagram does not say.
+    """
+    can_reshare: Optional[bool]
+    can_save: Optional[bool]
+
+
+class InstagramExploreListRecord(TypedDict):
+    """A record of ``instagram/explore/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """The post's id on Instagram (4052898703608030626): the number its shortcode stands for."""
+    shortcode: str
+    """The letters of its link after /p/ or /reel/ (Dg-yeXTMqWi)."""
+    url: str
+    """The post's page: a reel's at /reel/, any other post's at /p/."""
+    type: Optional[Literal["photo", "video", "carousel"]]
+    """photo, video (a reel too) or carousel: several photos or videos in one post, each in
+    carousel_items.
+    """
+    is_reel: bool
+    """Whether it is a reel: a video Instagram shows in Reels, its page at /reel/."""
+    caption: Optional[str]
+    """The caption, as its author wrote it, line breaks kept; null without one."""
+    is_caption_edited: bool
+    """Whether its author edited the caption after posting it."""
+    posted_at: Optional[str]
+    """When it was posted, in UTC."""
+    like_count: Optional[int]
+    comment_count: Optional[int]
+    """Its comments, as Instagram counts them; instagram/comments/list gives the comments."""
+    is_like_count_hidden: bool
+    """Whether its author hid its like and view counts from others."""
+    owner: Optional[InstagramExploreListRecordOwner]
+    """The account that posted it."""
+    coauthors: List[InstagramExploreListRecordCoauthorsItem]
+    """The accounts that posted it together with the owner (a collaboration), in their order; empty
+    for most posts.
+    """
+    tagged_users: List[InstagramExploreListRecordTaggedUsersItem]
+    """The accounts tagged on it; on a carousel, those of all its photos and videos together (each
+    item's own are in carousel_items).
+    """
+    alt_text: Optional[str]
+    """The image's description for screen readers, its author's or the one Instagram writes in your
+    account's language (Photo by NASA on December 07, 2026. May be an image of text.); a
+    carousel's is its first item's. Instagram gives none for a reel tile.
+    """
+    image: Optional[InstagramExploreListRecordImage]
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+    video: Optional[InstagramExploreListRecordVideo]
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+    audio: Optional[InstagramExploreListRecordAudio]
+    """A reel's own sound, as Instagram names it under the reel (Original audio); null for other
+    posts.
+    """
+    place: Optional[InstagramExploreListRecordPlace]
+    """The place its author tagged it at (Orlando, Florida); null without one, which is most posts."""
+    carousel_items: List[InstagramExploreListRecordCarouselItemsItem]
+    """The photos and videos of a carousel, in their order; empty for any other post."""
+    ai_label: Optional[str]
+    """Instagram's label of the post about AI, shown under its author's name, in your account's
+    language (AI info); null without one.
+    """
+    caption_translation: Optional[str]
+    """Instagram's translation of the caption into your account's language, as its See translation
+    link gives it; null when it offers none (a caption already in that language, most often).
+    """
+    play_count: Optional[int]
+    """A video's plays as Instagram counts them, on Facebook too for a reel its author also shares
+    there; null for a photo and a carousel.
+    """
+    facebook_play_count: Optional[int]
+    """Of those plays, the ones on Facebook, for a reel its author also shares there; null
+    otherwise.
+    """
+    reshare_count: Optional[int]
+    """How many times it was shared, as Instagram counts it; null when it gives none."""
+    repost_count: Optional[int]
+    """How many accounts reposted it."""
+    facebook_like_count: Optional[int]
+    """Its likes on Facebook, for a post its author also shares there; null otherwise."""
+    facebook_comment_count: Optional[int]
+    """Its comments on Facebook, for a post its author also shares there; null otherwise."""
+    is_paid_partnership: bool
+    """Whether its author marked it a paid partnership with a brand."""
+    song: Optional[InstagramExploreListRecordSong]
+    """The song of Instagram's music library the post is set to (a reel's or a photo's); null
+    without one.
+    """
+    position: int
+    """Its place on the Explore page, counted from the top across pages."""
+    section: int
+    """The block of the grid it sits in, counted from the top across pages: Instagram lays Explore
+    out in blocks of three tiles, two posts and a reel tile, the reel tile last and first in
+    turn.
+    """
+    tile: Literal["post", "reel"]
+    """reel for the block's reel tile, which the page plays by itself; post for its two other
+    tiles, which can hold a reel too (is_reel).
+    """
+    liked_by: Optional[InstagramExploreListRecordLikedBy]
+    """The accounts Instagram names under the post as having liked it (Liked by ... and others),
+    often accounts your account knows, and the like count it gives beside them; null when it
+    names none.
+    """
+    reader: InstagramExploreListRecordReader
+    """Your connected account's relation to the post's author, and what it did with the post or may
+    do, as Instagram tells it; null where it says nothing.
+    """
+    source_url: str
+    """The Explore page, where the post was read."""
+    observed_at: str
+
+
+# -- instagram/followers/list
+
+
+class _InstagramFollowersListOptionsRequired(TypedDict):
+    profile: str
+    """The profile whose followers you want: its username, with or without the @ (nasa, @nasa), its
+    link on instagram.com (https://www.instagram.com/nasa/), or its numeric id (528817151,
+    instagram/profiles/get's `id`). A number alone is read as the id; write a username made of
+    digits with its @. Not its display name. Examples: "nasa", "@nasa",
+    "https://www.instagram.com/nasa/".
+    """
+
+
+class InstagramFollowersListOptions(_InstagramFollowersListOptionsRequired, total=False):
+    """The options of ``instagram/followers/list``."""
+
+    account: str
+    """The connected Instagram account to read with (GET /v2/accounts). Left out, the platform
+    takes the first of your Instagram accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the list's first accounts.
+    """
+
+
+class InstagramFollowersListRecordRelation(TypedDict):
+    """Your connected account's relation to the account, as Instagram tells it alongside the list;
+    null when Instagram did not say it.
+    """
+
+    is_following: bool
+    """Whether your connected account follows it."""
+    is_requested: bool
+    """Whether your connected account asked to follow it (a private account) and waits for its
+    answer.
+    """
+    has_requested: bool
+    """Whether it asked to follow your connected account and waits for its answer."""
+    is_close_friend: bool
+    """Whether your connected account keeps it on its Close friends list."""
+    is_favorite: bool
+    """Whether your connected account keeps it among its Favorites."""
+    is_restricted: bool
+    """Whether your connected account restricts it."""
+
+
+class InstagramFollowersListRecord(TypedDict):
+    """A record of ``instagram/followers/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    id: str
+    """The account's id on Instagram (528817151): it stays when the username changes;
+    instagram/profiles/get's `id`.
+    """
+    graph_id: Optional[str]
+    """The account's id in Meta's Graph API (17841401474538262), instagram/profiles/get's
+    `graph_id`.
+    """
+    position: int
+    """Its rank in Instagram's list, across pages: 1 is the first account listed."""
+    username: Optional[str]
+    """Its username, without the @, in lower case as Instagram writes it."""
+    name: Optional[str]
+    """The display name; null when the account has none."""
+    url: Optional[str]
+    """The account's profile page."""
+    is_private: bool
+    """Whether only its followers see its posts."""
+    is_verified: bool
+    """The blue check next to the name."""
+    avatar_url: Optional[str]
+    """The profile picture, 150 pixels wide (Instagram's default picture for an account without
+    one). Instagram signs the link, which stops opening a few days later.
+    """
+    avatar_id: Optional[str]
+    """Instagram's id of the profile picture: it changes with the picture; null for an account
+    without one.
+    """
+    has_default_avatar: bool
+    """Whether the account shows Instagram's default picture, no photo of its own."""
+    latest_story_at: Optional[str]
+    """When it last posted a story still shown (a story stays 24 hours), in UTC; null when none is."""
+    is_sample: bool
+    """Whether Instagram's answer says this list is a sample of the profile's followers rather than
+    the whole list: true for another account's followers, of which Instagram lists about 50.
+    """
+    relation: Optional[InstagramFollowersListRecordRelation]
+    """Your connected account's relation to the account, as Instagram tells it alongside the list;
+    null when Instagram did not say it.
+    """
+    source_url: Optional[str]
+    """The profile's page, whose followers list shows the account; null when the profile was named
+    by its id.
+    """
+    observed_at: str
+
+
+# -- instagram/following/list
+
+
+class _InstagramFollowingListOptionsRequired(TypedDict):
+    profile: str
+    """The profile whose followed accounts you want: its username, with or without the @ (nasa,
+    @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or its numeric id
+    (528817151, instagram/profiles/get's `id`). A number alone is read as the id; write a
+    username made of digits with its @. Not its display name. Examples: "nasa", "@nasa",
+    "https://www.instagram.com/nasa/".
+    """
+
+
+class InstagramFollowingListOptions(_InstagramFollowingListOptionsRequired, total=False):
+    """The options of ``instagram/following/list``."""
+
+    account: str
+    """The connected Instagram account to read with (GET /v2/accounts). Left out, the platform
+    takes the first of your Instagram accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the list's first accounts.
+    """
+
+
+class InstagramFollowingListRecordRelation(TypedDict):
+    """Your connected account's relation to the account, as Instagram tells it alongside the list;
+    null when Instagram did not say it.
+    """
+
+    is_following: bool
+    """Whether your connected account follows it."""
+    is_requested: bool
+    """Whether your connected account asked to follow it (a private account) and waits for its
+    answer.
+    """
+    has_requested: bool
+    """Whether it asked to follow your connected account and waits for its answer."""
+    is_close_friend: bool
+    """Whether your connected account keeps it on its Close friends list."""
+    is_favorite: bool
+    """Whether your connected account keeps it among its Favorites."""
+    is_restricted: bool
+    """Whether your connected account restricts it."""
+
+
+class InstagramFollowingListRecord(TypedDict):
+    """A record of ``instagram/following/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    id: str
+    """The account's id on Instagram (528817151): it stays when the username changes;
+    instagram/profiles/get's `id`.
+    """
+    graph_id: Optional[str]
+    """The account's id in Meta's Graph API (17841401474538262), instagram/profiles/get's
+    `graph_id`.
+    """
+    position: int
+    """Its rank in Instagram's list, across pages: 13 is the first account of page 2."""
+    username: Optional[str]
+    """Its username, without the @, in lower case as Instagram writes it."""
+    name: Optional[str]
+    """The display name; null when the account has none."""
+    url: Optional[str]
+    """The account's profile page."""
+    is_private: bool
+    """Whether only its followers see its posts."""
+    is_verified: bool
+    """The blue check next to the name."""
+    avatar_url: Optional[str]
+    """The profile picture, 150 pixels wide (Instagram's default picture for an account without
+    one). Instagram signs the link, which stops opening a few days later.
+    """
+    avatar_id: Optional[str]
+    """Instagram's id of the profile picture: it changes with the picture; null for an account
+    without one.
+    """
+    has_default_avatar: bool
+    """Whether the account shows Instagram's default picture, no photo of its own."""
+    latest_story_at: Optional[str]
+    """When it last posted a story still shown (a story stays 24 hours), in UTC; null when none is."""
+    is_sample: bool
+    """Whether Instagram's answer says this list is a sample of the accounts the profile follows
+    rather than the whole list: false on every list seen (25/12).
+    """
+    relation: Optional[InstagramFollowingListRecordRelation]
+    """Your connected account's relation to the account, as Instagram tells it alongside the list;
+    null when Instagram did not say it.
+    """
+    source_url: Optional[str]
+    """The profile's page, whose list of accounts followed shows the account; null when the profile
+    was named by its id.
+    """
+    observed_at: str
+
+
 # -- instagram/posts/get
 
 
@@ -14251,36 +15035,84 @@ class InstagramPostsGetRecord(TypedDict):
 # -- instagram/posts/list
 
 
+InstagramPostsListOptionsTab = Literal["posts", "tagged", "reposts"]
+
+
 class _InstagramPostsListOptionsRequired(TypedDict):
     profile: str
     """The profile: its username, with or without the @ (nasa, @nasa), or its link on instagram.com
-    (https://www.instagram.com/nasa/). Not its display name. Examples: "nasa", "@nasa",
-    "https://www.instagram.com/nasa/".
+    (https://www.instagram.com/nasa/, or the link of one of its tabs). Not its display name.
+    Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
     """
 
 
 class InstagramPostsListOptions(_InstagramPostsListOptionsRequired, total=False):
     """The options of ``instagram/posts/list``."""
 
+    tab: InstagramPostsListOptionsTab
+    """The profile's tab: posts, its own posts (no account needed); tagged, the posts other
+    accounts tagged it in; reposts, the posts it reposted. tagged and reposts take a connected
+    Instagram account (`account`). Default: "posts".
+    """
+    account: str
+    """The connected Instagram account to read the tagged or reposts tab with, connected with POST
+    /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours). Required
+    with tab tagged or reposts, never taken in silence; the posts tab is read without one.
+    Examples: "acc_7Hq2Kd9mX4pL".
+    """
     cursor: str
-    """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile it was
-    given with (otherwise `invalid_cursor`). Leave it out to start at the profile's first posts.
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile and tab
+    it was given with (otherwise `invalid_cursor`). Leave it out to start at the tab's first
+    posts.
     """
 
 
 class InstagramPostsListRecordOwner(TypedDict):
-    """The account that posted it: the profile asked for, or another account whose post the profile
-    shares as its collaborator.
+    """The account that posted it: the profile asked for, or another account (a post the profile
+    shares as its collaborator, a post it is tagged in, a post it reposted).
     """
 
+    id: Optional[str]
+    """The account's id on Instagram (528817151), instagram/profiles/get's `id`; null on the posts
+    tab.
+    """
     graph_id: Optional[str]
     """The account's id in Meta's Graph API (17841401474538262), instagram/profiles/get's
-    `graph_id`.
+    `graph_id`; null on tagged and reposts, which do not say it.
     """
     username: Optional[str]
     """Its username, without the @."""
     url: Optional[str]
     """The account's profile page."""
+    name: Optional[str]
+    """Its display name; null on the posts tab."""
+    is_verified: Optional[bool]
+    """Whether it has a verified badge; null on the posts tab."""
+    avatar_url: Optional[str]
+    """Its profile picture, 150 pixels wide; null on the posts tab."""
+
+
+class InstagramPostsListRecordCoauthorsItem(TypedDict):
+    id: Optional[str]
+    """The account's id on Instagram."""
+    username: Optional[str]
+    url: Optional[str]
+    name: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+
+
+class InstagramPostsListRecordReader(TypedDict):
+    """What the connected account that read the tab has to do with the post, as Instagram tells it;
+    null on the posts tab.
+    """
+
+    follows_owner: Optional[bool]
+    """Whether it follows the post's owner."""
+    is_owner_favorite: Optional[bool]
+    """Whether it keeps the owner among its favorites, whose posts its feed shows first."""
+    can_reshare: Optional[bool]
+    """Whether it may share the post on."""
 
 
 class InstagramPostsListRecord(TypedDict):
@@ -14294,8 +15126,8 @@ class InstagramPostsListRecord(TypedDict):
     url: Optional[str]
     """The post's page on instagram.com, a reel's included."""
     position: int
-    """Its place in the profile's grid, the pages before included: 1 is the first post a visitor
-    sees.
+    """Its place in the profile's tab, the pages before included: 1 is the first post the tab
+    shows.
     """
     type: Optional[Literal["photo", "video", "carousel"]]
     """photo, video, or carousel (several photos and videos in one post)."""
@@ -14306,22 +15138,62 @@ class InstagramPostsListRecord(TypedDict):
     one.
     """
     alt_text: Optional[str]
-    """The image's alt text, in English: Instagram's own says who posted it, the day in words and
-    what it sees in the image (Photo by NASA on December 23, 2026. May be an image of eclipse
-    and text.); an author can write their own.
+    """The image's alt text: Instagram's own says who posted it, the day in words and what it sees
+    in the image (Photo by NASA on December 23, 2026. May be an image of eclipse and text.), in
+    English on the posts tab and in the connected account's language on tagged and reposts; an
+    author can write their own. Instagram writes none for many reels.
     """
     image_url: Optional[str]
-    """The post's image as the profile's grid shows it, 640 pixels wide: a video's cover, a
-    carousel's first image. Instagram signs the link, which stops opening a few days later.
+    """The post's image: on the posts tab as the profile's grid shows it, 640 pixels wide; on
+    tagged and reposts, Instagram's first and largest copy. A video's cover, a carousel's first
+    image. Instagram signs the link, which stops opening a few days later.
     """
     carousel_count: Optional[int]
     """How many photos and videos a carousel holds; null for a photo or a video."""
     owner: InstagramPostsListRecordOwner
-    """The account that posted it: the profile asked for, or another account whose post the profile
-    shares as its collaborator.
+    """The account that posted it: the profile asked for, or another account (a post the profile
+    shares as its collaborator, a post it is tagged in, a post it reposted).
+    """
+    width: Optional[int]
+    """The post's width as its author posted it, in pixels (a video's frame, a carousel's first
+    item); the copy at image_url can be smaller. Null on the posts tab.
+    """
+    height: Optional[int]
+    """The post's height as its author posted it, in pixels; null on the posts tab."""
+    video_duration_s: Optional[float]
+    """A video's length in seconds (38.638); null for a photo or a carousel, and on the posts tab."""
+    like_count: Optional[int]
+    """Its likes, as Instagram counts them; null when its author hides them (is_like_count_hidden),
+    and on the posts tab.
+    """
+    comment_count: Optional[int]
+    """Its comments, as Instagram counts them (instagram/comments/list gives the comments); null on
+    the posts tab.
+    """
+    view_count: Optional[int]
+    """Its views, which Instagram gives on some videos only (a long video's, not a reel's); null
+    otherwise, and on the posts tab.
+    """
+    is_like_count_hidden: Optional[bool]
+    """Whether its author hid its like and view counts from others; null on the posts tab."""
+    is_pinned_by_owner: Optional[bool]
+    """Whether its owner pinned it at the top of their own profile; null on the posts tab."""
+    ai_label: Optional[str]
+    """Instagram's label of a post made or edited with AI, in the connected account's language (AI
+    info); null without one, and on the posts tab.
+    """
+    coauthors: Optional[List[InstagramPostsListRecordCoauthorsItem]]
+    """The accounts that posted it together with its owner (a collaboration), in their order; empty
+    for most posts, null on the posts tab.
+    """
+    reader: Optional[InstagramPostsListRecordReader]
+    """What the connected account that read the tab has to do with the post, as Instagram tells it;
+    null on the posts tab.
     """
     source_url: str
-    """The profile's page, whose grid lists the post."""
+    """The profile's tab that lists the post (https://www.instagram.com/nasa/,
+    https://www.instagram.com/nasa/tagged/).
+    """
     observed_at: str
 
 
@@ -14507,6 +15379,83 @@ class InstagramProfilesGetRecord(TypedDict):
     observed_at: str
 
 
+# -- instagram/profiles/search
+
+
+class _InstagramProfilesSearchOptionsRequired(TypedDict):
+    query: str
+    """What you would type in Instagram's search box: a word, a few words, a person's or a brand's
+    name, or a username (coffee, new york pizza, Taylor Swift, nasa). Instagram matches it
+    against usernames and names. Examples: "coffee", "new york pizza", "Taylor Swift".
+    """
+
+
+class InstagramProfilesSearchOptions(_InstagramProfilesSearchOptionsRequired, total=False):
+    """The options of ``instagram/profiles/search``."""
+
+    account: str
+    """The connected Instagram account that searches (GET /v2/accounts): the accounts found follow
+    it. Left out, the platform takes the first of your Instagram accounts with a free slot.
+    Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class InstagramProfilesSearchRecordSocialContext(TypedDict):
+    """The line Instagram writes under the account in its results, as your connected account sees
+    it; null when it writes none (most accounts).
+    """
+
+    text: str
+    """The line, in the connected account's language, its numbers rounded as Instagram shows them:
+    "104M followers", "Followed by jane.doe".
+    """
+    type: Optional[str]
+    """What the line says: `followers`, the account's number of followers; `followed_by`, accounts
+    your connected account follows that follow it. Another kind, should Instagram write one, as
+    Instagram names it.
+    """
+
+
+class InstagramProfilesSearchRecord(TypedDict):
+    """A record of ``instagram/profiles/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    id: str
+    """The account's id on Instagram (528817151): it stays when the username changes;
+    instagram/profiles/get's `id`.
+    """
+    position: int
+    """Its place in Instagram's search results, 1 the first. Instagram ranks the accounts in one
+    list with results of other kinds that this operation does not give, so a place can be
+    skipped (1, 3, 4, 5, 6).
+    """
+    username: Optional[str]
+    """Its username, without the @, in lower case as Instagram writes it."""
+    name: Optional[str]
+    """The display name; null when the account has none."""
+    url: Optional[str]
+    """The account's profile page."""
+    is_verified: bool
+    """The blue check next to the name."""
+    avatar_url: Optional[str]
+    """The profile picture, 150 pixels wide (Instagram's default picture for an account without
+    one). Instagram signs the link, which stops opening a few days later.
+    """
+    avatar_hd_url: Optional[str]
+    """The same picture at the size Instagram keeps it, up to 1080 pixels wide. Signed as
+    `avatar_url`.
+    """
+    social_context: Optional[InstagramProfilesSearchRecordSocialContext]
+    """The line Instagram writes under the account in its results, as your connected account sees
+    it; null when it writes none (most accounts).
+    """
+    source_url: Optional[str]
+    """The account's profile page, where a person sees what the record says: Instagram's search box
+    has no address of its own.
+    """
+    observed_at: str
+
+
 # -- instagram/reels/list
 
 
@@ -14569,6 +15518,1065 @@ class InstagramReelsListRecord(TypedDict):
     """
     source_url: str
     """The profile's Reels tab, where the reel was read."""
+    observed_at: str
+
+
+# -- instagram/stories/get
+
+
+class _InstagramStoriesGetOptionsRequired(TypedDict):
+    story: str
+    """The story: its link (https://www.instagram.com/stories/natgeo/4061401767661897668/), a
+    highlight's story's share link
+    (https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047136196940100616_528817151,
+    Instagram's Share button or instagram/stories/list's `source_url`), or its id with its
+    owner's (4061401767661897668_787132), which names a current story. A story's id alone names
+    no account: refused. Examples:
+    "https://www.instagram.com/stories/natgeo/4061401767661897668/",
+    "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047136196940100616_528817151",
+    4061401767661897668787132.
+    """
+
+
+class InstagramStoriesGetOptions(_InstagramStoriesGetOptionsRequired, total=False):
+    """The options of ``instagram/stories/get``."""
+
+    account: str
+    """The connected Instagram account to read with (GET /v2/accounts). Left out, the platform
+    takes the first of your Instagram accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+
+
+class InstagramStoriesGetRecordImage(TypedDict):
+    """The photo, or a video's cover, at the largest size Instagram gives."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramStoriesGetRecordVideoStreamsItem(TypedDict):
+    kind: Optional[str]
+    """video or audio."""
+    quality: Optional[str]
+    """Instagram's label of a picture's quality (1080p); null for the sound."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """In bits per second."""
+    codec: Optional[str]
+    """vp09... or avc1... for the picture, mp4a... for the sound."""
+    url: Optional[str]
+
+
+class InstagramStoriesGetRecordVideo(TypedDict):
+    """The video, for a video story; null for a photo."""
+
+    url: Optional[str]
+    """The video as one MP4 file, with its sound."""
+    duration_s: Optional[float]
+    """Its length in seconds."""
+    has_audio: Optional[bool]
+    streams: List[InstagramStoriesGetRecordVideoStreamsItem]
+    """The same video in each of its qualities, the picture alone (up to 1080p), and its sound
+    apart, as Instagram streams it: the largest picture and the sound together make the best
+    copy.
+    """
+
+
+class InstagramStoriesGetRecordOwner(TypedDict):
+    """The account whose story it is."""
+
+    id: Optional[str]
+    """The account's id on Instagram (528817151), as instagram/profiles/get gives it."""
+    username: Optional[str]
+    url: Optional[str]
+    """Its profile's page."""
+    avatar_url: Optional[str]
+    """Its profile picture, 150 pixels wide."""
+    is_verified: bool
+    is_private: bool
+
+
+class InstagramStoriesGetRecordHighlight(TypedDict):
+    """The highlight the story is kept in, for a highlight's story; null for a current story."""
+
+    id: str
+    """The highlight's id (18418674406093901): `highlight` takes it."""
+    title: Optional[str]
+    """Its title under the circle, as its author wrote it."""
+    cover_url: Optional[str]
+    """Its cover, the picture in its circle, 150 pixels wide."""
+
+
+class InstagramStoriesGetRecordMentionsItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesGetRecordMentionsItem(TypedDict):
+    username: str
+    name: Optional[str]
+    """Its display name."""
+    url: str
+    position: Optional[InstagramStoriesGetRecordMentionsItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesGetRecordLinksItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesGetRecordLinksItem(TypedDict):
+    url: Optional[str]
+    position: Optional[InstagramStoriesGetRecordLinksItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesGetRecordSharedPostsItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesGetRecordSharedPostsItem(TypedDict):
+    id: str
+    """The post's id, as instagram/posts/get gives it."""
+    shortcode: str
+    url: str
+    """Its page: a reel's at /reel/, any other post's at /p/."""
+    is_reel: bool
+    position: Optional[InstagramStoriesGetRecordSharedPostsItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesGetRecordMusic(TypedDict):
+    """The story's music sticker; null without one. Its title and artist are null when the sticker
+    shows neither.
+    """
+
+    title: Optional[str]
+    artist: Optional[str]
+    is_muted: bool
+    """Whether Instagram plays the story without the music."""
+
+
+class InstagramStoriesGetRecordPlacesItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesGetRecordPlacesItem(TypedDict):
+    id: str
+    """The place's id on Instagram."""
+    url: str
+    """Its page on Instagram, with the posts tagged there."""
+    position: Optional[InstagramStoriesGetRecordPlacesItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesGetRecordStickersItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesGetRecordStickersItem(TypedDict):
+    type: Literal["question", "slider", "countdown"]
+    position: Optional[InstagramStoriesGetRecordStickersItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesGetRecordReader(TypedDict):
+    """What your connected account did with the story and may do, as Instagram tells it; null where
+    it says nothing.
+    """
+
+    follows_owner: Optional[bool]
+    """Whether your account follows its owner; null for a highlight's story."""
+    has_liked: Optional[bool]
+    can_reply: Optional[bool]
+    """Whether your account may answer it in a message."""
+    can_reshare: Optional[bool]
+
+
+class InstagramStoriesGetRecord(TypedDict):
+    """A record of ``instagram/stories/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["story"]
+    id: str
+    """The story's id on Instagram (4047132656930883177)."""
+    shortcode: Optional[str]
+    """Instagram's short code of the story (DgqTbV3P4Zp): its id in letters."""
+    position: int
+    """Its place among its reel's or its highlight's stories (3: the third)."""
+    type: Optional[Literal["photo", "video"]]
+    posted_at: Optional[str]
+    """When it was posted, in UTC."""
+    expires_at: Optional[str]
+    """When it leaves (or left) the profile's stories, in UTC: 24 hours after it was posted. A
+    story kept in a highlight stays there after it.
+    """
+    width: Optional[int]
+    """The story as it was posted, in pixels (1080 by 1920 for most)."""
+    height: Optional[int]
+    alt_text: Optional[str]
+    """The photo's description for screen readers, its author's or the one Instagram writes (Photo
+    by NASA on November 07, 2026. May be an image of text.), in your account's language; null
+    for most stories.
+    """
+    image: Optional[InstagramStoriesGetRecordImage]
+    """The photo, or a video's cover, at the largest size Instagram gives."""
+    video: Optional[InstagramStoriesGetRecordVideo]
+    """The video, for a video story; null for a photo."""
+    owner: InstagramStoriesGetRecordOwner
+    """The account whose story it is."""
+    highlight: Optional[InstagramStoriesGetRecordHighlight]
+    """The highlight the story is kept in, for a highlight's story; null for a current story."""
+    mentions: List[InstagramStoriesGetRecordMentionsItem]
+    """The accounts the story mentions, each with where its sticker sits; empty when it mentions
+    none.
+    """
+    links: List[InstagramStoriesGetRecordLinksItem]
+    """The story's link stickers: the address each leads to (https://nasa.gov/romanfirstimages) and
+    where it sits. The words on the button (NASA.GOV) are part of the story's picture.
+    """
+    shared_posts: List[InstagramStoriesGetRecordSharedPostsItem]
+    """The posts and reels the story shares (Watch the full reel), each with its id, shortcode and
+    page, and where it sits; empty for most stories.
+    """
+    music: Optional[InstagramStoriesGetRecordMusic]
+    """The story's music sticker; null without one. Its title and artist are null when the sticker
+    shows neither.
+    """
+    places: List[InstagramStoriesGetRecordPlacesItem]
+    """The places the story is tagged with, each with its id, its page on Instagram and where it
+    sits.
+    """
+    stickers: List[InstagramStoriesGetRecordStickersItem]
+    """The story's other stickers, by kind (question, slider, countdown) and where each sits: their
+    words are part of the story's picture.
+    """
+    ai_label: Optional[str]
+    """Instagram's label of the story about AI, in your account's language (AI info); null without
+    one.
+    """
+    is_paid_partnership: bool
+    """Whether its author marked it a paid partnership with a brand."""
+    is_edited: bool
+    """Whether its author edited it after posting it."""
+    reader: InstagramStoriesGetRecordReader
+    """What your connected account did with the story and may do, as Instagram tells it; null where
+    it says nothing.
+    """
+    source_url: Optional[str]
+    """The story's own page, which opens on it and which instagram/stories/get takes: a current
+    story's (https://www.instagram.com/stories/natgeo/4061401767661897668/), or a highlight's
+    story's share link
+    (https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047132656930883177_528817151).
+    """
+    observed_at: str
+
+
+# -- instagram/stories/list
+
+
+InstagramStoriesListOptionsType = Literal["current", "highlights"]
+
+
+class InstagramStoriesListOptions(TypedDict, total=False):
+    """The options of ``instagram/stories/list``."""
+
+    profile: str
+    """The profile whose stories you want: its username, with or without the @ (nasa, @nasa), its
+    link on instagram.com (https://www.instagram.com/nasa/ or its stories' link,
+    https://www.instagram.com/stories/nasa/), or its numeric id (528817151,
+    instagram/profiles/get's `id`). A number alone is read as the id; write a username made of
+    digits with its @. Not its display name. Give `profile` or `highlight`, not both. Examples:
+    "nasa", "@nasa", "https://www.instagram.com/nasa/".
+    """
+    type: InstagramStoriesListOptionsType
+    """Which of the profile's stories: `current`, those of the last 24 hours, in one call;
+    `highlights`, every story of every highlight under its bio, page after page (`next`). Goes
+    with `profile` only. Default: "current". Examples: "current", "highlights".
+    """
+    highlight: str
+    """One highlight, for its stories alone, in place of `profile` and `type`: its link
+    (https://www.instagram.com/stories/highlights/18418674406093901/) or its id
+    (18418674406093901, a story's `highlight.id`). Examples:
+    "https://www.instagram.com/stories/highlights/18418674406093901/", "18418674406093901".
+    """
+    account: str
+    """The connected Instagram account to read with (GET /v2/accounts). Left out, the platform
+    takes the first of your Instagram accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on in a profile's highlights, from `next` in an answer, as it is: opaque, and
+    only for the profile it was given with (otherwise `invalid_cursor`). Leave it out to start
+    at the first highlight.
+    """
+
+
+class InstagramStoriesListRecordImage(TypedDict):
+    """The photo, or a video's cover, at the largest size Instagram gives."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramStoriesListRecordVideoStreamsItem(TypedDict):
+    kind: Optional[str]
+    """video or audio."""
+    quality: Optional[str]
+    """Instagram's label of a picture's quality (1080p); null for the sound."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """In bits per second."""
+    codec: Optional[str]
+    """vp09... or avc1... for the picture, mp4a... for the sound."""
+    url: Optional[str]
+
+
+class InstagramStoriesListRecordVideo(TypedDict):
+    """The video, for a video story; null for a photo."""
+
+    url: Optional[str]
+    """The video as one MP4 file, with its sound."""
+    duration_s: Optional[float]
+    """Its length in seconds."""
+    has_audio: Optional[bool]
+    streams: List[InstagramStoriesListRecordVideoStreamsItem]
+    """The same video in each of its qualities, the picture alone (up to 1080p), and its sound
+    apart, as Instagram streams it: the largest picture and the sound together make the best
+    copy.
+    """
+
+
+class InstagramStoriesListRecordOwner(TypedDict):
+    """The account whose story it is."""
+
+    id: Optional[str]
+    """The account's id on Instagram (528817151), as instagram/profiles/get gives it."""
+    username: Optional[str]
+    url: Optional[str]
+    """Its profile's page."""
+    avatar_url: Optional[str]
+    """Its profile picture, 150 pixels wide."""
+    is_verified: bool
+    is_private: bool
+
+
+class InstagramStoriesListRecordHighlight(TypedDict):
+    """The highlight the story was read from (type highlights, or one highlight); null for a
+    profile's current stories.
+    """
+
+    id: str
+    """The highlight's id (18418674406093901): `highlight` takes it."""
+    title: Optional[str]
+    """Its title under the circle, as its author wrote it."""
+    cover_url: Optional[str]
+    """Its cover, the picture in its circle, 150 pixels wide."""
+
+
+class InstagramStoriesListRecordMentionsItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesListRecordMentionsItem(TypedDict):
+    username: str
+    name: Optional[str]
+    """Its display name."""
+    url: str
+    position: Optional[InstagramStoriesListRecordMentionsItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesListRecordLinksItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesListRecordLinksItem(TypedDict):
+    url: Optional[str]
+    position: Optional[InstagramStoriesListRecordLinksItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesListRecordSharedPostsItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesListRecordSharedPostsItem(TypedDict):
+    id: str
+    """The post's id, as instagram/posts/get gives it."""
+    shortcode: str
+    url: str
+    """Its page: a reel's at /reel/, any other post's at /p/."""
+    is_reel: bool
+    position: Optional[InstagramStoriesListRecordSharedPostsItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesListRecordMusic(TypedDict):
+    """The story's music sticker; null without one. Its title and artist are null when the sticker
+    shows neither.
+    """
+
+    title: Optional[str]
+    artist: Optional[str]
+    is_muted: bool
+    """Whether Instagram plays the story without the music."""
+
+
+class InstagramStoriesListRecordPlacesItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesListRecordPlacesItem(TypedDict):
+    id: str
+    """The place's id on Instagram."""
+    url: str
+    """Its page on Instagram, with the posts tagged there."""
+    position: Optional[InstagramStoriesListRecordPlacesItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesListRecordStickersItemPosition(TypedDict):
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+    x: Optional[float]
+    y: Optional[float]
+    width: Optional[float]
+    height: Optional[float]
+
+
+class InstagramStoriesListRecordStickersItem(TypedDict):
+    type: Literal["question", "slider", "countdown"]
+    position: Optional[InstagramStoriesListRecordStickersItemPosition]
+    """Where the sticker sits on the story: its center (x, y) and its size, each a fraction of the
+    story's width or height, from its top left corner; null when Instagram gives it no place (an
+    account named in the story's words).
+    """
+
+
+class InstagramStoriesListRecordReader(TypedDict):
+    """What your connected account did with the story and may do, as Instagram tells it; null where
+    it says nothing.
+    """
+
+    follows_owner: Optional[bool]
+    """Whether your account follows its owner; null for a highlight's stories."""
+    has_liked: Optional[bool]
+    can_reply: Optional[bool]
+    """Whether your account may answer it in a message."""
+    can_reshare: Optional[bool]
+
+
+class InstagramStoriesListRecord(TypedDict):
+    """A record of ``instagram/stories/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["story"]
+    id: str
+    """The story's id on Instagram (4047132656930883177)."""
+    shortcode: Optional[str]
+    """Instagram's short code of the story (DgqTbV3P4Zp): its id in letters."""
+    position: int
+    """Its place in the list, counted from the first story across pages."""
+    type: Optional[Literal["photo", "video"]]
+    posted_at: Optional[str]
+    """When it was posted, in UTC."""
+    expires_at: Optional[str]
+    """When it leaves (or left) the profile's stories, in UTC: 24 hours after it was posted. A
+    story kept in a highlight stays there after it.
+    """
+    width: Optional[int]
+    """The story as it was posted, in pixels (1080 by 1920 for most)."""
+    height: Optional[int]
+    alt_text: Optional[str]
+    """The photo's description for screen readers, its author's or the one Instagram writes (Photo
+    by NASA on November 07, 2026. May be an image of text.), in your account's language; null
+    for most stories.
+    """
+    image: Optional[InstagramStoriesListRecordImage]
+    """The photo, or a video's cover, at the largest size Instagram gives."""
+    video: Optional[InstagramStoriesListRecordVideo]
+    """The video, for a video story; null for a photo."""
+    owner: InstagramStoriesListRecordOwner
+    """The account whose story it is."""
+    highlight: Optional[InstagramStoriesListRecordHighlight]
+    """The highlight the story was read from (type highlights, or one highlight); null for a
+    profile's current stories.
+    """
+    mentions: List[InstagramStoriesListRecordMentionsItem]
+    """The accounts the story mentions, each with where its sticker sits; empty when it mentions
+    none.
+    """
+    links: List[InstagramStoriesListRecordLinksItem]
+    """The story's link stickers: the address each leads to (https://nasa.gov/romanfirstimages) and
+    where it sits. The words on the button (NASA.GOV) are part of the story's picture.
+    """
+    shared_posts: List[InstagramStoriesListRecordSharedPostsItem]
+    """The posts and reels the story shares (Watch the full reel), each with its id, shortcode and
+    page, and where it sits; empty for most stories.
+    """
+    music: Optional[InstagramStoriesListRecordMusic]
+    """The story's music sticker; null without one. Its title and artist are null when the sticker
+    shows neither.
+    """
+    places: List[InstagramStoriesListRecordPlacesItem]
+    """The places the story is tagged with, each with its id, its page on Instagram and where it
+    sits.
+    """
+    stickers: List[InstagramStoriesListRecordStickersItem]
+    """The story's other stickers, by kind (question, slider, countdown) and where each sits: their
+    words are part of the story's picture.
+    """
+    ai_label: Optional[str]
+    """Instagram's label of the story about AI, in your account's language (AI info); null without
+    one.
+    """
+    is_paid_partnership: bool
+    """Whether its author marked it a paid partnership with a brand."""
+    is_edited: bool
+    """Whether its author edited it after posting it."""
+    reader: InstagramStoriesListRecordReader
+    """What your connected account did with the story and may do, as Instagram tells it; null where
+    it says nothing.
+    """
+    source_url: Optional[str]
+    """The story's own page, which opens on it and which instagram/stories/get takes: a current
+    story's (https://www.instagram.com/stories/natgeo/4061401767661897668/), or a highlight's
+    story's share link
+    (https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047132656930883177_528817151).
+    """
+    observed_at: str
+
+
+# -- instagram/timeline/list
+
+
+InstagramTimelineListOptionsFeed = Literal["home", "reels"]
+
+
+class InstagramTimelineListOptions(TypedDict, total=False):
+    """The options of ``instagram/timeline/list``."""
+
+    feed: InstagramTimelineListOptionsFeed
+    """The feed read: home, the home page's posts, of the accounts your account follows and those
+    Instagram adds; reels, the Reels page's reels (instagram.com/reels/), which Instagram picks
+    for your account. Default: "home". Examples: "reels".
+    """
+    account: str
+    """The connected Instagram account whose feed is read (GET /v2/accounts). Left out, the
+    platform takes the first of your Instagram accounts with a free slot. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the feed it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the top of the feed.
+    """
+
+
+class InstagramTimelineListRecordOwner(TypedDict):
+    """The account that posted it."""
+
+    id: Optional[str]
+    """The account's id on Instagram (528817151), as instagram/profiles/get gives it."""
+    username: Optional[str]
+    name: Optional[str]
+    """Its display name."""
+    url: Optional[str]
+    """Its profile's page."""
+    is_verified: bool
+    avatar_url: Optional[str]
+    """Its profile picture, 150 pixels wide."""
+    is_private: bool
+
+
+class InstagramTimelineListRecordCoauthorsItem(TypedDict):
+    id: Optional[str]
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+
+
+class InstagramTimelineListRecordTaggedUsersItemPosition(TypedDict):
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+    x: float
+    y: float
+
+
+class InstagramTimelineListRecordTaggedUsersItem(TypedDict):
+    id: Optional[str]
+    """The account's id on Instagram."""
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+    position: Optional[InstagramTimelineListRecordTaggedUsersItemPosition]
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+
+class InstagramTimelineListRecordImage(TypedDict):
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramTimelineListRecordVideoStreamsItem(TypedDict):
+    kind: Optional[str]
+    """video or audio."""
+    quality: Optional[str]
+    """Instagram's label of a picture's quality (1080p); null for the sound."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """In bits per second."""
+    codec: Optional[str]
+    """vp09... for the picture, mp4a... for the sound."""
+    url: Optional[str]
+
+
+class InstagramTimelineListRecordVideo(TypedDict):
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+
+    url: Optional[str]
+    """The video as one MP4 file, with its sound."""
+    duration_s: Optional[float]
+    """Its length in seconds."""
+    has_audio: Optional[bool]
+    first_frame_url: Optional[str]
+    """Its first frame, as an image."""
+    streams: List[InstagramTimelineListRecordVideoStreamsItem]
+    """The same video in each of its qualities, the picture alone (up to 1080p), and its sound
+    apart, as Instagram streams it: the largest picture and the sound together make the best
+    copy.
+    """
+
+
+class InstagramTimelineListRecordAudioArtist(TypedDict):
+    """The account the sound belongs to."""
+
+    id: Optional[str]
+    username: Optional[str]
+    url: Optional[str]
+
+
+class InstagramTimelineListRecordAudio(TypedDict):
+    """A reel's own sound, as Instagram names it under the reel (Original audio); null for other
+    posts.
+    """
+
+    id: Optional[str]
+    """The sound's id on Instagram."""
+    title: Optional[str]
+    artist: Optional[InstagramTimelineListRecordAudioArtist]
+    """The account the sound belongs to."""
+    is_explicit: bool
+    is_muted: bool
+    """Whether Instagram plays the reel without its sound."""
+    is_trending: bool
+    """Whether Instagram marks the sound as trending in Reels."""
+
+
+class InstagramTimelineListRecordPlaceLocation(TypedDict):
+    """The place's point, as Instagram gives it."""
+
+    latitude: float
+    longitude: float
+
+
+class InstagramTimelineListRecordPlace(TypedDict):
+    """The place its author tagged it at (One World Trade Center); null without one, which is most
+    posts.
+    """
+
+    id: Optional[str]
+    """The place's id on Instagram."""
+    name: Optional[str]
+    location: Optional[InstagramTimelineListRecordPlaceLocation]
+    """The place's point, as Instagram gives it."""
+
+
+class InstagramTimelineListRecordCarouselItemsItemImage(TypedDict):
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class InstagramTimelineListRecordCarouselItemsItemVideoStreamsItem(TypedDict):
+    kind: Optional[str]
+    """video or audio."""
+    quality: Optional[str]
+    """Instagram's label of a picture's quality (1080p); null for the sound."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """In bits per second."""
+    codec: Optional[str]
+    """vp09... for the picture, mp4a... for the sound."""
+    url: Optional[str]
+
+
+class InstagramTimelineListRecordCarouselItemsItemVideo(TypedDict):
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+
+    url: Optional[str]
+    """The video as one MP4 file, with its sound."""
+    duration_s: Optional[float]
+    """Its length in seconds."""
+    has_audio: Optional[bool]
+    first_frame_url: Optional[str]
+    """Its first frame, as an image."""
+    streams: List[InstagramTimelineListRecordCarouselItemsItemVideoStreamsItem]
+    """The same video in each of its qualities, the picture alone (up to 1080p), and its sound
+    apart, as Instagram streams it: the largest picture and the sound together make the best
+    copy.
+    """
+
+
+class InstagramTimelineListRecordCarouselItemsItemTaggedUsersItemPosition(TypedDict):
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+    x: float
+    y: float
+
+
+class InstagramTimelineListRecordCarouselItemsItemTaggedUsersItem(TypedDict):
+    id: Optional[str]
+    """The account's id on Instagram."""
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    is_verified: bool
+    avatar_url: Optional[str]
+    position: Optional[InstagramTimelineListRecordCarouselItemsItemTaggedUsersItemPosition]
+    """Where the tag sits on the image, from its top left corner, each from 0 to 1; 0 and 0 on a
+    video.
+    """
+
+
+class InstagramTimelineListRecordCarouselItemsItem(TypedDict):
+    id: Optional[str]
+    shortcode: Optional[str]
+    """The item's own shortcode."""
+    type: Optional[Literal["photo", "video"]]
+    caption: Optional[str]
+    """The item's own caption, when its author gave it one."""
+    alt_text: Optional[str]
+    image: Optional[InstagramTimelineListRecordCarouselItemsItemImage]
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+    video: Optional[InstagramTimelineListRecordCarouselItemsItemVideo]
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+    tagged_users: List[InstagramTimelineListRecordCarouselItemsItemTaggedUsersItem]
+
+
+class InstagramTimelineListRecordMusic(TypedDict):
+    """The song a reel is set to, from Instagram's music library, as Instagram names it under the
+    reel (Doechii, SZA · Persuasive); null for a reel with its own sound (`audio`) and for other
+    posts.
+    """
+
+    id: Optional[str]
+    """The song's id on Instagram."""
+    title: Optional[str]
+    artist: Optional[str]
+    """Its artists, as Instagram names them (Doechii, SZA)."""
+    is_explicit: bool
+    is_muted: bool
+    """Whether Instagram plays the reel without its sound."""
+    is_trending: bool
+    """Whether Instagram marks the song as trending in Reels."""
+    cover_url: Optional[str]
+    """The song's cover art, small (168 by 128 pixels)."""
+
+
+class InstagramTimelineListRecordRepostedByItem(TypedDict):
+    id: Optional[str]
+    username: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    avatar_url: Optional[str]
+    note: Optional[str]
+    """The words the account added to its repost; null without any."""
+
+
+class InstagramTimelineListRecordLikedByUsersItem(TypedDict):
+    id: Optional[str]
+    username: str
+    url: str
+    avatar_url: Optional[str]
+
+
+class InstagramTimelineListRecordLikedBy(TypedDict):
+    """The accounts Instagram names under the post as having liked it (Liked by ... and others),
+    and the like count it gives beside them; null when it names none.
+    """
+
+    users: List[InstagramTimelineListRecordLikedByUsersItem]
+    count: Optional[int]
+
+
+class InstagramTimelineListRecordReader(TypedDict):
+    """What your connected account did with the post and may do, as Instagram tells it; null where
+    it says nothing.
+    """
+
+    follows_owner: Optional[bool]
+    """Whether your account follows its author."""
+    is_owner_favorite: Optional[bool]
+    """Whether your account has its author among its Favorites."""
+    has_seen: Optional[bool]
+    """Whether Instagram counts it as already seen by your account."""
+    has_liked: Optional[bool]
+    has_saved: Optional[bool]
+    can_comment: Optional[bool]
+    can_reshare: Optional[bool]
+
+
+class InstagramTimelineListRecordAd(TypedDict):
+    """For an ad Instagram placed in the feed, the ad (the post is its advertiser's); null for any
+    other post.
+    """
+
+    id: Optional[str]
+    """The ad's id at Meta."""
+    title: Optional[str]
+    """The ad's title as Instagram gives it, often its advertiser's name."""
+    label: Optional[str]
+    """Instagram's label of it, in your account's language (Sponsored)."""
+    link: Optional[str]
+    """Where its button leads, through Instagram."""
+    link_text: Optional[str]
+    """Its button's words, in your account's language (Shop now)."""
+
+
+class InstagramTimelineListRecord(TypedDict):
+    """A record of ``instagram/timeline/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """The post's id on Instagram (4047129633062088525): the number its shortcode stands for."""
+    shortcode: str
+    """The letters of its link after /p/ or /reel/ (DgqSvVqn29N)."""
+    url: str
+    """The post's page: a reel's at /reel/, any other post's at /p/."""
+    type: Optional[Literal["photo", "video", "carousel"]]
+    """photo, video (a reel too) or carousel: several photos or videos in one post, each in
+    carousel_items.
+    """
+    is_reel: bool
+    """Whether it is a reel: a video Instagram shows in Reels, its page at /reel/."""
+    caption: Optional[str]
+    """The caption, as its author wrote it, line breaks kept; null without one."""
+    is_caption_edited: bool
+    """Whether its author edited the caption after posting it."""
+    posted_at: Optional[str]
+    """When it was posted, in UTC."""
+    like_count: Optional[int]
+    comment_count: Optional[int]
+    """Its comments, as Instagram counts them; instagram/comments/list gives the comments."""
+    is_like_count_hidden: bool
+    """Whether its author hid its like and view counts from others."""
+    owner: Optional[InstagramTimelineListRecordOwner]
+    """The account that posted it."""
+    coauthors: List[InstagramTimelineListRecordCoauthorsItem]
+    """The accounts that posted it together with the owner (a collaboration), in their order; empty
+    for most posts.
+    """
+    tagged_users: List[InstagramTimelineListRecordTaggedUsersItem]
+    """The accounts tagged on it; on a carousel, those of all its photos and videos together (each
+    item's own are in carousel_items).
+    """
+    alt_text: Optional[str]
+    """The image's description for screen readers, its author's or the one Instagram writes (Photo
+    by NASA on December 07, 2026. May be an image of text.); a carousel's is its first item's.
+    """
+    image: Optional[InstagramTimelineListRecordImage]
+    """The image at the size it was posted, a video's cover; a carousel's is its first item's."""
+    video: Optional[InstagramTimelineListRecordVideo]
+    """The video, for a video or a reel; null for a photo and a carousel (its videos are in
+    carousel_items).
+    """
+    audio: Optional[InstagramTimelineListRecordAudio]
+    """A reel's own sound, as Instagram names it under the reel (Original audio); null for other
+    posts.
+    """
+    place: Optional[InstagramTimelineListRecordPlace]
+    """The place its author tagged it at (One World Trade Center); null without one, which is most
+    posts.
+    """
+    carousel_items: List[InstagramTimelineListRecordCarouselItemsItem]
+    """The photos and videos of a carousel, in their order; empty for any other post."""
+    related_topics: List[str]
+    """The topics Instagram relates to the post, as it names them (supermoon)."""
+    ai_label: Optional[str]
+    """Instagram's label of the post about AI, in its words (AI-generated profile); null without
+    one.
+    """
+    position: int
+    """Its place in the feed, counted from the top across pages."""
+    view_count: Optional[int]
+    """A video's views as Instagram counts them; null when it gives none (a photo)."""
+    reshare_count: Optional[int]
+    """How many times it was shared, as Instagram counts it."""
+    repost_count: Optional[int]
+    """How many accounts reposted it."""
+    facebook_like_count: Optional[int]
+    """Its likes on Facebook, for a post its author also shares there; null otherwise."""
+    facebook_comment_count: Optional[int]
+    """Its comments on Facebook, for a post its author also shares there; null otherwise."""
+    is_paid_partnership: bool
+    """Whether its author marked it a paid partnership with a brand."""
+    is_share_count_hidden: bool
+    """Whether its author hid how many times it was shared: `reshare_count` is then null."""
+    is_trial: bool
+    """Whether it is a trial reel: its author is trying it out on accounts that do not follow them,
+    before showing it to their followers, as Instagram's trial reels let them.
+    """
+    music: Optional[InstagramTimelineListRecordMusic]
+    """The song a reel is set to, from Instagram's music library, as Instagram names it under the
+    reel (Doechii, SZA · Persuasive); null for a reel with its own sound (`audio`) and for other
+    posts.
+    """
+    reposted_by: List[InstagramTimelineListRecordRepostedByItem]
+    """The accounts the feed names above the post as having reposted it (Reposted by ...), often
+    why it is in the feed; empty when it names none.
+    """
+    liked_by: Optional[InstagramTimelineListRecordLikedBy]
+    """The accounts Instagram names under the post as having liked it (Liked by ... and others),
+    and the like count it gives beside them; null when it names none.
+    """
+    reader: InstagramTimelineListRecordReader
+    """What your connected account did with the post and may do, as Instagram tells it; null where
+    it says nothing.
+    """
+    ad: Optional[InstagramTimelineListRecordAd]
+    """For an ad Instagram placed in the feed, the ad (the post is its advertiser's); null for any
+    other post.
+    """
+    source_url: str
+    """Where the feed was read: the home page (https://www.instagram.com/), or the Reels page
+    (https://www.instagram.com/reels/).
+    """
     observed_at: str
 
 
@@ -19660,16 +21668,20 @@ class LinkedinProfilesGetRecordHighlightsItem(TypedDict):
 
 class LinkedinProfilesGetRecordFeaturedItem(TypedDict):
     kind: str
-    """What it is, in the account's language: Post."""
+    """What it is, in the account's language: Post, Article."""
     url: str
     """Its page on LinkedIn."""
     text: Optional[str]
     """Its text, as the card shows it."""
     image_url: Optional[str]
     title: Optional[str]
-    """The title of the link it shares."""
+    """An article's title, or the title of the link a post shares: My annual letter: Building the
+    frontier ecosystem.
+    """
     subtitle: Optional[str]
-    """The site of the link it shares."""
+    """The line under that title: the site of the link (careers.loreal.com), the author of the
+    article (Satya Nadella on LinkedIn • 4 min read).
+    """
     counts: Optional[str]
     """Its reactions, comments and reposts, as the card writes them: 24 · 1 repost."""
 
@@ -19753,6 +21765,12 @@ class LinkedinProfilesGetRecordEducationItem(TypedDict):
     school: LinkedinProfilesGetRecordEducationItemSchool
     degree: Optional[str]
     """The degree and the field, as they wrote them: Master's degree, Journalism."""
+    dates: Optional[str]
+    """As the page writes them: 1994 – 1996, Sep 2015 - Jun 2019; null where it shows none."""
+    started_on: Optional[str]
+    """The start, as year (1994) or year-month (2015-09), as precise as the page writes it."""
+    ended_on: Optional[str]
+    """The end, as year or year-month; null where the page writes none."""
 
 
 class LinkedinProfilesGetRecordCertificationsItemIssuer(TypedDict):
@@ -28333,6 +30351,554 @@ class StackoverflowQuestionsSearchRecord(TypedDict):
     """The question's own comments."""
     source_url: str
     """The API call the question was read from."""
+    observed_at: str
+
+
+# -- tiktok/comments/list
+
+
+class _TiktokCommentsListOptionsRequired(TypedDict):
+    video: str
+    """The video: its link on tiktok.com (https://www.tiktok.com/@nba/video/7723807541406338335, a
+    photo post's /photo/ link, the share link m.tiktok.com/v/<id>.html, with or without a query
+    string) or its id, the 19 digits after /video/. A short link (vm.tiktok.com/...) is not
+    read: open it and pass the address it leads to. Examples:
+    "https://www.tiktok.com/@nba/video/7723807541406338335", "7702956518437702942".
+    """
+
+
+class TiktokCommentsListOptions(_TiktokCommentsListOptionsRequired, total=False):
+    """The options of ``tiktok/comments/list``."""
+
+    comment: str
+    """A comment of the video, to list its replies instead of the video's comments: its id (`id` of
+    a record, 19 digits) or the link TikTok shares it by (with `share_comment_id=`). A comment
+    without replies, or that does not exist, answers an empty page. Examples:
+    "7702957229883933453".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the video and
+    comment it was given with (otherwise `invalid_cursor`). Leave it out to start at the first
+    page.
+    """
+
+
+class TiktokCommentsListRecordIds(TypedDict):
+    comment_id: str
+    video_id: str
+    """The video the comment is under."""
+    parent_id: Optional[str]
+    """A reply's comment, the one whose replies it is among; null for a comment."""
+    author_id: Optional[str]
+    """The author's account id (`author.id`)."""
+
+
+class TiktokCommentsListRecordReplyTo(TypedDict):
+    """The reply a reply answers, when it answers another reply of the thread rather than the
+    comment itself; null otherwise.
+    """
+
+    id: str
+    """The reply answered, its id."""
+    user_id: Optional[str]
+    """Its author's account id."""
+    username: Optional[str]
+    """Its author's username, without the @."""
+    nickname: Optional[str]
+    """Its author's nickname, as the reply shows it (@Abdul)."""
+
+
+class TiktokCommentsListRecordMentionsItem(TypedDict):
+    user_id: str
+    """The account's id."""
+    sec_uid: Optional[str]
+    """The account's other id, the one TikTok's links take (MS4wLjABAAAA...)."""
+    text: Optional[str]
+    """The mention as it reads in the text (@Jane Doe)."""
+
+
+class TiktokCommentsListRecordImagesItem(TypedDict):
+    url: str
+    """The image as TikTok serves it: a signed address, good for some days."""
+    width: Optional[int]
+    height: Optional[int]
+
+
+class TiktokCommentsListRecordSticker(TypedDict):
+    """The sticker the comment holds, alone or under its text; null for none."""
+
+    id: str
+    """TikTok's id for the sticker: the same sticker has it under every comment."""
+    url: Optional[str]
+    """The sticker, an animated WebP, as TikTok serves it."""
+    width: Optional[int]
+    height: Optional[int]
+
+
+class TiktokCommentsListRecordAuthor(TypedDict):
+    """Who wrote it."""
+
+    id: Optional[str]
+    """The account's id on TikTok: it stays when the username changes."""
+    username: Optional[str]
+    """Its username, without the @ (its address on tiktok.com)."""
+    nickname: Optional[str]
+    """The name it shows, which the comment is signed with."""
+    sec_uid: Optional[str]
+    """The account's other id, the one TikTok's links take (MS4wLjABAAAA...)."""
+    url: Optional[str]
+    """Its profile's page."""
+    avatar_url: Optional[str]
+    """Its profile picture, 100 pixels wide."""
+    is_verified: bool
+    """The blue check next to its name, a person's or a business's."""
+
+
+class TiktokCommentsListRecord(TypedDict):
+    """A record of ``tiktok/comments/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["comment"]
+    """The kind of record: a comment under a TikTok video, or a reply to one."""
+    id: str
+    """The comment's id on TikTok (7723813208771609366)."""
+    ids: TiktokCommentsListRecordIds
+    url: str
+    """The video's page, where the comment is read."""
+    position: int
+    """Its place in the list, from 1, page after page."""
+    is_reply: bool
+    """A reply to a comment (`comment` given), not a comment of the video."""
+    reply_to: Optional[TiktokCommentsListRecordReplyTo]
+    """The reply a reply answers, when it answers another reply of the thread rather than the
+    comment itself; null otherwise.
+    """
+    text: Optional[str]
+    """The comment as its author wrote it, emoji, @mentions and line breaks included, TikTok's own
+    emoji written as their name in brackets ([Heartwarming]); null for a sticker alone.
+    """
+    language: Optional[str]
+    """Its language as TikTok detects it, an ISO 639-1 code (en, fr); null when TikTok cannot tell
+    (emoji alone). A guess of TikTok's: a short comment may be given another language than its
+    own.
+    """
+    created_at: Optional[str]
+    """When it was written, in UTC, to the second."""
+    like_count: Optional[int]
+    """How many people liked it."""
+    reply_count: Optional[int]
+    """How many replies it has, as TikTok counts them (a few may not be listed: 7 for 8 on one
+    thread); null for a reply, TikTok listing a thread's replies one after another.
+    """
+    is_by_creator: bool
+    """Written by the video's own creator (TikTok's "Creator" label)."""
+    mentions: List[TiktokCommentsListRecordMentionsItem]
+    """The accounts the comment mentions (@ and their nickname), in order; empty for none."""
+    images: List[TiktokCommentsListRecordImagesItem]
+    """The pictures the comment is posted with, at their full size; empty for none."""
+    sticker: Optional[TiktokCommentsListRecordSticker]
+    """The sticker the comment holds, alone or under its text; null for none."""
+    author: Optional[TiktokCommentsListRecordAuthor]
+    """Who wrote it."""
+    source_url: str
+    """The video's page, where the comment was read."""
+    observed_at: str
+
+
+# -- tiktok/profiles/get
+
+
+class TiktokProfilesGetOptions(TypedDict):
+    """The options of ``tiktok/profiles/get``."""
+
+    profile: str
+    """The profile: its username, with or without the @ (nba, @nba), its link on tiktok.com
+    (https://www.tiktok.com/@nba), or its numeric id (134941634731003904). Not its display name.
+    Examples: "nba", "@nba", "https://www.tiktok.com/@nba".
+    """
+
+
+class TiktokProfilesGetRecordIds(TypedDict):
+    user_id: str
+    """The id again."""
+    sec_uid: Optional[str]
+    """TikTok's other id for the account (MS4wLjABAAAA...), the one TikTok's own links and tools
+    name.
+    """
+
+
+class TiktokProfilesGetRecord(TypedDict):
+    """A record of ``tiktok/profiles/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["profile"]
+    id: str
+    """The account's id on TikTok (134941634731003904): it stays when the username changes."""
+    ids: TiktokProfilesGetRecordIds
+    username: Optional[str]
+    """Its username, without the @ (nba)."""
+    name: Optional[str]
+    """The display name (NBA)."""
+    url: Optional[str]
+    """The profile's page."""
+    bio: Optional[str]
+    """The bio, as the account wrote it, its line breaks kept; null without one."""
+    bio_link: Optional[str]
+    """The link under the bio, as TikTok writes it (www.apple.com); null without one."""
+    is_verified: bool
+    """The blue check next to the name."""
+    is_private: bool
+    """Whether only the followers it accepts see its videos."""
+    is_organization: bool
+    """Whether TikTok says the account is an organization (a league, a brand)."""
+    is_business_account: bool
+    """Whether the account is a business account on TikTok."""
+    business_category: Optional[str]
+    """A business account's category, as TikTok names it (Others); null for another account."""
+    is_seller: bool
+    """Whether the account sells on TikTok Shop."""
+    language: Optional[str]
+    """The account's language on TikTok (ISO 639-1: en, es)."""
+    created_at: Optional[str]
+    """When the account was created, in UTC."""
+    name_changed_at: Optional[str]
+    """When the display name last changed, in UTC; null when TikTok gives no date (never changed,
+    or long ago).
+    """
+    avatar_url: Optional[str]
+    """The profile picture, 1080 pixels wide."""
+    follower_count: Optional[int]
+    """Its followers, to the unit (the page shows 27.7M; this says 27675966)."""
+    following_count: Optional[int]
+    """The accounts it follows."""
+    like_count: Optional[int]
+    """The likes its videos have, all together, to the unit."""
+    video_count: Optional[int]
+    """Its videos and photo posts."""
+    friend_count: Optional[int]
+    """The accounts it follows that follow it back."""
+    has_story: bool
+    """Whether it has a story up as the call reads it (a ring around its picture)."""
+    has_playlists: bool
+    """Whether its profile has a Playlists tab."""
+    has_questions: bool
+    """Whether its profile has a Questions tab (its followers ask, it answers)."""
+    source_url: str
+    """The profile's page on tiktok.com."""
+    observed_at: str
+
+
+# -- tiktok/transcripts/get
+
+
+class TiktokTranscriptsGetOptions(TypedDict):
+    """The options of ``tiktok/transcripts/get``."""
+
+    video: str
+    """The video: its link on tiktok.com (https://www.tiktok.com/@nba/video/7723807541406338335), a
+    short link (https://vm.tiktok.com/ZMabc123/, https://www.tiktok.com/t/ZP8FQQfWs/), or its id
+    alone (7723807541406338335). Examples:
+    "https://www.tiktok.com/@nba/video/7723807541406338335", "7705478059608034582".
+    """
+
+
+class TiktokTranscriptsGetRecordIds(TypedDict):
+    video_id: str
+    author_id: Optional[str]
+    """Its author's id, as tiktok/profiles/get's `id`."""
+
+
+class TiktokTranscriptsGetRecordAuthor(TypedDict):
+    """The account that posted the video."""
+
+    id: Optional[str]
+    username: Optional[str]
+    """Without the @ (nba)."""
+    name: Optional[str]
+    """The display name."""
+    url: Optional[str]
+    """Its profile."""
+
+
+class TiktokTranscriptsGetRecordSegmentsItem(TypedDict):
+    start_ms: int
+    """When it is said, in milliseconds from the start of the video."""
+    end_ms: int
+    """When it ends."""
+    text: str
+    """The line, as the captions write it, its own line breaks kept."""
+
+
+class TiktokTranscriptsGetRecord(TypedDict):
+    """A record of ``tiktok/transcripts/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["transcript"]
+    id: str
+    """The video's id on TikTok (7723807541406338335)."""
+    ids: TiktokTranscriptsGetRecordIds
+    url: str
+    """The video's page."""
+    author: TiktokTranscriptsGetRecordAuthor
+    """The account that posted the video."""
+    language: Optional[str]
+    """The transcript's language, the video's own (ISO 639-1: en, es)."""
+    is_auto_generated: bool
+    """Made by TikTok from the video's speech, not written by its creator."""
+    segments: List[TiktokTranscriptsGetRecordSegmentsItem]
+    """The lines of the transcript, in order."""
+    text: str
+    """The whole transcript, its lines apart."""
+    source_url: str
+    """The video's page on tiktok.com."""
+    observed_at: str
+
+
+# -- tiktok/videos/get
+
+
+class TiktokVideosGetOptions(TypedDict):
+    """The options of ``tiktok/videos/get``."""
+
+    video: str
+    """The video or photo post: its link on tiktok.com
+    (https://www.tiktok.com/@nba/video/7723807541406338335, or
+    https://www.tiktok.com/@user/photo/<id>), a short link (https://vm.tiktok.com/ZMabc123/,
+    https://www.tiktok.com/t/ZP8FQQfWs/), or its id alone (7723807541406338335). Examples:
+    "https://www.tiktok.com/@nba/video/7723807541406338335", "7723807541406338335",
+    "https://www.tiktok.com/t/ZP8FQQfWs/".
+    """
+
+
+class TiktokVideosGetRecordIds(TypedDict):
+    video_id: str
+    """The id again."""
+    author_id: Optional[str]
+    """Its author's id, as tiktok/profiles/get's `id`."""
+    author_sec_uid: Optional[str]
+    """Its author's other id (MS4wLjABAAAA...)."""
+    music_id: Optional[str]
+    """Its sound's id."""
+
+
+class TiktokVideosGetRecordHashtagsItem(TypedDict):
+    id: Optional[str]
+    name: str
+    """The hashtag without its # (NBA)."""
+    description: Optional[str]
+    """The hashtag's own description on TikTok, when it has one."""
+    image_url: Optional[str]
+    """The hashtag's picture, when it has one."""
+
+
+class TiktokVideosGetRecordMentionsItem(TypedDict):
+    id: Optional[str]
+    sec_uid: Optional[str]
+    username: Optional[str]
+    """Without the @."""
+    video_id: Optional[str]
+    """The account's video this one answers, for a stitch or a duet (#stitch with @Xen); null
+    otherwise.
+    """
+
+
+class TiktokVideosGetRecordAuthor(TypedDict):
+    """The account that posted it, as the video shows it."""
+
+    id: Optional[str]
+    sec_uid: Optional[str]
+    username: Optional[str]
+    """Without the @."""
+    name: Optional[str]
+    """The display name."""
+    url: Optional[str]
+    """The author's profile."""
+    bio: Optional[str]
+    is_verified: bool
+    is_private: bool
+    avatar_url: Optional[str]
+    """The profile picture, 1080 pixels wide."""
+    created_at: Optional[str]
+    """When the account was created, in UTC."""
+    follower_count: Optional[int]
+    """Rounded as the page shows it (27.7M is 27700000): tiktok/profiles/get gives it to the unit."""
+    following_count: Optional[int]
+    like_count: Optional[int]
+    """The likes all its videos have, rounded as follower_count."""
+    video_count: Optional[int]
+    """Rounded as follower_count."""
+    liked_video_count: Optional[int]
+    """The videos the author liked, rounded as follower_count."""
+
+
+class TiktokVideosGetRecordMusic(TypedDict):
+    """The sound it plays over: its own (original sound) or a song."""
+
+    id: Optional[str]
+    title: Optional[str]
+    """As TikTok names it (original sound, or the song)."""
+    author_name: Optional[str]
+    """Who made it: the video author for an original sound, else the artist."""
+    is_original: bool
+    """Whether it is the sound a video was filmed with, not a song from the library."""
+    duration_seconds: Optional[float]
+    """Its length, in seconds, to the millisecond."""
+    is_copyrighted: bool
+    cover_url: Optional[str]
+    """The sound's cover."""
+    play_url: Optional[str]
+    """The sound itself, an audio file anyone can open while the address lasts (a day or two)."""
+
+
+class TiktokVideosGetRecordImagesItem(TypedDict):
+    url: Optional[str]
+    width: Optional[int]
+    height: Optional[int]
+
+
+class TiktokVideosGetRecordEffectsItem(TypedDict):
+    id: Optional[str]
+    name: Optional[str]
+
+
+class TiktokVideosGetRecordAnchorsItem(TypedDict):
+    id: Optional[str]
+    keyword: Optional[str]
+    """What the link says (Green Screen)."""
+    description: Optional[str]
+    """Its kind, as TikTok says it (Effects)."""
+    url: Optional[str]
+    """Where it leads."""
+    icon_url: Optional[str]
+
+
+class TiktokVideosGetRecordRenditionsItem(TypedDict):
+    name: Optional[str]
+    """TikTok's name for the quality (normal_720_0)."""
+    codec: Optional[str]
+    """h264, h265_hvc1..."""
+    format: Optional[str]
+    """mp4."""
+    width: Optional[int]
+    height: Optional[int]
+    bitrate: Optional[int]
+    """Bits per second."""
+    fps: Optional[int]
+    """Frames per second."""
+    size_bytes: Optional[int]
+
+
+class TiktokVideosGetRecordCaptionsItem(TypedDict):
+    language_tag: Optional[str]
+    """The file's language, as TikTok tags it (eng-US, spa-ES)."""
+    format: Optional[str]
+    """webvtt, or creator_caption for the file its creator wrote."""
+    source: Optional[str]
+    """Who made it: auto_generated (TikTok, from the video's speech), machine_translated (TikTok's
+    translation) or creator (its author wrote it).
+    """
+    size_bytes: Optional[int]
+    url: Optional[str]
+    """The file, which anyone can open while the address lasts."""
+    expires_at: Optional[str]
+    """Until when the address opens, in UTC."""
+
+
+class TiktokVideosGetRecord(TypedDict):
+    """A record of ``tiktok/videos/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["video"]
+    id: str
+    """The video's id on TikTok (7723807541406338335)."""
+    ids: TiktokVideosGetRecordIds
+    type: Literal["video", "photo"]
+    """video, or photo for a photo post (images shown one after another, over a sound)."""
+    url: Optional[str]
+    """The video's page (/video/), or the photo post's (/photo/)."""
+    title: Optional[str]
+    """A photo post's title, above its description; null for a video, which has none."""
+    description: Optional[str]
+    """The description (the caption under the video), its hashtags and mentions in it, its line
+    breaks kept.
+    """
+    language: Optional[str]
+    """The description's language, as TikTok reads it (ISO 639-1: en, es)."""
+    created_at: Optional[str]
+    """When it was posted, in UTC."""
+    duration_seconds: Optional[int]
+    """The video's length, in seconds; null for a photo post."""
+    width: Optional[int]
+    """The video's width in pixels, as it plays; null for a photo post."""
+    height: Optional[int]
+    resolution: Optional[str]
+    """The quality it plays at by default (540p, 720p); null for a photo post."""
+    view_count: Optional[int]
+    """Its views. TikTok gives them rounded above 10,000 as the page shows them (35.8K is 35800)."""
+    like_count: Optional[int]
+    """Its likes, rounded as the views above 10,000."""
+    comment_count: Optional[int]
+    """Its comments, to the unit."""
+    share_count: Optional[int]
+    """Its shares, rounded as the views above 10,000."""
+    save_count: Optional[int]
+    """How many saved it to their favorites, to the unit."""
+    repost_count: Optional[int]
+    """How many reposted it to their followers."""
+    hashtags: List[TiktokVideosGetRecordHashtagsItem]
+    """Its hashtags, in their order, each once."""
+    mentions: List[TiktokVideosGetRecordMentionsItem]
+    """The accounts its description names (@xen.taylor), in their order."""
+    author: TiktokVideosGetRecordAuthor
+    """The account that posted it, as the video shows it."""
+    music: Optional[TiktokVideosGetRecordMusic]
+    """The sound it plays over: its own (original sound) or a song."""
+    cover_url: Optional[str]
+    """The cover as the feed shows it."""
+    cover_original_url: Optional[str]
+    """The cover at its full size, without the watermark."""
+    animated_cover_url: Optional[str]
+    """The moving cover (an animated image); null for a photo post."""
+    images: List[TiktokVideosGetRecordImagesItem]
+    """A photo post's images, in their order; empty for a video."""
+    country: Optional[str]
+    """The country it was posted from, as TikTok records it (ISO 3166-1 alpha-2: US)."""
+    categories: List[str]
+    """TikTok's categories for it, narrowest first (Traditional Sports, Sports, Sport & Outdoor);
+    empty when TikTok gives none.
+    """
+    related_searches: List[str]
+    """The searches TikTok suggests under it, in its order."""
+    on_screen_text: List[str]
+    """The text the author put over the video, as written."""
+    effects: List[TiktokVideosGetRecordEffectsItem]
+    """The effects used in it (Green Screen)."""
+    anchors: List[TiktokVideosGetRecordAnchorsItem]
+    """The links shown above its description (a CapCut template, an effect, a place)."""
+    is_ad: bool
+    """Whether TikTok shows it as an ad."""
+    is_ad_authorized: bool
+    """Whether its author lets brands run it as an ad."""
+    is_ai_generated: bool
+    """Whether it carries the label of content made with AI."""
+    is_duet_allowed: Optional[bool]
+    """Whether others may duet it; null for a photo post."""
+    is_stitch_allowed: Optional[bool]
+    """Whether others may stitch it; null for a photo post."""
+    is_share_allowed: Optional[bool]
+    is_repost_allowed: Optional[bool]
+    renditions: List[TiktokVideosGetRecordRenditionsItem]
+    """The files TikTok plays it from, one per quality: their size, codec and bitrate, without
+    their addresses.
+    """
+    loudness_db: Optional[float]
+    """Its sound's loudness, in decibels (-22)."""
+    audio_peak: Optional[float]
+    """Its sound's peak, from 0 to 1."""
+    captions: List[TiktokVideosGetRecordCaptionsItem]
+    """Its caption files, as TikTok lists them for the visitor: the captions in its own language,
+    and TikTok's translation into the visitor's language when it has one (an American visitor's,
+    English). Empty for a video without captions. tiktok/transcripts/get reads the one in its
+    own language, line by line.
+    """
+    source_url: Optional[str]
+    """The video's page on tiktok.com."""
     observed_at: str
 
 
@@ -41204,6 +43770,324 @@ class _InstagramCommentsListOperation:
         return cast("Iterator[InstagramCommentsListRecord]", records)
 
 
+class _InstagramExploreListOperation:
+    """``instagram/explore/list``: The Explore page of your connected Instagram account, page after
+    page, as instagram.com lays it out for that account: the posts and reels Instagram suggests
+    to it, in their order on the grid, each with its caption, counts, author, images, videos and
+    song, and who Instagram names as having liked it.
+    """
+
+    operation = "instagram/explore/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramExploreListRecord]":
+        """The Explore page of your connected Instagram account, page after page, as instagram.com
+        lays it out for that account: the posts and reels Instagram suggests to it, in their
+        order on the grid, each with its caption, counts, author, images, videos and song, and
+        who Instagram names as having liked it.
+
+        Args:
+            account: The connected Instagram account whose Explore page is read (GET
+                /v2/accounts). Left out, the platform takes the first of your Instagram accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque. Leave it out to
+                start at the top of the page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramExploreListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/explore/list
+        """
+        run = self._client.run(
+            "instagram/explore/list",
+            _options({"account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramExploreListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[InstagramExploreListRecord]":
+        """Every page's records of ``instagram/explore/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            account: The connected Instagram account whose Explore page is read (GET
+                /v2/accounts). Left out, the platform takes the first of your Instagram accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque. Leave it out to
+                start at the top of the page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/explore/list",
+            _options({"account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[InstagramExploreListRecord]", records)
+
+
+class _InstagramFollowersListOperation:
+    """``instagram/followers/list``: The accounts that follow a profile on Instagram, as Instagram
+    lists them to a connected account: each with its username, name, picture, whether it is
+    private or verified, and your account's relation to it.
+    """
+
+    operation = "instagram/followers/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramFollowersListRecord]":
+        """The accounts that follow a profile on Instagram, as Instagram lists them to a connected
+        account: each with its username, name, picture, whether it is private or verified, and
+        your account's relation to it.
+
+        Args:
+            profile: The profile whose followers you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or its
+                numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as the
+                id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramFollowersListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/followers/list
+        """
+        run = self._client.run(
+            "instagram/followers/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramFollowersListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[InstagramFollowersListRecord]":
+        """Every page's records of ``instagram/followers/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            profile: The profile whose followers you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or its
+                numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as the
+                id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/followers/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[InstagramFollowersListRecord]", records)
+
+
+class _InstagramFollowingListOperation:
+    """``instagram/following/list``: The accounts a profile follows on Instagram, page after page,
+    as Instagram lists them to a connected account: each with its username, name, picture,
+    whether it is private or verified, and your account's relation to it.
+    """
+
+    operation = "instagram/following/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramFollowingListRecord]":
+        """The accounts a profile follows on Instagram, page after page, as Instagram lists them to
+        a connected account: each with its username, name, picture, whether it is private or
+        verified, and your account's relation to it.
+
+        Args:
+            profile: The profile whose followed accounts you want: its username, with or without
+                the @ (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or
+                its numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as
+                the id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramFollowingListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/following/list
+        """
+        run = self._client.run(
+            "instagram/following/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramFollowingListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[InstagramFollowingListRecord]":
+        """Every page's records of ``instagram/following/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            profile: The profile whose followed accounts you want: its username, with or without
+                the @ (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or
+                its numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as
+                the id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/following/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[InstagramFollowingListRecord]", records)
+
+
 class _InstagramPostsGetOperation:
     """``instagram/posts/get``: One post on Instagram by its link or shortcode, a photo, a video, a
     reel or a carousel: its caption, date, like and comment counts, author and co-authors, the
@@ -41259,8 +44143,9 @@ class _InstagramPostsGetOperation:
 
 class _InstagramPostsListOperation:
     """``instagram/posts/list``: The posts of a profile on Instagram, page after page, newest
-    first: each post's link, whether it is a photo, a video or a carousel, its caption, alt text
-    and image, and who posted it. No Instagram account needed.
+    first, tab by tab: its own posts (no Instagram account needed), the posts it is tagged in,
+    or the posts it reposted (with your connected Instagram account). Each post's link, whether
+    it is a photo, a video or a carousel, its caption, alt text and image, and who posted it.
     """
 
     operation = "instagram/posts/list"
@@ -41272,23 +44157,33 @@ class _InstagramPostsListOperation:
         self,
         *,
         profile: str,
+        tab: Optional[InstagramPostsListOptionsTab] = None,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[InstagramPostsListRecord]":
-        """The posts of a profile on Instagram, page after page, newest first: each post's link,
-        whether it is a photo, a video or a carousel, its caption, alt text and image, and who
-        posted it. No Instagram account needed.
+        """The posts of a profile on Instagram, page after page, newest first, tab by tab: its own
+        posts (no Instagram account needed), the posts it is tagged in, or the posts it reposted
+        (with your connected Instagram account). Each post's link, whether it is a photo, a
+        video or a carousel, its caption, alt text and image, and who posted it.
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
-                on instagram.com (https://www.instagram.com/nasa/). Not its display name. Examples:
-                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+                on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
+                Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
+                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
+                a connected Instagram account (`account`). Default: "posts".
+            account: The connected Instagram account to read the tagged or reposts tab with,
+                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
+                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
+                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                profile's first posts.
+                profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the tab's first posts.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -41305,7 +44200,7 @@ class _InstagramPostsListOperation:
         """
         run = self._client.run(
             "instagram/posts/list",
-            _options({"profile": profile, "cursor": cursor}),
+            _options({"profile": profile, "tab": tab, "account": account, "cursor": cursor}),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -41317,6 +44212,8 @@ class _InstagramPostsListOperation:
         self,
         *,
         profile: str,
+        tab: Optional[InstagramPostsListOptionsTab] = None,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -41329,11 +44226,18 @@ class _InstagramPostsListOperation:
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
-                on instagram.com (https://www.instagram.com/nasa/). Not its display name. Examples:
-                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+                on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
+                Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
+                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
+                a connected Instagram account (`account`). Default: "posts".
+            account: The connected Instagram account to read the tagged or reposts tab with,
+                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
+                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
+                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                profile's first posts.
+                profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the tab's first posts.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -41345,7 +44249,7 @@ class _InstagramPostsListOperation:
         """
         records = self._client.iterate(
             "instagram/posts/list",
-            _options({"profile": profile, "cursor": cursor}),
+            _options({"profile": profile, "tab": tab, "account": account, "cursor": cursor}),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -41504,6 +44408,107 @@ class _InstagramProfilesGetOperation:
         return cast("Run[InstagramProfilesGetRecord]", run)
 
 
+class _InstagramProfilesSearchOperation:
+    """``instagram/profiles/search``: The Instagram accounts the search box gives your connected
+    account for a word, a name or a username, up to 5, each with its username, name, pictures,
+    blue check and the line Instagram writes under it (its followers, or accounts you follow
+    that follow it).
+    """
+
+    operation = "instagram/profiles/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramProfilesSearchRecord]":
+        """The Instagram accounts the search box gives your connected account for a word, a name or
+        a username, up to 5, each with its username, name, pictures, blue check and the line
+        Instagram writes under it (its followers, or accounts you follow that follow it).
+
+        Args:
+            query: What you would type in Instagram's search box: a word, a few words, a
+                person's or a brand's name, or a username (coffee, new york pizza, Taylor Swift,
+                nasa). Instagram matches it against usernames and names. Examples: "coffee", "new
+                york pizza", "Taylor Swift".
+            account: The connected Instagram account that searches (GET /v2/accounts): the
+                accounts found follow it. Left out, the platform takes the first of your Instagram
+                accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramProfilesSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/profiles/search
+        """
+        run = self._client.run(
+            "instagram/profiles/search",
+            _options({"query": query, "account": account}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramProfilesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[InstagramProfilesSearchRecord]":
+        """Every page's records of ``instagram/profiles/search``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            query: What you would type in Instagram's search box: a word, a few words, a
+                person's or a brand's name, or a username (coffee, new york pizza, Taylor Swift,
+                nasa). Instagram matches it against usernames and names. Examples: "coffee", "new
+                york pizza", "Taylor Swift".
+            account: The connected Instagram account that searches (GET /v2/accounts): the
+                accounts found follow it. Left out, the platform takes the first of your Instagram
+                accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/profiles/search",
+            _options({"query": query, "account": account}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[InstagramProfilesSearchRecord]", records)
+
+
 class _InstagramReelsListOperation:
     """``instagram/reels/list``: The reels of a profile on Instagram, page after page, as its Reels
     tab shows them: its pinned reels first, then the newest, each with its plays, likes and
@@ -41602,6 +44607,331 @@ class _InstagramReelsListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[InstagramReelsListRecord]", records)
+
+
+class _InstagramStoriesGetOperation:
+    """``instagram/stories/get``: One Instagram story from its link, as instagram.com shows it to a
+    connected account: its photo or video, when it was posted and when it leaves, its owner, its
+    highlight, and what its stickers name (accounts, links, the post it shares, a place, its
+    music).
+    """
+
+    operation = "instagram/stories/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        story: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramStoriesGetRecord]":
+        """One Instagram story from its link, as instagram.com shows it to a connected account: its
+        photo or video, when it was posted and when it leaves, its owner, its highlight, and
+        what its stickers name (accounts, links, the post it shares, a place, its music).
+
+        Args:
+            story: The story: its link
+                (https://www.instagram.com/stories/natgeo/4061401767661897668/), a highlight's
+                story's share link
+                (https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047136196940100616_528817151,
+                Instagram's Share button or instagram/stories/list's `source_url`), or its id with
+                its owner's (4061401767661897668_787132), which names a current story. A story's id
+                alone names no account: refused. Examples:
+                "https://www.instagram.com/stories/natgeo/4061401767661897668/",
+                "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047136196940100616_528817151",
+                4061401767661897668787132.
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``InstagramStoriesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/stories/get
+        """
+        run = self._client.run(
+            "instagram/stories/get",
+            _options({"story": story, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramStoriesGetRecord]", run)
+
+
+class _InstagramStoriesListOperation:
+    """``instagram/stories/list``: The stories of an Instagram profile, as instagram.com shows them
+    to a connected account: those it posted in the last 24 hours, or every story kept in its
+    highlights, each with its photo or video, its time, and what its stickers name (accounts,
+    links, the post it shares, a place, its music).
+    """
+
+    operation = "instagram/stories/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: Optional[str] = None,
+        type: Optional[InstagramStoriesListOptionsType] = None,
+        highlight: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramStoriesListRecord]":
+        """The stories of an Instagram profile, as instagram.com shows them to a connected account:
+        those it posted in the last 24 hours, or every story kept in its highlights, each with
+        its photo or video, its time, and what its stickers name (accounts, links, the post it
+        shares, a place, its music).
+
+        Args:
+            profile: The profile whose stories you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/ or its
+                stories' link, https://www.instagram.com/stories/nasa/), or its numeric id
+                (528817151, instagram/profiles/get's `id`). A number alone is read as the id; write
+                a username made of digits with its @. Not its display name. Give `profile` or
+                `highlight`, not both. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            type: Which of the profile's stories: `current`, those of the last 24 hours, in one
+                call; `highlights`, every story of every highlight under its bio, page after page
+                (`next`). Goes with `profile` only. Default: "current". Examples: "current",
+                "highlights".
+            highlight: One highlight, for its stories alone, in place of `profile` and `type`:
+                its link (https://www.instagram.com/stories/highlights/18418674406093901/) or its id
+                (18418674406093901, a story's `highlight.id`). Examples:
+                "https://www.instagram.com/stories/highlights/18418674406093901/",
+                "18418674406093901".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on in a profile's highlights, from `next` in an answer, as it
+                is: opaque, and only for the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first highlight.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramStoriesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/stories/list
+        """
+        run = self._client.run(
+            "instagram/stories/list",
+            _options(
+                {
+                    "profile": profile,
+                    "type": type,
+                    "highlight": highlight,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramStoriesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: Optional[str] = None,
+        type: Optional[InstagramStoriesListOptionsType] = None,
+        highlight: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[InstagramStoriesListRecord]":
+        """Every page's records of ``instagram/stories/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            profile: The profile whose stories you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/ or its
+                stories' link, https://www.instagram.com/stories/nasa/), or its numeric id
+                (528817151, instagram/profiles/get's `id`). A number alone is read as the id; write
+                a username made of digits with its @. Not its display name. Give `profile` or
+                `highlight`, not both. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            type: Which of the profile's stories: `current`, those of the last 24 hours, in one
+                call; `highlights`, every story of every highlight under its bio, page after page
+                (`next`). Goes with `profile` only. Default: "current". Examples: "current",
+                "highlights".
+            highlight: One highlight, for its stories alone, in place of `profile` and `type`:
+                its link (https://www.instagram.com/stories/highlights/18418674406093901/) or its id
+                (18418674406093901, a story's `highlight.id`). Examples:
+                "https://www.instagram.com/stories/highlights/18418674406093901/",
+                "18418674406093901".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on in a profile's highlights, from `next` in an answer, as it
+                is: opaque, and only for the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first highlight.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/stories/list",
+            _options(
+                {
+                    "profile": profile,
+                    "type": type,
+                    "highlight": highlight,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[InstagramStoriesListRecord]", records)
+
+
+class _InstagramTimelineListOperation:
+    """``instagram/timeline/list``: The home feed or the Reels feed of your connected Instagram
+    account, page after page, as instagram.com shows it to that account: on Home, the posts and
+    reels of the accounts it follows and those Instagram suggests; on Reels, the reels Instagram
+    picks for it; in both, the ads Instagram places among them, each post with its caption,
+    counts, author, images and videos.
+    """
+
+    operation = "instagram/timeline/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        feed: Optional[InstagramTimelineListOptionsFeed] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[InstagramTimelineListRecord]":
+        """The home feed or the Reels feed of your connected Instagram account, page after page, as
+        instagram.com shows it to that account: on Home, the posts and reels of the accounts it
+        follows and those Instagram suggests; on Reels, the reels Instagram picks for it; in
+        both, the ads Instagram places among them, each post with its caption, counts, author,
+        images and videos.
+
+        Args:
+            feed: The feed read: home, the home page's posts, of the accounts your account
+                follows and those Instagram adds; reels, the Reels page's reels
+                (instagram.com/reels/), which Instagram picks for your account. Default: "home".
+                Examples: "reels".
+            account: The connected Instagram account whose feed is read (GET /v2/accounts). Left
+                out, the platform takes the first of your Instagram accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                feed it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                top of the feed.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramTimelineListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/timeline/list
+        """
+        run = self._client.run(
+            "instagram/timeline/list",
+            _options({"feed": feed, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[InstagramTimelineListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        feed: Optional[InstagramTimelineListOptionsFeed] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[InstagramTimelineListRecord]":
+        """Every page's records of ``instagram/timeline/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            feed: The feed read: home, the home page's posts, of the accounts your account
+                follows and those Instagram adds; reels, the Reels page's reels
+                (instagram.com/reels/), which Instagram picks for your account. Default: "home".
+                Examples: "reels".
+            account: The connected Instagram account whose feed is read (GET /v2/accounts). Left
+                out, the platform takes the first of your Instagram accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                feed it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                top of the feed.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/timeline/list",
+            _options({"feed": feed, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[InstagramTimelineListRecord]", records)
 
 
 class _LacentraleListingsCheckOperation:
@@ -43945,8 +47275,8 @@ class _LinkedinPostsSearchOperation:
 class _LinkedinProfilesGetOperation:
     """``linkedin/profiles/get``: One LinkedIn profile, whole: name, headline, place, pictures,
     badges, followers and connections, contact info (websites, phone numbers), about, their
-    whole work history (every position with its dates, place and description), every school,
-    every certification, every skill with its endorsements, every language, every
+    whole work history (every position with its dates, place and description), every school with
+    its dates, every certification, every skill with its endorsements, every language, every
     recommendation, interests and causes, read with your connected LinkedIn account.
     """
 
@@ -43966,9 +47296,9 @@ class _LinkedinProfilesGetOperation:
     ) -> "Run[LinkedinProfilesGetRecord]":
         """One LinkedIn profile, whole: name, headline, place, pictures, badges, followers and
         connections, contact info (websites, phone numbers), about, their whole work history
-        (every position with its dates, place and description), every school, every
-        certification, every skill with its endorsements, every language, every recommendation,
-        interests and causes, read with your connected LinkedIn account.
+        (every position with its dates, place and description), every school with its dates,
+        every certification, every skill with its endorsements, every language, every
+        recommendation, interests and causes, read with your connected LinkedIn account.
 
         Args:
             profile: The profile, as LinkedIn writes it: its address, copied from the browser
@@ -47606,6 +50936,273 @@ class _StackoverflowQuestionsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[StackoverflowQuestionsSearchRecord]", records)
+
+
+class _TiktokCommentsListOperation:
+    """``tiktok/comments/list``: The comments under a TikTok video, page by page, in TikTok's own
+    order: each with its text, pictures or sticker, likes, replies, date and author (username,
+    nickname, verified); or the replies to one comment. No TikTok account needed.
+    """
+
+    operation = "tiktok/comments/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[TiktokCommentsListRecord]":
+        """The comments under a TikTok video, page by page, in TikTok's own order: each with its
+        text, pictures or sticker, likes, replies, date and author (username, nickname,
+        verified); or the replies to one comment. No TikTok account needed.
+
+        Args:
+            video: The video: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335, a photo post's /photo/ link,
+                the share link m.tiktok.com/v/<id>.html, with or without a query string) or its id,
+                the 19 digits after /video/. A short link (vm.tiktok.com/...) is not read: open it
+                and pass the address it leads to. Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7702956518437702942".
+            comment: A comment of the video, to list its replies instead of the video's
+                comments: its id (`id` of a record, 19 digits) or the link TikTok shares it by (with
+                `share_comment_id=`). A comment without replies, or that does not exist, answers an
+                empty page. Examples: "7702957229883933453".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video and comment it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``TiktokCommentsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/comments/list
+        """
+        run = self._client.run(
+            "tiktok/comments/list",
+            _options({"video": video, "comment": comment, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[TiktokCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[TiktokCommentsListRecord]":
+        """Every page's records of ``tiktok/comments/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            video: The video: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335, a photo post's /photo/ link,
+                the share link m.tiktok.com/v/<id>.html, with or without a query string) or its id,
+                the 19 digits after /video/. A short link (vm.tiktok.com/...) is not read: open it
+                and pass the address it leads to. Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7702956518437702942".
+            comment: A comment of the video, to list its replies instead of the video's
+                comments: its id (`id` of a record, 19 digits) or the link TikTok shares it by (with
+                `share_comment_id=`). A comment without replies, or that does not exist, answers an
+                empty page. Examples: "7702957229883933453".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video and comment it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "tiktok/comments/list",
+            _options({"video": video, "comment": comment, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[TiktokCommentsListRecord]", records)
+
+
+class _TiktokProfilesGetOperation:
+    """``tiktok/profiles/get``: A profile on TikTok by its username, link or id: its name, bio and
+    link, its exact follower, following, like and video counts, whether it is verified, private
+    or a business, and when it was created. No TikTok account needed.
+    """
+
+    operation = "tiktok/profiles/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        profile: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[TiktokProfilesGetRecord]":
+        """A profile on TikTok by its username, link or id: its name, bio and link, its exact
+        follower, following, like and video counts, whether it is verified, private or a
+        business, and when it was created. No TikTok account needed.
+
+        Args:
+            profile: The profile: its username, with or without the @ (nba, @nba), its link on
+                tiktok.com (https://www.tiktok.com/@nba), or its numeric id (134941634731003904).
+                Not its display name. Examples: "nba", "@nba", "https://www.tiktok.com/@nba".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``TiktokProfilesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/profiles/get
+        """
+        run = self._client.run(
+            "tiktok/profiles/get",
+            _options({"profile": profile}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[TiktokProfilesGetRecord]", run)
+
+
+class _TiktokTranscriptsGetOperation:
+    """``tiktok/transcripts/get``: The transcript of a TikTok video, line by line with when each is
+    said, and its whole text: the captions in the video's own language, made by TikTok from its
+    speech or written by its creator.
+    """
+
+    operation = "tiktok/transcripts/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[TiktokTranscriptsGetRecord]":
+        """The transcript of a TikTok video, line by line with when each is said, and its whole
+        text: the captions in the video's own language, made by TikTok from its speech or
+        written by its creator.
+
+        Args:
+            video: The video: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335), a short link
+                (https://vm.tiktok.com/ZMabc123/, https://www.tiktok.com/t/ZP8FQQfWs/), or its id
+                alone (7723807541406338335). Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7705478059608034582".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``TiktokTranscriptsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/transcripts/get
+        """
+        run = self._client.run(
+            "tiktok/transcripts/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[TiktokTranscriptsGetRecord]", run)
+
+
+class _TiktokVideosGetOperation:
+    """``tiktok/videos/get``: A video or photo post on TikTok by its link or id: its description,
+    hashtags, view, like, comment, share and save counts, its author, its sound, its covers and
+    its caption files. No TikTok account needed.
+    """
+
+    operation = "tiktok/videos/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[TiktokVideosGetRecord]":
+        """A video or photo post on TikTok by its link or id: its description, hashtags, view,
+        like, comment, share and save counts, its author, its sound, its covers and its caption
+        files. No TikTok account needed.
+
+        Args:
+            video: The video or photo post: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335, or
+                https://www.tiktok.com/@user/photo/<id>), a short link
+                (https://vm.tiktok.com/ZMabc123/, https://www.tiktok.com/t/ZP8FQQfWs/), or its id
+                alone (7723807541406338335). Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7723807541406338335",
+                "https://www.tiktok.com/t/ZP8FQQfWs/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``TiktokVideosGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/videos/get
+        """
+        run = self._client.run(
+            "tiktok/videos/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[TiktokVideosGetRecord]", run)
 
 
 class _TripadvisorReviewsListOperation:
@@ -51640,6 +55237,33 @@ class _InstagramCommentsResource:
         self.list = _InstagramCommentsListOperation(client)
 
 
+class _InstagramExploreResource:
+    """``instagram/explore/...``"""
+
+    list: _InstagramExploreListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _InstagramExploreListOperation(client)
+
+
+class _InstagramFollowersResource:
+    """``instagram/followers/...``"""
+
+    list: _InstagramFollowersListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _InstagramFollowersListOperation(client)
+
+
+class _InstagramFollowingResource:
+    """``instagram/following/...``"""
+
+    list: _InstagramFollowingListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _InstagramFollowingListOperation(client)
+
+
 class _InstagramPostsResource:
     """``instagram/posts/...``"""
 
@@ -51657,9 +55281,11 @@ class _InstagramProfilesResource:
     """``instagram/profiles/...``"""
 
     get: _InstagramProfilesGetOperation
+    search: _InstagramProfilesSearchOperation
 
     def __init__(self, client: "Lobstr") -> None:
         self.get = _InstagramProfilesGetOperation(client)
+        self.search = _InstagramProfilesSearchOperation(client)
 
 
 class _InstagramReelsResource:
@@ -51671,19 +55297,49 @@ class _InstagramReelsResource:
         self.list = _InstagramReelsListOperation(client)
 
 
+class _InstagramStoriesResource:
+    """``instagram/stories/...``"""
+
+    get: _InstagramStoriesGetOperation
+    list: _InstagramStoriesListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _InstagramStoriesGetOperation(client)
+        self.list = _InstagramStoriesListOperation(client)
+
+
+class _InstagramTimelineResource:
+    """``instagram/timeline/...``"""
+
+    list: _InstagramTimelineListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _InstagramTimelineListOperation(client)
+
+
 class _InstagramSource:
     """The operations on ``instagram``."""
 
     comments: _InstagramCommentsResource
+    explore: _InstagramExploreResource
+    followers: _InstagramFollowersResource
+    following: _InstagramFollowingResource
     posts: _InstagramPostsResource
     profiles: _InstagramProfilesResource
     reels: _InstagramReelsResource
+    stories: _InstagramStoriesResource
+    timeline: _InstagramTimelineResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.comments = _InstagramCommentsResource(client)
+        self.explore = _InstagramExploreResource(client)
+        self.followers = _InstagramFollowersResource(client)
+        self.following = _InstagramFollowingResource(client)
         self.posts = _InstagramPostsResource(client)
         self.profiles = _InstagramProfilesResource(client)
         self.reels = _InstagramReelsResource(client)
+        self.stories = _InstagramStoriesResource(client)
+        self.timeline = _InstagramTimelineResource(client)
 
 
 class _LacentraleListingsResource:
@@ -52084,6 +55740,57 @@ class _StackoverflowSource:
         self.questions = _StackoverflowQuestionsResource(client)
 
 
+class _TiktokCommentsResource:
+    """``tiktok/comments/...``"""
+
+    list: _TiktokCommentsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _TiktokCommentsListOperation(client)
+
+
+class _TiktokProfilesResource:
+    """``tiktok/profiles/...``"""
+
+    get: _TiktokProfilesGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _TiktokProfilesGetOperation(client)
+
+
+class _TiktokTranscriptsResource:
+    """``tiktok/transcripts/...``"""
+
+    get: _TiktokTranscriptsGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _TiktokTranscriptsGetOperation(client)
+
+
+class _TiktokVideosResource:
+    """``tiktok/videos/...``"""
+
+    get: _TiktokVideosGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _TiktokVideosGetOperation(client)
+
+
+class _TiktokSource:
+    """The operations on ``tiktok``."""
+
+    comments: _TiktokCommentsResource
+    profiles: _TiktokProfilesResource
+    transcripts: _TiktokTranscriptsResource
+    videos: _TiktokVideosResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.comments = _TiktokCommentsResource(client)
+        self.profiles = _TiktokProfilesResource(client)
+        self.transcripts = _TiktokTranscriptsResource(client)
+        self.videos = _TiktokVideosResource(client)
+
+
 class _TripadvisorReviewsResource:
     """``tripadvisor/reviews/...``"""
 
@@ -52441,6 +56148,7 @@ class SyncOperations:
     sales_navigator: _SalesNavigatorSource
     seloger: _SelogerSource
     stackoverflow: _StackoverflowSource
+    tiktok: _TiktokSource
     tripadvisor: _TripadvisorSource
     trustpilot: _TrustpilotSource
     vinted: _VintedSource
@@ -52477,6 +56185,7 @@ class SyncOperations:
         self.sales_navigator = _SalesNavigatorSource(client)
         self.seloger = _SelogerSource(client)
         self.stackoverflow = _StackoverflowSource(client)
+        self.tiktok = _TiktokSource(client)
         self.tripadvisor = _TripadvisorSource(client)
         self.trustpilot = _TrustpilotSource(client)
         self.vinted = _VintedSource(client)
@@ -57800,6 +61509,324 @@ class _AsyncInstagramCommentsListOperation:
         return cast("AsyncIterator[InstagramCommentsListRecord]", records)
 
 
+class _AsyncInstagramExploreListOperation:
+    """``instagram/explore/list``: The Explore page of your connected Instagram account, page after
+    page, as instagram.com lays it out for that account: the posts and reels Instagram suggests
+    to it, in their order on the grid, each with its caption, counts, author, images, videos and
+    song, and who Instagram names as having liked it.
+    """
+
+    operation = "instagram/explore/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramExploreListRecord]":
+        """The Explore page of your connected Instagram account, page after page, as instagram.com
+        lays it out for that account: the posts and reels Instagram suggests to it, in their
+        order on the grid, each with its caption, counts, author, images, videos and song, and
+        who Instagram names as having liked it.
+
+        Args:
+            account: The connected Instagram account whose Explore page is read (GET
+                /v2/accounts). Left out, the platform takes the first of your Instagram accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque. Leave it out to
+                start at the top of the page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramExploreListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/explore/list
+        """
+        run = await self._client.run(
+            "instagram/explore/list",
+            _options({"account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramExploreListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[InstagramExploreListRecord]":
+        """Every page's records of ``instagram/explore/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            account: The connected Instagram account whose Explore page is read (GET
+                /v2/accounts). Left out, the platform takes the first of your Instagram accounts
+                with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque. Leave it out to
+                start at the top of the page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/explore/list",
+            _options({"account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[InstagramExploreListRecord]", records)
+
+
+class _AsyncInstagramFollowersListOperation:
+    """``instagram/followers/list``: The accounts that follow a profile on Instagram, as Instagram
+    lists them to a connected account: each with its username, name, picture, whether it is
+    private or verified, and your account's relation to it.
+    """
+
+    operation = "instagram/followers/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramFollowersListRecord]":
+        """The accounts that follow a profile on Instagram, as Instagram lists them to a connected
+        account: each with its username, name, picture, whether it is private or verified, and
+        your account's relation to it.
+
+        Args:
+            profile: The profile whose followers you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or its
+                numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as the
+                id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramFollowersListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/followers/list
+        """
+        run = await self._client.run(
+            "instagram/followers/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramFollowersListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[InstagramFollowersListRecord]":
+        """Every page's records of ``instagram/followers/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            profile: The profile whose followers you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or its
+                numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as the
+                id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/followers/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[InstagramFollowersListRecord]", records)
+
+
+class _AsyncInstagramFollowingListOperation:
+    """``instagram/following/list``: The accounts a profile follows on Instagram, page after page,
+    as Instagram lists them to a connected account: each with its username, name, picture,
+    whether it is private or verified, and your account's relation to it.
+    """
+
+    operation = "instagram/following/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramFollowingListRecord]":
+        """The accounts a profile follows on Instagram, page after page, as Instagram lists them to
+        a connected account: each with its username, name, picture, whether it is private or
+        verified, and your account's relation to it.
+
+        Args:
+            profile: The profile whose followed accounts you want: its username, with or without
+                the @ (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or
+                its numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as
+                the id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramFollowingListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/following/list
+        """
+        run = await self._client.run(
+            "instagram/following/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramFollowingListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: str,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[InstagramFollowingListRecord]":
+        """Every page's records of ``instagram/following/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            profile: The profile whose followed accounts you want: its username, with or without
+                the @ (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/), or
+                its numeric id (528817151, instagram/profiles/get's `id`). A number alone is read as
+                the id; write a username made of digits with its @. Not its display name. Examples:
+                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                list's first accounts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/following/list",
+            _options({"profile": profile, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[InstagramFollowingListRecord]", records)
+
+
 class _AsyncInstagramPostsGetOperation:
     """``instagram/posts/get``: One post on Instagram by its link or shortcode, a photo, a video, a
     reel or a carousel: its caption, date, like and comment counts, author and co-authors, the
@@ -57855,8 +61882,9 @@ class _AsyncInstagramPostsGetOperation:
 
 class _AsyncInstagramPostsListOperation:
     """``instagram/posts/list``: The posts of a profile on Instagram, page after page, newest
-    first: each post's link, whether it is a photo, a video or a carousel, its caption, alt text
-    and image, and who posted it. No Instagram account needed.
+    first, tab by tab: its own posts (no Instagram account needed), the posts it is tagged in,
+    or the posts it reposted (with your connected Instagram account). Each post's link, whether
+    it is a photo, a video or a carousel, its caption, alt text and image, and who posted it.
     """
 
     operation = "instagram/posts/list"
@@ -57868,23 +61896,33 @@ class _AsyncInstagramPostsListOperation:
         self,
         *,
         profile: str,
+        tab: Optional[InstagramPostsListOptionsTab] = None,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[InstagramPostsListRecord]":
-        """The posts of a profile on Instagram, page after page, newest first: each post's link,
-        whether it is a photo, a video or a carousel, its caption, alt text and image, and who
-        posted it. No Instagram account needed.
+        """The posts of a profile on Instagram, page after page, newest first, tab by tab: its own
+        posts (no Instagram account needed), the posts it is tagged in, or the posts it reposted
+        (with your connected Instagram account). Each post's link, whether it is a photo, a
+        video or a carousel, its caption, alt text and image, and who posted it.
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
-                on instagram.com (https://www.instagram.com/nasa/). Not its display name. Examples:
-                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+                on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
+                Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
+                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
+                a connected Instagram account (`account`). Default: "posts".
+            account: The connected Instagram account to read the tagged or reposts tab with,
+                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
+                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
+                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                profile's first posts.
+                profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the tab's first posts.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -57901,7 +61939,7 @@ class _AsyncInstagramPostsListOperation:
         """
         run = await self._client.run(
             "instagram/posts/list",
-            _options({"profile": profile, "cursor": cursor}),
+            _options({"profile": profile, "tab": tab, "account": account, "cursor": cursor}),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -57913,6 +61951,8 @@ class _AsyncInstagramPostsListOperation:
         self,
         *,
         profile: str,
+        tab: Optional[InstagramPostsListOptionsTab] = None,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -57925,11 +61965,18 @@ class _AsyncInstagramPostsListOperation:
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
-                on instagram.com (https://www.instagram.com/nasa/). Not its display name. Examples:
-                "nasa", "@nasa", "https://www.instagram.com/nasa/".
+                on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
+                Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
+                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
+                a connected Instagram account (`account`). Default: "posts".
+            account: The connected Instagram account to read the tagged or reposts tab with,
+                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
+                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
+                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                profile it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                profile's first posts.
+                profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the tab's first posts.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -57941,7 +61988,7 @@ class _AsyncInstagramPostsListOperation:
         """
         records = self._client.iterate(
             "instagram/posts/list",
-            _options({"profile": profile, "cursor": cursor}),
+            _options({"profile": profile, "tab": tab, "account": account, "cursor": cursor}),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -58100,6 +62147,107 @@ class _AsyncInstagramProfilesGetOperation:
         return cast("AsyncRun[InstagramProfilesGetRecord]", run)
 
 
+class _AsyncInstagramProfilesSearchOperation:
+    """``instagram/profiles/search``: The Instagram accounts the search box gives your connected
+    account for a word, a name or a username, up to 5, each with its username, name, pictures,
+    blue check and the line Instagram writes under it (its followers, or accounts you follow
+    that follow it).
+    """
+
+    operation = "instagram/profiles/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramProfilesSearchRecord]":
+        """The Instagram accounts the search box gives your connected account for a word, a name or
+        a username, up to 5, each with its username, name, pictures, blue check and the line
+        Instagram writes under it (its followers, or accounts you follow that follow it).
+
+        Args:
+            query: What you would type in Instagram's search box: a word, a few words, a
+                person's or a brand's name, or a username (coffee, new york pizza, Taylor Swift,
+                nasa). Instagram matches it against usernames and names. Examples: "coffee", "new
+                york pizza", "Taylor Swift".
+            account: The connected Instagram account that searches (GET /v2/accounts): the
+                accounts found follow it. Left out, the platform takes the first of your Instagram
+                accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramProfilesSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/profiles/search
+        """
+        run = await self._client.run(
+            "instagram/profiles/search",
+            _options({"query": query, "account": account}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramProfilesSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[InstagramProfilesSearchRecord]":
+        """Every page's records of ``instagram/profiles/search`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            query: What you would type in Instagram's search box: a word, a few words, a
+                person's or a brand's name, or a username (coffee, new york pizza, Taylor Swift,
+                nasa). Instagram matches it against usernames and names. Examples: "coffee", "new
+                york pizza", "Taylor Swift".
+            account: The connected Instagram account that searches (GET /v2/accounts): the
+                accounts found follow it. Left out, the platform takes the first of your Instagram
+                accounts with a free slot. Examples: "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/profiles/search",
+            _options({"query": query, "account": account}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[InstagramProfilesSearchRecord]", records)
+
+
 class _AsyncInstagramReelsListOperation:
     """``instagram/reels/list``: The reels of a profile on Instagram, page after page, as its Reels
     tab shows them: its pinned reels first, then the newest, each with its plays, likes and
@@ -58198,6 +62346,331 @@ class _AsyncInstagramReelsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[InstagramReelsListRecord]", records)
+
+
+class _AsyncInstagramStoriesGetOperation:
+    """``instagram/stories/get``: One Instagram story from its link, as instagram.com shows it to a
+    connected account: its photo or video, when it was posted and when it leaves, its owner, its
+    highlight, and what its stickers name (accounts, links, the post it shares, a place, its
+    music).
+    """
+
+    operation = "instagram/stories/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        story: str,
+        account: Optional[str] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramStoriesGetRecord]":
+        """One Instagram story from its link, as instagram.com shows it to a connected account: its
+        photo or video, when it was posted and when it leaves, its owner, its highlight, and
+        what its stickers name (accounts, links, the post it shares, a place, its music).
+
+        Args:
+            story: The story: its link
+                (https://www.instagram.com/stories/natgeo/4061401767661897668/), a highlight's
+                story's share link
+                (https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047136196940100616_528817151,
+                Instagram's Share button or instagram/stories/list's `source_url`), or its id with
+                its owner's (4061401767661897668_787132), which names a current story. A story's id
+                alone names no account: refused. Examples:
+                "https://www.instagram.com/stories/natgeo/4061401767661897668/",
+                "https://www.instagram.com/s/aGlnaGxpZ2h0OjE4NDE4Njc0NDA2MDkzOTAx?story_media_id=4047136196940100616_528817151",
+                4061401767661897668787132.
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``InstagramStoriesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/stories/get
+        """
+        run = await self._client.run(
+            "instagram/stories/get",
+            _options({"story": story, "account": account}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramStoriesGetRecord]", run)
+
+
+class _AsyncInstagramStoriesListOperation:
+    """``instagram/stories/list``: The stories of an Instagram profile, as instagram.com shows them
+    to a connected account: those it posted in the last 24 hours, or every story kept in its
+    highlights, each with its photo or video, its time, and what its stickers name (accounts,
+    links, the post it shares, a place, its music).
+    """
+
+    operation = "instagram/stories/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: Optional[str] = None,
+        type: Optional[InstagramStoriesListOptionsType] = None,
+        highlight: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramStoriesListRecord]":
+        """The stories of an Instagram profile, as instagram.com shows them to a connected account:
+        those it posted in the last 24 hours, or every story kept in its highlights, each with
+        its photo or video, its time, and what its stickers name (accounts, links, the post it
+        shares, a place, its music).
+
+        Args:
+            profile: The profile whose stories you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/ or its
+                stories' link, https://www.instagram.com/stories/nasa/), or its numeric id
+                (528817151, instagram/profiles/get's `id`). A number alone is read as the id; write
+                a username made of digits with its @. Not its display name. Give `profile` or
+                `highlight`, not both. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            type: Which of the profile's stories: `current`, those of the last 24 hours, in one
+                call; `highlights`, every story of every highlight under its bio, page after page
+                (`next`). Goes with `profile` only. Default: "current". Examples: "current",
+                "highlights".
+            highlight: One highlight, for its stories alone, in place of `profile` and `type`:
+                its link (https://www.instagram.com/stories/highlights/18418674406093901/) or its id
+                (18418674406093901, a story's `highlight.id`). Examples:
+                "https://www.instagram.com/stories/highlights/18418674406093901/",
+                "18418674406093901".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on in a profile's highlights, from `next` in an answer, as it
+                is: opaque, and only for the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first highlight.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramStoriesListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/stories/list
+        """
+        run = await self._client.run(
+            "instagram/stories/list",
+            _options(
+                {
+                    "profile": profile,
+                    "type": type,
+                    "highlight": highlight,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramStoriesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        profile: Optional[str] = None,
+        type: Optional[InstagramStoriesListOptionsType] = None,
+        highlight: Optional[str] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[InstagramStoriesListRecord]":
+        """Every page's records of ``instagram/stories/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            profile: The profile whose stories you want: its username, with or without the @
+                (nasa, @nasa), its link on instagram.com (https://www.instagram.com/nasa/ or its
+                stories' link, https://www.instagram.com/stories/nasa/), or its numeric id
+                (528817151, instagram/profiles/get's `id`). A number alone is read as the id; write
+                a username made of digits with its @. Not its display name. Give `profile` or
+                `highlight`, not both. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
+            type: Which of the profile's stories: `current`, those of the last 24 hours, in one
+                call; `highlights`, every story of every highlight under its bio, page after page
+                (`next`). Goes with `profile` only. Default: "current". Examples: "current",
+                "highlights".
+            highlight: One highlight, for its stories alone, in place of `profile` and `type`:
+                its link (https://www.instagram.com/stories/highlights/18418674406093901/) or its id
+                (18418674406093901, a story's `highlight.id`). Examples:
+                "https://www.instagram.com/stories/highlights/18418674406093901/",
+                "18418674406093901".
+            account: The connected Instagram account to read with (GET /v2/accounts). Left out,
+                the platform takes the first of your Instagram accounts with a free slot. Examples:
+                "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on in a profile's highlights, from `next` in an answer, as it
+                is: opaque, and only for the profile it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first highlight.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/stories/list",
+            _options(
+                {
+                    "profile": profile,
+                    "type": type,
+                    "highlight": highlight,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[InstagramStoriesListRecord]", records)
+
+
+class _AsyncInstagramTimelineListOperation:
+    """``instagram/timeline/list``: The home feed or the Reels feed of your connected Instagram
+    account, page after page, as instagram.com shows it to that account: on Home, the posts and
+    reels of the accounts it follows and those Instagram suggests; on Reels, the reels Instagram
+    picks for it; in both, the ads Instagram places among them, each post with its caption,
+    counts, author, images and videos.
+    """
+
+    operation = "instagram/timeline/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        feed: Optional[InstagramTimelineListOptionsFeed] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[InstagramTimelineListRecord]":
+        """The home feed or the Reels feed of your connected Instagram account, page after page, as
+        instagram.com shows it to that account: on Home, the posts and reels of the accounts it
+        follows and those Instagram suggests; on Reels, the reels Instagram picks for it; in
+        both, the ads Instagram places among them, each post with its caption, counts, author,
+        images and videos.
+
+        Args:
+            feed: The feed read: home, the home page's posts, of the accounts your account
+                follows and those Instagram adds; reels, the Reels page's reels
+                (instagram.com/reels/), which Instagram picks for your account. Default: "home".
+                Examples: "reels".
+            account: The connected Instagram account whose feed is read (GET /v2/accounts). Left
+                out, the platform takes the first of your Instagram accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                feed it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                top of the feed.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``InstagramTimelineListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/instagram/timeline/list
+        """
+        run = await self._client.run(
+            "instagram/timeline/list",
+            _options({"feed": feed, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[InstagramTimelineListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        feed: Optional[InstagramTimelineListOptionsFeed] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[InstagramTimelineListRecord]":
+        """Every page's records of ``instagram/timeline/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            feed: The feed read: home, the home page's posts, of the accounts your account
+                follows and those Instagram adds; reels, the Reels page's reels
+                (instagram.com/reels/), which Instagram picks for your account. Default: "home".
+                Examples: "reels".
+            account: The connected Instagram account whose feed is read (GET /v2/accounts). Left
+                out, the platform takes the first of your Instagram accounts with a free slot.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                feed it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                top of the feed.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "instagram/timeline/list",
+            _options({"feed": feed, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[InstagramTimelineListRecord]", records)
 
 
 class _AsyncLacentraleListingsCheckOperation:
@@ -60541,8 +65014,8 @@ class _AsyncLinkedinPostsSearchOperation:
 class _AsyncLinkedinProfilesGetOperation:
     """``linkedin/profiles/get``: One LinkedIn profile, whole: name, headline, place, pictures,
     badges, followers and connections, contact info (websites, phone numbers), about, their
-    whole work history (every position with its dates, place and description), every school,
-    every certification, every skill with its endorsements, every language, every
+    whole work history (every position with its dates, place and description), every school with
+    its dates, every certification, every skill with its endorsements, every language, every
     recommendation, interests and causes, read with your connected LinkedIn account.
     """
 
@@ -60562,9 +65035,9 @@ class _AsyncLinkedinProfilesGetOperation:
     ) -> "AsyncRun[LinkedinProfilesGetRecord]":
         """One LinkedIn profile, whole: name, headline, place, pictures, badges, followers and
         connections, contact info (websites, phone numbers), about, their whole work history
-        (every position with its dates, place and description), every school, every
-        certification, every skill with its endorsements, every language, every recommendation,
-        interests and causes, read with your connected LinkedIn account.
+        (every position with its dates, place and description), every school with its dates,
+        every certification, every skill with its endorsements, every language, every
+        recommendation, interests and causes, read with your connected LinkedIn account.
 
         Args:
             profile: The profile, as LinkedIn writes it: its address, copied from the browser
@@ -64202,6 +68675,273 @@ class _AsyncStackoverflowQuestionsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[StackoverflowQuestionsSearchRecord]", records)
+
+
+class _AsyncTiktokCommentsListOperation:
+    """``tiktok/comments/list``: The comments under a TikTok video, page by page, in TikTok's own
+    order: each with its text, pictures or sticker, likes, replies, date and author (username,
+    nickname, verified); or the replies to one comment. No TikTok account needed.
+    """
+
+    operation = "tiktok/comments/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[TiktokCommentsListRecord]":
+        """The comments under a TikTok video, page by page, in TikTok's own order: each with its
+        text, pictures or sticker, likes, replies, date and author (username, nickname,
+        verified); or the replies to one comment. No TikTok account needed.
+
+        Args:
+            video: The video: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335, a photo post's /photo/ link,
+                the share link m.tiktok.com/v/<id>.html, with or without a query string) or its id,
+                the 19 digits after /video/. A short link (vm.tiktok.com/...) is not read: open it
+                and pass the address it leads to. Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7702956518437702942".
+            comment: A comment of the video, to list its replies instead of the video's
+                comments: its id (`id` of a record, 19 digits) or the link TikTok shares it by (with
+                `share_comment_id=`). A comment without replies, or that does not exist, answers an
+                empty page. Examples: "7702957229883933453".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video and comment it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``TiktokCommentsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/comments/list
+        """
+        run = await self._client.run(
+            "tiktok/comments/list",
+            _options({"video": video, "comment": comment, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[TiktokCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        video: str,
+        comment: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[TiktokCommentsListRecord]":
+        """Every page's records of ``tiktok/comments/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            video: The video: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335, a photo post's /photo/ link,
+                the share link m.tiktok.com/v/<id>.html, with or without a query string) or its id,
+                the 19 digits after /video/. A short link (vm.tiktok.com/...) is not read: open it
+                and pass the address it leads to. Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7702956518437702942".
+            comment: A comment of the video, to list its replies instead of the video's
+                comments: its id (`id` of a record, 19 digits) or the link TikTok shares it by (with
+                `share_comment_id=`). A comment without replies, or that does not exist, answers an
+                empty page. Examples: "7702957229883933453".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                video and comment it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "tiktok/comments/list",
+            _options({"video": video, "comment": comment, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[TiktokCommentsListRecord]", records)
+
+
+class _AsyncTiktokProfilesGetOperation:
+    """``tiktok/profiles/get``: A profile on TikTok by its username, link or id: its name, bio and
+    link, its exact follower, following, like and video counts, whether it is verified, private
+    or a business, and when it was created. No TikTok account needed.
+    """
+
+    operation = "tiktok/profiles/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        profile: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[TiktokProfilesGetRecord]":
+        """A profile on TikTok by its username, link or id: its name, bio and link, its exact
+        follower, following, like and video counts, whether it is verified, private or a
+        business, and when it was created. No TikTok account needed.
+
+        Args:
+            profile: The profile: its username, with or without the @ (nba, @nba), its link on
+                tiktok.com (https://www.tiktok.com/@nba), or its numeric id (134941634731003904).
+                Not its display name. Examples: "nba", "@nba", "https://www.tiktok.com/@nba".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``TiktokProfilesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/profiles/get
+        """
+        run = await self._client.run(
+            "tiktok/profiles/get",
+            _options({"profile": profile}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[TiktokProfilesGetRecord]", run)
+
+
+class _AsyncTiktokTranscriptsGetOperation:
+    """``tiktok/transcripts/get``: The transcript of a TikTok video, line by line with when each is
+    said, and its whole text: the captions in the video's own language, made by TikTok from its
+    speech or written by its creator.
+    """
+
+    operation = "tiktok/transcripts/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[TiktokTranscriptsGetRecord]":
+        """The transcript of a TikTok video, line by line with when each is said, and its whole
+        text: the captions in the video's own language, made by TikTok from its speech or
+        written by its creator.
+
+        Args:
+            video: The video: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335), a short link
+                (https://vm.tiktok.com/ZMabc123/, https://www.tiktok.com/t/ZP8FQQfWs/), or its id
+                alone (7723807541406338335). Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7705478059608034582".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``TiktokTranscriptsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/transcripts/get
+        """
+        run = await self._client.run(
+            "tiktok/transcripts/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[TiktokTranscriptsGetRecord]", run)
+
+
+class _AsyncTiktokVideosGetOperation:
+    """``tiktok/videos/get``: A video or photo post on TikTok by its link or id: its description,
+    hashtags, view, like, comment, share and save counts, its author, its sound, its covers and
+    its caption files. No TikTok account needed.
+    """
+
+    operation = "tiktok/videos/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        video: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[TiktokVideosGetRecord]":
+        """A video or photo post on TikTok by its link or id: its description, hashtags, view,
+        like, comment, share and save counts, its author, its sound, its covers and its caption
+        files. No TikTok account needed.
+
+        Args:
+            video: The video or photo post: its link on tiktok.com
+                (https://www.tiktok.com/@nba/video/7723807541406338335, or
+                https://www.tiktok.com/@user/photo/<id>), a short link
+                (https://vm.tiktok.com/ZMabc123/, https://www.tiktok.com/t/ZP8FQQfWs/), or its id
+                alone (7723807541406338335). Examples:
+                "https://www.tiktok.com/@nba/video/7723807541406338335", "7723807541406338335",
+                "https://www.tiktok.com/t/ZP8FQQfWs/".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``TiktokVideosGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/tiktok/videos/get
+        """
+        run = await self._client.run(
+            "tiktok/videos/get",
+            _options({"video": video}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[TiktokVideosGetRecord]", run)
 
 
 class _AsyncTripadvisorReviewsListOperation:
@@ -68236,6 +72976,33 @@ class _AsyncInstagramCommentsResource:
         self.list = _AsyncInstagramCommentsListOperation(client)
 
 
+class _AsyncInstagramExploreResource:
+    """``instagram/explore/...``"""
+
+    list: _AsyncInstagramExploreListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncInstagramExploreListOperation(client)
+
+
+class _AsyncInstagramFollowersResource:
+    """``instagram/followers/...``"""
+
+    list: _AsyncInstagramFollowersListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncInstagramFollowersListOperation(client)
+
+
+class _AsyncInstagramFollowingResource:
+    """``instagram/following/...``"""
+
+    list: _AsyncInstagramFollowingListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncInstagramFollowingListOperation(client)
+
+
 class _AsyncInstagramPostsResource:
     """``instagram/posts/...``"""
 
@@ -68253,9 +73020,11 @@ class _AsyncInstagramProfilesResource:
     """``instagram/profiles/...``"""
 
     get: _AsyncInstagramProfilesGetOperation
+    search: _AsyncInstagramProfilesSearchOperation
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.get = _AsyncInstagramProfilesGetOperation(client)
+        self.search = _AsyncInstagramProfilesSearchOperation(client)
 
 
 class _AsyncInstagramReelsResource:
@@ -68267,19 +73036,49 @@ class _AsyncInstagramReelsResource:
         self.list = _AsyncInstagramReelsListOperation(client)
 
 
+class _AsyncInstagramStoriesResource:
+    """``instagram/stories/...``"""
+
+    get: _AsyncInstagramStoriesGetOperation
+    list: _AsyncInstagramStoriesListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncInstagramStoriesGetOperation(client)
+        self.list = _AsyncInstagramStoriesListOperation(client)
+
+
+class _AsyncInstagramTimelineResource:
+    """``instagram/timeline/...``"""
+
+    list: _AsyncInstagramTimelineListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncInstagramTimelineListOperation(client)
+
+
 class _AsyncInstagramSource:
     """The operations on ``instagram``."""
 
     comments: _AsyncInstagramCommentsResource
+    explore: _AsyncInstagramExploreResource
+    followers: _AsyncInstagramFollowersResource
+    following: _AsyncInstagramFollowingResource
     posts: _AsyncInstagramPostsResource
     profiles: _AsyncInstagramProfilesResource
     reels: _AsyncInstagramReelsResource
+    stories: _AsyncInstagramStoriesResource
+    timeline: _AsyncInstagramTimelineResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.comments = _AsyncInstagramCommentsResource(client)
+        self.explore = _AsyncInstagramExploreResource(client)
+        self.followers = _AsyncInstagramFollowersResource(client)
+        self.following = _AsyncInstagramFollowingResource(client)
         self.posts = _AsyncInstagramPostsResource(client)
         self.profiles = _AsyncInstagramProfilesResource(client)
         self.reels = _AsyncInstagramReelsResource(client)
+        self.stories = _AsyncInstagramStoriesResource(client)
+        self.timeline = _AsyncInstagramTimelineResource(client)
 
 
 class _AsyncLacentraleListingsResource:
@@ -68680,6 +73479,57 @@ class _AsyncStackoverflowSource:
         self.questions = _AsyncStackoverflowQuestionsResource(client)
 
 
+class _AsyncTiktokCommentsResource:
+    """``tiktok/comments/...``"""
+
+    list: _AsyncTiktokCommentsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncTiktokCommentsListOperation(client)
+
+
+class _AsyncTiktokProfilesResource:
+    """``tiktok/profiles/...``"""
+
+    get: _AsyncTiktokProfilesGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncTiktokProfilesGetOperation(client)
+
+
+class _AsyncTiktokTranscriptsResource:
+    """``tiktok/transcripts/...``"""
+
+    get: _AsyncTiktokTranscriptsGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncTiktokTranscriptsGetOperation(client)
+
+
+class _AsyncTiktokVideosResource:
+    """``tiktok/videos/...``"""
+
+    get: _AsyncTiktokVideosGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncTiktokVideosGetOperation(client)
+
+
+class _AsyncTiktokSource:
+    """The operations on ``tiktok``."""
+
+    comments: _AsyncTiktokCommentsResource
+    profiles: _AsyncTiktokProfilesResource
+    transcripts: _AsyncTiktokTranscriptsResource
+    videos: _AsyncTiktokVideosResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.comments = _AsyncTiktokCommentsResource(client)
+        self.profiles = _AsyncTiktokProfilesResource(client)
+        self.transcripts = _AsyncTiktokTranscriptsResource(client)
+        self.videos = _AsyncTiktokVideosResource(client)
+
+
 class _AsyncTripadvisorReviewsResource:
     """``tripadvisor/reviews/...``"""
 
@@ -69037,6 +73887,7 @@ class AsyncOperations:
     sales_navigator: _AsyncSalesNavigatorSource
     seloger: _AsyncSelogerSource
     stackoverflow: _AsyncStackoverflowSource
+    tiktok: _AsyncTiktokSource
     tripadvisor: _AsyncTripadvisorSource
     trustpilot: _AsyncTrustpilotSource
     vinted: _AsyncVintedSource
@@ -69073,6 +73924,7 @@ class AsyncOperations:
         self.sales_navigator = _AsyncSalesNavigatorSource(client)
         self.seloger = _AsyncSelogerSource(client)
         self.stackoverflow = _AsyncStackoverflowSource(client)
+        self.tiktok = _AsyncTiktokSource(client)
         self.tripadvisor = _AsyncTripadvisorSource(client)
         self.trustpilot = _AsyncTrustpilotSource(client)
         self.vinted = _AsyncVintedSource(client)
