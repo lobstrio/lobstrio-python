@@ -156,14 +156,11 @@ __all__ = [
     "AmazonProductsSearchRecordCertificationsItemCertifiedByItemDetailsItem",
     "AmazonProductsSearchRecordCoupon",
     "AmazonProductsSearchRecordCouponPrice",
-    "AmazonProductsSearchRecordCustomersSay",
-    "AmazonProductsSearchRecordCustomersSayAspectsItem",
     "AmazonProductsSearchRecordDelivery",
     "AmazonProductsSearchRecordDeliveryFee",
     "AmazonProductsSearchRecordFastestDelivery",
     "AmazonProductsSearchRecordIds",
     "AmazonProductsSearchRecordImage",
-    "AmazonProductsSearchRecordImagesItem",
     "AmazonProductsSearchRecordListPrice",
     "AmazonProductsSearchRecordLowestPrice",
     "AmazonProductsSearchRecordMoreBuyingChoices",
@@ -413,6 +410,107 @@ __all__ = [
     "ExpediaReviewsListRecordReviewer",
     "ExpediaReviewsListRecordTraveler",
     "ExpediaReviewsListRecordVisit",
+    "FacebookAdsAdsGetOptions",
+    "FacebookAdsAdsGetRecord",
+    "FacebookAdsAdsGetRecordAdvertiser",
+    "FacebookAdsAdsGetRecordAdvertiserInstagram",
+    "FacebookAdsAdsGetRecordAdvertiserPoliticalSpend",
+    "FacebookAdsAdsGetRecordAdvertiserPoliticalSpendByDisclaimerItem",
+    "FacebookAdsAdsGetRecordAdvertiserPoliticalSpendLastWeekByDisclaimerItem",
+    "FacebookAdsAdsGetRecordAudienceSize",
+    "FacebookAdsAdsGetRecordBeneficiaryAndPayerItem",
+    "FacebookAdsAdsGetRecordCollation",
+    "FacebookAdsAdsGetRecordCreative",
+    "FacebookAdsAdsGetRecordCreativeCardsItem",
+    "FacebookAdsAdsGetRecordCreativeCardsItemImage",
+    "FacebookAdsAdsGetRecordCreativeCardsItemVideo",
+    "FacebookAdsAdsGetRecordCreativeExtraImagesItem",
+    "FacebookAdsAdsGetRecordCreativeImagesItem",
+    "FacebookAdsAdsGetRecordCreativeVideosItem",
+    "FacebookAdsAdsGetRecordDistribution",
+    "FacebookAdsAdsGetRecordDistributionByAgeAndGenderItem",
+    "FacebookAdsAdsGetRecordDistributionByRegionItem",
+    "FacebookAdsAdsGetRecordImpressions",
+    "FacebookAdsAdsGetRecordPaidForBy",
+    "FacebookAdsAdsGetRecordPartner",
+    "FacebookAdsAdsGetRecordRegulation",
+    "FacebookAdsAdsGetRecordShownAs",
+    "FacebookAdsAdsGetRecordSpend",
+    "FacebookAdsAdsGetRecordTransparency",
+    "FacebookAdsAdsGetRecordTransparencyBrazil",
+    "FacebookAdsAdsGetRecordTransparencyBrazilReachBreakdownItem",
+    "FacebookAdsAdsGetRecordTransparencyBrazilTargeting",
+    "FacebookAdsAdsGetRecordTransparencyBrazilTargetingLocationsItem",
+    "FacebookAdsAdsGetRecordTransparencyEu",
+    "FacebookAdsAdsGetRecordTransparencyEuReachBreakdownItem",
+    "FacebookAdsAdsGetRecordTransparencyEuTargeting",
+    "FacebookAdsAdsGetRecordTransparencyEuTargetingLocationsItem",
+    "FacebookAdsAdsGetRecordTransparencyUk",
+    "FacebookAdsAdsGetRecordTransparencyUkReachBreakdownItem",
+    "FacebookAdsAdsGetRecordTransparencyUkTargeting",
+    "FacebookAdsAdsGetRecordTransparencyUkTargetingLocationsItem",
+    "FacebookAdsAdsSearchOptions",
+    "FacebookAdsAdsSearchOptionsActiveStatus",
+    "FacebookAdsAdsSearchOptionsAdCategory",
+    "FacebookAdsAdsSearchOptionsCountry",
+    "FacebookAdsAdsSearchOptionsLanguagesItem",
+    "FacebookAdsAdsSearchOptionsMediaType",
+    "FacebookAdsAdsSearchOptionsPlatformsItem",
+    "FacebookAdsAdsSearchOptionsSort",
+    "FacebookAdsAdsSearchRecord",
+    "FacebookAdsAdsSearchRecordAdvertiser",
+    "FacebookAdsAdsSearchRecordAudienceSize",
+    "FacebookAdsAdsSearchRecordCollation",
+    "FacebookAdsAdsSearchRecordCreative",
+    "FacebookAdsAdsSearchRecordCreativeCardsItem",
+    "FacebookAdsAdsSearchRecordCreativeCardsItemImage",
+    "FacebookAdsAdsSearchRecordCreativeCardsItemVideo",
+    "FacebookAdsAdsSearchRecordCreativeExtraImagesItem",
+    "FacebookAdsAdsSearchRecordCreativeImagesItem",
+    "FacebookAdsAdsSearchRecordCreativeVideosItem",
+    "FacebookAdsAdsSearchRecordImpressions",
+    "FacebookAdsAdsSearchRecordPaidForBy",
+    "FacebookAdsAdsSearchRecordPartner",
+    "FacebookAdsAdsSearchRecordRegulation",
+    "FacebookAdsAdsSearchRecordShownAs",
+    "FacebookAdsAdsSearchRecordSpend",
+    "FacebookCommentsListOptions",
+    "FacebookCommentsListOptionsSort",
+    "FacebookCommentsListRecord",
+    "FacebookCommentsListRecordAttachmentsItem",
+    "FacebookCommentsListRecordAttachmentsItemImage",
+    "FacebookCommentsListRecordAttachmentsItemPack",
+    "FacebookCommentsListRecordAuthor",
+    "FacebookCommentsListRecordAuthorBadgesItem",
+    "FacebookCommentsListRecordEntitiesItem",
+    "FacebookCommentsListRecordIds",
+    "FacebookCommentsListRecordPost",
+    "FacebookCommentsListRecordPostOwner",
+    "FacebookCommentsListRecordReactions",
+    "FacebookGroupsPostsListOptions",
+    "FacebookGroupsPostsListOptionsSort",
+    "FacebookGroupsPostsListRecord",
+    "FacebookGroupsPostsListRecordAuthor",
+    "FacebookGroupsPostsListRecordCommentsItem",
+    "FacebookGroupsPostsListRecordCommentsItemAuthor",
+    "FacebookGroupsPostsListRecordEvent",
+    "FacebookGroupsPostsListRecordGroup",
+    "FacebookGroupsPostsListRecordIds",
+    "FacebookGroupsPostsListRecordLink",
+    "FacebookGroupsPostsListRecordLinksItem",
+    "FacebookGroupsPostsListRecordListing",
+    "FacebookGroupsPostsListRecordMentionsItem",
+    "FacebookGroupsPostsListRecordPhotosItem",
+    "FacebookGroupsPostsListRecordPlace",
+    "FacebookGroupsPostsListRecordReactions",
+    "FacebookGroupsPostsListRecordSharedPost",
+    "FacebookGroupsPostsListRecordSharedPostAuthor",
+    "FacebookGroupsPostsListRecordSharedPostLink",
+    "FacebookGroupsPostsListRecordSharedPostLinksItem",
+    "FacebookGroupsPostsListRecordSharedPostMentionsItem",
+    "FacebookGroupsPostsListRecordSharedPostPhotosItem",
+    "FacebookGroupsPostsListRecordSharedPostVideo",
+    "FacebookGroupsPostsListRecordVideo",
     "FacebookMarketplaceConversationsListOptions",
     "FacebookMarketplaceConversationsListOptionsRole",
     "FacebookMarketplaceConversationsListRecord",
@@ -492,6 +590,55 @@ __all__ = [
     "FacebookMarketplaceSellersGetRecordReviewsCount",
     "FacebookMarketplaceSellersGetRecordReviewsItem",
     "FacebookMarketplaceSellersGetRecordReviewsItemAuthor",
+    "FacebookPagesPagesGetOptions",
+    "FacebookPagesPagesGetRecord",
+    "FacebookPagesPagesGetRecordAdminCountriesItem",
+    "FacebookPagesPagesGetRecordIds",
+    "FacebookPagesPagesGetRecordLocation",
+    "FacebookPagesPagesGetRecordNameChangesItem",
+    "FacebookPagesPagesGetRecordPhone",
+    "FacebookPagesPagesGetRecordProfile",
+    "FacebookPagesPagesGetRecordProfileBirthday",
+    "FacebookPagesPagesGetRecordProfileEducationItem",
+    "FacebookPagesPagesGetRecordProfileEducationItemSchool",
+    "FacebookPagesPagesGetRecordProfileFamilyItem",
+    "FacebookPagesPagesGetRecordProfileLifeEventsItem",
+    "FacebookPagesPagesGetRecordProfileRelationship",
+    "FacebookPagesPagesGetRecordProfileRelationshipPartner",
+    "FacebookPagesPagesGetRecordProfileWorkItem",
+    "FacebookPagesPagesGetRecordProfileWorkItemOrganization",
+    "FacebookPagesPagesGetRecordRating",
+    "FacebookPagesPagesGetRecordResponsible",
+    "FacebookPagesPagesGetRecordSocialLinksItem",
+    "FacebookPagesPostsListOptions",
+    "FacebookPagesPostsListRecord",
+    "FacebookPagesPostsListRecordAuthor",
+    "FacebookPagesPostsListRecordCollaboratorsItem",
+    "FacebookPagesPostsListRecordIds",
+    "FacebookPagesPostsListRecordLink",
+    "FacebookPagesPostsListRecordMentionsItem",
+    "FacebookPagesPostsListRecordPage",
+    "FacebookPagesPostsListRecordPhotosItem",
+    "FacebookPagesPostsListRecordReactions",
+    "FacebookPagesPostsListRecordSharedPost",
+    "FacebookPagesPostsListRecordSharedPostAuthor",
+    "FacebookPagesPostsListRecordSharedPostCollaboratorsItem",
+    "FacebookPagesPostsListRecordSharedPostLink",
+    "FacebookPagesPostsListRecordSharedPostPhotosItem",
+    "FacebookPagesPostsListRecordSharedPostVideosItem",
+    "FacebookPagesPostsListRecordTopCommentsItem",
+    "FacebookPagesPostsListRecordTopCommentsItemAuthor",
+    "FacebookPagesPostsListRecordVideosItem",
+    "FacebookPagesReviewsListOptions",
+    "FacebookPagesReviewsListRecord",
+    "FacebookPagesReviewsListRecordAuthor",
+    "FacebookPagesReviewsListRecordIds",
+    "FacebookPagesReviewsListRecordPage",
+    "FacebookPagesReviewsListRecordPageReply",
+    "FacebookPagesReviewsListRecordPhotosItem",
+    "FacebookPagesReviewsListRecordReactions",
+    "FacebookPagesReviewsListRecordTopCommentsItem",
+    "FacebookPagesReviewsListRecordTopCommentsItemAuthor",
     "Feedback",
     "GoogleFlightsFlightsSearchOptions",
     "GoogleFlightsFlightsSearchOptionsCabin",
@@ -787,8 +934,11 @@ __all__ = [
     "InstagramPostsListOptionsTab",
     "InstagramPostsListRecord",
     "InstagramPostsListRecordCoauthorsItem",
+    "InstagramPostsListRecordLikedBy",
+    "InstagramPostsListRecordLikedByUsersItem",
     "InstagramPostsListRecordOwner",
     "InstagramPostsListRecordReader",
+    "InstagramPostsListRecordSponsorsItem",
     "InstagramPostsSearchOptions",
     "InstagramPostsSearchRecord",
     "InstagramPostsSearchRecordOwner",
@@ -2138,6 +2288,7 @@ __all__ = [
     "YoutubeVideosSearchRecordIds",
     "YoutubeVideosSearchRecordMovingThumbnail",
     "YoutubeVideosSearchRecordThumbnailsItem",
+    "YoutubeVideosSearchRecordTranscriptSnippetsItem",
     "ZillowHomesGetOptions",
     "ZillowHomesGetRecord",
     "ZillowHomesGetRecordAddress",
@@ -2181,7 +2332,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (134), as ``source/resource/verb``.
+#: Every operation this module knows (141), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2201,6 +2352,10 @@ OPERATIONS: Tuple[str, ...] = (
     "ebay/sellers/get",
     "expedia/hotels/search",
     "expedia/reviews/list",
+    "facebook/comments/list",
+    "facebook_ads/ads/get",
+    "facebook_ads/ads/search",
+    "facebook_groups/posts/list",
     "facebook_marketplace/conversations/list",
     "facebook_marketplace/listings/get",
     "facebook_marketplace/listings/search",
@@ -2208,6 +2363,9 @@ OPERATIONS: Tuple[str, ...] = (
     "facebook_marketplace/messages/send",
     "facebook_marketplace/reviews/list",
     "facebook_marketplace/sellers/get",
+    "facebook_pages/pages/get",
+    "facebook_pages/posts/list",
+    "facebook_pages/reviews/list",
     "google_flights/flights/search",
     "google_flights/offers/list",
     "google_lens/matches/search",
@@ -4447,7 +4605,8 @@ class _AmazonProductsSearchOptionsRequired(TypedDict):
     query: str
     """The words to search, as Amazon's search box takes them: "wireless earbuds", "office chair",
     "lego star wars". Amazon matches them loosely, as its search box does; words nothing matches
-    answer no product (`empty`). Examples: "wireless earbuds", "office chair".
+    answer no result (`empty`, free), only the sponsored products Amazon may show instead.
+    Examples: "wireless earbuds", "office chair".
     """
 
 
@@ -4483,13 +4642,19 @@ class AmazonProductsSearchRecordAd(TypedDict):
     """The ad a sponsored product is shown in; null for a result."""
 
     format: Literal["result", "brand", "list", "video"]
-    """The kind of ad: a result card marked Sponsored (result), a brand's carousel of its products
-    (brand), a list of products under a heading (list: "Customers frequently viewed", "Shop
-    wireless earbuds by feature"), a video of one product (video).
+    """The kind of ad: a result card marked Sponsored (result), a brand's carousel of its products,
+    Amazon's own brands' included (brand), a list of products under a heading (list: "Customers
+    frequently viewed", "Shop wireless earbuds by feature"), a video of one product (video).
     """
     title: Optional[str]
     """The ad's heading, as it shows it ("Wireless earbuds for running", "Shop wireless earbuds by
     feature").
+    """
+    subtitle: Optional[str]
+    """The line beside the heading, as the ad writes it: what the brand says of itself ("Top 10
+    best-selling brand in this category", "90K+ bought from this brand in past month") or what a
+    list's products have in common ("Based on star rating and number of customer ratings", "From
+    Amazon Influencer storefronts").
     """
     brand: Optional[str]
     """The brand a brand's carousel is for."""
@@ -4514,10 +4679,6 @@ class AmazonProductsSearchRecordImage(TypedDict):
 
     url: str
     large_url: Optional[str]
-
-
-class AmazonProductsSearchRecordImagesItem(TypedDict):
-    url: str
 
 
 class AmazonProductsSearchRecordPrice(TypedDict):
@@ -4593,24 +4754,6 @@ class AmazonProductsSearchRecordRating(TypedDict):
     """42445."""
 
 
-class AmazonProductsSearchRecordCustomersSayAspectsItem(TypedDict):
-    name: str
-    """"sound quality", in the site's language."""
-    sentiment: Literal["positive", "mixed", "negative"]
-
-
-class AmazonProductsSearchRecordCustomersSay(TypedDict):
-    """What customers say of the product, as Amazon sums up their reviews on the card (shown when
-    it is pressed and held), as amazon/products/get's `customers_say`; null when the card does
-    not hold it.
-    """
-
-    summary: Optional[str]
-    """"Customers say these earbuds sound good and are worth the price...\""""
-    aspects: List[AmazonProductsSearchRecordCustomersSayAspectsItem]
-    """The aspects Amazon reads in the reviews, each with what they say of it."""
-
-
 class AmazonProductsSearchRecordBoughtInPastMonth(TypedDict):
     """How many were bought last month, as amazon/products/get gives it; null when the card does
     not say it.
@@ -4644,7 +4787,9 @@ class AmazonProductsSearchRecordDeliveryFee(TypedDict):
 class AmazonProductsSearchRecordDelivery(TypedDict):
     """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
     left to order and the delivery's terms, which no search card names (17/12, 23 sites):
-    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    amazon/products/get and amazon/offers/list give them. A line of a service's own (Amazon
+    Pharmacy's "FREE delivery", "Provider available Same/Next day") too. null when it promises
+    none.
     """
 
     text: Optional[str]
@@ -4658,8 +4803,8 @@ class AmazonProductsSearchRecordDelivery(TypedDict):
     """
     earliest_date: Optional[str]
     """Its first day, in each site's language (2026-12-26 for Dec 26 - 29; Tomorrow, demain, 明日 and
-    غداً counted from the site's own day), its year the next for a January read in December;
-    null when the card names no day.
+    غداً counted from the site's own day), its year the one the card writes (8 jul, 2027), else
+    the next for a January read in December; null when the card names no day.
     """
     latest_date: Optional[str]
     """Its last day (2026-12-30), the same as `earliest_date` for a single day."""
@@ -4736,7 +4881,9 @@ class AmazonProductsSearchRecordOtherOfferDeliveryFee(TypedDict):
 class AmazonProductsSearchRecordOtherOfferDelivery(TypedDict):
     """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
     left to order and the delivery's terms, which no search card names (17/12, 23 sites):
-    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    amazon/products/get and amazon/offers/list give them. A line of a service's own (Amazon
+    Pharmacy's "FREE delivery", "Provider available Same/Next day") too. null when it promises
+    none.
     """
 
     text: Optional[str]
@@ -4750,8 +4897,8 @@ class AmazonProductsSearchRecordOtherOfferDelivery(TypedDict):
     """
     earliest_date: Optional[str]
     """Its first day, in each site's language (2026-12-26 for Dec 26 - 29; Tomorrow, demain, 明日 and
-    غداً counted from the site's own day), its year the next for a January read in December;
-    null when the card names no day.
+    غداً counted from the site's own day), its year the one the card writes (8 jul, 2027), else
+    the next for a January read in December; null when the card names no day.
     """
     latest_date: Optional[str]
     """Its last day (2026-12-30), the same as `earliest_date` for a single day."""
@@ -4770,7 +4917,9 @@ class AmazonProductsSearchRecordOtherOffer(TypedDict):
     delivery: Optional[AmazonProductsSearchRecordOtherOfferDelivery]
     """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
     left to order and the delivery's terms, which no search card names (17/12, 23 sites):
-    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    amazon/products/get and amazon/offers/list give them. A line of a service's own (Amazon
+    Pharmacy's "FREE delivery", "Provider available Same/Next day") too. null when it promises
+    none.
     """
 
 
@@ -4849,15 +4998,14 @@ class AmazonProductsSearchRecord(TypedDict):
     """The line under the title some cards show (the product's short description, an edition, a
     format).
     """
+    details: List[str]
+    """The card's lines on the product itself, as it writes them: who or what it is for ("Ages: 10
+    years and up"), a service sold with it ("Service: Unpack & Assembly"). [] when none.
+    """
     url: str
     """The product's page on the site searched (/dp/<ASIN>)."""
     image: Optional[AmazonProductsSearchRecordImage]
     """The card's photo, and the largest size the card offers of it."""
-    images: List[AmazonProductsSearchRecordImagesItem]
-    """All the product's photos the card holds (the ones it shows when it is pressed and held),
-    largest size, as amazon/products/get's `images`; [] when the card holds none (a brand's
-    carousel, some lists).
-    """
     price: Optional[AmazonProductsSearchRecordPrice]
     """The price the card shows, as amazon/products/get gives one. null when the card shows none
     ("See options": the price depends on a size or a colour to choose).
@@ -4895,11 +5043,6 @@ class AmazonProductsSearchRecord(TypedDict):
     """The product's stars, out of 5, and how many ratings make them, whole (where the card rounds
     to 42.4K; as the card rounds it when it says it no other way); null when it has none.
     """
-    customers_say: Optional[AmazonProductsSearchRecordCustomersSay]
-    """What customers say of the product, as Amazon sums up their reviews on the card (shown when
-    it is pressed and held), as amazon/products/get's `customers_say`; null when the card does
-    not hold it.
-    """
     bought_in_past_month: Optional[AmazonProductsSearchRecordBoughtInPastMonth]
     """How many were bought last month, as amazon/products/get gives it; null when the card does
     not say it.
@@ -4916,7 +5059,9 @@ class AmazonProductsSearchRecord(TypedDict):
     delivery: Optional[AmazonProductsSearchRecordDelivery]
     """The delivery the card promises, as amazon/offers/list gives an offer's, but for the time
     left to order and the delivery's terms, which no search card names (17/12, 23 sites):
-    amazon/products/get and amazon/offers/list give them. null when it promises none.
+    amazon/products/get and amazon/offers/list give them. A line of a service's own (Amazon
+    Pharmacy's "FREE delivery", "Provider available Same/Next day") too. null when it promises
+    none.
     """
     fastest_delivery: Optional[AmazonProductsSearchRecordFastestDelivery]
     """The other delivery the card offers under the first, as amazon/offers/list's: most often a
@@ -8940,6 +9085,2006 @@ class ExpediaReviewsListRecord(TypedDict):
     """When it was read, UTC."""
 
 
+# -- facebook/comments/list
+
+
+FacebookCommentsListOptionsSort = Literal["most_relevant", "newest", "all_comments"]
+
+
+class _FacebookCommentsListOptionsRequired(TypedDict):
+    post: str
+    """The post's link: https://www.facebook.com/<page>/posts/<pfbid... or number>, a group's
+    /groups/<group>/posts/<number>, /permalink.php?story_fbid=...&id=...,
+    /story.php?story_fbid=...&id=..., a /share/p/... link; a reel's or a video's (/reel/...,
+    /watch?v=..., /<page>/videos/...) with `account`. What follows `?` in a post's link (a
+    comment's id, Facebook's tracking) is left out: a comment's replies are asked with
+    `comment`. Examples:
+    "https://www.facebook.com/NASA/posts/pfbid0W6Y6TB2QmrC6enC96FKcveTk9n8Ymx9312yyGiGBf4oACJvKnKPsLc4btmsp9gPKl".
+    """
+
+
+class FacebookCommentsListOptions(_FacebookCommentsListOptionsRequired, total=False):
+    """The options of ``facebook/comments/list``."""
+
+    comment: str
+    """A comment of the post, to list its replies (10 a page, oldest first, the replies to replies
+    among them) instead of the post's comments: its id (`id` of a record, digits) or its link
+    (...?comment_id=<digits>). A reply's link (with `reply_comment_id`) lists its thread's
+    replies. Examples: "1941263480657965".
+    """
+    sort: FacebookCommentsListOptionsSort
+    """The order of the post's comments, as Facebook's menu under a post names them: most_relevant,
+    Facebook's own order, the most engaging comments first (and a reader's friends' first), some
+    comments may be left out; newest, every comment, newest first; all_comments, every comment,
+    oldest first, including those Facebook may filter as spam. Given on every post, whether or
+    not its page offers the menu (NASA's posts offer none): Facebook answers each order all the
+    same. Without an account Facebook leaves out some comments in each order (43 of a post's 59,
+    28/12). Replies come oldest first whatever the order. Default: "most_relevant".
+    """
+    account: str
+    """A connected Facebook account to read with, connected with POST /v2/accounts {"site":
+    "facebook", "cookies": ...} (GET /v2/accounts lists yours): for a group's post, a reel or a
+    video, which Facebook shows to logged-in visitors only. Left out, the call reads as a
+    visitor who is not logged in: never an account taken in silence. Examples:
+    "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the post, order and
+    comment it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class FacebookCommentsListRecordIds(TypedDict):
+    comment_id: str
+    post_id: Optional[str]
+    """The post's number on Facebook."""
+    parent_id: Optional[str]
+    """A reply's: the comment or the reply it answers; null for a comment."""
+    author_id: Optional[str]
+    """The author's id: a number for a Page, Facebook's pfbid... for a person (the same each time,
+    28/12).
+    """
+
+
+class FacebookCommentsListRecordEntitiesItem(TypedDict):
+    type: Literal["mention", "hashtag", "link", "other"]
+    text: Optional[str]
+    offset: Optional[int]
+    length: Optional[int]
+    id: Optional[str]
+    """The person's, the Page's or the hashtag's id on Facebook."""
+    url: Optional[str]
+
+
+class FacebookCommentsListRecordAttachmentsItemImage(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class FacebookCommentsListRecordAttachmentsItemPack(TypedDict):
+    """A sticker's pack."""
+
+    id: Optional[str]
+    name: Optional[str]
+
+
+class FacebookCommentsListRecordAttachmentsItem(TypedDict):
+    type: Literal["gif", "sticker", "photo", "video", "link", "other"]
+    id: Optional[str]
+    url: Optional[str]
+    """A link's or a GIF's own address, not Facebook's redirect to it."""
+    title: Optional[str]
+    """A link's title."""
+    source: Optional[str]
+    """A link's site (nasa.gov), a GIF's provider (GIPHY)."""
+    image: Optional[FacebookCommentsListRecordAttachmentsItemImage]
+    label: Optional[str]
+    """A sticker's description."""
+    pack: Optional[FacebookCommentsListRecordAttachmentsItemPack]
+    """A sticker's pack."""
+
+
+class FacebookCommentsListRecordReactions(TypedDict):
+    """Its reactions by kind, each counted exactly (the page rounds the total: 1.4K)."""
+
+    total: int
+    like: int
+    love: int
+    care: int
+    haha: int
+    wow: int
+    sad: int
+    angry: int
+
+
+class FacebookCommentsListRecordAuthorBadgesItem(TypedDict):
+    type: Optional[str]
+    text: Optional[str]
+    description: Optional[str]
+
+
+class FacebookCommentsListRecordAuthor(TypedDict):
+    id: Optional[str]
+    name: Optional[str]
+    short_name: Optional[str]
+    """The name Facebook says short: a person's first name; null when Facebook does not say, as for
+    some signed-in accounts.
+    """
+    url: Optional[str]
+    """Their profile or Page; null when Facebook gives none."""
+    avatar_url: Optional[str]
+    is_verified: Optional[bool]
+    """Facebook's verified mark beside their name; null when Facebook does not say, as for some
+    signed-in accounts.
+    """
+    is_post_author: Optional[bool]
+    """They made the post: Facebook's Author badge; where Facebook says no badges (some signed-in
+    accounts), whether they are the post's owner (`post.owner`); null when neither is known.
+    """
+    badges: Optional[List[FacebookCommentsListRecordAuthorBadgesItem]]
+    """Facebook's badges beside their name, by kind (author: the post's maker); null when Facebook
+    does not say, as for some signed-in accounts.
+    """
+
+
+class FacebookCommentsListRecordPostOwner(TypedDict):
+    """Whose post it is, as the post itself says: the Page or the person it was posted by."""
+
+    id: Optional[str]
+    name: Optional[str]
+
+
+class FacebookCommentsListRecordPost(TypedDict):
+    id: Optional[str]
+    """The post's number on Facebook."""
+    url: Optional[str]
+    """The post's link, as Facebook writes it."""
+    owner: FacebookCommentsListRecordPostOwner
+    """Whose post it is, as the post itself says: the Page or the person it was posted by."""
+
+
+class FacebookCommentsListRecord(TypedDict):
+    """A record of ``facebook/comments/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["comment"]
+    id: str
+    """The comment's id on Facebook, as its link says it (comment_id=...)."""
+    ids: FacebookCommentsListRecordIds
+    url: Optional[str]
+    """The comment on its post's page (comment_id; a reply's with reply_comment_id)."""
+    position: int
+    """Its place in the list, across pages."""
+    depth: int
+    """0 a comment on the post, 1 a reply to it, 2 a reply to a reply."""
+    text: Optional[str]
+    """The comment, as written, its lines apart; null for a GIF or a sticker alone."""
+    entities: List[FacebookCommentsListRecordEntitiesItem]
+    """What its text points to, in order: a person or a Page mentioned (`mention`), a hashtag, a
+    web page (`link`, its address itself, not Facebook's redirect to it). `offset` and `length`
+    place it in the text, in UTF-16 units, as Facebook counts them.
+    """
+    language: Optional[str]
+    """The language Facebook finds in its text (en, pt...); null when it names none."""
+    attachments: List[FacebookCommentsListRecordAttachmentsItem]
+    """What it shows under its text: a GIF, a sticker, a photo, a video or a link's preview."""
+    created_at: Optional[str]
+    """When it was written, to the second."""
+    reactions: FacebookCommentsListRecordReactions
+    """Its reactions by kind, each counted exactly (the page rounds the total: 1.4K)."""
+    reply_count: int
+    """Its replies, as Facebook counts them in the order asked: all_comments counts them all,
+    most_relevant and newest the ones Facebook shows (46 of 67 for a comment of 28/12).
+    """
+    is_hidden_by_default: bool
+    """Among the comments Facebook hides until a person asks for them ("Some comments are hidden
+    because they may be offensive, off-topic or spam."), at the end of the list.
+    """
+    is_ai_labeled: bool
+    """Its author labeled it as made with AI."""
+    author: FacebookCommentsListRecordAuthor
+    post: FacebookCommentsListRecordPost
+    source_url: Optional[str]
+    """The comment on its post's page; a reply's, its thread there."""
+    observed_at: str
+
+
+# -- facebook_ads/ads/get
+
+
+class FacebookAdsAdsGetOptions(TypedDict):
+    """The options of ``facebook_ads/ads/get``."""
+
+    ad: str
+    """The ad: its Library ID (509398143717530), as the Library and facebook_ads/ads/search show
+    it, or its link (https://www.facebook.com/ads/library/?id=509398143717530, the Library's
+    longer address with `id=` too). An ID the Library has no ad for is `ad_not_found`. Examples:
+    "509398143717530", "https://www.facebook.com/ads/library/?id=928213980228661".
+    """
+
+
+class FacebookAdsAdsGetRecordCollation(TypedDict):
+    """The ads that share this ad's creative and text, when the Library says it: the group's id and
+    how many ads it holds. An ad opened by its link is mostly not said in a group (null);
+    facebook_ads/ads/search says its group.
+    """
+
+    id: Optional[str]
+    count: Optional[int]
+
+
+class FacebookAdsAdsGetRecordAdvertiserInstagram(TypedDict):
+    """The Instagram account linked to the Page; null for a Page without one."""
+
+    username: str
+    """Its username (theclimatepledge)."""
+    followers: Optional[int]
+    is_verified: bool
+    """Whether it has Instagram's badge."""
+
+
+class FacebookAdsAdsGetRecordAdvertiserPoliticalSpendByDisclaimerItem(TypedDict):
+    disclaimer: Optional[str]
+    """The name the ads said they were paid for by; null for ads run without one."""
+    amount: float
+    """The amount spent under it."""
+
+
+class FacebookAdsAdsGetRecordAdvertiserPoliticalSpendLastWeekByDisclaimerItem(TypedDict):
+    disclaimer: Optional[str]
+    """The name the ads said they were paid for by; null for ads run without one."""
+    amount: float
+    """The amount spent under it."""
+
+
+class FacebookAdsAdsGetRecordAdvertiserPoliticalSpend(TypedDict):
+    """What the advertiser spent on ads about social issues, elections or politics in the US, as
+    the Library estimates it: over the Library's seven years, and last week, each by disclaimer
+    ("Paid for by"). Null for an advertiser that spent none.
+    """
+
+    country: Optional[str]
+    """The country of these amounts, its ISO code (US)."""
+    currency: Optional[str]
+    """Their ISO code (USD)."""
+    total: float
+    """The total over the Library's seven years ($3,547,501)."""
+    by_disclaimer: List[FacebookAdsAdsGetRecordAdvertiserPoliticalSpendByDisclaimerItem]
+    last_week_total: float
+    """The last seven days' total (0 when none)."""
+    last_week_by_disclaimer: List[
+        FacebookAdsAdsGetRecordAdvertiserPoliticalSpendLastWeekByDisclaimerItem
+    ]
+
+
+class FacebookAdsAdsGetRecordAdvertiser(TypedDict):
+    """The Page that runs the ad: what facebook_ads/ads/search says of it (its picture, likes and
+    categories as the ad shows them; null and empty when the ad shows as another Page,
+    `shown_as`), and the Page as the ad's details say it now (About the advertiser).
+    """
+
+    id: str
+    """The Page's id on Facebook (103355385129734), for facebook_ads/ads/search's `advertiser`."""
+    name: Optional[str]
+    """The Page's name."""
+    url: Optional[str]
+    """The Page's link."""
+    picture_url: Optional[str]
+    """Its profile picture, as the ad shows it."""
+    likes: Optional[int]
+    """Its likes, as the ad was kept with them."""
+    categories: List[str]
+    """Its categories, as the ad gives them (Business)."""
+    is_deleted: bool
+    """Whether the Page was deleted since."""
+    username: Optional[str]
+    """Its username on Facebook (theclimatepledge), facebook.com/<username>."""
+    page_category: Optional[str]
+    """Its category, as its Page says it now (Environmental Service)."""
+    verification: Optional[str]
+    """Its badge, as Meta names it: BLUE_VERIFIED (the blue badge), NOT_VERIFIED."""
+    about: Optional[str]
+    """The Page's about text, as its owner wrote it."""
+    profile_picture_url: Optional[str]
+    """Its profile picture now."""
+    cover_photo_url: Optional[str]
+    """Its cover photo now."""
+    followers: Optional[int]
+    """Its followers now, as the details count them (3.5K followers)."""
+    instagram: Optional[FacebookAdsAdsGetRecordAdvertiserInstagram]
+    """The Instagram account linked to the Page; null for a Page without one."""
+    political_spend: Optional[FacebookAdsAdsGetRecordAdvertiserPoliticalSpend]
+    """What the advertiser spent on ads about social issues, elections or politics in the US, as
+    the Library estimates it: over the Library's seven years, and last week, each by disclaimer
+    ("Paid for by"). Null for an advertiser that spent none.
+    """
+
+
+class FacebookAdsAdsGetRecordShownAs(TypedDict):
+    id: str
+    """The Page's id on Facebook (103355385129734)."""
+    name: Optional[str]
+    """The Page's name."""
+    url: Optional[str]
+    """The Page's link (an Instagram account's for an ad shown as one)."""
+    picture_url: Optional[str]
+    """Its profile picture, as the ad shows it."""
+    likes: Optional[int]
+    """Its likes, as the ad was kept with them."""
+    categories: List[str]
+    """Its categories on Facebook, as the ad gives them (Business)."""
+    is_deleted: bool
+    """Whether the Page was deleted since."""
+
+
+class FacebookAdsAdsGetRecordPartner(TypedDict):
+    """The brand of a paid partnership ad ("Paid partnership with Apple TV"): the advertiser itself
+    when it runs a creator's post (`shown_as`), or another brand of an ad shown as the
+    advertiser. Null for any other ad.
+    """
+
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+    is_deleted: bool
+
+
+class FacebookAdsAdsGetRecordCreativeImagesItem(TypedDict):
+    url: Optional[str]
+    """The image, as uploaded."""
+    resized_url: Optional[str]
+    """The image, at the size the Library shows it."""
+    watermarked_url: Optional[str]
+    """The image watermarked, when the Library gives one."""
+
+
+class FacebookAdsAdsGetRecordCreativeVideosItem(TypedDict):
+    hd_url: Optional[str]
+    """The video in high definition."""
+    sd_url: Optional[str]
+    """The video in standard definition."""
+    preview_image_url: Optional[str]
+    """The image shown before it plays."""
+    watermarked_hd_url: Optional[str]
+    """The video watermarked, when the Library gives one."""
+    watermarked_sd_url: Optional[str]
+
+
+class FacebookAdsAdsGetRecordCreativeCardsItemImage(TypedDict):
+    url: Optional[str]
+    """The image, as uploaded."""
+    resized_url: Optional[str]
+    """The image, at the size the Library shows it."""
+    watermarked_url: Optional[str]
+    """The image watermarked, when the Library gives one."""
+
+
+class FacebookAdsAdsGetRecordCreativeCardsItemVideo(TypedDict):
+    hd_url: Optional[str]
+    """The video in high definition."""
+    sd_url: Optional[str]
+    """The video in standard definition."""
+    preview_image_url: Optional[str]
+    """The image shown before it plays."""
+    watermarked_hd_url: Optional[str]
+    """The video watermarked, when the Library gives one."""
+    watermarked_sd_url: Optional[str]
+
+
+class FacebookAdsAdsGetRecordCreativeCardsItem(TypedDict):
+    title: Optional[str]
+    body: Optional[str]
+    caption: Optional[str]
+    link_url: Optional[str]
+    link_description: Optional[str]
+    cta_text: Optional[str]
+    cta_type: Optional[str]
+    image: Optional[FacebookAdsAdsGetRecordCreativeCardsItemImage]
+    video: Optional[FacebookAdsAdsGetRecordCreativeCardsItemVideo]
+
+
+class FacebookAdsAdsGetRecordCreativeExtraImagesItem(TypedDict):
+    url: Optional[str]
+    """The image, as uploaded."""
+    resized_url: Optional[str]
+    """The image, at the size the Library shows it."""
+    watermarked_url: Optional[str]
+    """The image watermarked, when the Library gives one."""
+
+
+class FacebookAdsAdsGetRecordCreative(TypedDict):
+    """The ad as it shows: its text, its link and button, its media."""
+
+    format: Optional[str]
+    """Its format, as the Library names it: image, video, carousel (cards), multi_images, dco
+    (several versions Meta mixes, "This ad has multiple versions"), dpa (a catalog's products,
+    its text then holding the catalog's fields as written, {{product.name}}). Null when the
+    Library holds its media back (`restriction`).
+    """
+    body: Optional[str]
+    """The ad's text, as written."""
+    title: Optional[str]
+    """The headline under its media."""
+    caption: Optional[str]
+    """The domain shown with its link (theclimatepledge.com)."""
+    link_url: Optional[str]
+    """Where its button and link go."""
+    link_description: Optional[str]
+    """The line under its headline."""
+    cta_text: Optional[str]
+    """Its button, as the Library writes it (Learn more)."""
+    cta_type: Optional[str]
+    """Its button's kind, as Meta names it (SHOP_NOW, LEARN_MORE)."""
+    images: List[FacebookAdsAdsGetRecordCreativeImagesItem]
+    """The ad's images."""
+    videos: List[FacebookAdsAdsGetRecordCreativeVideosItem]
+    """The ad's videos, with the image shown before each plays."""
+    cards: List[FacebookAdsAdsGetRecordCreativeCardsItem]
+    """A carousel's cards, or a multi-version ad's versions, in order: each with its own text,
+    link, button and media.
+    """
+    extra_texts: List[str]
+    """The texts of the ad's form, when it has one (First name, Email)."""
+    extra_links: List[str]
+    """The links of the ad's form (its privacy policy)."""
+    extra_images: List[FacebookAdsAdsGetRecordCreativeExtraImagesItem]
+    """The images of the ad's form."""
+
+
+class FacebookAdsAdsGetRecordPaidForBy(TypedDict):
+    """Who paid for an ad about social issues, elections or politics ("Paid for by"), and the
+    details the advertiser gave Meta, as the Library shows them. Null for any other ad.
+    """
+
+    name: Optional[str]
+    """The name after Paid for by (The Climate Pledge)."""
+    country: Optional[str]
+    """The country of these details, its ISO code."""
+    address: Optional[str]
+    phone: Optional[str]
+    email: Optional[str]
+    website: Optional[str]
+    confirmation: Optional[str]
+    """How Meta has them, in its words (This information was provided to Meta.)."""
+    submitted_on: Optional[str]
+    """The day they were given to Meta."""
+
+
+class FacebookAdsAdsGetRecordSpend(TypedDict):
+    """The amount spent on an ad about social issues, elections or politics, as the Library gives
+    it, a range in the advertiser's currency ($500K - $600K). Null for any other ad.
+    """
+
+    text: str
+    """As the Library writes it: $300 - $399, $500K - $600K, <$100."""
+    min: Optional[int]
+    max: Optional[int]
+    currency: Optional[str]
+    """Its ISO code (USD)."""
+
+
+class FacebookAdsAdsGetRecordImpressions(TypedDict):
+    """How many times an ad about social issues, elections or politics was shown, a range (>1M).
+    Null for any other ad.
+    """
+
+    text: str
+    """As the Library writes it: >1M, 1K - 5K, <1K."""
+    min: Optional[int]
+    """Its lower bound (0 for <1K)."""
+    max: Optional[int]
+    """Its upper bound; null for >1M."""
+
+
+class FacebookAdsAdsGetRecordAudienceSize(TypedDict):
+    """The estimated audience size of an ad about social issues, elections or politics, a range
+    (>1M). Null for any other ad.
+    """
+
+    text: str
+    """As the Library writes it: >1M, 1K - 5K, <1K."""
+    min: Optional[int]
+    """Its lower bound (0 for <1K)."""
+    max: Optional[int]
+    """Its upper bound; null for >1M."""
+
+
+class FacebookAdsAdsGetRecordDistributionByAgeAndGenderItem(TypedDict):
+    age_range: Optional[str]
+    male: Optional[float]
+    female: Optional[float]
+    unknown: Optional[float]
+
+
+class FacebookAdsAdsGetRecordDistributionByRegionItem(TypedDict):
+    region: Optional[str]
+    share: Optional[float]
+
+
+class FacebookAdsAdsGetRecordDistribution(TypedDict):
+    """Who an ad about social issues, elections or politics reached, in shares of the people
+    reached (0.1 is 10%), as its details give them (Ad delivery): by age and gender, and by
+    region of its country. Null for any other ad.
+    """
+
+    country: Optional[str]
+    """The country of its regions, its ISO code (US)."""
+    by_age_and_gender: List[FacebookAdsAdsGetRecordDistributionByAgeAndGenderItem]
+    """A line an age range, as the Library writes it (18-24, 65+): the shares of men, women and of
+    unknown gender.
+    """
+    by_region: List[FacebookAdsAdsGetRecordDistributionByRegionItem]
+    """The share of each region (California, 0.1), the largest first."""
+
+
+class FacebookAdsAdsGetRecordRegulation(TypedDict):
+    """What the Library says of the ad under some countries' rules on ads."""
+
+    financial_service: bool
+    """Meta deems it an ad for a financial service."""
+    financial_service_limited: bool
+    """Its delivery is limited as a financial service's."""
+    taiwan_anti_scam_limited: bool
+    """Its delivery is limited under Taiwan's rules against scams."""
+
+
+class FacebookAdsAdsGetRecordTransparencyEuTargetingLocationsItem(TypedDict):
+    name: Optional[str]
+    """As the Library names it (United Kingdom)."""
+    type: Optional[str]
+    """Its kind, as the Library writes it: countries, or a region, a city, a postal code."""
+    excluded: bool
+    """Whether the advertiser excluded it rather than included it."""
+
+
+class FacebookAdsAdsGetRecordTransparencyEuTargeting(TypedDict):
+    locations: List[FacebookAdsAdsGetRecordTransparencyEuTargetingLocationsItem]
+    """The locations the advertiser chose there, included or excluded (United Kingdom, a country)."""
+    age_min: Optional[int]
+    """The youngest age targeted."""
+    age_max: Optional[int]
+    """The oldest age targeted; 65 means 65 and older (18-65+ years old)."""
+    gender: Optional[str]
+    """The gender targeted, as the Library writes it (All)."""
+
+
+class FacebookAdsAdsGetRecordTransparencyEuReachBreakdownItem(TypedDict):
+    country: Optional[str]
+    """Its ISO code (GB)."""
+    age_range: Optional[str]
+    """As the Library writes it: 18-24, 65+, Unknown."""
+    male: Optional[int]
+    female: Optional[int]
+    unknown: Optional[int]
+
+
+class FacebookAdsAdsGetRecordTransparencyEu(TypedDict):
+    """One region of the Library's "Transparency by location": whom the advertiser targeted there
+    and whom the ad reached. Null when the Library has none for the ad there.
+    """
+
+    targeting: FacebookAdsAdsGetRecordTransparencyEuTargeting
+    reach: Optional[int]
+    """The accounts there that saw the ad at least once, as Meta estimates them (not impressions,
+    which count each view).
+    """
+    reach_breakdown: List[FacebookAdsAdsGetRecordTransparencyEuReachBreakdownItem]
+    """The reach by country, age range and gender, a line a country and age range: the accounts of
+    men, women and of unknown gender (null where the Library gives none).
+    """
+
+
+class FacebookAdsAdsGetRecordTransparencyUkTargetingLocationsItem(TypedDict):
+    name: Optional[str]
+    """As the Library names it (United Kingdom)."""
+    type: Optional[str]
+    """Its kind, as the Library writes it: countries, or a region, a city, a postal code."""
+    excluded: bool
+    """Whether the advertiser excluded it rather than included it."""
+
+
+class FacebookAdsAdsGetRecordTransparencyUkTargeting(TypedDict):
+    locations: List[FacebookAdsAdsGetRecordTransparencyUkTargetingLocationsItem]
+    """The locations the advertiser chose there, included or excluded (United Kingdom, a country)."""
+    age_min: Optional[int]
+    """The youngest age targeted."""
+    age_max: Optional[int]
+    """The oldest age targeted; 65 means 65 and older (18-65+ years old)."""
+    gender: Optional[str]
+    """The gender targeted, as the Library writes it (All)."""
+
+
+class FacebookAdsAdsGetRecordTransparencyUkReachBreakdownItem(TypedDict):
+    country: Optional[str]
+    """Its ISO code (GB)."""
+    age_range: Optional[str]
+    """As the Library writes it: 18-24, 65+, Unknown."""
+    male: Optional[int]
+    female: Optional[int]
+    unknown: Optional[int]
+
+
+class FacebookAdsAdsGetRecordTransparencyUk(TypedDict):
+    """One region of the Library's "Transparency by location": whom the advertiser targeted there
+    and whom the ad reached. Null when the Library has none for the ad there.
+    """
+
+    targeting: FacebookAdsAdsGetRecordTransparencyUkTargeting
+    reach: Optional[int]
+    """The accounts there that saw the ad at least once, as Meta estimates them (not impressions,
+    which count each view).
+    """
+    reach_breakdown: List[FacebookAdsAdsGetRecordTransparencyUkReachBreakdownItem]
+    """The reach by country, age range and gender, a line a country and age range: the accounts of
+    men, women and of unknown gender (null where the Library gives none).
+    """
+
+
+class FacebookAdsAdsGetRecordTransparencyBrazilTargetingLocationsItem(TypedDict):
+    name: Optional[str]
+    """As the Library names it (United Kingdom)."""
+    type: Optional[str]
+    """Its kind, as the Library writes it: countries, or a region, a city, a postal code."""
+    excluded: bool
+    """Whether the advertiser excluded it rather than included it."""
+
+
+class FacebookAdsAdsGetRecordTransparencyBrazilTargeting(TypedDict):
+    locations: List[FacebookAdsAdsGetRecordTransparencyBrazilTargetingLocationsItem]
+    """The locations the advertiser chose there, included or excluded (United Kingdom, a country)."""
+    age_min: Optional[int]
+    """The youngest age targeted."""
+    age_max: Optional[int]
+    """The oldest age targeted; 65 means 65 and older (18-65+ years old)."""
+    gender: Optional[str]
+    """The gender targeted, as the Library writes it (All)."""
+
+
+class FacebookAdsAdsGetRecordTransparencyBrazilReachBreakdownItem(TypedDict):
+    country: Optional[str]
+    """Its ISO code (GB)."""
+    age_range: Optional[str]
+    """As the Library writes it: 18-24, 65+, Unknown."""
+    male: Optional[int]
+    female: Optional[int]
+    unknown: Optional[int]
+
+
+class FacebookAdsAdsGetRecordTransparencyBrazil(TypedDict):
+    """One region of the Library's "Transparency by location": whom the advertiser targeted there
+    and whom the ad reached. Null when the Library has none for the ad there.
+    """
+
+    targeting: FacebookAdsAdsGetRecordTransparencyBrazilTargeting
+    reach: Optional[int]
+    """The accounts there that saw the ad at least once, as Meta estimates them (not impressions,
+    which count each view).
+    """
+    reach_breakdown: List[FacebookAdsAdsGetRecordTransparencyBrazilReachBreakdownItem]
+    """The reach by country, age range and gender, a line a country and age range: the accounts of
+    men, women and of unknown gender (null where the Library gives none).
+    """
+
+
+class FacebookAdsAdsGetRecordTransparency(TypedDict):
+    """The ad's targeting and reach where the Library shows them (Transparency by location), each
+    region null when it has none there: the European Union, the United Kingdom, Brazil.
+    """
+
+    eu: Optional[FacebookAdsAdsGetRecordTransparencyEu]
+    """One region of the Library's "Transparency by location": whom the advertiser targeted there
+    and whom the ad reached. Null when the Library has none for the ad there.
+    """
+    uk: Optional[FacebookAdsAdsGetRecordTransparencyUk]
+    """One region of the Library's "Transparency by location": whom the advertiser targeted there
+    and whom the ad reached. Null when the Library has none for the ad there.
+    """
+    brazil: Optional[FacebookAdsAdsGetRecordTransparencyBrazil]
+    """One region of the Library's "Transparency by location": whom the advertiser targeted there
+    and whom the ad reached. Null when the Library has none for the ad there.
+    """
+
+
+class FacebookAdsAdsGetRecordBeneficiaryAndPayerItem(TypedDict):
+    beneficiary: Optional[str]
+    payer: Optional[str]
+
+
+class FacebookAdsAdsGetRecord(TypedDict):
+    """A record of ``facebook_ads/ads/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["ad"]
+    id: str
+    """The ad's Library ID (509398143717530), as the Library shows it."""
+    url: str
+    """The ad's page in the Library."""
+    is_active: bool
+    """Whether the ad runs now (Active) or ran and stopped (Inactive)."""
+    started_on: Optional[str]
+    """The day it started running, as the Library shows it."""
+    ended_on: Optional[str]
+    """The day it stopped running; null while it runs."""
+    platforms: List[str]
+    """Where it runs: facebook, instagram, audience_network, messenger, whatsapp, threads."""
+    categories: List[str]
+    """The categories the advertiser declared it in, as facebook_ads/ads/search names them:
+    issues_elections_or_politics, housing, employment, financial_products_and_services. Empty
+    for any other ad.
+    """
+    restriction: Optional[str]
+    """What the Library holds back of the ad, null when it shows it whole: logged_out (its images
+    and videos are shown to people logged in to Facebook only; its text is here),
+    disclaimer_review (removed because its "Paid for by" disclaimer did not follow Meta's policy
+    for ads about social issues, elections or politics), missing_disclaimer (removed for running
+    without that disclaimer), taken_down (taken down by Meta). A removed ad's creative is still
+    given as the Library has it.
+    """
+    collation: Optional[FacebookAdsAdsGetRecordCollation]
+    """The ads that share this ad's creative and text, when the Library says it: the group's id and
+    how many ads it holds. An ad opened by its link is mostly not said in a group (null);
+    facebook_ads/ads/search says its group.
+    """
+    advertiser: FacebookAdsAdsGetRecordAdvertiser
+    """The Page that runs the ad: what facebook_ads/ads/search says of it (its picture, likes and
+    categories as the ad shows them; null and empty when the ad shows as another Page,
+    `shown_as`), and the Page as the ad's details say it now (About the advertiser).
+    """
+    shown_as: Optional[FacebookAdsAdsGetRecordShownAs]
+    """The Page or Instagram account the ad shows as when it is not the advertiser's: a creator's
+    post the advertiser runs as an ad in a paid partnership. Null for an ad shown as the
+    advertiser itself.
+    """
+    partner: Optional[FacebookAdsAdsGetRecordPartner]
+    """The brand of a paid partnership ad ("Paid partnership with Apple TV"): the advertiser itself
+    when it runs a creator's post (`shown_as`), or another brand of an ad shown as the
+    advertiser. Null for any other ad.
+    """
+    creative: FacebookAdsAdsGetRecordCreative
+    """The ad as it shows: its text, its link and button, its media."""
+    paid_for_by: Optional[FacebookAdsAdsGetRecordPaidForBy]
+    """Who paid for an ad about social issues, elections or politics ("Paid for by"), and the
+    details the advertiser gave Meta, as the Library shows them. Null for any other ad.
+    """
+    spend: Optional[FacebookAdsAdsGetRecordSpend]
+    """The amount spent on an ad about social issues, elections or politics, as the Library gives
+    it, a range in the advertiser's currency ($500K - $600K). Null for any other ad.
+    """
+    impressions: Optional[FacebookAdsAdsGetRecordImpressions]
+    """How many times an ad about social issues, elections or politics was shown, a range (>1M).
+    Null for any other ad.
+    """
+    audience_size: Optional[FacebookAdsAdsGetRecordAudienceSize]
+    """The estimated audience size of an ad about social issues, elections or politics, a range
+    (>1M). Null for any other ad.
+    """
+    distribution: Optional[FacebookAdsAdsGetRecordDistribution]
+    """Who an ad about social issues, elections or politics reached, in shares of the people
+    reached (0.1 is 10%), as its details give them (Ad delivery): by age and gender, and by
+    region of its country. Null for any other ad.
+    """
+    regulation: FacebookAdsAdsGetRecordRegulation
+    """What the Library says of the ad under some countries' rules on ads."""
+    transparency_by_location: bool
+    """Whether the Library has its targeting and reach by location (`transparency`)."""
+    transparency: FacebookAdsAdsGetRecordTransparency
+    """The ad's targeting and reach where the Library shows them (Transparency by location), each
+    region null when it has none there: the European Union, the United Kingdom, Brazil.
+    """
+    beneficiary_and_payer: List[FacebookAdsAdsGetRecordBeneficiaryAndPayerItem]
+    """The beneficiary and the payer of an ad shown in the EU, as the advertiser gave them to Meta
+    (Advertiser and payer): who the ad is for, and who pays for it. Empty for any other ad.
+    """
+    contains_sensitive_content: bool
+    """Whether the Library marks it as sensitive content."""
+    contains_digital_created_media: bool
+    """Whether the Library marks its media as digitally created or altered."""
+    source_url: str
+    """The ad's page in the Library, where a person sees it."""
+    observed_at: str
+
+
+# -- facebook_ads/ads/search
+
+
+FacebookAdsAdsSearchOptionsCountry = Literal[
+    "ALL",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AL",
+    "AM",
+    "AN",
+    "AO",
+    "AQ",
+    "AR",
+    "AS",
+    "AT",
+    "AU",
+    "AW",
+    "AX",
+    "AZ",
+    "BA",
+    "BB",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BH",
+    "BI",
+    "BJ",
+    "BL",
+    "BM",
+    "BN",
+    "BO",
+    "BQ",
+    "BR",
+    "BS",
+    "BT",
+    "BV",
+    "BW",
+    "BY",
+    "BZ",
+    "CA",
+    "CC",
+    "CD",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CK",
+    "CL",
+    "CM",
+    "CN",
+    "CO",
+    "CR",
+    "CV",
+    "CW",
+    "CX",
+    "CY",
+    "CZ",
+    "DE",
+    "DJ",
+    "DK",
+    "DM",
+    "DO",
+    "DZ",
+    "EC",
+    "EE",
+    "EG",
+    "EH",
+    "ER",
+    "ES",
+    "ET",
+    "FI",
+    "FJ",
+    "FK",
+    "FM",
+    "FO",
+    "FR",
+    "GA",
+    "GB",
+    "GD",
+    "GE",
+    "GF",
+    "GG",
+    "GH",
+    "GI",
+    "GL",
+    "GM",
+    "GN",
+    "GP",
+    "GQ",
+    "GR",
+    "GS",
+    "GT",
+    "GU",
+    "GW",
+    "GY",
+    "HK",
+    "HM",
+    "HN",
+    "HR",
+    "HT",
+    "HU",
+    "ID",
+    "IE",
+    "IL",
+    "IM",
+    "IN",
+    "IO",
+    "IQ",
+    "IS",
+    "IT",
+    "JE",
+    "JM",
+    "JO",
+    "JP",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "KR",
+    "KW",
+    "KY",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LI",
+    "LK",
+    "LR",
+    "LS",
+    "LT",
+    "LU",
+    "LV",
+    "LY",
+    "MA",
+    "MC",
+    "MD",
+    "ME",
+    "MF",
+    "MG",
+    "MH",
+    "MK",
+    "ML",
+    "MM",
+    "MN",
+    "MO",
+    "MP",
+    "MQ",
+    "MR",
+    "MS",
+    "MT",
+    "MU",
+    "MV",
+    "MW",
+    "MX",
+    "MY",
+    "MZ",
+    "NA",
+    "NC",
+    "NE",
+    "NF",
+    "NG",
+    "NI",
+    "NL",
+    "NO",
+    "NP",
+    "NR",
+    "NU",
+    "NZ",
+    "OM",
+    "PA",
+    "PE",
+    "PF",
+    "PG",
+    "PH",
+    "PK",
+    "PL",
+    "PM",
+    "PN",
+    "PR",
+    "PS",
+    "PT",
+    "PW",
+    "PY",
+    "QA",
+    "RE",
+    "RO",
+    "RS",
+    "RU",
+    "RW",
+    "SA",
+    "SB",
+    "SC",
+    "SE",
+    "SG",
+    "SH",
+    "SI",
+    "SJ",
+    "SK",
+    "SL",
+    "SM",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SV",
+    "SX",
+    "SY",
+    "SZ",
+    "TC",
+    "TD",
+    "TF",
+    "TG",
+    "TH",
+    "TJ",
+    "TK",
+    "TL",
+    "TM",
+    "TN",
+    "TO",
+    "TR",
+    "TT",
+    "TV",
+    "TW",
+    "TZ",
+    "UA",
+    "UG",
+    "UM",
+    "US",
+    "UY",
+    "UZ",
+    "VA",
+    "VC",
+    "VE",
+    "VG",
+    "VI",
+    "VN",
+    "VU",
+    "WF",
+    "WS",
+    "XK",
+    "YE",
+    "YT",
+    "ZA",
+    "ZM",
+    "ZW",
+]
+
+
+FacebookAdsAdsSearchOptionsAdCategory = Literal[
+    "all",
+    "issues_elections_or_politics",
+    "housing",
+    "employment",
+    "financial_products_and_services",
+]
+
+
+FacebookAdsAdsSearchOptionsActiveStatus = Literal["active", "inactive", "active_and_inactive"]
+
+
+FacebookAdsAdsSearchOptionsMediaType = Literal[
+    "all", "images", "memes", "images_and_memes", "videos", "no_image_or_video"
+]
+
+
+FacebookAdsAdsSearchOptionsPlatformsItem = Literal[
+    "facebook", "instagram", "audience_network", "messenger", "whatsapp", "threads"
+]
+
+
+FacebookAdsAdsSearchOptionsLanguagesItem = Literal[
+    "aa",
+    "ab",
+    "ae",
+    "af",
+    "ak",
+    "am",
+    "an",
+    "ar",
+    "as",
+    "av",
+    "ay",
+    "az",
+    "ba",
+    "be",
+    "bg",
+    "bi",
+    "bm",
+    "bn",
+    "bo",
+    "br",
+    "bs",
+    "ca",
+    "ce",
+    "ch",
+    "co",
+    "cr",
+    "cs",
+    "cu",
+    "cv",
+    "cy",
+    "da",
+    "de",
+    "dv",
+    "dz",
+    "ee",
+    "el",
+    "en",
+    "eo",
+    "es",
+    "et",
+    "eu",
+    "fa",
+    "ff",
+    "fi",
+    "fj",
+    "fo",
+    "fr",
+    "fy",
+    "ga",
+    "gd",
+    "gl",
+    "gn",
+    "gu",
+    "gv",
+    "ha",
+    "he",
+    "hi",
+    "ho",
+    "hr",
+    "ht",
+    "hu",
+    "hy",
+    "hz",
+    "ia",
+    "id",
+    "ie",
+    "ig",
+    "ii",
+    "ik",
+    "io",
+    "is",
+    "it",
+    "iu",
+    "ja",
+    "jv",
+    "ka",
+    "kg",
+    "ki",
+    "kj",
+    "kk",
+    "kl",
+    "km",
+    "kn",
+    "ko",
+    "kr",
+    "ks",
+    "ku",
+    "kv",
+    "kw",
+    "ky",
+    "la",
+    "lb",
+    "lg",
+    "li",
+    "ln",
+    "lo",
+    "lt",
+    "lu",
+    "lv",
+    "mg",
+    "mh",
+    "mi",
+    "mk",
+    "ml",
+    "mn",
+    "mr",
+    "ms",
+    "mt",
+    "my",
+    "na",
+    "nb",
+    "nd",
+    "ne",
+    "ng",
+    "nl",
+    "nn",
+    "no",
+    "nr",
+    "nv",
+    "ny",
+    "oc",
+    "oj",
+    "om",
+    "or",
+    "os",
+    "pa",
+    "pi",
+    "pl",
+    "ps",
+    "pt",
+    "qu",
+    "rm",
+    "rn",
+    "ro",
+    "ru",
+    "rw",
+    "sa",
+    "sc",
+    "sd",
+    "se",
+    "sg",
+    "si",
+    "sk",
+    "sl",
+    "sm",
+    "sn",
+    "so",
+    "sq",
+    "sr",
+    "ss",
+    "st",
+    "su",
+    "sv",
+    "sw",
+    "ta",
+    "te",
+    "tg",
+    "th",
+    "ti",
+    "tk",
+    "tl",
+    "tn",
+    "to",
+    "tr",
+    "ts",
+    "tt",
+    "tw",
+    "ty",
+    "ug",
+    "uk",
+    "ur",
+    "uz",
+    "ve",
+    "vi",
+    "vo",
+    "wa",
+    "wo",
+    "xh",
+    "yi",
+    "yo",
+    "za",
+    "zh",
+    "zu",
+]
+
+
+FacebookAdsAdsSearchOptionsSort = Literal["impressions_high_to_low", "most_recent"]
+
+
+class FacebookAdsAdsSearchOptions(TypedDict, total=False):
+    """The options of ``facebook_ads/ads/search``."""
+
+    query: str
+    """The words to search in the ads, as the Library's search box takes them (running shoes): ads
+    whose text holds them, in any order, or the exact phrase with `exact_phrase`. Give `query`
+    or `advertiser`, one of them. Examples: "running shoes", "climate".
+    """
+    exact_phrase: bool
+    """Only ads that hold `query` as written, its words together and in this order (the Library's
+    "Search this exact phrase"). By default the words in any order. Default: false. Examples:
+    true.
+    """
+    advertiser: str
+    """Every ad of one advertiser, a Facebook Page: its id (15087023444), its username (nike) or
+    the link to its Page (https://www.facebook.com/nike) or to its ads in the Library
+    (?view_all_page_id=15087023444). A username is the one the Library's search box suggests
+    among its advertisers; one it does not suggest is `advertiser_not_found`, which lists those
+    it does, with their ids. Give `query` or `advertiser`, one of them. Examples: "nike",
+    "15087023444".
+    """
+    country: FacebookAdsAdsSearchOptionsCountry
+    """Where the ads were shown, by the country's ISO code (US, GB, FR), as the Library's country
+    menu; ALL for every country. Default: "US". Examples: "US", "GB".
+    """
+    ad_category: FacebookAdsAdsSearchOptionsAdCategory
+    """The Library's ad category: all ads, or the ads an advertiser declared about social issues,
+    elections or politics (with who paid, the amount spent and the impressions), housing,
+    employment, or financial products and services. The Library has the last three in 50
+    countries (the US, Canada, the UK, the EU's...) and the first in 229; another country is
+    refused, naming them. Default: "all". Examples: "issues_elections_or_politics".
+    """
+    active_status: FacebookAdsAdsSearchOptionsActiveStatus
+    """The ads running now, those that ran and stopped, or both, as the Library's Active status
+    filter. Default: "active". Examples: "active_and_inactive".
+    """
+    media_type: FacebookAdsAdsSearchOptionsMediaType
+    """The ads' media, as the Library's Media type filter: images (with little or no text), memes
+    (images with text), images and memes, videos, or ads with no image or video. Default: "all".
+    Examples: "videos".
+    """
+    platforms: List[FacebookAdsAdsSearchOptionsPlatformsItem]
+    """Only ads that run on one of these, as the Library's Platform filter. Leave it out for all.
+    Examples: ["instagram"].
+    """
+    languages: List[FacebookAdsAdsSearchOptionsLanguagesItem]
+    """Only ads in one of these languages, by their ISO 639-1 codes (en, es), as the Library's
+    Language filter, which lists the languages of a search's own ads. Leave it out for all.
+    Examples: ["en"].
+    """
+    impressions_from: str
+    """The first day of the Library's "Impressions by date" filter (YYYY-MM-DD): only the ads it
+    counts as shown on or after it. Leave it out for no first day. Examples: "2026-12-01".
+    """
+    impressions_to: str
+    """The last day of the Library's "Impressions by date" filter (YYYY-MM-DD). Leave it out for no
+    last day. Examples: "2026-12-31".
+    """
+    sort: FacebookAdsAdsSearchOptionsSort
+    """The order, as the Library's Sort by menu: the ads shown the most first, or the most recent
+    first (the Library groups them by the month they started). Default:
+    "impressions_high_to_low". Examples: "most_recent".
+    """
+    cursor: str
+    """The `next.cursor` of the previous answer, to get the next ads; with the same options as that
+    call.
+    """
+
+
+class FacebookAdsAdsSearchRecordCollation(TypedDict):
+    """The ads that share this ad's creative and text ("3 ads use this creative and text"): the
+    group's id, the same on each of its ads, and how many ads it holds. Null for an ad the
+    Library groups with none.
+    """
+
+    id: Optional[str]
+    count: Optional[int]
+
+
+class FacebookAdsAdsSearchRecordAdvertiser(TypedDict):
+    """The Page that runs the ad, under which the Library files it (`advertiser` finds its ads).
+    Its picture, likes and categories are said when the ad shows as this Page; null and empty
+    when it shows as another (`shown_as`).
+    """
+
+    id: str
+    """The Page's id on Facebook (15087023444), for `advertiser`."""
+    name: Optional[str]
+    """The Page's name."""
+    url: Optional[str]
+    """The Page's link (an Instagram account's for an ad shown as one)."""
+    picture_url: Optional[str]
+    """Its profile picture, as the ad shows it."""
+    likes: Optional[int]
+    """Its likes, as the Library counts them."""
+    categories: List[str]
+    """Its categories on Facebook (Sportswear, Shoes)."""
+    is_deleted: bool
+    """Whether the Page was deleted since."""
+
+
+class FacebookAdsAdsSearchRecordShownAs(TypedDict):
+    id: str
+    """The Page's id on Facebook (15087023444), for `advertiser`."""
+    name: Optional[str]
+    """The Page's name."""
+    url: Optional[str]
+    """The Page's link (an Instagram account's for an ad shown as one)."""
+    picture_url: Optional[str]
+    """Its profile picture, as the ad shows it."""
+    likes: Optional[int]
+    """Its likes, as the Library counts them."""
+    categories: List[str]
+    """Its categories on Facebook (Sportswear, Shoes)."""
+    is_deleted: bool
+    """Whether the Page was deleted since."""
+
+
+class FacebookAdsAdsSearchRecordPartner(TypedDict):
+    """The brand of a paid partnership ad ("Paid partnership with Apple TV"): the advertiser itself
+    when it runs a creator's post (`shown_as`), or another brand of an ad shown as the
+    advertiser. Null for any other ad.
+    """
+
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+    is_deleted: bool
+
+
+class FacebookAdsAdsSearchRecordCreativeImagesItem(TypedDict):
+    url: Optional[str]
+    """The image, as uploaded."""
+    resized_url: Optional[str]
+    """The image, at the size the Library shows it."""
+    watermarked_url: Optional[str]
+    """The image watermarked, when the Library gives one."""
+
+
+class FacebookAdsAdsSearchRecordCreativeVideosItem(TypedDict):
+    hd_url: Optional[str]
+    """The video in high definition."""
+    sd_url: Optional[str]
+    """The video in standard definition."""
+    preview_image_url: Optional[str]
+    """The image shown before it plays."""
+    watermarked_hd_url: Optional[str]
+    """The video watermarked, when the Library gives one."""
+    watermarked_sd_url: Optional[str]
+
+
+class FacebookAdsAdsSearchRecordCreativeCardsItemImage(TypedDict):
+    url: Optional[str]
+    """The image, as uploaded."""
+    resized_url: Optional[str]
+    """The image, at the size the Library shows it."""
+    watermarked_url: Optional[str]
+    """The image watermarked, when the Library gives one."""
+
+
+class FacebookAdsAdsSearchRecordCreativeCardsItemVideo(TypedDict):
+    hd_url: Optional[str]
+    """The video in high definition."""
+    sd_url: Optional[str]
+    """The video in standard definition."""
+    preview_image_url: Optional[str]
+    """The image shown before it plays."""
+    watermarked_hd_url: Optional[str]
+    """The video watermarked, when the Library gives one."""
+    watermarked_sd_url: Optional[str]
+
+
+class FacebookAdsAdsSearchRecordCreativeCardsItem(TypedDict):
+    title: Optional[str]
+    body: Optional[str]
+    caption: Optional[str]
+    link_url: Optional[str]
+    link_description: Optional[str]
+    cta_text: Optional[str]
+    cta_type: Optional[str]
+    image: Optional[FacebookAdsAdsSearchRecordCreativeCardsItemImage]
+    video: Optional[FacebookAdsAdsSearchRecordCreativeCardsItemVideo]
+
+
+class FacebookAdsAdsSearchRecordCreativeExtraImagesItem(TypedDict):
+    url: Optional[str]
+    """The image, as uploaded."""
+    resized_url: Optional[str]
+    """The image, at the size the Library shows it."""
+    watermarked_url: Optional[str]
+    """The image watermarked, when the Library gives one."""
+
+
+class FacebookAdsAdsSearchRecordCreative(TypedDict):
+    """The ad as it shows: its text, its link and button, its media."""
+
+    format: Optional[str]
+    """Its format, as the Library names it: image, video, carousel (cards), multi_images, dco
+    (several versions Meta mixes, "This ad has multiple versions"), dpa (a catalog's products,
+    its text then holding the catalog's fields as written, {{product.name}}). Null when the
+    Library holds its media back (`restriction`).
+    """
+    body: Optional[str]
+    """The ad's text, as written."""
+    title: Optional[str]
+    """The headline under its media."""
+    caption: Optional[str]
+    """The domain shown with its link (nike.com)."""
+    link_url: Optional[str]
+    """Where its button and link go."""
+    link_description: Optional[str]
+    """The line under its headline."""
+    cta_text: Optional[str]
+    """Its button, as the Library writes it (Shop now)."""
+    cta_type: Optional[str]
+    """Its button's kind, as Meta names it (SHOP_NOW, LEARN_MORE)."""
+    images: List[FacebookAdsAdsSearchRecordCreativeImagesItem]
+    """The ad's images."""
+    videos: List[FacebookAdsAdsSearchRecordCreativeVideosItem]
+    """The ad's videos, with the image shown before each plays."""
+    cards: List[FacebookAdsAdsSearchRecordCreativeCardsItem]
+    """A carousel's cards, or a multi-version ad's versions, in order: each with its own text,
+    link, button and media.
+    """
+    extra_texts: List[str]
+    """The texts of the ad's form, when it has one (First name, Email)."""
+    extra_links: List[str]
+    """The links of the ad's form (its privacy policy)."""
+    extra_images: List[FacebookAdsAdsSearchRecordCreativeExtraImagesItem]
+    """The images of the ad's form."""
+
+
+class FacebookAdsAdsSearchRecordPaidForBy(TypedDict):
+    """Who paid for an ad about social issues, elections or politics ("Paid for by"), and the
+    details the advertiser gave Meta, as the Library shows them. Null for any other ad.
+    """
+
+    name: Optional[str]
+    """The name after Paid for by (The Climate Pledge)."""
+    country: Optional[str]
+    """The country of these details, its ISO code."""
+    address: Optional[str]
+    phone: Optional[str]
+    email: Optional[str]
+    website: Optional[str]
+    confirmation: Optional[str]
+    """How Meta has them, in its words (This information was provided to Meta.)."""
+    submitted_on: Optional[str]
+    """The day they were given to Meta."""
+
+
+class FacebookAdsAdsSearchRecordSpend(TypedDict):
+    """The amount spent on an ad about social issues, elections or politics, as the Library gives
+    it, a range in the advertiser's currency ($500K - $600K). Null for any other ad.
+    """
+
+    text: str
+    """As the Library writes it: $300 - $399, $500K - $600K, <$100."""
+    min: Optional[int]
+    max: Optional[int]
+    currency: Optional[str]
+    """Its ISO code (USD)."""
+
+
+class FacebookAdsAdsSearchRecordImpressions(TypedDict):
+    """How many times an ad about social issues, elections or politics was shown, a range (>1M).
+    Null for any other ad.
+    """
+
+    text: str
+    """As the Library writes it: >1M, 1K - 5K, <1K."""
+    min: Optional[int]
+    """Its lower bound (0 for <1K)."""
+    max: Optional[int]
+    """Its upper bound; null for >1M."""
+
+
+class FacebookAdsAdsSearchRecordAudienceSize(TypedDict):
+    """The estimated audience size of an ad about social issues, elections or politics, a range
+    (>1M). Null for any other ad.
+    """
+
+    text: str
+    """As the Library writes it: >1M, 1K - 5K, <1K."""
+    min: Optional[int]
+    """Its lower bound (0 for <1K)."""
+    max: Optional[int]
+    """Its upper bound; null for >1M."""
+
+
+class FacebookAdsAdsSearchRecordRegulation(TypedDict):
+    """What the Library says of the ad under some countries' rules on ads."""
+
+    financial_service: bool
+    """Meta deems it an ad for a financial service."""
+    financial_service_limited: bool
+    """Its delivery is limited as a financial service's."""
+    taiwan_anti_scam_limited: bool
+    """Its delivery is limited under Taiwan's rules against scams."""
+
+
+class FacebookAdsAdsSearchRecord(TypedDict):
+    """A record of ``facebook_ads/ads/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["ad"]
+    id: str
+    """The ad's Library ID (1747158169634497), as the Library shows it."""
+    position: int
+    """Its rank in the search, from 1, the pages before included."""
+    url: str
+    """The ad's page in the Library."""
+    is_active: bool
+    """Whether the ad runs now (Active) or ran and stopped (Inactive)."""
+    started_on: Optional[str]
+    """The day it started running, as the Library shows it."""
+    ended_on: Optional[str]
+    """The day it stopped running; null while it runs."""
+    platforms: List[str]
+    """Where it runs: facebook, instagram, audience_network, messenger, whatsapp, threads."""
+    categories: List[str]
+    """The categories the advertiser declared it in, by the names of `ad_category`:
+    issues_elections_or_politics, housing, employment, financial_products_and_services. Empty
+    for any other ad.
+    """
+    restriction: Optional[str]
+    """What the Library holds back of the ad, null when it shows it whole: logged_out (its images
+    and videos are shown to people logged in to Facebook only; its text is here),
+    disclaimer_review (removed because its "Paid for by" disclaimer did not follow Meta's policy
+    for ads about social issues, elections or politics), missing_disclaimer (removed for running
+    without that disclaimer), taken_down (taken down by Meta). A removed ad's creative is still
+    given as the Library has it.
+    """
+    collation: Optional[FacebookAdsAdsSearchRecordCollation]
+    """The ads that share this ad's creative and text ("3 ads use this creative and text"): the
+    group's id, the same on each of its ads, and how many ads it holds. Null for an ad the
+    Library groups with none.
+    """
+    advertiser: FacebookAdsAdsSearchRecordAdvertiser
+    """The Page that runs the ad, under which the Library files it (`advertiser` finds its ads).
+    Its picture, likes and categories are said when the ad shows as this Page; null and empty
+    when it shows as another (`shown_as`).
+    """
+    shown_as: Optional[FacebookAdsAdsSearchRecordShownAs]
+    """The Page or Instagram account the ad shows as when it is not the advertiser's: a creator's
+    post the advertiser runs as an ad in a paid partnership (Secret's ad shown as a creator's,
+    "Paid partnership with Secret"). Null for an ad shown as the advertiser itself.
+    """
+    partner: Optional[FacebookAdsAdsSearchRecordPartner]
+    """The brand of a paid partnership ad ("Paid partnership with Apple TV"): the advertiser itself
+    when it runs a creator's post (`shown_as`), or another brand of an ad shown as the
+    advertiser. Null for any other ad.
+    """
+    creative: FacebookAdsAdsSearchRecordCreative
+    """The ad as it shows: its text, its link and button, its media."""
+    paid_for_by: Optional[FacebookAdsAdsSearchRecordPaidForBy]
+    """Who paid for an ad about social issues, elections or politics ("Paid for by"), and the
+    details the advertiser gave Meta, as the Library shows them. Null for any other ad.
+    """
+    spend: Optional[FacebookAdsAdsSearchRecordSpend]
+    """The amount spent on an ad about social issues, elections or politics, as the Library gives
+    it, a range in the advertiser's currency ($500K - $600K). Null for any other ad.
+    """
+    impressions: Optional[FacebookAdsAdsSearchRecordImpressions]
+    """How many times an ad about social issues, elections or politics was shown, a range (>1M).
+    Null for any other ad.
+    """
+    audience_size: Optional[FacebookAdsAdsSearchRecordAudienceSize]
+    """The estimated audience size of an ad about social issues, elections or politics, a range
+    (>1M). Null for any other ad.
+    """
+    regulation: FacebookAdsAdsSearchRecordRegulation
+    """What the Library says of the ad under some countries' rules on ads."""
+    transparency_by_location: bool
+    """Whether its page in the Library has its reach by location (Transparency by location)."""
+    contains_sensitive_content: bool
+    """Whether the Library marks it as sensitive content."""
+    contains_digital_created_media: bool
+    """Whether the Library marks its media as digitally created or altered."""
+    source_url: str
+    """The search's page in the Library."""
+    observed_at: str
+
+
+# -- facebook_groups/posts/list
+
+
+FacebookGroupsPostsListOptionsSort = Literal["most_relevant", "recent_activity", "new_posts"]
+
+
+class _FacebookGroupsPostsListOptionsRequired(TypedDict):
+    group: str
+    """The group: its address (https://www.facebook.com/groups/256380542498248/, from www, m. or
+    web.facebook.com, or the address of one of its posts), its numeric id (256380542498248) or
+    the name in its address (plastikfreileben, S.brett). A share link (facebook.com/share/g/...)
+    is not the group's address: open it and pass the address it lands on. Examples:
+    "https://www.facebook.com/groups/256380542498248/", "256380542498248", "plastikfreileben".
+    """
+
+
+class FacebookGroupsPostsListOptions(_FacebookGroupsPostsListOptionsRequired, total=False):
+    """The options of ``facebook_groups/posts/list``."""
+
+    sort: FacebookGroupsPostsListOptionsSort
+    """The order, as the group's "Sort group posts" menu on Facebook, in Facebook's own words:
+    most_relevant ("Most relevant": "Show most relevant posts first. If none are found, posts
+    are sorted by recent activity"; a post of weeks ago can come first), recent_activity
+    ("Recent activity": "Show posts with recent comments first"; a post commented today comes
+    before one posted this morning) or new_posts ("New posts": "Show recent posts first"; the
+    newest first, each post once, by the time it was posted). Posts an admin pinned to the top
+    of the group are not in the list. Default: "new_posts". Examples: "new_posts".
+    """
+    account: str
+    """A connected Facebook account that is a member of the group, for a group Facebook shows to
+    its members only, connected with POST /v2/accounts {"site": "facebook", "cookies": ...} (GET
+    /v2/accounts lists yours). Left out, the call reads the group as a visitor signed out: never
+    an account taken in silence. A public group needs none. Examples: "acc_7Hq2Kd9mX4pL".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the group and order
+    it was given with (otherwise `invalid_cursor`).
+    """
+
+
+class FacebookGroupsPostsListRecordAuthor(TypedDict, total=False):
+    """Who posted: a person or a Page."""
+
+    id: str
+    """Facebook's id of the person or the Page (a pfbid... for a person who hides theirs)."""
+    name: Optional[str]
+    type: Literal["user", "page"]
+    """user for a person, page for a Facebook Page, a business's or an organization's, whether it
+    posts as a Page or as a Page's profile.
+    """
+    url: Optional[str]
+    """Their Facebook page, when Facebook shows it (a person can hide it)."""
+    photo_url: Optional[str]
+    """Their profile picture, small."""
+    page_id: Optional[str]
+    """A Page's own id (its facebook.com/<id>), which a Page posting as a profile has besides `id`;
+    null for a person.
+    """
+
+
+class FacebookGroupsPostsListRecordGroup(TypedDict, total=False):
+    id: Optional[str]
+    """The group's numeric id."""
+    name: Optional[str]
+    url: Optional[str]
+    privacy: Optional[str]
+    """public, or private for a group shown to its members only."""
+
+
+class FacebookGroupsPostsListRecordPlace(TypedDict, total=False):
+    """The place that line names (Rutland, VT), with its Facebook page."""
+
+    id: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordMentionsItem(TypedDict, total=False):
+    id: str
+    name: Optional[str]
+    """As the text writes it."""
+    type: str
+    """user, page, group, event or instagram_user."""
+    url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordLinksItem(TypedDict, total=False):
+    text: Optional[str]
+    """As the text writes it (www.example.com)."""
+    url: Optional[str]
+    """Where it leads."""
+
+
+class FacebookGroupsPostsListRecordPhotosItem(TypedDict, total=False):
+    id: str
+    url: Optional[str]
+    """The image, as large as the post shows it."""
+    width: Optional[int]
+    height: Optional[int]
+    description: Optional[str]
+    """Facebook's description of the image (May be an image of indoors)."""
+    page_url: Optional[str]
+    """The photo's page on Facebook."""
+
+
+class FacebookGroupsPostsListRecordVideo(TypedDict, total=False):
+    id: str
+    url: Optional[str]
+    """The video's page (a reel's, a video's)."""
+    file_url: Optional[str]
+    """The video file, as a browser plays it (an address that expires after some days)."""
+    thumbnail_url: Optional[str]
+    duration_s: Optional[float]
+
+
+class FacebookGroupsPostsListRecordLink(TypedDict, total=False):
+    """The web page a post shares as a card: its address, title and image."""
+
+    url: Optional[str]
+    title: Optional[str]
+    image_url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordEvent(TypedDict, total=False):
+    """The Facebook event the post shares."""
+
+    id: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+    date_text: Optional[str]
+    """When, as Facebook writes it (Mon, Dec 28 at 6:00 PM EST)."""
+    place: Optional[str]
+    description: Optional[str]
+    """As Facebook writes it under the event: 54 people interested."""
+    photo_url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordListing(TypedDict, total=False):
+    """The Marketplace listing the post offers (for sale in the group): its id is
+    facebook_marketplace/listings/get's.
+    """
+
+    id: Optional[str]
+    title: Optional[str]
+    price: Optional[str]
+    """As Facebook writes it: $20."""
+    location: Optional[str]
+    """Rutland, VT."""
+    url: Optional[str]
+    photo_urls: List[str]
+
+
+class FacebookGroupsPostsListRecordSharedPostAuthor(TypedDict, total=False):
+    """Who posted: a person or a Page."""
+
+    id: str
+    """Facebook's id of the person or the Page (a pfbid... for a person who hides theirs)."""
+    name: Optional[str]
+    type: Literal["user", "page"]
+    """user for a person, page for a Facebook Page, a business's or an organization's, whether it
+    posts as a Page or as a Page's profile.
+    """
+    url: Optional[str]
+    """Their Facebook page, when Facebook shows it (a person can hide it)."""
+    photo_url: Optional[str]
+    """Their profile picture, small."""
+    page_id: Optional[str]
+    """A Page's own id (its facebook.com/<id>), which a Page posting as a profile has besides `id`;
+    null for a person.
+    """
+
+
+class FacebookGroupsPostsListRecordSharedPostMentionsItem(TypedDict, total=False):
+    id: str
+    name: Optional[str]
+    """As the text writes it."""
+    type: str
+    """user, page, group, event or instagram_user."""
+    url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordSharedPostLinksItem(TypedDict, total=False):
+    text: Optional[str]
+    """As the text writes it (www.example.com)."""
+    url: Optional[str]
+    """Where it leads."""
+
+
+class FacebookGroupsPostsListRecordSharedPostPhotosItem(TypedDict, total=False):
+    id: str
+    url: Optional[str]
+    """The image, as large as the post shows it."""
+    width: Optional[int]
+    height: Optional[int]
+    description: Optional[str]
+    """Facebook's description of the image (May be an image of indoors)."""
+    page_url: Optional[str]
+    """The photo's page on Facebook."""
+
+
+class FacebookGroupsPostsListRecordSharedPostVideo(TypedDict, total=False):
+    id: str
+    url: Optional[str]
+    """The video's page (a reel's, a video's)."""
+    file_url: Optional[str]
+    """The video file, as a browser plays it (an address that expires after some days)."""
+    thumbnail_url: Optional[str]
+    duration_s: Optional[float]
+
+
+class FacebookGroupsPostsListRecordSharedPostLink(TypedDict, total=False):
+    """The web page a post shares as a card: its address, title and image."""
+
+    url: Optional[str]
+    title: Optional[str]
+    image_url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordSharedPost(TypedDict, total=False):
+    """The post this post shares (a Page's rental listing a member shares in the group), as the
+    group's list shows it; null when it shares none.
+    """
+
+    is_available: bool
+    """false when Facebook no longer shows what was shared (deleted, or shown to a few): its other
+    fields are then empty.
+    """
+    id: Optional[str]
+    url: Optional[str]
+    author: Optional[FacebookGroupsPostsListRecordSharedPostAuthor]
+    """Who posted: a person or a Page."""
+    created_at: Optional[str]
+    text: Optional[str]
+    hashtags: List[str]
+    mentions: List[FacebookGroupsPostsListRecordSharedPostMentionsItem]
+    links: List[FacebookGroupsPostsListRecordSharedPostLinksItem]
+    photos: List[FacebookGroupsPostsListRecordSharedPostPhotosItem]
+    photo_count: int
+    video: Optional[FacebookGroupsPostsListRecordSharedPostVideo]
+    link: Optional[FacebookGroupsPostsListRecordSharedPostLink]
+    """The web page a post shares as a card: its address, title and image."""
+    is_ai_content: bool
+
+
+class FacebookGroupsPostsListRecordReactions(TypedDict, total=False):
+    """The reactions in all, and by kind (their sum is `count`)."""
+
+    count: int
+    like: int
+    love: int
+    care: int
+    haha: int
+    wow: int
+    sad: int
+    angry: int
+
+
+class FacebookGroupsPostsListRecordCommentsItemAuthor(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordCommentsItem(TypedDict, total=False):
+    id: str
+    text: Optional[str]
+    author: Optional[FacebookGroupsPostsListRecordCommentsItemAuthor]
+    created_at: Optional[str]
+    reaction_count: int
+    reply_count: int
+    url: Optional[str]
+
+
+class FacebookGroupsPostsListRecordIds(TypedDict, total=False):
+    """Facebook's other ids of the post."""
+
+    post_id: str
+    story_id: Optional[str]
+    feedback_id: Optional[str]
+    """The id of its reactions and comments."""
+    group_id: Optional[str]
+    author_id: Optional[str]
+
+
+class FacebookGroupsPostsListRecord(TypedDict):
+    """A record of ``facebook_groups/posts/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """The post's id in the group (its address: facebook.com/groups/<group>/posts/<id>)."""
+    position: int
+    """Its rank in the group's list, from 1, the pages before included."""
+    url: str
+    """The post's page."""
+    created_at: Optional[str]
+    """When it was posted, UTC, to the second."""
+    author: Optional[FacebookGroupsPostsListRecordAuthor]
+    """Who posted: a person or a Page."""
+    group: FacebookGroupsPostsListRecordGroup
+    header: Optional[str]
+    """The line Facebook writes beside the author's name when it says more than the name: Jane Doe
+    is in Rutland, VT.
+    """
+    place: Optional[FacebookGroupsPostsListRecordPlace]
+    """The place that line names (Rutland, VT), with its Facebook page."""
+    title: Optional[str]
+    """The post's title, when its author gave it one (it is also the first line of `text`)."""
+    text: Optional[str]
+    """The post's whole text, as written; null for a post of a photo or a share alone."""
+    hashtags: List[str]
+    """The hashtags the text holds, without their #."""
+    mentions: List[FacebookGroupsPostsListRecordMentionsItem]
+    """The people, Pages, groups and Instagram accounts the text names."""
+    links: List[FacebookGroupsPostsListRecordLinksItem]
+    """The links the text holds, and where each leads."""
+    photos: List[FacebookGroupsPostsListRecordPhotosItem]
+    """The post's photos as the group's list shows them: all of a few, the first five of an album
+    (photo_count says how many).
+    """
+    photo_count: int
+    """How many photos the post has."""
+    video: Optional[FacebookGroupsPostsListRecordVideo]
+    link: Optional[FacebookGroupsPostsListRecordLink]
+    """The web page a post shares as a card: its address, title and image."""
+    event: Optional[FacebookGroupsPostsListRecordEvent]
+    """The Facebook event the post shares."""
+    listing: Optional[FacebookGroupsPostsListRecordListing]
+    """The Marketplace listing the post offers (for sale in the group): its id is
+    facebook_marketplace/listings/get's.
+    """
+    shared_post: Optional[FacebookGroupsPostsListRecordSharedPost]
+    """The post this post shares (a Page's rental listing a member shares in the group), as the
+    group's list shows it; null when it shares none.
+    """
+    is_ai_content: bool
+    """Whether Facebook labels the post AI content (made or changed with AI, as it detected)."""
+    reactions: FacebookGroupsPostsListRecordReactions
+    """The reactions in all, and by kind (their sum is `count`)."""
+    comment_count: int
+    share_count: int
+    comments: List[FacebookGroupsPostsListRecordCommentsItem]
+    """The comments Facebook shows under the post in the group's list (one or two, the most
+    engaging), not all: `comment_count` says how many.
+    """
+    ids: FacebookGroupsPostsListRecordIds
+    """Facebook's other ids of the post."""
+    source_url: str
+    """The group's page, in the order asked, where a person sees these posts."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
 # -- facebook_marketplace/conversations/list
 
 
@@ -10276,6 +12421,816 @@ class FacebookMarketplaceSellersGetRecord(TypedDict):
     facebook_marketplace/listings/get.
     """
     source_url: str
+    observed_at: str
+
+
+# -- facebook_pages/pages/get
+
+
+class FacebookPagesPagesGetOptions(TypedDict):
+    """The options of ``facebook_pages/pages/get``."""
+
+    facebook_page: str
+    """The Page: its address on facebook.com (https://www.facebook.com/NASA, m.facebook.com and
+    fb.com too, profile.php?id=, /people/<name>/<id>, /p/<name>-<id>), its username, with or
+    without the @ (NASA, @NASA, lemonde.fr), or its numeric id (100044561550831, or the Page's
+    older id, 54971236771). Not its display name. Examples: "https://www.facebook.com/NASA",
+    "NASA", "100044561550831".
+    """
+
+
+class FacebookPagesPagesGetRecordPhone(TypedDict):
+    """The phone number the Page gives; null when it gives none."""
+
+    number: Optional[str]
+    """E.164 (+17185550142); null when the number as written does not tell its country."""
+    as_written: str
+    """As Facebook writes it: (718) 555-0142 in the US, +30 21 0575 6218 elsewhere."""
+
+
+class FacebookPagesPagesGetRecordLocation(TypedDict):
+    """Where its map pins the address; null without an address."""
+
+    latitude: float
+    longitude: float
+
+
+class FacebookPagesPagesGetRecordSocialLinksItem(TypedDict):
+    site: Optional[str]
+    """The site, in lower case: instagram, tiktok, youtube, threads, x."""
+    username: Optional[str]
+    """The account, as the Page writes it."""
+    url: Optional[str]
+    """The account's address."""
+
+
+class FacebookPagesPagesGetRecordRating(TypedDict):
+    """What its reviewers say: the share who recommend it, out of 100 (96% recommend), and how many
+    reviewed it; null when the Page has no reviews.
+    """
+
+    value: int
+    scale: Literal[100]
+    count: int
+
+
+class FacebookPagesPagesGetRecordNameChangesItem(TypedDict):
+    name: Optional[str]
+    changed_at: Optional[str]
+
+
+class FacebookPagesPagesGetRecordAdminCountriesItem(TypedDict):
+    country: Optional[str]
+    count: Optional[int]
+
+
+class FacebookPagesPagesGetRecordResponsible(TypedDict):
+    """Who Facebook confirmed is responsible for the Page, by its verification: the organization's
+    name and where it is, as Facebook writes them; null when Facebook names no one.
+    """
+
+    name: str
+    location: Optional[str]
+    """As Facebook writes it: NEW YORK NY, 10002 United States of America."""
+
+
+class FacebookPagesPagesGetRecordProfileBirthday(TypedDict):
+    """The birth date in parts, as far as the profile shows it (May 14, without a year, is month 5,
+    day 14).
+    """
+
+    month: Optional[int]
+    day: Optional[int]
+    year: Optional[int]
+
+
+class FacebookPagesPagesGetRecordProfileWorkItemOrganization(TypedDict):
+    name: str
+    id: Optional[str]
+    url: Optional[str]
+
+
+class FacebookPagesPagesGetRecordProfileWorkItem(TypedDict):
+    position: Optional[str]
+    """The job title (Founder and CEO); null when the profile says only where (Works at Acme)."""
+    organization: Optional[FacebookPagesPagesGetRecordProfileWorkItemOrganization]
+    is_current: Optional[bool]
+    """Whether the job goes on (Present, Works at), or ended (Former, Worked at)."""
+    period: Optional[str]
+    """Its dates as written: February 4, 2004 - Present."""
+    started_on: Optional[str]
+    """ISO, as far as the profile says it: 2004-02-04, 2004-07, 2012."""
+    ended_on: Optional[str]
+    """As started_on; null while it goes on."""
+    location: Optional[str]
+    """Where, as written (Palo Alto, California)."""
+    description: Optional[str]
+    """What the person wrote of the job, as written."""
+    projects: List[str]
+    """The projects the person lists under the job."""
+
+
+class FacebookPagesPagesGetRecordProfileEducationItemSchool(TypedDict):
+    name: str
+    id: Optional[str]
+    url: Optional[str]
+
+
+class FacebookPagesPagesGetRecordProfileEducationItem(TypedDict):
+    school: Optional[FacebookPagesPagesGetRecordProfileEducationItemSchool]
+    level: Optional[str]
+    """The profile's heading for it: college, graduate_school, secondary_school (high school)."""
+    field_of_study: Optional[str]
+    """What the person studied, as written (Studied Biology at Harvard University: Biology)."""
+    period: Optional[str]
+    """Its dates as written: August 30, 2002 - April 30, 2004; Class of 2002."""
+    started_on: Optional[str]
+    """ISO, as far as the profile says it."""
+    ended_on: Optional[str]
+    """As started_on."""
+    class_of: Optional[int]
+    """The class year, where the profile writes one (Class of 2002)."""
+    description: Optional[str]
+    """What the person wrote of it (a degree, a line), as written."""
+    classes: List[str]
+    """The classes the person lists under the school."""
+
+
+class FacebookPagesPagesGetRecordProfileRelationshipPartner(TypedDict):
+    name: str
+    id: Optional[str]
+    url: Optional[str]
+
+
+class FacebookPagesPagesGetRecordProfileRelationship(TypedDict):
+    """The relationship the profile shows (Married to Jane Doe since May 19, 2012)."""
+
+    status: Optional[str]
+    """As written: Married, Engaged, In a relationship."""
+    partner: Optional[FacebookPagesPagesGetRecordProfileRelationshipPartner]
+    since: Optional[str]
+    """ISO, as far as the profile says it."""
+
+
+class FacebookPagesPagesGetRecordProfileFamilyItem(TypedDict):
+    name: str
+    id: Optional[str]
+    url: Optional[str]
+    relation: Optional[str]
+
+
+class FacebookPagesPagesGetRecordProfileLifeEventsItem(TypedDict):
+    year: Optional[int]
+    title: str
+    url: Optional[str]
+    """The update's post on facebook.com."""
+
+
+class FacebookPagesPagesGetRecordProfile(TypedDict):
+    """What a person's public profile shows of the person in its About tab, as a visitor sees it;
+    null on a Page. A part the person keeps to friends is null or empty. Companies, schools and
+    people are as the profile links them ({name, id, url}; url null where it links none).
+    """
+
+    gender: Optional[str]
+    """As the profile writes it: Male, Female."""
+    birthday: Optional[FacebookPagesPagesGetRecordProfileBirthday]
+    """The birth date in parts, as far as the profile shows it (May 14, without a year, is month 5,
+    day 14).
+    """
+    joined_on: Optional[str]
+    """When the person joined Facebook, as far as the profile says it (Joined February 2004:
+    2004-02).
+    """
+    languages: List[str]
+    """The languages the person lists, as Facebook names them (English language, Spanish
+    (language)).
+    """
+    work: List[FacebookPagesPagesGetRecordProfileWorkItem]
+    """Each job the profile lists, in its order (current ones first)."""
+    education: List[FacebookPagesPagesGetRecordProfileEducationItem]
+    """Each school the profile lists, in its order: colleges, then high schools."""
+    current_city: Optional[str]
+    """Where the person lives, as written (Palo Alto, California)."""
+    hometown: Optional[str]
+    """Where the person is from, as written."""
+    relationship: Optional[FacebookPagesPagesGetRecordProfileRelationship]
+    """The relationship the profile shows (Married to Jane Doe since May 19, 2012)."""
+    family: List[FacebookPagesPagesGetRecordProfileFamilyItem]
+    """The family members the profile lists, with how they are related (Sister, Cousin (male))."""
+    favorite_quotes: Optional[str]
+    """The person's favorite quotes, as written, with their line breaks."""
+    life_events: List[FacebookPagesPagesGetRecordProfileLifeEventsItem]
+    """The profile's life updates, newest first: what happened (Started new job at Acme), the year,
+    the post.
+    """
+
+
+class FacebookPagesPagesGetRecordIds(TypedDict):
+    page_id: str
+    """The Page's id, as `id`."""
+    legacy_page_id: Optional[str]
+    """The Page's older id, from before Facebook gave Pages the ids of profiles (54971236771 for
+    NASA's Page); facebook.com/<id> opens the same Page.
+    """
+
+
+class FacebookPagesPagesGetRecord(TypedDict):
+    """A record of ``facebook_pages/pages/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["page"]
+    id: str
+    """The Page's id on Facebook (100044561550831): facebook.com/<id> opens it."""
+    type: Optional[Literal["page", "profile"]]
+    """A Page (a business, a brand, a media, an organization, a public figure's Page) or a person's
+    own public profile; null when Facebook does not say it.
+    """
+    username: Optional[str]
+    """Its username, as in its address (facebook.com/NASA); null for a Page without one, whose
+    address carries its id (/people/<name>/<id>).
+    """
+    name: Optional[str]
+    """Its name, as the Page writes it."""
+    url: Optional[str]
+    """The Page on facebook.com, as Facebook links it."""
+    categories: List[str]
+    """Its categories, as its About tab lists them, in English (Bakery, Government organization)."""
+    bio: Optional[str]
+    """The short text of its Intro, beside its posts, as written."""
+    about: Optional[str]
+    """Its longer description, the About tab's Details, as written, with its line breaks; null when
+    it has none.
+    """
+    follower_count: Optional[int]
+    """How many people follow it, to the unit, where its header rounds it (28M followers)."""
+    following_count: Optional[int]
+    """How many Pages and people it follows, as its header says it: exact below a thousand, rounded
+    above (1.2K following reads 1200); null when its header does not say it.
+    """
+    talking_about_count: Optional[int]
+    """How many people Facebook counts as talking about the Page (505,929 talking about this)."""
+    checkin_count: Optional[int]
+    """How many people said they were there (223 were here), a place's; null when Facebook counts
+    none.
+    """
+    is_verified: Optional[bool]
+    """Facebook's verified badge next to its name."""
+    avatar_url: Optional[str]
+    """Its profile picture, as its header shows it."""
+    cover_url: Optional[str]
+    """Its cover photo, as its header shows it."""
+    email: Optional[str]
+    """The email address the Page gives."""
+    phone: Optional[FacebookPagesPagesGetRecordPhone]
+    """The phone number the Page gives; null when it gives none."""
+    address: Optional[str]
+    """Its address on one line, as Facebook writes it: street, city, state, country and postal code
+    (261 Main St, Brooklyn, NY, United States, 11223).
+    """
+    location: Optional[FacebookPagesPagesGetRecordLocation]
+    """Where its map pins the address; null without an address."""
+    service_areas: List[str]
+    """The areas a business says it serves, as Facebook writes them (Brooklyn, New York)."""
+    websites: List[str]
+    """Its websites, as the Page lists them, in its order."""
+    social_links: List[FacebookPagesPagesGetRecordSocialLinksItem]
+    """Its accounts on other sites (Instagram, TikTok, YouTube, Threads), in its order."""
+    hours_status: Optional[str]
+    """What its hours say at the time of the call, in English: Open now, Closed now, Always open.
+    Facebook shows a visitor no week of opening hours.
+    """
+    price_range: Optional[str]
+    """Its price range, in signs: $ to $$$$."""
+    services: List[str]
+    """The services it lists, in English (Dine-in, Outdoor seating, Curbside pickup)."""
+    rating: Optional[FacebookPagesPagesGetRecordRating]
+    """What its reviewers say: the share who recommend it, out of 100 (96% recommend), and how many
+    reviewed it; null when the Page has no reviews.
+    """
+    created_at: Optional[str]
+    """When the Page was created, UTC."""
+    name_changes: List[FacebookPagesPagesGetRecordNameChangesItem]
+    """Each name the Page took after its first, newest first, with when (its Page transparency's
+    history).
+    """
+    admin_countries: List[FacebookPagesPagesGetRecordAdminCountriesItem]
+    """Where the people who manage the Page are: each country, in English, as Facebook names it,
+    and how many of them (United States, 16).
+    """
+    is_running_ads: Optional[bool]
+    """Whether the Page is running ads now."""
+    has_run_political_ads: Optional[bool]
+    """Whether the Page has run ads about social issues, elections or politics."""
+    responsible: Optional[FacebookPagesPagesGetRecordResponsible]
+    """Who Facebook confirmed is responsible for the Page, by its verification: the organization's
+    name and where it is, as Facebook writes them; null when Facebook names no one.
+    """
+    partners: List[str]
+    """The other organizations Facebook lists among those that manage the Page (an agency), by
+    name.
+    """
+    profile: Optional[FacebookPagesPagesGetRecordProfile]
+    """What a person's public profile shows of the person in its About tab, as a visitor sees it;
+    null on a Page. A part the person keeps to friends is null or empty. Companies, schools and
+    people are as the profile links them ({name, id, url}; url null where it links none).
+    """
+    ids: FacebookPagesPagesGetRecordIds
+    source_url: str
+    """The Page's address, where it was read."""
+    observed_at: str
+
+
+# -- facebook_pages/posts/list
+
+
+class _FacebookPagesPostsListOptionsRequired(TypedDict):
+    facebook_page: str
+    """The Page: its address on facebook.com (https://www.facebook.com/NASA, m.facebook.com and
+    fb.com too, a post's address on the Page, profile.php?id=, /people/<name>/<id>,
+    /p/<name>-<id>), its username, with or without the @ (NASA, @NASA, lemonde.fr), or its
+    numeric id (100044561550831, or the Page's older id, 54971236771). Not its display name.
+    Examples: "https://www.facebook.com/NASA", "NASA", "100044561550831".
+    """
+
+
+class FacebookPagesPostsListOptions(_FacebookPagesPostsListOptionsRequired, total=False):
+    """The options of ``facebook_pages/posts/list``."""
+
+    after: str
+    """Only the posts published from this day on (YYYY-MM-DD, from midnight UTC), newest first.
+    With `before`, a span of days. Examples: "2024-12-01".
+    """
+    before: str
+    """Only the posts published before this day (YYYY-MM-DD, before midnight UTC): the newest
+    first, going back in time from there. Examples: "2025-01-01".
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the Page and the
+    days it was given with (otherwise `invalid_cursor`). Leave it out to start at the newest
+    posts.
+    """
+
+
+class FacebookPagesPostsListRecordAuthor(TypedDict):
+    """Who posted it, the Page itself for most posts."""
+
+    id: str
+    name: Optional[str]
+    type: Optional[Literal["page", "profile"]]
+    """A Page or a person's profile; null when Facebook does not say it."""
+    url: Optional[str]
+    is_verified: Optional[bool]
+    """Facebook's blue badge; null when not said."""
+    avatar_url: Optional[str]
+
+
+class FacebookPagesPostsListRecordCollaboratorsItem(TypedDict):
+    id: str
+    name: Optional[str]
+    type: Optional[Literal["page", "profile"]]
+    """A Page or a person's profile; null when Facebook does not say it."""
+    url: Optional[str]
+    is_verified: Optional[bool]
+    """Facebook's blue badge; null when not said."""
+    avatar_url: Optional[str]
+
+
+class FacebookPagesPostsListRecordPage(TypedDict):
+    """The Page whose posts these are, as Facebook names it."""
+
+    id: Optional[str]
+    """The Page's id (100044561550831): the one facebook.com/<id> opens."""
+    name: Optional[str]
+    url: Optional[str]
+    """The Page's address, as facebook.com answers it."""
+
+
+class FacebookPagesPostsListRecordPhotosItem(TypedDict):
+    id: str
+    url: Optional[str]
+    """The image, at the largest size given."""
+    width: Optional[int]
+    height: Optional[int]
+    alt_text: Optional[str]
+    """Its description, the Page's own or Facebook's (May be an image of...)."""
+    page_url: Optional[str]
+    """The photo's page on facebook.com."""
+
+
+class FacebookPagesPostsListRecordVideosItem(TypedDict):
+    id: str
+    url: Optional[str]
+    """The video's page on facebook.com."""
+    duration_s: Optional[float]
+    """Its length in seconds, to the millisecond."""
+    width: Optional[int]
+    height: Optional[int]
+    thumbnail_url: Optional[str]
+    hd_url: Optional[str]
+    """Its file in high definition, a link that lasts a few days."""
+    sd_url: Optional[str]
+    """Its file in standard definition, a link that lasts a few days."""
+    captions_url: Optional[str]
+    """Its captions (SRT) when it has them."""
+    published_at: Optional[str]
+
+
+class FacebookPagesPostsListRecordLink(TypedDict):
+    """The link the post shares, as its card shows it; null when it shares none."""
+
+    url: Optional[str]
+    """The link as the post gives it."""
+    title: Optional[str]
+    description: Optional[str]
+    domain: Optional[str]
+    """The site's domain the card writes (lemonde.fr)."""
+    image_url: Optional[str]
+
+
+class FacebookPagesPostsListRecordSharedPostAuthor(TypedDict):
+    id: str
+    name: Optional[str]
+    type: Optional[Literal["page", "profile"]]
+    """A Page or a person's profile; null when Facebook does not say it."""
+    url: Optional[str]
+    is_verified: Optional[bool]
+    """Facebook's blue badge; null when not said."""
+    avatar_url: Optional[str]
+
+
+class FacebookPagesPostsListRecordSharedPostCollaboratorsItem(TypedDict):
+    id: str
+    name: Optional[str]
+    type: Optional[Literal["page", "profile"]]
+    """A Page or a person's profile; null when Facebook does not say it."""
+    url: Optional[str]
+    is_verified: Optional[bool]
+    """Facebook's blue badge; null when not said."""
+    avatar_url: Optional[str]
+
+
+class FacebookPagesPostsListRecordSharedPostPhotosItem(TypedDict):
+    id: str
+    url: Optional[str]
+    """The image, at the largest size given."""
+    width: Optional[int]
+    height: Optional[int]
+    alt_text: Optional[str]
+    """Its description, the Page's own or Facebook's (May be an image of...)."""
+    page_url: Optional[str]
+    """The photo's page on facebook.com."""
+
+
+class FacebookPagesPostsListRecordSharedPostVideosItem(TypedDict):
+    id: str
+    url: Optional[str]
+    """The video's page on facebook.com."""
+    duration_s: Optional[float]
+    """Its length in seconds, to the millisecond."""
+    width: Optional[int]
+    height: Optional[int]
+    thumbnail_url: Optional[str]
+    hd_url: Optional[str]
+    """Its file in high definition, a link that lasts a few days."""
+    sd_url: Optional[str]
+    """Its file in standard definition, a link that lasts a few days."""
+    captions_url: Optional[str]
+    """Its captions (SRT) when it has them."""
+    published_at: Optional[str]
+
+
+class FacebookPagesPostsListRecordSharedPostLink(TypedDict):
+    """The link the post shares, as its card shows it; null when it shares none."""
+
+    url: Optional[str]
+    """The link as the post gives it."""
+    title: Optional[str]
+    description: Optional[str]
+    domain: Optional[str]
+    """The site's domain the card writes (lemonde.fr)."""
+    image_url: Optional[str]
+
+
+class FacebookPagesPostsListRecordSharedPost(TypedDict):
+    """The post it shares, another Page's or profile's, with what Facebook shows of it under the
+    post; null when it shares none. Its reactions and comments are its own page's.
+    """
+
+    id: Optional[str]
+    url: Optional[str]
+    created_at: Optional[str]
+    text: Optional[str]
+    author: Optional[FacebookPagesPostsListRecordSharedPostAuthor]
+    collaborators: List[Optional[FacebookPagesPostsListRecordSharedPostCollaboratorsItem]]
+    photos: List[FacebookPagesPostsListRecordSharedPostPhotosItem]
+    videos: List[FacebookPagesPostsListRecordSharedPostVideosItem]
+    media_count: Optional[int]
+    link: Optional[FacebookPagesPostsListRecordSharedPostLink]
+    """The link the post shares, as its card shows it; null when it shares none."""
+
+
+class FacebookPagesPostsListRecordReactions(TypedDict):
+    """The reactions by type, 0 for a type no one chose."""
+
+    like: int
+    love: int
+    care: int
+    haha: int
+    wow: int
+    sad: int
+    angry: int
+
+
+class FacebookPagesPostsListRecordTopCommentsItemAuthor(TypedDict):
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+
+
+class FacebookPagesPostsListRecordTopCommentsItem(TypedDict):
+    id: str
+    url: Optional[str]
+    text: Optional[str]
+    created_at: Optional[str]
+    author: Optional[FacebookPagesPostsListRecordTopCommentsItemAuthor]
+    reaction_count: Optional[int]
+    reply_count: Optional[int]
+
+
+class FacebookPagesPostsListRecordMentionsItem(TypedDict):
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+
+
+class FacebookPagesPostsListRecordIds(TypedDict):
+    post_id: str
+    """The post's id, as `id`."""
+    story_id: Optional[str]
+    """Facebook's id of the post in its feeds."""
+    feedback_id: Optional[str]
+    """Facebook's id of the post's reactions and comments."""
+    page_id: Optional[str]
+    """The Page's id, as `page.id`."""
+    legacy_page_id: Optional[str]
+    """The Page's older id, from before Facebook gave Pages the ids of profiles (54971236771 for
+    NASA's Page); facebook.com/<id> opens the same Page. Null for a post its Page did not write.
+    """
+
+
+class FacebookPagesPostsListRecord(TypedDict):
+    """A record of ``facebook_pages/posts/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["post"]
+    id: str
+    """The post's id (its legacy one: the number of its photo's or video's page for such a post)."""
+    position: int
+    """Its rank in the Page's posts, across pages, newest first."""
+    url: Optional[str]
+    """The post on facebook.com, as the Page links it: /<page>/posts/<id> for most, a photo's or a
+    video's page for a post that is one (/photo/?fbid=, /reel/).
+    """
+    created_at: Optional[str]
+    """When it was posted, UTC, to the second."""
+    text: Optional[str]
+    """Its whole text, as written, with its line breaks and links. Null when it has none (a share
+    without words, a new cover photo).
+    """
+    headline: Optional[str]
+    """The line Facebook writes above a post that is an event of the Page rather than words of its
+    own (NASA updated their cover photo.); null for an ordinary post.
+    """
+    author: Optional[FacebookPagesPostsListRecordAuthor]
+    """Who posted it, the Page itself for most posts."""
+    collaborators: List[Optional[FacebookPagesPostsListRecordCollaboratorsItem]]
+    """The other Pages or profiles who signed the post with its author (a collaboration), in their
+    order.
+    """
+    page: FacebookPagesPostsListRecordPage
+    """The Page whose posts these are, as Facebook names it."""
+    photos: List[FacebookPagesPostsListRecordPhotosItem]
+    """Its photos, in their order: an album's first ones as Facebook gives them (5 of an album of
+    6), its count in `media_count`.
+    """
+    videos: List[FacebookPagesPostsListRecordVideosItem]
+    """Its videos and reels."""
+    media_count: Optional[int]
+    """How many photos and videos the post holds, an album's whole; null for a post without any."""
+    link: Optional[FacebookPagesPostsListRecordLink]
+    """The link the post shares, as its card shows it; null when it shares none."""
+    shared_post: Optional[FacebookPagesPostsListRecordSharedPost]
+    """The post it shares, another Page's or profile's, with what Facebook shows of it under the
+    post; null when it shares none. Its reactions and comments are its own page's.
+    """
+    reaction_count: Optional[int]
+    """Every reaction, of all types: the sum of `reactions`."""
+    reactions: FacebookPagesPostsListRecordReactions
+    """The reactions by type, 0 for a type no one chose."""
+    comment_count: Optional[int]
+    """Its comments, replies included, as Facebook counts them."""
+    share_count: Optional[int]
+    view_count: Optional[int]
+    """A video's views, as Facebook counts them; null for a post without a video."""
+    play_count: Optional[int]
+    """A video's plays, replays included, Facebook's other count (above `view_count`: 396,273 plays
+    for 106,467 views); null for a post without a video.
+    """
+    top_comments: List[FacebookPagesPostsListRecordTopCommentsItem]
+    """The comments Facebook shows under the post, one or two of its most relevant, not its
+    comments in full.
+    """
+    mentions: List[FacebookPagesPostsListRecordMentionsItem]
+    """The Pages and profiles the text names, in their order."""
+    urls: List[str]
+    """The links of the text, in full, in their order."""
+    ai_label: Optional[str]
+    """The label Facebook shows on a post made with AI (AI content); null without one."""
+    ids: FacebookPagesPostsListRecordIds
+    source_url: str
+    """The Page's address, where its posts are listed."""
+    observed_at: str
+
+
+# -- facebook_pages/reviews/list
+
+
+class _FacebookPagesReviewsListOptionsRequired(TypedDict):
+    facebook_page: str
+    """The Page: its address on facebook.com (https://www.facebook.com/katzsdeli, its Reviews tab
+    https://www.facebook.com/katzsdeli/reviews, m.facebook.com and fb.com too, profile.php?id=,
+    /people/<name>/<id>, /p/<name>-<id>), its username, with or without the @ (katzsdeli,
+    @katzsdeli), or its numeric id (100064806517961, or the Page's older id, 89033874836). Not
+    its display name. Examples: "https://www.facebook.com/katzsdeli", "katzsdeli",
+    "100064806517961".
+    """
+
+
+class FacebookPagesReviewsListOptions(_FacebookPagesReviewsListOptionsRequired, total=False):
+    """The options of ``facebook_pages/reviews/list``."""
+
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the Page it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the newest reviews.
+    """
+
+
+class FacebookPagesReviewsListRecordAuthor(TypedDict):
+    """Who wrote it, as Facebook shows them to a visitor: their name and picture, their id (a
+    number, or a long pfbid... id for a profile that hides it), and their profile's address when
+    Facebook gives it (null for most).
+    """
+
+    id: str
+    name: Optional[str]
+    type: Optional[Literal["page", "profile"]]
+    """A Page or a person's profile; null when Facebook does not say it."""
+    url: Optional[str]
+    is_verified: Optional[bool]
+    """Facebook's blue badge; null when not said."""
+    avatar_url: Optional[str]
+
+
+class FacebookPagesReviewsListRecordPage(TypedDict):
+    """The Page reviewed, with the line Facebook writes above its reviews, the same on every
+    record.
+    """
+
+    id: Optional[str]
+    """The Page's id (100064806517961): the one facebook.com/<id> opens."""
+    name: Optional[str]
+    url: Optional[str]
+    """The Page's address, as facebook.com answers it."""
+    recommend_percent: Optional[int]
+    """The share of its reviews that recommend it, in percent, as Facebook writes it above them
+    (98% recommend); null when Facebook writes no such line.
+    """
+    review_count: Optional[int]
+    """How many reviews it has, as Facebook writes it above them (52,430 reviews); reviews a
+    visitor is not shown are counted too. Null when Facebook writes no such line.
+    """
+
+
+class FacebookPagesReviewsListRecordPhotosItem(TypedDict):
+    id: str
+    url: Optional[str]
+    """The image, at the largest size given."""
+    width: Optional[int]
+    height: Optional[int]
+    alt_text: Optional[str]
+    """Its description, its author's own or Facebook's (No photo description available.)."""
+    page_url: Optional[str]
+    """The photo's page on facebook.com."""
+
+
+class FacebookPagesReviewsListRecordReactions(TypedDict):
+    """The reactions by type, 0 for a type no one chose."""
+
+    like: int
+    love: int
+    care: int
+    haha: int
+    wow: int
+    sad: int
+    angry: int
+
+
+class FacebookPagesReviewsListRecordTopCommentsItemAuthor(TypedDict):
+    id: str
+    name: Optional[str]
+    url: Optional[str]
+
+
+class FacebookPagesReviewsListRecordTopCommentsItem(TypedDict):
+    id: str
+    url: Optional[str]
+    text: Optional[str]
+    created_at: Optional[str]
+    author: Optional[FacebookPagesReviewsListRecordTopCommentsItemAuthor]
+    reaction_count: Optional[int]
+    reply_count: Optional[int]
+
+
+class FacebookPagesReviewsListRecordPageReply(TypedDict):
+    """The Page's own answer under the review, as Facebook shows it: its comment on the review, or
+    its reply to a comment shown; null when Facebook shows none.
+    """
+
+    id: str
+    url: Optional[str]
+    text: Optional[str]
+    created_at: Optional[str]
+
+
+class FacebookPagesReviewsListRecordIds(TypedDict):
+    post_id: str
+    """The review's id, as `id`."""
+    story_id: Optional[str]
+    """Facebook's id of the review in its feeds."""
+    feedback_id: Optional[str]
+    """Facebook's id of the review's reactions and comments."""
+    page_id: Optional[str]
+    """The Page's id, as `page.id`."""
+    legacy_page_id: Optional[str]
+    """The Page's older id, from before Facebook gave Pages the ids of profiles (89033874836 for
+    Katz's Delicatessen); facebook.com/<id> opens the same Page.
+    """
+
+
+class FacebookPagesReviewsListRecord(TypedDict):
+    """A record of ``facebook_pages/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    id: str
+    """The review's id: a review is a post of its author's, on their own profile."""
+    position: int
+    """Its rank in the Page's reviews, across pages, newest first."""
+    url: Optional[str]
+    """The review on facebook.com, a post on its author's profile (/<username>/posts/<id>, or
+    permalink.php for a profile without a username).
+    """
+    created_at: Optional[str]
+    """When it was posted, UTC, to the second."""
+    recommends: Optional[bool]
+    """Whether its author recommends the Page (true) or not (false), as the line above the review
+    says (Jane Doe recommends Acme Diner.); null if Facebook says neither.
+    """
+    text: Optional[str]
+    """Its whole text, as written, in its author's language, with its line breaks. Null when it has
+    none.
+    """
+    tags: List[str]
+    """The tags its author picked among those Facebook offers for such a place (Great breakfast,
+    Free Wi-Fi, Popular with locals), in Facebook's English; empty for most reviews.
+    """
+    author: Optional[FacebookPagesReviewsListRecordAuthor]
+    """Who wrote it, as Facebook shows them to a visitor: their name and picture, their id (a
+    number, or a long pfbid... id for a profile that hides it), and their profile's address when
+    Facebook gives it (null for most).
+    """
+    page: FacebookPagesReviewsListRecordPage
+    """The Page reviewed, with the line Facebook writes above its reviews, the same on every
+    record.
+    """
+    photos: List[FacebookPagesReviewsListRecordPhotosItem]
+    """Its photos, in their order, an album's whole."""
+    reaction_count: Optional[int]
+    """Every reaction to the review, of all types: the sum of `reactions`."""
+    reactions: FacebookPagesReviewsListRecordReactions
+    """The reactions by type, 0 for a type no one chose."""
+    comment_count: Optional[int]
+    """Its comments, replies included, as Facebook counts them."""
+    share_count: Optional[int]
+    top_comments: List[FacebookPagesReviewsListRecordTopCommentsItem]
+    """The comments Facebook shows under the review, one or two of its most relevant (the Page's
+    reply among them when it wrote one), not its comments in full.
+    """
+    page_reply: Optional[FacebookPagesReviewsListRecordPageReply]
+    """The Page's own answer under the review, as Facebook shows it: its comment on the review, or
+    its reply to a comment shown; null when Facebook shows none.
+    """
+    ids: FacebookPagesReviewsListRecordIds
+    source_url: str
+    """The Page's Reviews tab, where its reviews are listed."""
     observed_at: str
 
 
@@ -14027,9 +16982,18 @@ class _InstagramCommentsListOptionsRequired(TypedDict):
 class InstagramCommentsListOptions(_InstagramCommentsListOptionsRequired, total=False):
     """The options of ``instagram/comments/list``."""
 
+    account: str
+    """A connected Instagram account to read with, connected with POST /v2/accounts {"site":
+    "instagram", "cookies": ...} (GET /v2/accounts lists yours). It adds what a signed-in member
+    sees of each comment (its reply count, whether it is pinned or liked by the post's author,
+    whether it was edited) and lists the comments in Instagram's order for members; left out,
+    the comments are read as a visitor's, signed out: never an account taken in silence.
+    Examples: "acc_7Hq2Kd9mX4pL".
+    """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the post it was
-    given with (otherwise `invalid_cursor`). Leave it out to start at the newest comments.
+    given with (otherwise `invalid_cursor`), with the same `account` or without one, as the list
+    was read. Leave it out to start at the first comments.
     """
 
 
@@ -14048,6 +17012,10 @@ class InstagramCommentsListRecordAuthor(TypedDict):
     id: Optional[str]
     """The account's id on Instagram, as instagram/profiles/get gives it: it stays when the
     username changes.
+    """
+    graph_id: Optional[str]
+    """The account's id in Meta's Graph API (17841453155571461), instagram/profiles/get's
+    `graph_id`, with an account; null without one, which Instagram does not tell a visitor.
     """
     username: Optional[str]
     """Its username, without the @."""
@@ -14078,7 +17046,10 @@ class InstagramCommentsListRecord(TypedDict):
     id: str
     """The comment's id on Instagram (18117238829213063)."""
     position: int
-    """Its place in the list, from 1, page after page: 1 is the newest comment."""
+    """Its place in the list, from 1, page after page: 1 is the newest comment without an account;
+    with one, the first comment the post shows a member (a comment its author pinned, then the
+    ones Instagram ranks first).
+    """
     text: Optional[str]
     """The comment as its author wrote it, emoji, @mentions and line breaks included; null for a
     comment without text (a GIF alone: `gif`).
@@ -14089,6 +17060,22 @@ class InstagramCommentsListRecord(TypedDict):
     """When it was written, in UTC, to the second."""
     like_count: Optional[int]
     """How many people liked it."""
+    reply_count: Optional[int]
+    """How many replies it has, as Instagram counts them, with an account (29); null without one,
+    which Instagram does not tell a visitor.
+    """
+    is_pinned: Optional[bool]
+    """Whether the post's author pinned it at the top of the comments, with an account; null
+    without one, which Instagram does not tell a visitor.
+    """
+    is_liked_by_author: Optional[bool]
+    """Whether the post's author liked it (the page's "liked by author" mark), with an account;
+    null without one, which Instagram does not tell a visitor.
+    """
+    is_edited: Optional[bool]
+    """Whether its author edited it after posting it, with an account; null without one, which
+    Instagram does not tell a visitor.
+    """
     author: Optional[InstagramCommentsListRecordAuthor]
     """Who wrote it; null when Instagram does not say."""
     post: InstagramCommentsListRecordPost
@@ -15050,15 +18037,17 @@ class InstagramPostsListOptions(_InstagramPostsListOptionsRequired, total=False)
     """The options of ``instagram/posts/list``."""
 
     tab: InstagramPostsListOptionsTab
-    """The profile's tab: posts, its own posts (no account needed); tagged, the posts other
-    accounts tagged it in; reposts, the posts it reposted. tagged and reposts take a connected
-    Instagram account (`account`). Default: "posts".
+    """The profile's tab: posts, its own posts (no account needed, more with one); tagged, the
+    posts other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take a
+    connected Instagram account (`account`). Default: "posts".
     """
     account: str
-    """The connected Instagram account to read the tagged or reposts tab with, connected with POST
-    /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours). Required
-    with tab tagged or reposts, never taken in silence; the posts tab is read without one.
-    Examples: "acc_7Hq2Kd9mX4pL".
+    """A connected Instagram account to read with, connected with POST /v2/accounts {"site":
+    "instagram", "cookies": ...} (GET /v2/accounts lists yours). Required with tab tagged or
+    reposts. On the posts tab it adds what a signed-in member sees of each post (its counts, the
+    exact time it was posted, whether the profile pinned it as Instagram says it); left out, the
+    posts tab is read as a visitor's, signed out: never an account taken in silence. Examples:
+    "acc_7Hq2Kd9mX4pL".
     """
     cursor: str
     """Where to go on, from `next` in an answer, as it is: opaque, and only for the profile and tab
@@ -15074,22 +18063,31 @@ class InstagramPostsListRecordOwner(TypedDict):
 
     id: Optional[str]
     """The account's id on Instagram (528817151), instagram/profiles/get's `id`; null on the posts
-    tab.
+    tab without an account.
     """
     graph_id: Optional[str]
     """The account's id in Meta's Graph API (17841401474538262), instagram/profiles/get's
-    `graph_id`; null on tagged and reposts, which do not say it.
+    `graph_id`; null with an account, whose answers do not say it.
     """
     username: Optional[str]
     """Its username, without the @."""
     url: Optional[str]
     """The account's profile page."""
     name: Optional[str]
-    """Its display name; null on the posts tab."""
+    """Its display name; null on the posts tab without an account."""
     is_verified: Optional[bool]
-    """Whether it has a verified badge; null on the posts tab."""
+    """Whether it has a verified badge; null on the posts tab without an account."""
     avatar_url: Optional[str]
-    """Its profile picture, 150 pixels wide; null on the posts tab."""
+    """Its profile picture, 150 pixels wide; null on the posts tab without an account."""
+
+
+class InstagramPostsListRecordSponsorsItem(TypedDict):
+    id: Optional[str]
+    """The brand's account id on Instagram."""
+    username: Optional[str]
+    url: Optional[str]
+    name: Optional[str]
+    avatar_url: Optional[str]
 
 
 class InstagramPostsListRecordCoauthorsItem(TypedDict):
@@ -15102,9 +18100,26 @@ class InstagramPostsListRecordCoauthorsItem(TypedDict):
     avatar_url: Optional[str]
 
 
+class InstagramPostsListRecordLikedByUsersItem(TypedDict):
+    id: Optional[str]
+    username: str
+    url: str
+    avatar_url: Optional[str]
+
+
+class InstagramPostsListRecordLikedBy(TypedDict):
+    """The accounts Instagram names under the post as having liked it (Liked by ... and others),
+    often accounts your account knows, and the like count it gives beside them, on the posts tab
+    with an account; null when it names none, and otherwise.
+    """
+
+    users: List[InstagramPostsListRecordLikedByUsersItem]
+    count: Optional[int]
+
+
 class InstagramPostsListRecordReader(TypedDict):
     """What the connected account that read the tab has to do with the post, as Instagram tells it;
-    null on the posts tab.
+    null on the posts tab without an account.
     """
 
     follows_owner: Optional[bool]
@@ -15139,14 +18154,27 @@ class InstagramPostsListRecord(TypedDict):
     """
     alt_text: Optional[str]
     """The image's alt text: Instagram's own says who posted it, the day in words and what it sees
-    in the image (Photo by NASA on December 23, 2026. May be an image of eclipse and text.), in
-    English on the posts tab and in the connected account's language on tagged and reposts; an
-    author can write their own. Instagram writes none for many reels.
+    in the image (Photo by NASA on December 23, 2026. May be an image of eclipse and text.), its
+    day in English and what it sees in English without an account, in the connected account's
+    language with one; an author can write their own. Instagram writes none for many reels, and
+    the post's place instead of the day when it has one.
+    """
+    posted_on: Optional[str]
+    """The day it was posted (2026-12-23), as Instagram writes it in the post's alt text: the day
+    in US Pacific time, Instagram's own, wherever its author is, so it can be the day before
+    posted_at's day in UTC (a post of 2026-12-24T02:00:40Z is 2026-12-23). Without an account,
+    null when the alt text says no day (an author's own alt text, a post whose place Instagram
+    writes instead, many reels); on the posts tab with an account, the day of posted_at.
+    """
+    posted_at: Optional[str]
+    """When it was posted, in UTC, to the second (instagram/posts/get's `posted_at`). Null on the
+    posts tab without an account, whose grid does not give it to a visitor, and on tagged and
+    reposts, which do not say it.
     """
     image_url: Optional[str]
-    """The post's image: on the posts tab as the profile's grid shows it, 640 pixels wide; on
-    tagged and reposts, Instagram's first and largest copy. A video's cover, a carousel's first
-    image. Instagram signs the link, which stops opening a few days later.
+    """The post's image: on the posts tab without an account as the profile's grid shows it, 640
+    pixels wide; with an account, Instagram's first and largest copy. A video's cover, a
+    carousel's first image. Instagram signs the link, which stops opening a few days later.
     """
     carousel_count: Optional[int]
     """How many photos and videos a carousel holds; null for a photo or a video."""
@@ -15156,39 +18184,89 @@ class InstagramPostsListRecord(TypedDict):
     """
     width: Optional[int]
     """The post's width as its author posted it, in pixels (a video's frame, a carousel's first
-    item); the copy at image_url can be smaller. Null on the posts tab.
+    item); the copy at image_url can be smaller. Null on the posts tab without an account.
     """
     height: Optional[int]
-    """The post's height as its author posted it, in pixels; null on the posts tab."""
+    """The post's height as its author posted it, in pixels; null on the posts tab without an
+    account.
+    """
     video_duration_s: Optional[float]
-    """A video's length in seconds (38.638); null for a photo or a carousel, and on the posts tab."""
+    """A video's length in seconds (38.638); null for a photo or a carousel, and on the posts tab
+    without an account.
+    """
     like_count: Optional[int]
     """Its likes, as Instagram counts them; null when its author hides them (is_like_count_hidden),
-    and on the posts tab.
+    and on the posts tab without an account, whose grid does not give them to a visitor
+    (instagram/posts/get gives a post's likes without one).
     """
     comment_count: Optional[int]
     """Its comments, as Instagram counts them (instagram/comments/list gives the comments); null on
-    the posts tab.
+    the posts tab without an account, whose grid does not give them to a visitor
+    (instagram/posts/get gives them without one).
     """
     view_count: Optional[int]
     """Its views, which Instagram gives on some videos only (a long video's, not a reel's); null
-    otherwise, and on the posts tab.
+    otherwise, and on the posts tab without an account.
+    """
+    repost_count: Optional[int]
+    """How many accounts reposted it, on the posts tab with an account; null otherwise (tagged and
+    reposts do not say it).
+    """
+    reshare_count: Optional[int]
+    """How many times it was shared, as Instagram counts it, on the posts tab with an account (a
+    reel's, most often); null when it gives none, and otherwise.
+    """
+    facebook_like_count: Optional[int]
+    """Its likes on Facebook, for a post its author also shares there, on the posts tab with an
+    account; null otherwise.
+    """
+    facebook_comment_count: Optional[int]
+    """Its comments on Facebook, for a post its author also shares there, on the posts tab with an
+    account; null otherwise.
     """
     is_like_count_hidden: Optional[bool]
-    """Whether its author hid its like and view counts from others; null on the posts tab."""
+    """Whether its author hid its like and view counts from others; null on the posts tab without
+    an account.
+    """
+    is_pinned: Optional[bool]
+    """Whether the profile asked for pinned it at the top of its posts tab, its own post or one it
+    shares as a coauthor. With an account, as Instagram says it. Without one, Instagram does not
+    say it and it is read from the grid's order: up to three pinned posts come first, then the
+    others newest first, so a post among the first three that is older (an earlier posted_on)
+    than a post below it is pinned, and so is every post above it. A pinned post newer than
+    every post below it, or posted the same day as the newest of them, cannot be told and is
+    false; null when a day this needs is missing; false on every next page. Null on tagged and
+    reposts.
+    """
     is_pinned_by_owner: Optional[bool]
-    """Whether its owner pinned it at the top of their own profile; null on the posts tab."""
+    """Whether its owner pinned it at the top of their own profile. On the posts tab without an
+    account, is_pinned for the profile's own posts, read the same way, and null for another
+    account's (a collaboration).
+    """
+    is_paid_partnership: Optional[bool]
+    """Whether its author marked it a paid partnership with a brand, on the posts tab with an
+    account; null otherwise.
+    """
+    sponsors: Optional[List[InstagramPostsListRecordSponsorsItem]]
+    """The brands a paid partnership names (Paid partnership with ...), on the posts tab with an
+    account: empty for most posts, null otherwise.
+    """
     ai_label: Optional[str]
     """Instagram's label of a post made or edited with AI, in the connected account's language (AI
-    info); null without one, and on the posts tab.
+    info); null without one, and on the posts tab without an account.
     """
     coauthors: Optional[List[InstagramPostsListRecordCoauthorsItem]]
     """The accounts that posted it together with its owner (a collaboration), in their order; empty
-    for most posts, null on the posts tab.
+    for most posts, null on the posts tab without an account.
+    """
+    liked_by: Optional[InstagramPostsListRecordLikedBy]
+    """The accounts Instagram names under the post as having liked it (Liked by ... and others),
+    often accounts your account knows, and the like count it gives beside them, on the posts tab
+    with an account; null when it names none, and otherwise.
     """
     reader: Optional[InstagramPostsListRecordReader]
     """What the connected account that read the tab has to do with the post, as Instagram tells it;
-    null on the posts tab.
+    null on the posts tab without an account.
     """
     source_url: str
     """The profile's tab that lists the post (https://www.instagram.com/nasa/,
@@ -15342,6 +18420,15 @@ class InstagramProfilesGetRecord(TypedDict):
     """Its username, without the @, in lower case as Instagram writes it."""
     name: Optional[str]
     """The display name."""
+    category: Optional[str]
+    """The category the account chose to show under its name (Sports league, Restaurant), in
+    English; null when it shows none.
+    """
+    account_type: Optional[Literal["personal", "business", "creator"]]
+    """The kind of account its owner chose on Instagram: personal, business (a company, a brand, a
+    shop) or creator (a public figure, an artist, an influencer); null when Instagram does not
+    say.
+    """
     url: Optional[str]
     """The profile's page."""
     bio: Optional[str]
@@ -15356,8 +18443,17 @@ class InstagramProfilesGetRecord(TypedDict):
     """Whether Instagram turned it into a memorial (Remembering)."""
     follower_count: Optional[int]
     following_count: Optional[int]
+    post_count: Optional[int]
+    """How many posts the profile has, exact (5070), as Instagram counts them, where its page shows
+    a visitor a rounded count (5K posts); null when Instagram does not give it for the profile.
+    """
     avatar_url: Optional[str]
     """The profile picture, 150 pixels wide."""
+    avatar_hd_url: Optional[str]
+    """The profile picture as large as Instagram keeps it: 800 pixels wide for the NBA's, 400 for
+    National Geographic's, 150 for a picture never uploaded larger; null when Instagram does not
+    give it.
+    """
     pronouns: List[str]
     """The pronouns the profile shows (she/her)."""
     threads_username: Optional[str]
@@ -24397,8 +27493,8 @@ class ProductHuntProductsGetRecord(TypedDict):
     """Its launches on Product Hunt, all listed in `launches`."""
     rating: ProductHuntProductsGetRecordRating
     review_tags: List[ProductHuntProductsGetRecordReviewTagsItem]
-    """What its reviews say most, as Product Hunt sums them up: each tag with how many reviews say
-    it.
+    """What its reviews say most, as the product's page shows it: each tag said by two reviews at
+    least, with how many say it.
     """
     customers_count: Optional[int]
     """The page's Customers: how many products' makers say they build with it (18)."""
@@ -37690,9 +40786,11 @@ class YoutubeVideosSearchOptions(_YoutubeVideosSearchOptionsRequired, total=Fals
     """The options of ``youtube/videos/search``."""
 
     type: YoutubeVideosSearchOptionsType
-    """What the search finds: all, the search's own mix of videos and shorts (the shorts among the
-    results say `is_short`); videos, videos only; shorts, shorts only. Channels are searched
-    with youtube/channels/search. Default: "all".
+    """What the search finds: all, the search's own mix of videos and shorts, the shorts of the
+    page's shelves included, in their place (they say `is_short`, and `shelf` the shelf);
+    videos, videos only; shorts, shorts only, as the Shorts filter lists them, which can differ
+    from the shorts of a search of every type. Channels are searched with
+    youtube/channels/search. Default: "all".
     """
     upload_date: YoutubeVideosSearchOptionsUploadDate
     """How recently the videos were uploaded, as the panel's "Upload date" filter. Default: "any"."""
@@ -37731,6 +40829,14 @@ class YoutubeVideosSearchRecordIds(TypedDict):
     """Its channel's id (UC...)."""
 
 
+class YoutubeVideosSearchRecordTranscriptSnippetsItem(TypedDict):
+    text: Optional[str]
+    """The words, cut by YouTube with "..."."""
+    start_seconds: Optional[int]
+    time_text: Optional[str]
+    """When they are said, as shown (0:45)."""
+
+
 class YoutubeVideosSearchRecordChannelThumbnailsItem(TypedDict):
     url: str
     width: Optional[int]
@@ -37739,8 +40845,8 @@ class YoutubeVideosSearchRecordChannelThumbnailsItem(TypedDict):
 
 class YoutubeVideosSearchRecordChannel(TypedDict):
     """The channel that published it; for a video made by several, the first of them (all in
-    `collaborators`). Null for a short of a shorts search answered as a grid, whose tile does
-    not name it (youtube/videos/get does).
+    `collaborators`). Null for a short of a shelf of shorts, whose tile does not name it
+    (youtube/videos/get does).
     """
 
     id: Optional[str]
@@ -37814,6 +40920,11 @@ class YoutubeVideosSearchRecord(TypedDict):
     object: Literal["video"]
     position: int
     """The video's rank in the search, across pages."""
+    shelf: Optional[str]
+    """The shelf the page shows it in, by its title in `language`: "Shorts", "Shop from Shorts",
+    "From health sources", or a theme YouTube names ("Quick Meal Prep Meals✨"); null for a
+    result of the search's own list. A shelf's videos come in its place, in its order.
+    """
     id: str
     """The video's id on YouTube, 11 characters, as in its address."""
     ids: YoutubeVideosSearchRecordIds
@@ -37825,23 +40936,29 @@ class YoutubeVideosSearchRecord(TypedDict):
     searched), cut by YouTube with "..."; null when the result shows none. The whole description
     is youtube/videos/get's.
     """
+    transcript_snippets: List[YoutubeVideosSearchRecordTranscriptSnippetsItem]
+    """The lines of its captions the result shows where the words searched are spoken (YouTube's
+    automatic captions), each with when they are said: a click on them starts the video there.
+    Empty when the result shows none (59 videos of 804 showed some on 28/12). The whole
+    transcript is youtube/transcripts/get's.
+    """
     duration_seconds: Optional[int]
-    """Its length; null for a live in progress, and for a short of a shorts search answered as a
-    grid.
+    """Its length; null for a live in progress, and for a short of a shelf of shorts, whose tile
+    does not show it.
     """
     duration_text: Optional[str]
     """Its length as shown (3:35:08)."""
     views: Optional[int]
     """Its views, as the result writes them in full ("1,352,247 views"); null for a live in
-    progress, whose viewers are `watching`. A short of a shorts search answered as a grid has
-    them rounded ("52K views" is 52000).
+    progress, whose viewers are `watching`. A short of a shelf of shorts has them rounded, as
+    its tile shows them ("52K views" is 52000).
     """
     watching: Optional[int]
     """The viewers of a live in progress, now; null otherwise."""
     published_text: Optional[str]
     """When it was put online, as YouTube tells a visitor, in `language` ("11 months ago",
-    "Streamed 2 days ago"); null for a live in progress. A short of a shorts search answered as
-    a grid says it shorter ("19h ago").
+    "Streamed 2 days ago"); null for a live in progress. A short of a shelf of shorts says it
+    shorter, as its tile does ("1y ago"), or not at all.
     """
     is_live: bool
     """A live in progress."""
@@ -37857,8 +40974,8 @@ class YoutubeVideosSearchRecord(TypedDict):
     """
     channel: Optional[YoutubeVideosSearchRecordChannel]
     """The channel that published it; for a video made by several, the first of them (all in
-    `collaborators`). Null for a short of a shorts search answered as a grid, whose tile does
-    not name it (youtube/videos/get does).
+    `collaborators`). Null for a short of a shelf of shorts, whose tile does not name it
+    (youtube/videos/get does).
     """
     collaborators: List[YoutubeVideosSearchRecordCollaboratorsItem]
     """The channels that made the video together, when YouTube says there are several (a
@@ -39017,8 +42134,8 @@ class _AmazonProductsGetOperation:
 
 
 class _AmazonProductsSearchOperation:
-    """``amazon/products/search``: One page of an Amazon search, its products as the result list
-    shows them, sponsored ones flagged, with price, rating and delivery.
+    """``amazon/products/search``: One page of an Amazon search, up to 48 products as its result
+    list shows them, sponsored ones flagged, with price, rating and delivery.
     """
 
     operation = "amazon/products/search"
@@ -39038,14 +42155,14 @@ class _AmazonProductsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[AmazonProductsSearchRecord]":
-        """One page of an Amazon search, its products as the result list shows them, sponsored ones
-        flagged, with price, rating and delivery.
+        """One page of an Amazon search, up to 48 products as its result list shows them, sponsored
+        ones flagged, with price, rating and delivery.
 
         Args:
             query: The words to search, as Amazon's search box takes them: "wireless earbuds",
                 "office chair", "lego star wars". Amazon matches them loosely, as its search box
-                does; words nothing matches answer no product (`empty`). Examples: "wireless
-                earbuds", "office chair".
+                does; words nothing matches answer no result (`empty`, free), only the sponsored
+                products Amazon may show instead. Examples: "wireless earbuds", "office chair".
             country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
                 amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
                 amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
@@ -39108,8 +42225,8 @@ class _AmazonProductsSearchOperation:
         Args:
             query: The words to search, as Amazon's search box takes them: "wireless earbuds",
                 "office chair", "lego star wars". Amazon matches them loosely, as its search box
-                does; words nothing matches answer no product (`empty`). Examples: "wireless
-                earbuds", "office chair".
+                does; words nothing matches answer no result (`empty`, free), only the sponsored
+                products Amazon may show instead. Examples: "wireless earbuds", "office chair".
             country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
                 amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
                 amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
@@ -41082,6 +44199,576 @@ class _ExpediaReviewsListOperation:
         return cast("Iterator[ExpediaReviewsListRecord]", records)
 
 
+class _FacebookCommentsListOperation:
+    """``facebook/comments/list``: One page of a Facebook post's comments, 10 at a time, most
+    relevant first, newest first or oldest first, each with its text, author, reactions by kind,
+    replies and date; or the replies to one comment.
+    """
+
+    operation = "facebook/comments/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        post: str,
+        comment: Optional[str] = None,
+        sort: Optional[FacebookCommentsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookCommentsListRecord]":
+        """One page of a Facebook post's comments, 10 at a time, most relevant first, newest first
+        or oldest first, each with its text, author, reactions by kind, replies and date; or the
+        replies to one comment.
+
+        Args:
+            post: The post's link: https://www.facebook.com/<page>/posts/<pfbid... or number>, a
+                group's /groups/<group>/posts/<number>, /permalink.php?story_fbid=...&id=...,
+                /story.php?story_fbid=...&id=..., a /share/p/... link; a reel's or a video's
+                (/reel/..., /watch?v=..., /<page>/videos/...) with `account`. What follows `?` in a
+                post's link (a comment's id, Facebook's tracking) is left out: a comment's replies
+                are asked with `comment`. Examples:
+                "https://www.facebook.com/NASA/posts/pfbid0W6Y6TB2QmrC6enC96FKcveTk9n8Ymx9312yyGiGBf4oACJvKnKPsLc4btmsp9gPKl".
+            comment: A comment of the post, to list its replies (10 a page, oldest first, the
+                replies to replies among them) instead of the post's comments: its id (`id` of a
+                record, digits) or its link (...?comment_id=<digits>). A reply's link (with
+                `reply_comment_id`) lists its thread's replies. Examples: "1941263480657965".
+            sort: The order of the post's comments, as Facebook's menu under a post names them:
+                most_relevant, Facebook's own order, the most engaging comments first (and a
+                reader's friends' first), some comments may be left out; newest, every comment,
+                newest first; all_comments, every comment, oldest first, including those Facebook
+                may filter as spam. Given on every post, whether or not its page offers the menu
+                (NASA's posts offer none): Facebook answers each order all the same. Without an
+                account Facebook leaves out some comments in each order (43 of a post's 59, 28/12).
+                Replies come oldest first whatever the order. Default: "most_relevant".
+            account: A connected Facebook account to read with, connected with POST /v2/accounts
+                {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours): for a group's
+                post, a reel or a video, which Facebook shows to logged-in visitors only. Left out,
+                the call reads as a visitor who is not logged in: never an account taken in silence.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post, order and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookCommentsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook/comments/list
+        """
+        run = self._client.run(
+            "facebook/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "comment": comment,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: str,
+        comment: Optional[str] = None,
+        sort: Optional[FacebookCommentsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookCommentsListRecord]":
+        """Every page's records of ``facebook/comments/list``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            post: The post's link: https://www.facebook.com/<page>/posts/<pfbid... or number>, a
+                group's /groups/<group>/posts/<number>, /permalink.php?story_fbid=...&id=...,
+                /story.php?story_fbid=...&id=..., a /share/p/... link; a reel's or a video's
+                (/reel/..., /watch?v=..., /<page>/videos/...) with `account`. What follows `?` in a
+                post's link (a comment's id, Facebook's tracking) is left out: a comment's replies
+                are asked with `comment`. Examples:
+                "https://www.facebook.com/NASA/posts/pfbid0W6Y6TB2QmrC6enC96FKcveTk9n8Ymx9312yyGiGBf4oACJvKnKPsLc4btmsp9gPKl".
+            comment: A comment of the post, to list its replies (10 a page, oldest first, the
+                replies to replies among them) instead of the post's comments: its id (`id` of a
+                record, digits) or its link (...?comment_id=<digits>). A reply's link (with
+                `reply_comment_id`) lists its thread's replies. Examples: "1941263480657965".
+            sort: The order of the post's comments, as Facebook's menu under a post names them:
+                most_relevant, Facebook's own order, the most engaging comments first (and a
+                reader's friends' first), some comments may be left out; newest, every comment,
+                newest first; all_comments, every comment, oldest first, including those Facebook
+                may filter as spam. Given on every post, whether or not its page offers the menu
+                (NASA's posts offer none): Facebook answers each order all the same. Without an
+                account Facebook leaves out some comments in each order (43 of a post's 59, 28/12).
+                Replies come oldest first whatever the order. Default: "most_relevant".
+            account: A connected Facebook account to read with, connected with POST /v2/accounts
+                {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours): for a group's
+                post, a reel or a video, which Facebook shows to logged-in visitors only. Left out,
+                the call reads as a visitor who is not logged in: never an account taken in silence.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post, order and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "comment": comment,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookCommentsListRecord]", records)
+
+
+class _FacebookAdsAdsGetOperation:
+    """``facebook_ads/ads/get``: One ad of Meta's Ad Library whole, by its Library ID or its link:
+    what a search gives of it, and its details: the advertiser's Page now, the ad's targeting
+    and reach where the Library shows them (the EU, the UK, Brazil), its beneficiary and payer,
+    and who an ad about social issues, elections or politics reached.
+    """
+
+    operation = "facebook_ads/ads/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        ad: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookAdsAdsGetRecord]":
+        """One ad of Meta's Ad Library whole, by its Library ID or its link: what a search gives of
+        it, and its details: the advertiser's Page now, the ad's targeting and reach where the
+        Library shows them (the EU, the UK, Brazil), its beneficiary and payer, and who an ad
+        about social issues, elections or politics reached.
+
+        Args:
+            ad: The ad: its Library ID (509398143717530), as the Library and
+                facebook_ads/ads/search show it, or its link
+                (https://www.facebook.com/ads/library/?id=509398143717530, the Library's longer
+                address with `id=` too). An ID the Library has no ad for is `ad_not_found`.
+                Examples: "509398143717530",
+                "https://www.facebook.com/ads/library/?id=928213980228661".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``FacebookAdsAdsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_ads/ads/get
+        """
+        run = self._client.run(
+            "facebook_ads/ads/get",
+            _options({"ad": ad}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookAdsAdsGetRecord]", run)
+
+
+class _FacebookAdsAdsSearchOperation:
+    """``facebook_ads/ads/search``: The ads of Meta's Ad Library, by keywords or by advertiser,
+    with the Library's filters, page after page: each ad's advertiser, dates, platforms and
+    creative (text, images, videos, cards), and for ads about social issues, elections or
+    politics who paid, the amount spent and the impressions.
+    """
+
+    operation = "facebook_ads/ads/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        exact_phrase: Optional[bool] = None,
+        advertiser: Optional[str] = None,
+        country: Optional[FacebookAdsAdsSearchOptionsCountry] = None,
+        ad_category: Optional[FacebookAdsAdsSearchOptionsAdCategory] = None,
+        active_status: Optional[FacebookAdsAdsSearchOptionsActiveStatus] = None,
+        media_type: Optional[FacebookAdsAdsSearchOptionsMediaType] = None,
+        platforms: Optional[List[FacebookAdsAdsSearchOptionsPlatformsItem]] = None,
+        languages: Optional[List[FacebookAdsAdsSearchOptionsLanguagesItem]] = None,
+        impressions_from: Optional[str] = None,
+        impressions_to: Optional[str] = None,
+        sort: Optional[FacebookAdsAdsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookAdsAdsSearchRecord]":
+        """The ads of Meta's Ad Library, by keywords or by advertiser, with the Library's filters,
+        page after page: each ad's advertiser, dates, platforms and creative (text, images,
+        videos, cards), and for ads about social issues, elections or politics who paid, the
+        amount spent and the impressions.
+
+        Args:
+            query: The words to search in the ads, as the Library's search box takes them
+                (running shoes): ads whose text holds them, in any order, or the exact phrase with
+                `exact_phrase`. Give `query` or `advertiser`, one of them. Examples: "running
+                shoes", "climate".
+            exact_phrase: Only ads that hold `query` as written, its words together and in this
+                order (the Library's "Search this exact phrase"). By default the words in any order.
+                Default: false. Examples: true.
+            advertiser: Every ad of one advertiser, a Facebook Page: its id (15087023444), its
+                username (nike) or the link to its Page (https://www.facebook.com/nike) or to its
+                ads in the Library (?view_all_page_id=15087023444). A username is the one the
+                Library's search box suggests among its advertisers; one it does not suggest is
+                `advertiser_not_found`, which lists those it does, with their ids. Give `query` or
+                `advertiser`, one of them. Examples: "nike", "15087023444".
+            country: Where the ads were shown, by the country's ISO code (US, GB, FR), as the
+                Library's country menu; ALL for every country. Default: "US". Examples: "US", "GB".
+            ad_category: The Library's ad category: all ads, or the ads an advertiser declared
+                about social issues, elections or politics (with who paid, the amount spent and the
+                impressions), housing, employment, or financial products and services. The Library
+                has the last three in 50 countries (the US, Canada, the UK, the EU's...) and the
+                first in 229; another country is refused, naming them. Default: "all". Examples:
+                "issues_elections_or_politics".
+            active_status: The ads running now, those that ran and stopped, or both, as the
+                Library's Active status filter. Default: "active". Examples: "active_and_inactive".
+            media_type: The ads' media, as the Library's Media type filter: images (with little
+                or no text), memes (images with text), images and memes, videos, or ads with no
+                image or video. Default: "all". Examples: "videos".
+            platforms: Only ads that run on one of these, as the Library's Platform filter.
+                Leave it out for all. Examples: ["instagram"].
+            languages: Only ads in one of these languages, by their ISO 639-1 codes (en, es), as
+                the Library's Language filter, which lists the languages of a search's own ads.
+                Leave it out for all. Examples: ["en"].
+            impressions_from: The first day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD): only the ads it counts as shown on or after it. Leave it out for no
+                first day. Examples: "2026-12-01".
+            impressions_to: The last day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD). Leave it out for no last day. Examples: "2026-12-31".
+            sort: The order, as the Library's Sort by menu: the ads shown the most first, or the
+                most recent first (the Library groups them by the month they started). Default:
+                "impressions_high_to_low". Examples: "most_recent".
+            cursor: The `next.cursor` of the previous answer, to get the next ads; with the same
+                options as that call.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookAdsAdsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_ads/ads/search
+        """
+        run = self._client.run(
+            "facebook_ads/ads/search",
+            _options(
+                {
+                    "query": query,
+                    "exact_phrase": exact_phrase,
+                    "advertiser": advertiser,
+                    "country": country,
+                    "ad_category": ad_category,
+                    "active_status": active_status,
+                    "media_type": media_type,
+                    "platforms": platforms,
+                    "languages": languages,
+                    "impressions_from": impressions_from,
+                    "impressions_to": impressions_to,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookAdsAdsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        exact_phrase: Optional[bool] = None,
+        advertiser: Optional[str] = None,
+        country: Optional[FacebookAdsAdsSearchOptionsCountry] = None,
+        ad_category: Optional[FacebookAdsAdsSearchOptionsAdCategory] = None,
+        active_status: Optional[FacebookAdsAdsSearchOptionsActiveStatus] = None,
+        media_type: Optional[FacebookAdsAdsSearchOptionsMediaType] = None,
+        platforms: Optional[List[FacebookAdsAdsSearchOptionsPlatformsItem]] = None,
+        languages: Optional[List[FacebookAdsAdsSearchOptionsLanguagesItem]] = None,
+        impressions_from: Optional[str] = None,
+        impressions_to: Optional[str] = None,
+        sort: Optional[FacebookAdsAdsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookAdsAdsSearchRecord]":
+        """Every page's records of ``facebook_ads/ads/search``, following ``next`` until it is null
+        or a cap is hit.
+
+        Args:
+            query: The words to search in the ads, as the Library's search box takes them
+                (running shoes): ads whose text holds them, in any order, or the exact phrase with
+                `exact_phrase`. Give `query` or `advertiser`, one of them. Examples: "running
+                shoes", "climate".
+            exact_phrase: Only ads that hold `query` as written, its words together and in this
+                order (the Library's "Search this exact phrase"). By default the words in any order.
+                Default: false. Examples: true.
+            advertiser: Every ad of one advertiser, a Facebook Page: its id (15087023444), its
+                username (nike) or the link to its Page (https://www.facebook.com/nike) or to its
+                ads in the Library (?view_all_page_id=15087023444). A username is the one the
+                Library's search box suggests among its advertisers; one it does not suggest is
+                `advertiser_not_found`, which lists those it does, with their ids. Give `query` or
+                `advertiser`, one of them. Examples: "nike", "15087023444".
+            country: Where the ads were shown, by the country's ISO code (US, GB, FR), as the
+                Library's country menu; ALL for every country. Default: "US". Examples: "US", "GB".
+            ad_category: The Library's ad category: all ads, or the ads an advertiser declared
+                about social issues, elections or politics (with who paid, the amount spent and the
+                impressions), housing, employment, or financial products and services. The Library
+                has the last three in 50 countries (the US, Canada, the UK, the EU's...) and the
+                first in 229; another country is refused, naming them. Default: "all". Examples:
+                "issues_elections_or_politics".
+            active_status: The ads running now, those that ran and stopped, or both, as the
+                Library's Active status filter. Default: "active". Examples: "active_and_inactive".
+            media_type: The ads' media, as the Library's Media type filter: images (with little
+                or no text), memes (images with text), images and memes, videos, or ads with no
+                image or video. Default: "all". Examples: "videos".
+            platforms: Only ads that run on one of these, as the Library's Platform filter.
+                Leave it out for all. Examples: ["instagram"].
+            languages: Only ads in one of these languages, by their ISO 639-1 codes (en, es), as
+                the Library's Language filter, which lists the languages of a search's own ads.
+                Leave it out for all. Examples: ["en"].
+            impressions_from: The first day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD): only the ads it counts as shown on or after it. Leave it out for no
+                first day. Examples: "2026-12-01".
+            impressions_to: The last day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD). Leave it out for no last day. Examples: "2026-12-31".
+            sort: The order, as the Library's Sort by menu: the ads shown the most first, or the
+                most recent first (the Library groups them by the month they started). Default:
+                "impressions_high_to_low". Examples: "most_recent".
+            cursor: The `next.cursor` of the previous answer, to get the next ads; with the same
+                options as that call.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_ads/ads/search",
+            _options(
+                {
+                    "query": query,
+                    "exact_phrase": exact_phrase,
+                    "advertiser": advertiser,
+                    "country": country,
+                    "ad_category": ad_category,
+                    "active_status": active_status,
+                    "media_type": media_type,
+                    "platforms": platforms,
+                    "languages": languages,
+                    "impressions_from": impressions_from,
+                    "impressions_to": impressions_to,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookAdsAdsSearchRecord]", records)
+
+
+class _FacebookGroupsPostsListOperation:
+    """``facebook_groups/posts/list``: The posts of a public Facebook group, newest first, page
+    after page: who posted (a person or a Page), when, the text, photos, the post or listing it
+    shares, reactions and the first comments of each.
+    """
+
+    operation = "facebook_groups/posts/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        group: str,
+        sort: Optional[FacebookGroupsPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookGroupsPostsListRecord]":
+        """The posts of a public Facebook group, newest first, page after page: who posted (a
+        person or a Page), when, the text, photos, the post or listing it shares, reactions and
+        the first comments of each.
+
+        Args:
+            group: The group: its address (https://www.facebook.com/groups/256380542498248/,
+                from www, m. or web.facebook.com, or the address of one of its posts), its numeric
+                id (256380542498248) or the name in its address (plastikfreileben, S.brett). A share
+                link (facebook.com/share/g/...) is not the group's address: open it and pass the
+                address it lands on. Examples: "https://www.facebook.com/groups/256380542498248/",
+                "256380542498248", "plastikfreileben".
+            sort: The order, as the group's "Sort group posts" menu on Facebook, in Facebook's
+                own words: most_relevant ("Most relevant": "Show most relevant posts first. If none
+                are found, posts are sorted by recent activity"; a post of weeks ago can come
+                first), recent_activity ("Recent activity": "Show posts with recent comments first";
+                a post commented today comes before one posted this morning) or new_posts ("New
+                posts": "Show recent posts first"; the newest first, each post once, by the time it
+                was posted). Posts an admin pinned to the top of the group are not in the list.
+                Default: "new_posts". Examples: "new_posts".
+            account: A connected Facebook account that is a member of the group, for a group
+                Facebook shows to its members only, connected with POST /v2/accounts {"site":
+                "facebook", "cookies": ...} (GET /v2/accounts lists yours). Left out, the call reads
+                the group as a visitor signed out: never an account taken in silence. A public group
+                needs none. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                group and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookGroupsPostsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_groups/posts/list
+        """
+        run = self._client.run(
+            "facebook_groups/posts/list",
+            _options({"group": group, "sort": sort, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookGroupsPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        group: str,
+        sort: Optional[FacebookGroupsPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookGroupsPostsListRecord]":
+        """Every page's records of ``facebook_groups/posts/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            group: The group: its address (https://www.facebook.com/groups/256380542498248/,
+                from www, m. or web.facebook.com, or the address of one of its posts), its numeric
+                id (256380542498248) or the name in its address (plastikfreileben, S.brett). A share
+                link (facebook.com/share/g/...) is not the group's address: open it and pass the
+                address it lands on. Examples: "https://www.facebook.com/groups/256380542498248/",
+                "256380542498248", "plastikfreileben".
+            sort: The order, as the group's "Sort group posts" menu on Facebook, in Facebook's
+                own words: most_relevant ("Most relevant": "Show most relevant posts first. If none
+                are found, posts are sorted by recent activity"; a post of weeks ago can come
+                first), recent_activity ("Recent activity": "Show posts with recent comments first";
+                a post commented today comes before one posted this morning) or new_posts ("New
+                posts": "Show recent posts first"; the newest first, each post once, by the time it
+                was posted). Posts an admin pinned to the top of the group are not in the list.
+                Default: "new_posts". Examples: "new_posts".
+            account: A connected Facebook account that is a member of the group, for a group
+                Facebook shows to its members only, connected with POST /v2/accounts {"site":
+                "facebook", "cookies": ...} (GET /v2/accounts lists yours). Left out, the call reads
+                the group as a visitor signed out: never an account taken in silence. A public group
+                needs none. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                group and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_groups/posts/list",
+            _options({"group": group, "sort": sort, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookGroupsPostsListRecord]", records)
+
+
 class _FacebookMarketplaceConversationsListOperation:
     """``facebook_marketplace/conversations/list``: A connected Facebook account's Marketplace
     inbox, page after page: each conversation with its listing, the person on the other side,
@@ -41968,6 +45655,297 @@ class _FacebookMarketplaceSellersGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("Run[FacebookMarketplaceSellersGetRecord]", run)
+
+
+class _FacebookPagesPagesGetOperation:
+    """``facebook_pages/pages/get``: A Facebook Page by its address, username or id: its name,
+    categories, bio and description, exact follower count, verified badge, pictures, contact
+    details (email, phone, address and map pin, websites and social links), hours status, price
+    range, services and rating, and its Page transparency (creation date, former names, the
+    countries of the people who manage it, whether it runs ads, who is responsible for it). A
+    person's public profile too, with what it shows of the person: gender, birthday, languages,
+    jobs, schools, cities, relationship, family, life updates.
+    """
+
+    operation = "facebook_pages/pages/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        facebook_page: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookPagesPagesGetRecord]":
+        """A Facebook Page by its address, username or id: its name, categories, bio and
+        description, exact follower count, verified badge, pictures, contact details (email,
+        phone, address and map pin, websites and social links), hours status, price range,
+        services and rating, and its Page transparency (creation date, former names, the
+        countries of the people who manage it, whether it runs ads, who is responsible for it).
+        A person's public profile too, with what it shows of the person: gender, birthday,
+        languages, jobs, schools, cities, relationship, family, life updates.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com (https://www.facebook.com/NASA,
+                m.facebook.com and fb.com too, profile.php?id=, /people/<name>/<id>,
+                /p/<name>-<id>), its username, with or without the @ (NASA, @NASA, lemonde.fr), or
+                its numeric id (100044561550831, or the Page's older id, 54971236771). Not its
+                display name. Examples: "https://www.facebook.com/NASA", "NASA", "100044561550831".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``FacebookPagesPagesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_pages/pages/get
+        """
+        run = self._client.run(
+            "facebook_pages/pages/get",
+            _options({"facebook_page": facebook_page}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookPagesPagesGetRecord]", run)
+
+
+class _FacebookPagesPostsListOperation:
+    """``facebook_pages/posts/list``: The posts of a Facebook Page (a brand, a business, a public
+    figure), newest first, about 9 a page, each with its full text, photos and videos, shared
+    link or post, reactions by type, comment and share counts, and the comments Facebook shows
+    under it. No Facebook account needed.
+    """
+
+    operation = "facebook_pages/posts/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        facebook_page: str,
+        after: Optional[str] = None,
+        before: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookPagesPostsListRecord]":
+        """The posts of a Facebook Page (a brand, a business, a public figure), newest first, about
+        9 a page, each with its full text, photos and videos, shared link or post, reactions by
+        type, comment and share counts, and the comments Facebook shows under it. No Facebook
+        account needed.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com (https://www.facebook.com/NASA,
+                m.facebook.com and fb.com too, a post's address on the Page, profile.php?id=,
+                /people/<name>/<id>, /p/<name>-<id>), its username, with or without the @ (NASA,
+                @NASA, lemonde.fr), or its numeric id (100044561550831, or the Page's older id,
+                54971236771). Not its display name. Examples: "https://www.facebook.com/NASA",
+                "NASA", "100044561550831".
+            after: Only the posts published from this day on (YYYY-MM-DD, from midnight UTC),
+                newest first. With `before`, a span of days. Examples: "2024-12-01".
+            before: Only the posts published before this day (YYYY-MM-DD, before midnight UTC):
+                the newest first, going back in time from there. Examples: "2025-01-01".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page and the days it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the newest posts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookPagesPostsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_pages/posts/list
+        """
+        run = self._client.run(
+            "facebook_pages/posts/list",
+            _options(
+                {"facebook_page": facebook_page, "after": after, "before": before, "cursor": cursor}
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookPagesPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        facebook_page: str,
+        after: Optional[str] = None,
+        before: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookPagesPostsListRecord]":
+        """Every page's records of ``facebook_pages/posts/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com (https://www.facebook.com/NASA,
+                m.facebook.com and fb.com too, a post's address on the Page, profile.php?id=,
+                /people/<name>/<id>, /p/<name>-<id>), its username, with or without the @ (NASA,
+                @NASA, lemonde.fr), or its numeric id (100044561550831, or the Page's older id,
+                54971236771). Not its display name. Examples: "https://www.facebook.com/NASA",
+                "NASA", "100044561550831".
+            after: Only the posts published from this day on (YYYY-MM-DD, from midnight UTC),
+                newest first. With `before`, a span of days. Examples: "2024-12-01".
+            before: Only the posts published before this day (YYYY-MM-DD, before midnight UTC):
+                the newest first, going back in time from there. Examples: "2025-01-01".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page and the days it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the newest posts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_pages/posts/list",
+            _options(
+                {"facebook_page": facebook_page, "after": after, "before": before, "cursor": cursor}
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookPagesPostsListRecord]", records)
+
+
+class _FacebookPagesReviewsListOperation:
+    """``facebook_pages/reviews/list``: The reviews of a Facebook Page (a restaurant, a hotel, a
+    shop), newest first, about 9 a page, each with whether its author recommends the Page, the
+    text, the date, the tags and photos, the reactions and comments, and the Page's reply; each
+    page also carries the share of reviews that recommend the Page and how many it has. No
+    Facebook account needed.
+    """
+
+    operation = "facebook_pages/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        facebook_page: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookPagesReviewsListRecord]":
+        """The reviews of a Facebook Page (a restaurant, a hotel, a shop), newest first, about 9 a
+        page, each with whether its author recommends the Page, the text, the date, the tags and
+        photos, the reactions and comments, and the Page's reply; each page also carries the
+        share of reviews that recommend the Page and how many it has. No Facebook account
+        needed.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com
+                (https://www.facebook.com/katzsdeli, its Reviews tab
+                https://www.facebook.com/katzsdeli/reviews, m.facebook.com and fb.com too,
+                profile.php?id=, /people/<name>/<id>, /p/<name>-<id>), its username, with or without
+                the @ (katzsdeli, @katzsdeli), or its numeric id (100064806517961, or the Page's
+                older id, 89033874836). Not its display name. Examples:
+                "https://www.facebook.com/katzsdeli", "katzsdeli", "100064806517961".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                newest reviews.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookPagesReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_pages/reviews/list
+        """
+        run = self._client.run(
+            "facebook_pages/reviews/list",
+            _options({"facebook_page": facebook_page, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookPagesReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        facebook_page: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookPagesReviewsListRecord]":
+        """Every page's records of ``facebook_pages/reviews/list``, following ``next`` until it is
+        null or a cap is hit.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com
+                (https://www.facebook.com/katzsdeli, its Reviews tab
+                https://www.facebook.com/katzsdeli/reviews, m.facebook.com and fb.com too,
+                profile.php?id=, /people/<name>/<id>, /p/<name>-<id>), its username, with or without
+                the @ (katzsdeli, @katzsdeli), or its numeric id (100064806517961, or the Page's
+                older id, 89033874836). Not its display name. Examples:
+                "https://www.facebook.com/katzsdeli", "katzsdeli", "100064806517961".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                newest reviews.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_pages/reviews/list",
+            _options({"facebook_page": facebook_page, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookPagesReviewsListRecord]", records)
 
 
 class _GoogleFlightsFlightsSearchOperation:
@@ -43665,9 +47643,11 @@ class _IdealistaListingsSearchOperation:
 
 
 class _InstagramCommentsListOperation:
-    """``instagram/comments/list``: The comments under an Instagram post or reel, newest first,
-    page by page: each with its text or GIF, when it was written, its like count and its author
-    (username, id, verified, profile picture). No Instagram account needed.
+    """``instagram/comments/list``: The comments under an Instagram post or reel, page by page:
+    each with its text or GIF, when it was written, its like count and its author (username, id,
+    verified, profile picture). No Instagram account needed; with one, each comment also gives
+    its reply count, whether it is pinned or liked by the post's author, and whether it was
+    edited.
     """
 
     operation = "instagram/comments/list"
@@ -43679,15 +47659,17 @@ class _InstagramCommentsListOperation:
         self,
         *,
         post: str,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[InstagramCommentsListRecord]":
-        """The comments under an Instagram post or reel, newest first, page by page: each with its
-        text or GIF, when it was written, its like count and its author (username, id, verified,
-        profile picture). No Instagram account needed.
+        """The comments under an Instagram post or reel, page by page: each with its text or GIF,
+        when it was written, its like count and its author (username, id, verified, profile
+        picture). No Instagram account needed; with one, each comment also gives its reply
+        count, whether it is pinned or liked by the post's author, and whether it was edited.
 
         Args:
             post: The post or reel: its link on instagram.com
@@ -43697,9 +47679,15 @@ class _InstagramCommentsListOperation:
                 and digits after /p/ or /reel/ (DgqSvVqn29N). Examples:
                 "https://www.instagram.com/p/DgqSvVqn29N/",
                 "https://www.instagram.com/reel/DhUFHRIBttP/", "DgqSvVqn29N".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                It adds what a signed-in member sees of each comment (its reply count, whether it is
+                pinned or liked by the post's author, whether it was edited) and lists the comments
+                in Instagram's order for members; left out, the comments are read as a visitor's,
+                signed out: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                newest comments.
+                post it was given with (otherwise `invalid_cursor`), with the same `account` or
+                without one, as the list was read. Leave it out to start at the first comments.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -43716,7 +47704,7 @@ class _InstagramCommentsListOperation:
         """
         run = self._client.run(
             "instagram/comments/list",
-            _options({"post": post, "cursor": cursor}),
+            _options({"post": post, "account": account, "cursor": cursor}),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -43728,6 +47716,7 @@ class _InstagramCommentsListOperation:
         self,
         *,
         post: str,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -43746,9 +47735,15 @@ class _InstagramCommentsListOperation:
                 and digits after /p/ or /reel/ (DgqSvVqn29N). Examples:
                 "https://www.instagram.com/p/DgqSvVqn29N/",
                 "https://www.instagram.com/reel/DhUFHRIBttP/", "DgqSvVqn29N".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                It adds what a signed-in member sees of each comment (its reply count, whether it is
+                pinned or liked by the post's author, whether it was edited) and lists the comments
+                in Instagram's order for members; left out, the comments are read as a visitor's,
+                signed out: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                newest comments.
+                post it was given with (otherwise `invalid_cursor`), with the same `account` or
+                without one, as the list was read. Leave it out to start at the first comments.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -43760,7 +47755,7 @@ class _InstagramCommentsListOperation:
         """
         records = self._client.iterate(
             "instagram/comments/list",
-            _options({"post": post, "cursor": cursor}),
+            _options({"post": post, "account": account, "cursor": cursor}),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -44143,9 +48138,10 @@ class _InstagramPostsGetOperation:
 
 class _InstagramPostsListOperation:
     """``instagram/posts/list``: The posts of a profile on Instagram, page after page, newest
-    first, tab by tab: its own posts (no Instagram account needed), the posts it is tagged in,
-    or the posts it reposted (with your connected Instagram account). Each post's link, whether
-    it is a photo, a video or a carousel, its caption, alt text and image, and who posted it.
+    first, tab by tab: its own posts (no Instagram account needed, their counts and times with
+    one), the posts it is tagged in, or the posts it reposted (with your connected Instagram
+    account). Each post's link, the day it was posted, whether it is a photo, a video or a
+    carousel, its caption, alt text and image, and who posted it.
     """
 
     operation = "instagram/posts/list"
@@ -44166,21 +48162,25 @@ class _InstagramPostsListOperation:
         idempotency_key: Optional[str] = None,
     ) -> "Run[InstagramPostsListRecord]":
         """The posts of a profile on Instagram, page after page, newest first, tab by tab: its own
-        posts (no Instagram account needed), the posts it is tagged in, or the posts it reposted
-        (with your connected Instagram account). Each post's link, whether it is a photo, a
-        video or a carousel, its caption, alt text and image, and who posted it.
+        posts (no Instagram account needed, their counts and times with one), the posts it is
+        tagged in, or the posts it reposted (with your connected Instagram account). Each post's
+        link, the day it was posted, whether it is a photo, a video or a carousel, its caption,
+        alt text and image, and who posted it.
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
                 on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
                 Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
-            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
-                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
-                a connected Instagram account (`account`). Default: "posts".
-            account: The connected Instagram account to read the tagged or reposts tab with,
-                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
-                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
-                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
+            tab: The profile's tab: posts, its own posts (no account needed, more with one);
+                tagged, the posts other accounts tagged it in; reposts, the posts it reposted.
+                tagged and reposts take a connected Instagram account (`account`). Default: "posts".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                Required with tab tagged or reposts. On the posts tab it adds what a signed-in
+                member sees of each post (its counts, the exact time it was posted, whether the
+                profile pinned it as Instagram says it); left out, the posts tab is read as a
+                visitor's, signed out: never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the tab's first posts.
@@ -44228,13 +48228,16 @@ class _InstagramPostsListOperation:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
                 on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
                 Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
-            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
-                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
-                a connected Instagram account (`account`). Default: "posts".
-            account: The connected Instagram account to read the tagged or reposts tab with,
-                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
-                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
-                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
+            tab: The profile's tab: posts, its own posts (no account needed, more with one);
+                tagged, the posts other accounts tagged it in; reposts, the posts it reposted.
+                tagged and reposts take a connected Instagram account (`account`). Default: "posts".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                Required with tab tagged or reposts. On the posts tab it adds what a signed-in
+                member sees of each post (its counts, the exact time it was posted, whether the
+                profile pinned it as Instagram says it); left out, the posts tab is read as a
+                visitor's, signed out: never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the tab's first posts.
@@ -44360,9 +48363,9 @@ class _InstagramPostsSearchOperation:
 
 
 class _InstagramProfilesGetOperation:
-    """``instagram/profiles/get``: A profile on Instagram by its username: its name, bio and links,
-    follower and following counts, whether it is verified or private, its story highlights and
-    the accounts Instagram suggests next to it. No Instagram account needed.
+    """``instagram/profiles/get``: A profile on Instagram by its username: its name, category, bio
+    and links, follower, following and post counts, whether it is verified or private, its story
+    highlights and the accounts Instagram suggests next to it. No Instagram account needed.
     """
 
     operation = "instagram/profiles/get"
@@ -44378,9 +48381,9 @@ class _InstagramProfilesGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[InstagramProfilesGetRecord]":
-        """A profile on Instagram by its username: its name, bio and links, follower and following
-        counts, whether it is verified or private, its story highlights and the accounts
-        Instagram suggests next to it. No Instagram account needed.
+        """A profile on Instagram by its username: its name, category, bio and links, follower,
+        following and post counts, whether it is verified or private, its story highlights and
+        the accounts Instagram suggests next to it. No Instagram account needed.
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
@@ -54398,9 +58401,9 @@ class _YoutubeVideosListOperation:
 
 
 class _YoutubeVideosSearchOperation:
-    """``youtube/videos/search``: One page of a YouTube search, about 20 videos in the order
-    youtube.com shows them, each with its channel, views, duration, date, badges, chapters and
-    thumbnails.
+    """``youtube/videos/search``: One page of a YouTube search in the order youtube.com shows it:
+    its videos, each with its channel, views, duration, date, badges, chapters and thumbnails,
+    and the shorts of its shelves, as their tiles show them (title, views, age).
     """
 
     operation = "youtube/videos/search"
@@ -54425,15 +58428,18 @@ class _YoutubeVideosSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[YoutubeVideosSearchRecord]":
-        """One page of a YouTube search, about 20 videos in the order youtube.com shows them, each
-        with its channel, views, duration, date, badges, chapters and thumbnails.
+        """One page of a YouTube search in the order youtube.com shows it: its videos, each with
+        its channel, views, duration, date, badges, chapters and thumbnails, and the shorts of
+        its shelves, as their tiles show them (title, views, age).
 
         Args:
             query: Words to search for, as typed in YouTube's search box. Examples: "n8n
                 tutorial".
-            type: What the search finds: all, the search's own mix of videos and shorts (the
-                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
-                Channels are searched with youtube/channels/search. Default: "all".
+            type: What the search finds: all, the search's own mix of videos and shorts, the
+                shorts of the page's shelves included, in their place (they say `is_short`, and
+                `shelf` the shelf); videos, videos only; shorts, shorts only, as the Shorts filter
+                lists them, which can differ from the shorts of a search of every type. Channels are
+                searched with youtube/channels/search. Default: "all".
             upload_date: How recently the videos were uploaded, as the panel's "Upload date"
                 filter. Default: "any".
             duration: The videos' length, as the panel's "Duration" filter. Default: "any".
@@ -54513,9 +58519,11 @@ class _YoutubeVideosSearchOperation:
         Args:
             query: Words to search for, as typed in YouTube's search box. Examples: "n8n
                 tutorial".
-            type: What the search finds: all, the search's own mix of videos and shorts (the
-                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
-                Channels are searched with youtube/channels/search. Default: "all".
+            type: What the search finds: all, the search's own mix of videos and shorts, the
+                shorts of the page's shelves included, in their place (they say `is_short`, and
+                `shelf` the shelf); videos, videos only; shorts, shorts only, as the Shorts filter
+                lists them, which can differ from the shorts of a search of every type. Channels are
+                searched with youtube/channels/search. Default: "all".
             upload_date: How recently the videos were uploaded, as the panel's "Upload date"
                 filter. Default: "any".
             duration: The videos' length, as the panel's "Duration" filter. Default: "any".
@@ -54999,6 +59007,62 @@ class _ExpediaSource:
         self.reviews = _ExpediaReviewsResource(client)
 
 
+class _FacebookCommentsResource:
+    """``facebook/comments/...``"""
+
+    list: _FacebookCommentsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _FacebookCommentsListOperation(client)
+
+
+class _FacebookSource:
+    """The operations on ``facebook``."""
+
+    comments: _FacebookCommentsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.comments = _FacebookCommentsResource(client)
+
+
+class _FacebookAdsAdsResource:
+    """``facebook_ads/ads/...``"""
+
+    get: _FacebookAdsAdsGetOperation
+    search: _FacebookAdsAdsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _FacebookAdsAdsGetOperation(client)
+        self.search = _FacebookAdsAdsSearchOperation(client)
+
+
+class _FacebookAdsSource:
+    """The operations on ``facebook_ads``."""
+
+    ads: _FacebookAdsAdsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.ads = _FacebookAdsAdsResource(client)
+
+
+class _FacebookGroupsPostsResource:
+    """``facebook_groups/posts/...``"""
+
+    list: _FacebookGroupsPostsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _FacebookGroupsPostsListOperation(client)
+
+
+class _FacebookGroupsSource:
+    """The operations on ``facebook_groups``."""
+
+    posts: _FacebookGroupsPostsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.posts = _FacebookGroupsPostsResource(client)
+
+
 class _FacebookMarketplaceConversationsResource:
     """``facebook_marketplace/conversations/...``"""
 
@@ -55063,6 +59127,46 @@ class _FacebookMarketplaceSource:
         self.messages = _FacebookMarketplaceMessagesResource(client)
         self.reviews = _FacebookMarketplaceReviewsResource(client)
         self.sellers = _FacebookMarketplaceSellersResource(client)
+
+
+class _FacebookPagesPagesResource:
+    """``facebook_pages/pages/...``"""
+
+    get: _FacebookPagesPagesGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _FacebookPagesPagesGetOperation(client)
+
+
+class _FacebookPagesPostsResource:
+    """``facebook_pages/posts/...``"""
+
+    list: _FacebookPagesPostsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _FacebookPagesPostsListOperation(client)
+
+
+class _FacebookPagesReviewsResource:
+    """``facebook_pages/reviews/...``"""
+
+    list: _FacebookPagesReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _FacebookPagesReviewsListOperation(client)
+
+
+class _FacebookPagesSource:
+    """The operations on ``facebook_pages``."""
+
+    pages: _FacebookPagesPagesResource
+    posts: _FacebookPagesPostsResource
+    reviews: _FacebookPagesReviewsResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.pages = _FacebookPagesPagesResource(client)
+        self.posts = _FacebookPagesPostsResource(client)
+        self.reviews = _FacebookPagesReviewsResource(client)
 
 
 class _GoogleFlightsFlightsResource:
@@ -56129,7 +60233,11 @@ class SyncOperations:
     booking: _BookingSource
     ebay: _EbaySource
     expedia: _ExpediaSource
+    facebook: _FacebookSource
+    facebook_ads: _FacebookAdsSource
+    facebook_groups: _FacebookGroupsSource
     facebook_marketplace: _FacebookMarketplaceSource
+    facebook_pages: _FacebookPagesSource
     google_flights: _GoogleFlightsSource
     google_lens: _GoogleLensSource
     google_maps: _GoogleMapsSource
@@ -56166,7 +60274,11 @@ class SyncOperations:
         self.booking = _BookingSource(client)
         self.ebay = _EbaySource(client)
         self.expedia = _ExpediaSource(client)
+        self.facebook = _FacebookSource(client)
+        self.facebook_ads = _FacebookAdsSource(client)
+        self.facebook_groups = _FacebookGroupsSource(client)
         self.facebook_marketplace = _FacebookMarketplaceSource(client)
+        self.facebook_pages = _FacebookPagesSource(client)
         self.google_flights = _GoogleFlightsSource(client)
         self.google_lens = _GoogleLensSource(client)
         self.google_maps = _GoogleMapsSource(client)
@@ -56756,8 +60868,8 @@ class _AsyncAmazonProductsGetOperation:
 
 
 class _AsyncAmazonProductsSearchOperation:
-    """``amazon/products/search``: One page of an Amazon search, its products as the result list
-    shows them, sponsored ones flagged, with price, rating and delivery.
+    """``amazon/products/search``: One page of an Amazon search, up to 48 products as its result
+    list shows them, sponsored ones flagged, with price, rating and delivery.
     """
 
     operation = "amazon/products/search"
@@ -56777,14 +60889,14 @@ class _AsyncAmazonProductsSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[AmazonProductsSearchRecord]":
-        """One page of an Amazon search, its products as the result list shows them, sponsored ones
-        flagged, with price, rating and delivery.
+        """One page of an Amazon search, up to 48 products as its result list shows them, sponsored
+        ones flagged, with price, rating and delivery.
 
         Args:
             query: The words to search, as Amazon's search box takes them: "wireless earbuds",
                 "office chair", "lego star wars". Amazon matches them loosely, as its search box
-                does; words nothing matches answer no product (`empty`). Examples: "wireless
-                earbuds", "office chair".
+                does; words nothing matches answer no result (`empty`, free), only the sponsored
+                products Amazon may show instead. Examples: "wireless earbuds", "office chair".
             country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
                 amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
                 amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
@@ -56847,8 +60959,8 @@ class _AsyncAmazonProductsSearchOperation:
         Args:
             query: The words to search, as Amazon's search box takes them: "wireless earbuds",
                 "office chair", "lego star wars". Amazon matches them loosely, as its search box
-                does; words nothing matches answer no product (`empty`). Examples: "wireless
-                earbuds", "office chair".
+                does; words nothing matches answer no result (`empty`, free), only the sponsored
+                products Amazon may show instead. Examples: "wireless earbuds", "office chair".
             country: The Amazon site to search, by its country (ISO 3166-1 alpha-2): US
                 amazon.com, CA amazon.ca, MX amazon.com.mx, BR amazon.com.br, GB amazon.co.uk, IE
                 amazon.ie, DE amazon.de, FR amazon.fr, IT amazon.it, ES amazon.es, NL amazon.nl, BE
@@ -58821,6 +62933,576 @@ class _AsyncExpediaReviewsListOperation:
         return cast("AsyncIterator[ExpediaReviewsListRecord]", records)
 
 
+class _AsyncFacebookCommentsListOperation:
+    """``facebook/comments/list``: One page of a Facebook post's comments, 10 at a time, most
+    relevant first, newest first or oldest first, each with its text, author, reactions by kind,
+    replies and date; or the replies to one comment.
+    """
+
+    operation = "facebook/comments/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        post: str,
+        comment: Optional[str] = None,
+        sort: Optional[FacebookCommentsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookCommentsListRecord]":
+        """One page of a Facebook post's comments, 10 at a time, most relevant first, newest first
+        or oldest first, each with its text, author, reactions by kind, replies and date; or the
+        replies to one comment.
+
+        Args:
+            post: The post's link: https://www.facebook.com/<page>/posts/<pfbid... or number>, a
+                group's /groups/<group>/posts/<number>, /permalink.php?story_fbid=...&id=...,
+                /story.php?story_fbid=...&id=..., a /share/p/... link; a reel's or a video's
+                (/reel/..., /watch?v=..., /<page>/videos/...) with `account`. What follows `?` in a
+                post's link (a comment's id, Facebook's tracking) is left out: a comment's replies
+                are asked with `comment`. Examples:
+                "https://www.facebook.com/NASA/posts/pfbid0W6Y6TB2QmrC6enC96FKcveTk9n8Ymx9312yyGiGBf4oACJvKnKPsLc4btmsp9gPKl".
+            comment: A comment of the post, to list its replies (10 a page, oldest first, the
+                replies to replies among them) instead of the post's comments: its id (`id` of a
+                record, digits) or its link (...?comment_id=<digits>). A reply's link (with
+                `reply_comment_id`) lists its thread's replies. Examples: "1941263480657965".
+            sort: The order of the post's comments, as Facebook's menu under a post names them:
+                most_relevant, Facebook's own order, the most engaging comments first (and a
+                reader's friends' first), some comments may be left out; newest, every comment,
+                newest first; all_comments, every comment, oldest first, including those Facebook
+                may filter as spam. Given on every post, whether or not its page offers the menu
+                (NASA's posts offer none): Facebook answers each order all the same. Without an
+                account Facebook leaves out some comments in each order (43 of a post's 59, 28/12).
+                Replies come oldest first whatever the order. Default: "most_relevant".
+            account: A connected Facebook account to read with, connected with POST /v2/accounts
+                {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours): for a group's
+                post, a reel or a video, which Facebook shows to logged-in visitors only. Left out,
+                the call reads as a visitor who is not logged in: never an account taken in silence.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post, order and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookCommentsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook/comments/list
+        """
+        run = await self._client.run(
+            "facebook/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "comment": comment,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookCommentsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        post: str,
+        comment: Optional[str] = None,
+        sort: Optional[FacebookCommentsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookCommentsListRecord]":
+        """Every page's records of ``facebook/comments/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            post: The post's link: https://www.facebook.com/<page>/posts/<pfbid... or number>, a
+                group's /groups/<group>/posts/<number>, /permalink.php?story_fbid=...&id=...,
+                /story.php?story_fbid=...&id=..., a /share/p/... link; a reel's or a video's
+                (/reel/..., /watch?v=..., /<page>/videos/...) with `account`. What follows `?` in a
+                post's link (a comment's id, Facebook's tracking) is left out: a comment's replies
+                are asked with `comment`. Examples:
+                "https://www.facebook.com/NASA/posts/pfbid0W6Y6TB2QmrC6enC96FKcveTk9n8Ymx9312yyGiGBf4oACJvKnKPsLc4btmsp9gPKl".
+            comment: A comment of the post, to list its replies (10 a page, oldest first, the
+                replies to replies among them) instead of the post's comments: its id (`id` of a
+                record, digits) or its link (...?comment_id=<digits>). A reply's link (with
+                `reply_comment_id`) lists its thread's replies. Examples: "1941263480657965".
+            sort: The order of the post's comments, as Facebook's menu under a post names them:
+                most_relevant, Facebook's own order, the most engaging comments first (and a
+                reader's friends' first), some comments may be left out; newest, every comment,
+                newest first; all_comments, every comment, oldest first, including those Facebook
+                may filter as spam. Given on every post, whether or not its page offers the menu
+                (NASA's posts offer none): Facebook answers each order all the same. Without an
+                account Facebook leaves out some comments in each order (43 of a post's 59, 28/12).
+                Replies come oldest first whatever the order. Default: "most_relevant".
+            account: A connected Facebook account to read with, connected with POST /v2/accounts
+                {"site": "facebook", "cookies": ...} (GET /v2/accounts lists yours): for a group's
+                post, a reel or a video, which Facebook shows to logged-in visitors only. Left out,
+                the call reads as a visitor who is not logged in: never an account taken in silence.
+                Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                post, order and comment it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook/comments/list",
+            _options(
+                {
+                    "post": post,
+                    "comment": comment,
+                    "sort": sort,
+                    "account": account,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookCommentsListRecord]", records)
+
+
+class _AsyncFacebookAdsAdsGetOperation:
+    """``facebook_ads/ads/get``: One ad of Meta's Ad Library whole, by its Library ID or its link:
+    what a search gives of it, and its details: the advertiser's Page now, the ad's targeting
+    and reach where the Library shows them (the EU, the UK, Brazil), its beneficiary and payer,
+    and who an ad about social issues, elections or politics reached.
+    """
+
+    operation = "facebook_ads/ads/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        ad: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookAdsAdsGetRecord]":
+        """One ad of Meta's Ad Library whole, by its Library ID or its link: what a search gives of
+        it, and its details: the advertiser's Page now, the ad's targeting and reach where the
+        Library shows them (the EU, the UK, Brazil), its beneficiary and payer, and who an ad
+        about social issues, elections or politics reached.
+
+        Args:
+            ad: The ad: its Library ID (509398143717530), as the Library and
+                facebook_ads/ads/search show it, or its link
+                (https://www.facebook.com/ads/library/?id=509398143717530, the Library's longer
+                address with `id=` too). An ID the Library has no ad for is `ad_not_found`.
+                Examples: "509398143717530",
+                "https://www.facebook.com/ads/library/?id=928213980228661".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``FacebookAdsAdsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_ads/ads/get
+        """
+        run = await self._client.run(
+            "facebook_ads/ads/get",
+            _options({"ad": ad}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookAdsAdsGetRecord]", run)
+
+
+class _AsyncFacebookAdsAdsSearchOperation:
+    """``facebook_ads/ads/search``: The ads of Meta's Ad Library, by keywords or by advertiser,
+    with the Library's filters, page after page: each ad's advertiser, dates, platforms and
+    creative (text, images, videos, cards), and for ads about social issues, elections or
+    politics who paid, the amount spent and the impressions.
+    """
+
+    operation = "facebook_ads/ads/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        exact_phrase: Optional[bool] = None,
+        advertiser: Optional[str] = None,
+        country: Optional[FacebookAdsAdsSearchOptionsCountry] = None,
+        ad_category: Optional[FacebookAdsAdsSearchOptionsAdCategory] = None,
+        active_status: Optional[FacebookAdsAdsSearchOptionsActiveStatus] = None,
+        media_type: Optional[FacebookAdsAdsSearchOptionsMediaType] = None,
+        platforms: Optional[List[FacebookAdsAdsSearchOptionsPlatformsItem]] = None,
+        languages: Optional[List[FacebookAdsAdsSearchOptionsLanguagesItem]] = None,
+        impressions_from: Optional[str] = None,
+        impressions_to: Optional[str] = None,
+        sort: Optional[FacebookAdsAdsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookAdsAdsSearchRecord]":
+        """The ads of Meta's Ad Library, by keywords or by advertiser, with the Library's filters,
+        page after page: each ad's advertiser, dates, platforms and creative (text, images,
+        videos, cards), and for ads about social issues, elections or politics who paid, the
+        amount spent and the impressions.
+
+        Args:
+            query: The words to search in the ads, as the Library's search box takes them
+                (running shoes): ads whose text holds them, in any order, or the exact phrase with
+                `exact_phrase`. Give `query` or `advertiser`, one of them. Examples: "running
+                shoes", "climate".
+            exact_phrase: Only ads that hold `query` as written, its words together and in this
+                order (the Library's "Search this exact phrase"). By default the words in any order.
+                Default: false. Examples: true.
+            advertiser: Every ad of one advertiser, a Facebook Page: its id (15087023444), its
+                username (nike) or the link to its Page (https://www.facebook.com/nike) or to its
+                ads in the Library (?view_all_page_id=15087023444). A username is the one the
+                Library's search box suggests among its advertisers; one it does not suggest is
+                `advertiser_not_found`, which lists those it does, with their ids. Give `query` or
+                `advertiser`, one of them. Examples: "nike", "15087023444".
+            country: Where the ads were shown, by the country's ISO code (US, GB, FR), as the
+                Library's country menu; ALL for every country. Default: "US". Examples: "US", "GB".
+            ad_category: The Library's ad category: all ads, or the ads an advertiser declared
+                about social issues, elections or politics (with who paid, the amount spent and the
+                impressions), housing, employment, or financial products and services. The Library
+                has the last three in 50 countries (the US, Canada, the UK, the EU's...) and the
+                first in 229; another country is refused, naming them. Default: "all". Examples:
+                "issues_elections_or_politics".
+            active_status: The ads running now, those that ran and stopped, or both, as the
+                Library's Active status filter. Default: "active". Examples: "active_and_inactive".
+            media_type: The ads' media, as the Library's Media type filter: images (with little
+                or no text), memes (images with text), images and memes, videos, or ads with no
+                image or video. Default: "all". Examples: "videos".
+            platforms: Only ads that run on one of these, as the Library's Platform filter.
+                Leave it out for all. Examples: ["instagram"].
+            languages: Only ads in one of these languages, by their ISO 639-1 codes (en, es), as
+                the Library's Language filter, which lists the languages of a search's own ads.
+                Leave it out for all. Examples: ["en"].
+            impressions_from: The first day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD): only the ads it counts as shown on or after it. Leave it out for no
+                first day. Examples: "2026-12-01".
+            impressions_to: The last day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD). Leave it out for no last day. Examples: "2026-12-31".
+            sort: The order, as the Library's Sort by menu: the ads shown the most first, or the
+                most recent first (the Library groups them by the month they started). Default:
+                "impressions_high_to_low". Examples: "most_recent".
+            cursor: The `next.cursor` of the previous answer, to get the next ads; with the same
+                options as that call.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookAdsAdsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_ads/ads/search
+        """
+        run = await self._client.run(
+            "facebook_ads/ads/search",
+            _options(
+                {
+                    "query": query,
+                    "exact_phrase": exact_phrase,
+                    "advertiser": advertiser,
+                    "country": country,
+                    "ad_category": ad_category,
+                    "active_status": active_status,
+                    "media_type": media_type,
+                    "platforms": platforms,
+                    "languages": languages,
+                    "impressions_from": impressions_from,
+                    "impressions_to": impressions_to,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookAdsAdsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        exact_phrase: Optional[bool] = None,
+        advertiser: Optional[str] = None,
+        country: Optional[FacebookAdsAdsSearchOptionsCountry] = None,
+        ad_category: Optional[FacebookAdsAdsSearchOptionsAdCategory] = None,
+        active_status: Optional[FacebookAdsAdsSearchOptionsActiveStatus] = None,
+        media_type: Optional[FacebookAdsAdsSearchOptionsMediaType] = None,
+        platforms: Optional[List[FacebookAdsAdsSearchOptionsPlatformsItem]] = None,
+        languages: Optional[List[FacebookAdsAdsSearchOptionsLanguagesItem]] = None,
+        impressions_from: Optional[str] = None,
+        impressions_to: Optional[str] = None,
+        sort: Optional[FacebookAdsAdsSearchOptionsSort] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookAdsAdsSearchRecord]":
+        """Every page's records of ``facebook_ads/ads/search`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            query: The words to search in the ads, as the Library's search box takes them
+                (running shoes): ads whose text holds them, in any order, or the exact phrase with
+                `exact_phrase`. Give `query` or `advertiser`, one of them. Examples: "running
+                shoes", "climate".
+            exact_phrase: Only ads that hold `query` as written, its words together and in this
+                order (the Library's "Search this exact phrase"). By default the words in any order.
+                Default: false. Examples: true.
+            advertiser: Every ad of one advertiser, a Facebook Page: its id (15087023444), its
+                username (nike) or the link to its Page (https://www.facebook.com/nike) or to its
+                ads in the Library (?view_all_page_id=15087023444). A username is the one the
+                Library's search box suggests among its advertisers; one it does not suggest is
+                `advertiser_not_found`, which lists those it does, with their ids. Give `query` or
+                `advertiser`, one of them. Examples: "nike", "15087023444".
+            country: Where the ads were shown, by the country's ISO code (US, GB, FR), as the
+                Library's country menu; ALL for every country. Default: "US". Examples: "US", "GB".
+            ad_category: The Library's ad category: all ads, or the ads an advertiser declared
+                about social issues, elections or politics (with who paid, the amount spent and the
+                impressions), housing, employment, or financial products and services. The Library
+                has the last three in 50 countries (the US, Canada, the UK, the EU's...) and the
+                first in 229; another country is refused, naming them. Default: "all". Examples:
+                "issues_elections_or_politics".
+            active_status: The ads running now, those that ran and stopped, or both, as the
+                Library's Active status filter. Default: "active". Examples: "active_and_inactive".
+            media_type: The ads' media, as the Library's Media type filter: images (with little
+                or no text), memes (images with text), images and memes, videos, or ads with no
+                image or video. Default: "all". Examples: "videos".
+            platforms: Only ads that run on one of these, as the Library's Platform filter.
+                Leave it out for all. Examples: ["instagram"].
+            languages: Only ads in one of these languages, by their ISO 639-1 codes (en, es), as
+                the Library's Language filter, which lists the languages of a search's own ads.
+                Leave it out for all. Examples: ["en"].
+            impressions_from: The first day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD): only the ads it counts as shown on or after it. Leave it out for no
+                first day. Examples: "2026-12-01".
+            impressions_to: The last day of the Library's "Impressions by date" filter
+                (YYYY-MM-DD). Leave it out for no last day. Examples: "2026-12-31".
+            sort: The order, as the Library's Sort by menu: the ads shown the most first, or the
+                most recent first (the Library groups them by the month they started). Default:
+                "impressions_high_to_low". Examples: "most_recent".
+            cursor: The `next.cursor` of the previous answer, to get the next ads; with the same
+                options as that call.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_ads/ads/search",
+            _options(
+                {
+                    "query": query,
+                    "exact_phrase": exact_phrase,
+                    "advertiser": advertiser,
+                    "country": country,
+                    "ad_category": ad_category,
+                    "active_status": active_status,
+                    "media_type": media_type,
+                    "platforms": platforms,
+                    "languages": languages,
+                    "impressions_from": impressions_from,
+                    "impressions_to": impressions_to,
+                    "sort": sort,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookAdsAdsSearchRecord]", records)
+
+
+class _AsyncFacebookGroupsPostsListOperation:
+    """``facebook_groups/posts/list``: The posts of a public Facebook group, newest first, page
+    after page: who posted (a person or a Page), when, the text, photos, the post or listing it
+    shares, reactions and the first comments of each.
+    """
+
+    operation = "facebook_groups/posts/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        group: str,
+        sort: Optional[FacebookGroupsPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookGroupsPostsListRecord]":
+        """The posts of a public Facebook group, newest first, page after page: who posted (a
+        person or a Page), when, the text, photos, the post or listing it shares, reactions and
+        the first comments of each.
+
+        Args:
+            group: The group: its address (https://www.facebook.com/groups/256380542498248/,
+                from www, m. or web.facebook.com, or the address of one of its posts), its numeric
+                id (256380542498248) or the name in its address (plastikfreileben, S.brett). A share
+                link (facebook.com/share/g/...) is not the group's address: open it and pass the
+                address it lands on. Examples: "https://www.facebook.com/groups/256380542498248/",
+                "256380542498248", "plastikfreileben".
+            sort: The order, as the group's "Sort group posts" menu on Facebook, in Facebook's
+                own words: most_relevant ("Most relevant": "Show most relevant posts first. If none
+                are found, posts are sorted by recent activity"; a post of weeks ago can come
+                first), recent_activity ("Recent activity": "Show posts with recent comments first";
+                a post commented today comes before one posted this morning) or new_posts ("New
+                posts": "Show recent posts first"; the newest first, each post once, by the time it
+                was posted). Posts an admin pinned to the top of the group are not in the list.
+                Default: "new_posts". Examples: "new_posts".
+            account: A connected Facebook account that is a member of the group, for a group
+                Facebook shows to its members only, connected with POST /v2/accounts {"site":
+                "facebook", "cookies": ...} (GET /v2/accounts lists yours). Left out, the call reads
+                the group as a visitor signed out: never an account taken in silence. A public group
+                needs none. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                group and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookGroupsPostsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_groups/posts/list
+        """
+        run = await self._client.run(
+            "facebook_groups/posts/list",
+            _options({"group": group, "sort": sort, "account": account, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookGroupsPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        group: str,
+        sort: Optional[FacebookGroupsPostsListOptionsSort] = None,
+        account: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookGroupsPostsListRecord]":
+        """Every page's records of ``facebook_groups/posts/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            group: The group: its address (https://www.facebook.com/groups/256380542498248/,
+                from www, m. or web.facebook.com, or the address of one of its posts), its numeric
+                id (256380542498248) or the name in its address (plastikfreileben, S.brett). A share
+                link (facebook.com/share/g/...) is not the group's address: open it and pass the
+                address it lands on. Examples: "https://www.facebook.com/groups/256380542498248/",
+                "256380542498248", "plastikfreileben".
+            sort: The order, as the group's "Sort group posts" menu on Facebook, in Facebook's
+                own words: most_relevant ("Most relevant": "Show most relevant posts first. If none
+                are found, posts are sorted by recent activity"; a post of weeks ago can come
+                first), recent_activity ("Recent activity": "Show posts with recent comments first";
+                a post commented today comes before one posted this morning) or new_posts ("New
+                posts": "Show recent posts first"; the newest first, each post once, by the time it
+                was posted). Posts an admin pinned to the top of the group are not in the list.
+                Default: "new_posts". Examples: "new_posts".
+            account: A connected Facebook account that is a member of the group, for a group
+                Facebook shows to its members only, connected with POST /v2/accounts {"site":
+                "facebook", "cookies": ...} (GET /v2/accounts lists yours). Left out, the call reads
+                the group as a visitor signed out: never an account taken in silence. A public group
+                needs none. Examples: "acc_7Hq2Kd9mX4pL".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                group and order it was given with (otherwise `invalid_cursor`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_groups/posts/list",
+            _options({"group": group, "sort": sort, "account": account, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookGroupsPostsListRecord]", records)
+
+
 class _AsyncFacebookMarketplaceConversationsListOperation:
     """``facebook_marketplace/conversations/list``: A connected Facebook account's Marketplace
     inbox, page after page: each conversation with its listing, the person on the other side,
@@ -59707,6 +64389,297 @@ class _AsyncFacebookMarketplaceSellersGetOperation:
             idempotency_key=idempotency_key,
         )
         return cast("AsyncRun[FacebookMarketplaceSellersGetRecord]", run)
+
+
+class _AsyncFacebookPagesPagesGetOperation:
+    """``facebook_pages/pages/get``: A Facebook Page by its address, username or id: its name,
+    categories, bio and description, exact follower count, verified badge, pictures, contact
+    details (email, phone, address and map pin, websites and social links), hours status, price
+    range, services and rating, and its Page transparency (creation date, former names, the
+    countries of the people who manage it, whether it runs ads, who is responsible for it). A
+    person's public profile too, with what it shows of the person: gender, birthday, languages,
+    jobs, schools, cities, relationship, family, life updates.
+    """
+
+    operation = "facebook_pages/pages/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        facebook_page: str,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookPagesPagesGetRecord]":
+        """A Facebook Page by its address, username or id: its name, categories, bio and
+        description, exact follower count, verified badge, pictures, contact details (email,
+        phone, address and map pin, websites and social links), hours status, price range,
+        services and rating, and its Page transparency (creation date, former names, the
+        countries of the people who manage it, whether it runs ads, who is responsible for it).
+        A person's public profile too, with what it shows of the person: gender, birthday,
+        languages, jobs, schools, cities, relationship, family, life updates.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com (https://www.facebook.com/NASA,
+                m.facebook.com and fb.com too, profile.php?id=, /people/<name>/<id>,
+                /p/<name>-<id>), its username, with or without the @ (NASA, @NASA, lemonde.fr), or
+                its numeric id (100044561550831, or the Page's older id, 54971236771). Not its
+                display name. Examples: "https://www.facebook.com/NASA", "NASA", "100044561550831".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``FacebookPagesPagesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_pages/pages/get
+        """
+        run = await self._client.run(
+            "facebook_pages/pages/get",
+            _options({"facebook_page": facebook_page}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookPagesPagesGetRecord]", run)
+
+
+class _AsyncFacebookPagesPostsListOperation:
+    """``facebook_pages/posts/list``: The posts of a Facebook Page (a brand, a business, a public
+    figure), newest first, about 9 a page, each with its full text, photos and videos, shared
+    link or post, reactions by type, comment and share counts, and the comments Facebook shows
+    under it. No Facebook account needed.
+    """
+
+    operation = "facebook_pages/posts/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        facebook_page: str,
+        after: Optional[str] = None,
+        before: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookPagesPostsListRecord]":
+        """The posts of a Facebook Page (a brand, a business, a public figure), newest first, about
+        9 a page, each with its full text, photos and videos, shared link or post, reactions by
+        type, comment and share counts, and the comments Facebook shows under it. No Facebook
+        account needed.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com (https://www.facebook.com/NASA,
+                m.facebook.com and fb.com too, a post's address on the Page, profile.php?id=,
+                /people/<name>/<id>, /p/<name>-<id>), its username, with or without the @ (NASA,
+                @NASA, lemonde.fr), or its numeric id (100044561550831, or the Page's older id,
+                54971236771). Not its display name. Examples: "https://www.facebook.com/NASA",
+                "NASA", "100044561550831".
+            after: Only the posts published from this day on (YYYY-MM-DD, from midnight UTC),
+                newest first. With `before`, a span of days. Examples: "2024-12-01".
+            before: Only the posts published before this day (YYYY-MM-DD, before midnight UTC):
+                the newest first, going back in time from there. Examples: "2025-01-01".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page and the days it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the newest posts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookPagesPostsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_pages/posts/list
+        """
+        run = await self._client.run(
+            "facebook_pages/posts/list",
+            _options(
+                {"facebook_page": facebook_page, "after": after, "before": before, "cursor": cursor}
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookPagesPostsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        facebook_page: str,
+        after: Optional[str] = None,
+        before: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookPagesPostsListRecord]":
+        """Every page's records of ``facebook_pages/posts/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com (https://www.facebook.com/NASA,
+                m.facebook.com and fb.com too, a post's address on the Page, profile.php?id=,
+                /people/<name>/<id>, /p/<name>-<id>), its username, with or without the @ (NASA,
+                @NASA, lemonde.fr), or its numeric id (100044561550831, or the Page's older id,
+                54971236771). Not its display name. Examples: "https://www.facebook.com/NASA",
+                "NASA", "100044561550831".
+            after: Only the posts published from this day on (YYYY-MM-DD, from midnight UTC),
+                newest first. With `before`, a span of days. Examples: "2024-12-01".
+            before: Only the posts published before this day (YYYY-MM-DD, before midnight UTC):
+                the newest first, going back in time from there. Examples: "2025-01-01".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page and the days it was given with (otherwise `invalid_cursor`). Leave it out to
+                start at the newest posts.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_pages/posts/list",
+            _options(
+                {"facebook_page": facebook_page, "after": after, "before": before, "cursor": cursor}
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookPagesPostsListRecord]", records)
+
+
+class _AsyncFacebookPagesReviewsListOperation:
+    """``facebook_pages/reviews/list``: The reviews of a Facebook Page (a restaurant, a hotel, a
+    shop), newest first, about 9 a page, each with whether its author recommends the Page, the
+    text, the date, the tags and photos, the reactions and comments, and the Page's reply; each
+    page also carries the share of reviews that recommend the Page and how many it has. No
+    Facebook account needed.
+    """
+
+    operation = "facebook_pages/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        facebook_page: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookPagesReviewsListRecord]":
+        """The reviews of a Facebook Page (a restaurant, a hotel, a shop), newest first, about 9 a
+        page, each with whether its author recommends the Page, the text, the date, the tags and
+        photos, the reactions and comments, and the Page's reply; each page also carries the
+        share of reviews that recommend the Page and how many it has. No Facebook account
+        needed.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com
+                (https://www.facebook.com/katzsdeli, its Reviews tab
+                https://www.facebook.com/katzsdeli/reviews, m.facebook.com and fb.com too,
+                profile.php?id=, /people/<name>/<id>, /p/<name>-<id>), its username, with or without
+                the @ (katzsdeli, @katzsdeli), or its numeric id (100064806517961, or the Page's
+                older id, 89033874836). Not its display name. Examples:
+                "https://www.facebook.com/katzsdeli", "katzsdeli", "100064806517961".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                newest reviews.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookPagesReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_pages/reviews/list
+        """
+        run = await self._client.run(
+            "facebook_pages/reviews/list",
+            _options({"facebook_page": facebook_page, "cursor": cursor}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookPagesReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        facebook_page: str,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookPagesReviewsListRecord]":
+        """Every page's records of ``facebook_pages/reviews/list`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            facebook_page: The Page: its address on facebook.com
+                (https://www.facebook.com/katzsdeli, its Reviews tab
+                https://www.facebook.com/katzsdeli/reviews, m.facebook.com and fb.com too,
+                profile.php?id=, /people/<name>/<id>, /p/<name>-<id>), its username, with or without
+                the @ (katzsdeli, @katzsdeli), or its numeric id (100064806517961, or the Page's
+                older id, 89033874836). Not its display name. Examples:
+                "https://www.facebook.com/katzsdeli", "katzsdeli", "100064806517961".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                Page it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                newest reviews.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_pages/reviews/list",
+            _options({"facebook_page": facebook_page, "cursor": cursor}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookPagesReviewsListRecord]", records)
 
 
 class _AsyncGoogleFlightsFlightsSearchOperation:
@@ -61404,9 +66377,11 @@ class _AsyncIdealistaListingsSearchOperation:
 
 
 class _AsyncInstagramCommentsListOperation:
-    """``instagram/comments/list``: The comments under an Instagram post or reel, newest first,
-    page by page: each with its text or GIF, when it was written, its like count and its author
-    (username, id, verified, profile picture). No Instagram account needed.
+    """``instagram/comments/list``: The comments under an Instagram post or reel, page by page:
+    each with its text or GIF, when it was written, its like count and its author (username, id,
+    verified, profile picture). No Instagram account needed; with one, each comment also gives
+    its reply count, whether it is pinned or liked by the post's author, and whether it was
+    edited.
     """
 
     operation = "instagram/comments/list"
@@ -61418,15 +66393,17 @@ class _AsyncInstagramCommentsListOperation:
         self,
         *,
         post: str,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[InstagramCommentsListRecord]":
-        """The comments under an Instagram post or reel, newest first, page by page: each with its
-        text or GIF, when it was written, its like count and its author (username, id, verified,
-        profile picture). No Instagram account needed.
+        """The comments under an Instagram post or reel, page by page: each with its text or GIF,
+        when it was written, its like count and its author (username, id, verified, profile
+        picture). No Instagram account needed; with one, each comment also gives its reply
+        count, whether it is pinned or liked by the post's author, and whether it was edited.
 
         Args:
             post: The post or reel: its link on instagram.com
@@ -61436,9 +66413,15 @@ class _AsyncInstagramCommentsListOperation:
                 and digits after /p/ or /reel/ (DgqSvVqn29N). Examples:
                 "https://www.instagram.com/p/DgqSvVqn29N/",
                 "https://www.instagram.com/reel/DhUFHRIBttP/", "DgqSvVqn29N".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                It adds what a signed-in member sees of each comment (its reply count, whether it is
+                pinned or liked by the post's author, whether it was edited) and lists the comments
+                in Instagram's order for members; left out, the comments are read as a visitor's,
+                signed out: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                newest comments.
+                post it was given with (otherwise `invalid_cursor`), with the same `account` or
+                without one, as the list was read. Leave it out to start at the first comments.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -61455,7 +66438,7 @@ class _AsyncInstagramCommentsListOperation:
         """
         run = await self._client.run(
             "instagram/comments/list",
-            _options({"post": post, "cursor": cursor}),
+            _options({"post": post, "account": account, "cursor": cursor}),
             fields=fields,
             limit=limit,
             timeout_s=timeout_s,
@@ -61467,6 +66450,7 @@ class _AsyncInstagramCommentsListOperation:
         self,
         *,
         post: str,
+        account: Optional[str] = None,
         cursor: Optional[str] = None,
         fields: _Fields = None,
         limit: Optional[int] = None,
@@ -61485,9 +66469,15 @@ class _AsyncInstagramCommentsListOperation:
                 and digits after /p/ or /reel/ (DgqSvVqn29N). Examples:
                 "https://www.instagram.com/p/DgqSvVqn29N/",
                 "https://www.instagram.com/reel/DhUFHRIBttP/", "DgqSvVqn29N".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                It adds what a signed-in member sees of each comment (its reply count, whether it is
+                pinned or liked by the post's author, whether it was edited) and lists the comments
+                in Instagram's order for members; left out, the comments are read as a visitor's,
+                signed out: never an account taken in silence. Examples: "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
-                post it was given with (otherwise `invalid_cursor`). Leave it out to start at the
-                newest comments.
+                post it was given with (otherwise `invalid_cursor`), with the same `account` or
+                without one, as the list was read. Leave it out to start at the first comments.
             fields: Only these fields of each record, by path (``name``, ``address.city``);
                 ``object``, ``id`` and ``position`` always come.
             limit: Only the first 1 to 1,000 records of the page; the call costs the same.
@@ -61499,7 +66489,7 @@ class _AsyncInstagramCommentsListOperation:
         """
         records = self._client.iterate(
             "instagram/comments/list",
-            _options({"post": post, "cursor": cursor}),
+            _options({"post": post, "account": account, "cursor": cursor}),
             max_records=max_records,
             max_pages=max_pages,
             fields=fields,
@@ -61882,9 +66872,10 @@ class _AsyncInstagramPostsGetOperation:
 
 class _AsyncInstagramPostsListOperation:
     """``instagram/posts/list``: The posts of a profile on Instagram, page after page, newest
-    first, tab by tab: its own posts (no Instagram account needed), the posts it is tagged in,
-    or the posts it reposted (with your connected Instagram account). Each post's link, whether
-    it is a photo, a video or a carousel, its caption, alt text and image, and who posted it.
+    first, tab by tab: its own posts (no Instagram account needed, their counts and times with
+    one), the posts it is tagged in, or the posts it reposted (with your connected Instagram
+    account). Each post's link, the day it was posted, whether it is a photo, a video or a
+    carousel, its caption, alt text and image, and who posted it.
     """
 
     operation = "instagram/posts/list"
@@ -61905,21 +66896,25 @@ class _AsyncInstagramPostsListOperation:
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[InstagramPostsListRecord]":
         """The posts of a profile on Instagram, page after page, newest first, tab by tab: its own
-        posts (no Instagram account needed), the posts it is tagged in, or the posts it reposted
-        (with your connected Instagram account). Each post's link, whether it is a photo, a
-        video or a carousel, its caption, alt text and image, and who posted it.
+        posts (no Instagram account needed, their counts and times with one), the posts it is
+        tagged in, or the posts it reposted (with your connected Instagram account). Each post's
+        link, the day it was posted, whether it is a photo, a video or a carousel, its caption,
+        alt text and image, and who posted it.
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
                 on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
                 Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
-            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
-                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
-                a connected Instagram account (`account`). Default: "posts".
-            account: The connected Instagram account to read the tagged or reposts tab with,
-                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
-                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
-                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
+            tab: The profile's tab: posts, its own posts (no account needed, more with one);
+                tagged, the posts other accounts tagged it in; reposts, the posts it reposted.
+                tagged and reposts take a connected Instagram account (`account`). Default: "posts".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                Required with tab tagged or reposts. On the posts tab it adds what a signed-in
+                member sees of each post (its counts, the exact time it was posted, whether the
+                profile pinned it as Instagram says it); left out, the posts tab is read as a
+                visitor's, signed out: never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the tab's first posts.
@@ -61967,13 +66962,16 @@ class _AsyncInstagramPostsListOperation:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
                 on instagram.com (https://www.instagram.com/nasa/, or the link of one of its tabs).
                 Not its display name. Examples: "nasa", "@nasa", "https://www.instagram.com/nasa/".
-            tab: The profile's tab: posts, its own posts (no account needed); tagged, the posts
-                other accounts tagged it in; reposts, the posts it reposted. tagged and reposts take
-                a connected Instagram account (`account`). Default: "posts".
-            account: The connected Instagram account to read the tagged or reposts tab with,
-                connected with POST /v2/accounts {"site": "instagram", "cookies": ...} (GET
-                /v2/accounts lists yours). Required with tab tagged or reposts, never taken in
-                silence; the posts tab is read without one. Examples: "acc_7Hq2Kd9mX4pL".
+            tab: The profile's tab: posts, its own posts (no account needed, more with one);
+                tagged, the posts other accounts tagged it in; reposts, the posts it reposted.
+                tagged and reposts take a connected Instagram account (`account`). Default: "posts".
+            account: A connected Instagram account to read with, connected with POST
+                /v2/accounts {"site": "instagram", "cookies": ...} (GET /v2/accounts lists yours).
+                Required with tab tagged or reposts. On the posts tab it adds what a signed-in
+                member sees of each post (its counts, the exact time it was posted, whether the
+                profile pinned it as Instagram says it); left out, the posts tab is read as a
+                visitor's, signed out: never an account taken in silence. Examples:
+                "acc_7Hq2Kd9mX4pL".
             cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
                 profile and tab it was given with (otherwise `invalid_cursor`). Leave it out to
                 start at the tab's first posts.
@@ -62099,9 +67097,9 @@ class _AsyncInstagramPostsSearchOperation:
 
 
 class _AsyncInstagramProfilesGetOperation:
-    """``instagram/profiles/get``: A profile on Instagram by its username: its name, bio and links,
-    follower and following counts, whether it is verified or private, its story highlights and
-    the accounts Instagram suggests next to it. No Instagram account needed.
+    """``instagram/profiles/get``: A profile on Instagram by its username: its name, category, bio
+    and links, follower, following and post counts, whether it is verified or private, its story
+    highlights and the accounts Instagram suggests next to it. No Instagram account needed.
     """
 
     operation = "instagram/profiles/get"
@@ -62117,9 +67115,9 @@ class _AsyncInstagramProfilesGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[InstagramProfilesGetRecord]":
-        """A profile on Instagram by its username: its name, bio and links, follower and following
-        counts, whether it is verified or private, its story highlights and the accounts
-        Instagram suggests next to it. No Instagram account needed.
+        """A profile on Instagram by its username: its name, category, bio and links, follower,
+        following and post counts, whether it is verified or private, its story highlights and
+        the accounts Instagram suggests next to it. No Instagram account needed.
 
         Args:
             profile: The profile: its username, with or without the @ (nasa, @nasa), or its link
@@ -72137,9 +77135,9 @@ class _AsyncYoutubeVideosListOperation:
 
 
 class _AsyncYoutubeVideosSearchOperation:
-    """``youtube/videos/search``: One page of a YouTube search, about 20 videos in the order
-    youtube.com shows them, each with its channel, views, duration, date, badges, chapters and
-    thumbnails.
+    """``youtube/videos/search``: One page of a YouTube search in the order youtube.com shows it:
+    its videos, each with its channel, views, duration, date, badges, chapters and thumbnails,
+    and the shorts of its shelves, as their tiles show them (title, views, age).
     """
 
     operation = "youtube/videos/search"
@@ -72164,15 +77162,18 @@ class _AsyncYoutubeVideosSearchOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[YoutubeVideosSearchRecord]":
-        """One page of a YouTube search, about 20 videos in the order youtube.com shows them, each
-        with its channel, views, duration, date, badges, chapters and thumbnails.
+        """One page of a YouTube search in the order youtube.com shows it: its videos, each with
+        its channel, views, duration, date, badges, chapters and thumbnails, and the shorts of
+        its shelves, as their tiles show them (title, views, age).
 
         Args:
             query: Words to search for, as typed in YouTube's search box. Examples: "n8n
                 tutorial".
-            type: What the search finds: all, the search's own mix of videos and shorts (the
-                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
-                Channels are searched with youtube/channels/search. Default: "all".
+            type: What the search finds: all, the search's own mix of videos and shorts, the
+                shorts of the page's shelves included, in their place (they say `is_short`, and
+                `shelf` the shelf); videos, videos only; shorts, shorts only, as the Shorts filter
+                lists them, which can differ from the shorts of a search of every type. Channels are
+                searched with youtube/channels/search. Default: "all".
             upload_date: How recently the videos were uploaded, as the panel's "Upload date"
                 filter. Default: "any".
             duration: The videos' length, as the panel's "Duration" filter. Default: "any".
@@ -72252,9 +77253,11 @@ class _AsyncYoutubeVideosSearchOperation:
         Args:
             query: Words to search for, as typed in YouTube's search box. Examples: "n8n
                 tutorial".
-            type: What the search finds: all, the search's own mix of videos and shorts (the
-                shorts among the results say `is_short`); videos, videos only; shorts, shorts only.
-                Channels are searched with youtube/channels/search. Default: "all".
+            type: What the search finds: all, the search's own mix of videos and shorts, the
+                shorts of the page's shelves included, in their place (they say `is_short`, and
+                `shelf` the shelf); videos, videos only; shorts, shorts only, as the Shorts filter
+                lists them, which can differ from the shorts of a search of every type. Channels are
+                searched with youtube/channels/search. Default: "all".
             upload_date: How recently the videos were uploaded, as the panel's "Upload date"
                 filter. Default: "any".
             duration: The videos' length, as the panel's "Duration" filter. Default: "any".
@@ -72738,6 +77741,62 @@ class _AsyncExpediaSource:
         self.reviews = _AsyncExpediaReviewsResource(client)
 
 
+class _AsyncFacebookCommentsResource:
+    """``facebook/comments/...``"""
+
+    list: _AsyncFacebookCommentsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncFacebookCommentsListOperation(client)
+
+
+class _AsyncFacebookSource:
+    """The operations on ``facebook``."""
+
+    comments: _AsyncFacebookCommentsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.comments = _AsyncFacebookCommentsResource(client)
+
+
+class _AsyncFacebookAdsAdsResource:
+    """``facebook_ads/ads/...``"""
+
+    get: _AsyncFacebookAdsAdsGetOperation
+    search: _AsyncFacebookAdsAdsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncFacebookAdsAdsGetOperation(client)
+        self.search = _AsyncFacebookAdsAdsSearchOperation(client)
+
+
+class _AsyncFacebookAdsSource:
+    """The operations on ``facebook_ads``."""
+
+    ads: _AsyncFacebookAdsAdsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.ads = _AsyncFacebookAdsAdsResource(client)
+
+
+class _AsyncFacebookGroupsPostsResource:
+    """``facebook_groups/posts/...``"""
+
+    list: _AsyncFacebookGroupsPostsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncFacebookGroupsPostsListOperation(client)
+
+
+class _AsyncFacebookGroupsSource:
+    """The operations on ``facebook_groups``."""
+
+    posts: _AsyncFacebookGroupsPostsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.posts = _AsyncFacebookGroupsPostsResource(client)
+
+
 class _AsyncFacebookMarketplaceConversationsResource:
     """``facebook_marketplace/conversations/...``"""
 
@@ -72802,6 +77861,46 @@ class _AsyncFacebookMarketplaceSource:
         self.messages = _AsyncFacebookMarketplaceMessagesResource(client)
         self.reviews = _AsyncFacebookMarketplaceReviewsResource(client)
         self.sellers = _AsyncFacebookMarketplaceSellersResource(client)
+
+
+class _AsyncFacebookPagesPagesResource:
+    """``facebook_pages/pages/...``"""
+
+    get: _AsyncFacebookPagesPagesGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncFacebookPagesPagesGetOperation(client)
+
+
+class _AsyncFacebookPagesPostsResource:
+    """``facebook_pages/posts/...``"""
+
+    list: _AsyncFacebookPagesPostsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncFacebookPagesPostsListOperation(client)
+
+
+class _AsyncFacebookPagesReviewsResource:
+    """``facebook_pages/reviews/...``"""
+
+    list: _AsyncFacebookPagesReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncFacebookPagesReviewsListOperation(client)
+
+
+class _AsyncFacebookPagesSource:
+    """The operations on ``facebook_pages``."""
+
+    pages: _AsyncFacebookPagesPagesResource
+    posts: _AsyncFacebookPagesPostsResource
+    reviews: _AsyncFacebookPagesReviewsResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.pages = _AsyncFacebookPagesPagesResource(client)
+        self.posts = _AsyncFacebookPagesPostsResource(client)
+        self.reviews = _AsyncFacebookPagesReviewsResource(client)
 
 
 class _AsyncGoogleFlightsFlightsResource:
@@ -73868,7 +78967,11 @@ class AsyncOperations:
     booking: _AsyncBookingSource
     ebay: _AsyncEbaySource
     expedia: _AsyncExpediaSource
+    facebook: _AsyncFacebookSource
+    facebook_ads: _AsyncFacebookAdsSource
+    facebook_groups: _AsyncFacebookGroupsSource
     facebook_marketplace: _AsyncFacebookMarketplaceSource
+    facebook_pages: _AsyncFacebookPagesSource
     google_flights: _AsyncGoogleFlightsSource
     google_lens: _AsyncGoogleLensSource
     google_maps: _AsyncGoogleMapsSource
@@ -73905,7 +79008,11 @@ class AsyncOperations:
         self.booking = _AsyncBookingSource(client)
         self.ebay = _AsyncEbaySource(client)
         self.expedia = _AsyncExpediaSource(client)
+        self.facebook = _AsyncFacebookSource(client)
+        self.facebook_ads = _AsyncFacebookAdsSource(client)
+        self.facebook_groups = _AsyncFacebookGroupsSource(client)
         self.facebook_marketplace = _AsyncFacebookMarketplaceSource(client)
+        self.facebook_pages = _AsyncFacebookPagesSource(client)
         self.google_flights = _AsyncGoogleFlightsSource(client)
         self.google_lens = _AsyncGoogleLensSource(client)
         self.google_maps = _AsyncGoogleMapsSource(client)
