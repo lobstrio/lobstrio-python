@@ -474,6 +474,10 @@ __all__ = [
     "FacebookAdsAdsSearchRecordRegulation",
     "FacebookAdsAdsSearchRecordShownAs",
     "FacebookAdsAdsSearchRecordSpend",
+    "FacebookAdsAdvertisersSearchOptions",
+    "FacebookAdsAdvertisersSearchOptionsCountry",
+    "FacebookAdsAdvertisersSearchRecord",
+    "FacebookAdsAdvertisersSearchRecordInstagram",
     "FacebookCommentsListOptions",
     "FacebookCommentsListOptionsSort",
     "FacebookCommentsListRecord",
@@ -2332,7 +2336,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (141), as ``source/resource/verb``.
+#: Every operation this module knows (142), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2355,6 +2359,7 @@ OPERATIONS: Tuple[str, ...] = (
     "facebook/comments/list",
     "facebook_ads/ads/get",
     "facebook_ads/ads/search",
+    "facebook_ads/advertisers/search",
     "facebook_groups/posts/list",
     "facebook_marketplace/conversations/list",
     "facebook_marketplace/listings/get",
@@ -3943,7 +3948,9 @@ class AmazonProductsGetRecordBrand(TypedDict):
     """The brand; null on a book, whose byline names its contributors."""
 
     name: Optional[str]
-    """The brand's name, as the product's overview gives it (Apple)."""
+    """The brand's name, as the product's overview gives it (Apple), else its details (Brand Name:
+    Ninja).
+    """
     url: Optional[str]
     """The link under the title: the brand's store on Amazon (Visit the Apple Store), or a search
     of its name; null when the page has none.
@@ -4997,6 +5004,10 @@ class AmazonProductsSearchRecord(TypedDict):
     subtitle: Optional[str]
     """The line under the title some cards show (the product's short description, an edition, a
     format).
+    """
+    brand: Optional[str]
+    """The brand the card prints over the title, as it writes it (Nike, LEGO); null on a card that
+    prints none.
     """
     details: List[str]
     """The card's lines on the product itself, as it writes them: who or what it is for ("Ages: 10
@@ -7182,7 +7193,10 @@ class _BookingHotelsSearchOptionsRequired(TypedDict):
     Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times Square), which
     Booking resolves itself, or Booking's id for a destination with its kind, as a search page's
     address writes them (`dest_type` and `dest_id`): city/20015725, region/1234, district/2092,
-    landmark/16546. Examples: "San Diego", "city/20015725".
+    landmark/16546; or a point on the map, latlong/<latitude>,<longitude>
+    (latlong/23.8594351,120.9199358). A name Booking.com does not match to one place answers
+    `destination_unclear` with its search box's suggestions (free): send the `destination` of
+    the one you mean. Examples: "San Diego", "city/20015725".
     """
 
 
@@ -10730,6 +10744,341 @@ class FacebookAdsAdsSearchRecord(TypedDict):
     """Whether the Library marks its media as digitally created or altered."""
     source_url: str
     """The search's page in the Library."""
+    observed_at: str
+
+
+# -- facebook_ads/advertisers/search
+
+
+FacebookAdsAdvertisersSearchOptionsCountry = Literal[
+    "ALL",
+    "AD",
+    "AE",
+    "AF",
+    "AG",
+    "AI",
+    "AL",
+    "AM",
+    "AN",
+    "AO",
+    "AQ",
+    "AR",
+    "AS",
+    "AT",
+    "AU",
+    "AW",
+    "AX",
+    "AZ",
+    "BA",
+    "BB",
+    "BD",
+    "BE",
+    "BF",
+    "BG",
+    "BH",
+    "BI",
+    "BJ",
+    "BL",
+    "BM",
+    "BN",
+    "BO",
+    "BQ",
+    "BR",
+    "BS",
+    "BT",
+    "BV",
+    "BW",
+    "BY",
+    "BZ",
+    "CA",
+    "CC",
+    "CD",
+    "CF",
+    "CG",
+    "CH",
+    "CI",
+    "CK",
+    "CL",
+    "CM",
+    "CN",
+    "CO",
+    "CR",
+    "CV",
+    "CW",
+    "CX",
+    "CY",
+    "CZ",
+    "DE",
+    "DJ",
+    "DK",
+    "DM",
+    "DO",
+    "DZ",
+    "EC",
+    "EE",
+    "EG",
+    "EH",
+    "ER",
+    "ES",
+    "ET",
+    "FI",
+    "FJ",
+    "FK",
+    "FM",
+    "FO",
+    "FR",
+    "GA",
+    "GB",
+    "GD",
+    "GE",
+    "GF",
+    "GG",
+    "GH",
+    "GI",
+    "GL",
+    "GM",
+    "GN",
+    "GP",
+    "GQ",
+    "GR",
+    "GS",
+    "GT",
+    "GU",
+    "GW",
+    "GY",
+    "HK",
+    "HM",
+    "HN",
+    "HR",
+    "HT",
+    "HU",
+    "ID",
+    "IE",
+    "IL",
+    "IM",
+    "IN",
+    "IO",
+    "IQ",
+    "IS",
+    "IT",
+    "JE",
+    "JM",
+    "JO",
+    "JP",
+    "KE",
+    "KG",
+    "KH",
+    "KI",
+    "KM",
+    "KN",
+    "KR",
+    "KW",
+    "KY",
+    "KZ",
+    "LA",
+    "LB",
+    "LC",
+    "LI",
+    "LK",
+    "LR",
+    "LS",
+    "LT",
+    "LU",
+    "LV",
+    "LY",
+    "MA",
+    "MC",
+    "MD",
+    "ME",
+    "MF",
+    "MG",
+    "MH",
+    "MK",
+    "ML",
+    "MM",
+    "MN",
+    "MO",
+    "MP",
+    "MQ",
+    "MR",
+    "MS",
+    "MT",
+    "MU",
+    "MV",
+    "MW",
+    "MX",
+    "MY",
+    "MZ",
+    "NA",
+    "NC",
+    "NE",
+    "NF",
+    "NG",
+    "NI",
+    "NL",
+    "NO",
+    "NP",
+    "NR",
+    "NU",
+    "NZ",
+    "OM",
+    "PA",
+    "PE",
+    "PF",
+    "PG",
+    "PH",
+    "PK",
+    "PL",
+    "PM",
+    "PN",
+    "PR",
+    "PS",
+    "PT",
+    "PW",
+    "PY",
+    "QA",
+    "RE",
+    "RO",
+    "RS",
+    "RU",
+    "RW",
+    "SA",
+    "SB",
+    "SC",
+    "SE",
+    "SG",
+    "SH",
+    "SI",
+    "SJ",
+    "SK",
+    "SL",
+    "SM",
+    "SN",
+    "SO",
+    "SR",
+    "SS",
+    "ST",
+    "SV",
+    "SX",
+    "SY",
+    "SZ",
+    "TC",
+    "TD",
+    "TF",
+    "TG",
+    "TH",
+    "TJ",
+    "TK",
+    "TL",
+    "TM",
+    "TN",
+    "TO",
+    "TR",
+    "TT",
+    "TV",
+    "TW",
+    "TZ",
+    "UA",
+    "UG",
+    "UM",
+    "US",
+    "UY",
+    "UZ",
+    "VA",
+    "VC",
+    "VE",
+    "VG",
+    "VI",
+    "VN",
+    "VU",
+    "WF",
+    "WS",
+    "XK",
+    "YE",
+    "YT",
+    "ZA",
+    "ZM",
+    "ZW",
+]
+
+
+class _FacebookAdsAdvertisersSearchOptionsRequired(TypedDict):
+    query: str
+    """The name or words to look for, as typed in the Library's search box (nike, running shoes).
+    The box suggests no advertiser for a single letter. Examples: "nike", "running shoes".
+    """
+
+
+class FacebookAdsAdvertisersSearchOptions(
+    _FacebookAdsAdvertisersSearchOptionsRequired, total=False
+):
+    """The options of ``facebook_ads/advertisers/search``."""
+
+    country: FacebookAdsAdvertisersSearchOptionsCountry
+    """The country the box is asked in, as the Library's country menu, by its ISO code (US, GB,
+    FR); ALL for every country, as facebook_ads/ads/search's `country`. The suggestions follow
+    it: nike in the US and in the United Kingdom gives 13 advertisers in common out of 15, in
+    another order. A brand's regional Pages are not kept to their country: running in the US
+    lists Brooks Running's Benelux and Irish Pages. Default: "US". Examples: "US", "GB".
+    """
+
+
+class FacebookAdsAdvertisersSearchRecordInstagram(TypedDict):
+    """The Instagram account linked to the Page; null for a Page without one."""
+
+    username: str
+    """Its username (nike)."""
+    followers: Optional[int]
+    is_verified: bool
+    """Whether it has Instagram's badge."""
+
+
+class FacebookAdsAdvertisersSearchRecord(TypedDict):
+    """A record of ``facebook_ads/advertisers/search``. With ``fields``, only the fields asked
+    come.
+    """
+
+    object: Literal["advertiser"]
+    id: str
+    """The advertiser's Page id on Facebook (15087023444): pass it as facebook_ads/ads/search's
+    `advertiser` to get its ads; facebook_ads/ads/get says it as `advertiser.id`.
+    """
+    position: int
+    """Its rank among the box's suggestions, from 1."""
+    name: Optional[str]
+    """The Page's name (Nike)."""
+    username: Optional[str]
+    """Its username on Facebook (nike); null for a Page without one."""
+    url: Optional[str]
+    """The Page on Facebook, by its username or else its id; null for a deleted Page."""
+    category: Optional[str]
+    """Its category, as its Page says it (Sportswear Store); null for a deleted Page."""
+    verification: Optional[str]
+    """Its badge, as Meta names it: BLUE_VERIFIED (the blue badge), NOT_VERIFIED."""
+    followers: Optional[int]
+    """Its followers on Facebook, as the Library counts them; a brand's regional Page counts the
+    brand's (Brooks Running's Pages for the US, the Benelux and the UK, 1,792,376 each). Null
+    for a deleted Page.
+    """
+    picture_url: Optional[str]
+    """Its profile picture, as the box shows it; null for a deleted Page."""
+    instagram: Optional[FacebookAdsAdvertisersSearchRecordInstagram]
+    """The Instagram account linked to the Page; null for a Page without one."""
+    country: Optional[str]
+    """The country of a brand's regional Page, its ISO code, as Meta files it (Brooks Running's
+    Benelux Page: NL). Null for any other Page. Not the `country` option asked, which says where
+    the box was asked.
+    """
+    is_deleted: bool
+    """Whether the Page was deleted: the Library still suggests it and keeps its ads; its username,
+    link, category, followers and picture are then null.
+    """
+    ads_url: str
+    """The advertiser's active ads in the Library, in the country asked: the page the Library opens
+    when a person picks it in its search box.
+    """
+    source_url: str
+    """The Library's page for the text asked, its search box holding it."""
     observed_at: str
 
 
@@ -29057,9 +29406,7 @@ class RedditPostsGetRecord(TypedDict):
     is_commercial_communication: bool
     """Its author's label of a post made for a brand or business they are paid by or own."""
     crosspost_of: Optional[Dict[str, Any]]
-    """The post it crossposts, whole, with a post's fields but crosspost_of, source_url and
-    observed_at. Null when it is no crosspost.
-    """
+    """The post it crossposts, whole, with a post's fields. Null when it is no crosspost."""
     ids: RedditPostsGetRecordIds
     source_url: str
     """The post's page on reddit.com."""
@@ -29773,9 +30120,7 @@ class RedditPostsSearchRecord(TypedDict):
     is_commercial_communication: bool
     """Its author's label of a post made for a brand or business they are paid by or own."""
     crosspost_of: Optional[Dict[str, Any]]
-    """The post it crossposts, whole, with a post's fields but position, crosspost_of, source_url
-    and observed_at. Null when it is no crosspost.
-    """
+    """The post it crossposts, whole, with a post's fields. Null when it is no crosspost."""
     ids: RedditPostsSearchRecordIds
     source_url: str
     """The post's page on reddit.com."""
@@ -36234,10 +36579,9 @@ class XBookmarksListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
-    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
-    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which).
+    """The tweet it quotes, with a tweet's fields; its own quoted_tweet is the tweet it quotes in
+    turn, as X gives it (a quote of a quote). Null when it quotes none, or one X no longer shows
+    (ids.quoted_tweet_id still says which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -37060,10 +37404,9 @@ class XRepliesListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
-    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
-    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which).
+    """The tweet it quotes, with a tweet's fields; its own quoted_tweet is the tweet it quotes in
+    turn, as X gives it (a quote of a quote). Null when it quotes none, or one X no longer shows
+    (ids.quoted_tweet_id still says which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -37409,10 +37752,9 @@ class XTimelineListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
-    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
-    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which).
+    """The tweet it quotes, with a tweet's fields; its own quoted_tweet is the tweet it quotes in
+    turn, as X gives it (a quote of a quote). Null when it quotes none, or one X no longer shows
+    (ids.quoted_tweet_id still says which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -37781,10 +38123,9 @@ class XTweetsGetRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
-    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
-    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which).
+    """The tweet it quotes, with a tweet's fields; its own quoted_tweet is the tweet it quotes in
+    turn, as X gives it (a quote of a quote). Null when it quotes none, or one X no longer shows
+    (ids.quoted_tweet_id still says which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -38142,11 +38483,11 @@ class XTweetsListRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
-    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
-    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which). Signed out, its author has what x.com shows a visitor beside a post (id, handle,
-    name, bio, location, counts, avatar, verification, label), the rest null.
+    """The tweet it quotes, with a tweet's fields; its own quoted_tweet is the tweet it quotes in
+    turn, as X gives it (a quote of a quote). Null when it quotes none, or one X no longer shows
+    (ids.quoted_tweet_id still says which). Signed out, its author has what x.com shows a
+    visitor beside a post (id, handle, name, bio, location, counts, avatar, verification,
+    label), the rest null.
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -38503,10 +38844,9 @@ class XTweetsSearchRecord(TypedDict):
     """
     is_quote: Optional[bool]
     quoted_tweet: Optional[Dict[str, Any]]
-    """The tweet it quotes, with a tweet's fields but position, retweeted_tweet, source_url and
-    observed_at; its own quoted_tweet is the tweet it quotes in turn, as X gives it (a quote of
-    a quote). Null when it quotes none, or one X no longer shows (ids.quoted_tweet_id still says
-    which).
+    """The tweet it quotes, with a tweet's fields; its own quoted_tweet is the tweet it quotes in
+    turn, as X gives it (a quote of a quote). Null when it quotes none, or one X no longer shows
+    (ids.quoted_tweet_id still says which).
     """
     retweeted_tweet: Optional[Dict[str, Any]]
     """The tweet it reposts, with the same fields as quoted_tweet, the tweet it quotes included."""
@@ -42892,8 +43232,11 @@ class _BookingHotelsSearchOperation:
                 types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
                 Square), which Booking resolves itself, or Booking's id for a destination with its
                 kind, as a search page's address writes them (`dest_type` and `dest_id`):
-                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
-                "city/20015725".
+                city/20015725, region/1234, district/2092, landmark/16546; or a point on the map,
+                latlong/<latitude>,<longitude> (latlong/23.8594351,120.9199358). A name Booking.com
+                does not match to one place answers `destination_unclear` with its search box's
+                suggestions (free): send the `destination` of the one you mean. Examples: "San
+                Diego", "city/20015725".
             check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
                 lists every stay of the destination, without prices. Examples: "2026-12-14".
             check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
@@ -43001,8 +43344,11 @@ class _BookingHotelsSearchOperation:
                 types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
                 Square), which Booking resolves itself, or Booking's id for a destination with its
                 kind, as a search page's address writes them (`dest_type` and `dest_id`):
-                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
-                "city/20015725".
+                city/20015725, region/1234, district/2092, landmark/16546; or a point on the map,
+                latlong/<latitude>,<longitude> (latlong/23.8594351,120.9199358). A name Booking.com
+                does not match to one place answers `destination_unclear` with its search box's
+                suggestions (free): send the `destination` of the one you mean. Examples: "San
+                Diego", "city/20015725".
             check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
                 lists every stay of the destination, without prices. Examples: "2026-12-14".
             check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
@@ -44635,6 +44981,112 @@ class _FacebookAdsAdsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[FacebookAdsAdsSearchRecord]", records)
+
+
+class _FacebookAdsAdvertisersSearchOperation:
+    """``facebook_ads/advertisers/search``: The advertisers Meta's Ad Library suggests for a name
+    or words, as its search box lists them under "Advertisers": each Facebook Page's id (the
+    advertiser facebook_ads/ads/search takes), name, username, category, verification, followers
+    and Instagram account.
+    """
+
+    operation = "facebook_ads/advertisers/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: str,
+        country: Optional[FacebookAdsAdvertisersSearchOptionsCountry] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[FacebookAdsAdvertisersSearchRecord]":
+        """The advertisers Meta's Ad Library suggests for a name or words, as its search box lists
+        them under "Advertisers": each Facebook Page's id (the advertiser
+        facebook_ads/ads/search takes), name, username, category, verification, followers and
+        Instagram account.
+
+        Args:
+            query: The name or words to look for, as typed in the Library's search box (nike,
+                running shoes). The box suggests no advertiser for a single letter. Examples:
+                "nike", "running shoes".
+            country: The country the box is asked in, as the Library's country menu, by its ISO
+                code (US, GB, FR); ALL for every country, as facebook_ads/ads/search's `country`.
+                The suggestions follow it: nike in the US and in the United Kingdom gives 13
+                advertisers in common out of 15, in another order. A brand's regional Pages are not
+                kept to their country: running in the US lists Brooks Running's Benelux and Irish
+                Pages. Default: "US". Examples: "US", "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookAdsAdvertisersSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_ads/advertisers/search
+        """
+        run = self._client.run(
+            "facebook_ads/advertisers/search",
+            _options({"query": query, "country": country}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[FacebookAdsAdvertisersSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        country: Optional[FacebookAdsAdvertisersSearchOptionsCountry] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[FacebookAdsAdvertisersSearchRecord]":
+        """Every page's records of ``facebook_ads/advertisers/search``, following ``next`` until it
+        is null or a cap is hit.
+
+        Args:
+            query: The name or words to look for, as typed in the Library's search box (nike,
+                running shoes). The box suggests no advertiser for a single letter. Examples:
+                "nike", "running shoes".
+            country: The country the box is asked in, as the Library's country menu, by its ISO
+                code (US, GB, FR); ALL for every country, as facebook_ads/ads/search's `country`.
+                The suggestions follow it: nike in the US and in the United Kingdom gives 13
+                advertisers in common out of 15, in another order. A brand's regional Pages are not
+                kept to their country: running in the US lists Brooks Running's Benelux and Irish
+                Pages. Default: "US". Examples: "US", "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_ads/advertisers/search",
+            _options({"query": query, "country": country}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[FacebookAdsAdvertisersSearchRecord]", records)
 
 
 class _FacebookGroupsPostsListOperation:
@@ -59036,13 +59488,24 @@ class _FacebookAdsAdsResource:
         self.search = _FacebookAdsAdsSearchOperation(client)
 
 
+class _FacebookAdsAdvertisersResource:
+    """``facebook_ads/advertisers/...``"""
+
+    search: _FacebookAdsAdvertisersSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.search = _FacebookAdsAdvertisersSearchOperation(client)
+
+
 class _FacebookAdsSource:
     """The operations on ``facebook_ads``."""
 
     ads: _FacebookAdsAdsResource
+    advertisers: _FacebookAdsAdvertisersResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.ads = _FacebookAdsAdsResource(client)
+        self.advertisers = _FacebookAdsAdvertisersResource(client)
 
 
 class _FacebookGroupsPostsResource:
@@ -61626,8 +62089,11 @@ class _AsyncBookingHotelsSearchOperation:
                 types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
                 Square), which Booking resolves itself, or Booking's id for a destination with its
                 kind, as a search page's address writes them (`dest_type` and `dest_id`):
-                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
-                "city/20015725".
+                city/20015725, region/1234, district/2092, landmark/16546; or a point on the map,
+                latlong/<latitude>,<longitude> (latlong/23.8594351,120.9199358). A name Booking.com
+                does not match to one place answers `destination_unclear` with its search box's
+                suggestions (free): send the `destination` of the one you mean. Examples: "San
+                Diego", "city/20015725".
             check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
                 lists every stay of the destination, without prices. Examples: "2026-12-14".
             check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
@@ -61735,8 +62201,11 @@ class _AsyncBookingHotelsSearchOperation:
                 types it in Booking.com's search box (San Diego; Gaslamp Quarter, San Diego; Times
                 Square), which Booking resolves itself, or Booking's id for a destination with its
                 kind, as a search page's address writes them (`dest_type` and `dest_id`):
-                city/20015725, region/1234, district/2092, landmark/16546. Examples: "San Diego",
-                "city/20015725".
+                city/20015725, region/1234, district/2092, landmark/16546; or a point on the map,
+                latlong/<latitude>,<longitude> (latlong/23.8594351,120.9199358). A name Booking.com
+                does not match to one place answers `destination_unclear` with its search box's
+                suggestions (free): send the `destination` of the one you mean. Examples: "San
+                Diego", "city/20015725".
             check_in: The first night, YYYY-MM-DD, with `check_out`. Without dates, Booking
                 lists every stay of the destination, without prices. Examples: "2026-12-14".
             check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
@@ -63369,6 +63838,112 @@ class _AsyncFacebookAdsAdsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[FacebookAdsAdsSearchRecord]", records)
+
+
+class _AsyncFacebookAdsAdvertisersSearchOperation:
+    """``facebook_ads/advertisers/search``: The advertisers Meta's Ad Library suggests for a name
+    or words, as its search box lists them under "Advertisers": each Facebook Page's id (the
+    advertiser facebook_ads/ads/search takes), name, username, category, verification, followers
+    and Instagram account.
+    """
+
+    operation = "facebook_ads/advertisers/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: str,
+        country: Optional[FacebookAdsAdvertisersSearchOptionsCountry] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[FacebookAdsAdvertisersSearchRecord]":
+        """The advertisers Meta's Ad Library suggests for a name or words, as its search box lists
+        them under "Advertisers": each Facebook Page's id (the advertiser
+        facebook_ads/ads/search takes), name, username, category, verification, followers and
+        Instagram account.
+
+        Args:
+            query: The name or words to look for, as typed in the Library's search box (nike,
+                running shoes). The box suggests no advertiser for a single letter. Examples:
+                "nike", "running shoes".
+            country: The country the box is asked in, as the Library's country menu, by its ISO
+                code (US, GB, FR); ALL for every country, as facebook_ads/ads/search's `country`.
+                The suggestions follow it: nike in the US and in the United Kingdom gives 13
+                advertisers in common out of 15, in another order. A brand's regional Pages are not
+                kept to their country: running in the US lists Brooks Running's Benelux and Irish
+                Pages. Default: "US". Examples: "US", "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``FacebookAdsAdvertisersSearchRecord``) in ``results``.
+                ``await run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/facebook_ads/advertisers/search
+        """
+        run = await self._client.run(
+            "facebook_ads/advertisers/search",
+            _options({"query": query, "country": country}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[FacebookAdsAdvertisersSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: str,
+        country: Optional[FacebookAdsAdvertisersSearchOptionsCountry] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[FacebookAdsAdvertisersSearchRecord]":
+        """Every page's records of ``facebook_ads/advertisers/search`` (``async for``), following
+        ``next`` until it is null or a cap is hit.
+
+        Args:
+            query: The name or words to look for, as typed in the Library's search box (nike,
+                running shoes). The box suggests no advertiser for a single letter. Examples:
+                "nike", "running shoes".
+            country: The country the box is asked in, as the Library's country menu, by its ISO
+                code (US, GB, FR); ALL for every country, as facebook_ads/ads/search's `country`.
+                The suggestions follow it: nike in the US and in the United Kingdom gives 13
+                advertisers in common out of 15, in another order. A brand's regional Pages are not
+                kept to their country: running in the US lists Brooks Running's Benelux and Irish
+                Pages. Default: "US". Examples: "US", "GB".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "facebook_ads/advertisers/search",
+            _options({"query": query, "country": country}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[FacebookAdsAdvertisersSearchRecord]", records)
 
 
 class _AsyncFacebookGroupsPostsListOperation:
@@ -77770,13 +78345,24 @@ class _AsyncFacebookAdsAdsResource:
         self.search = _AsyncFacebookAdsAdsSearchOperation(client)
 
 
+class _AsyncFacebookAdsAdvertisersResource:
+    """``facebook_ads/advertisers/...``"""
+
+    search: _AsyncFacebookAdsAdvertisersSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.search = _AsyncFacebookAdsAdvertisersSearchOperation(client)
+
+
 class _AsyncFacebookAdsSource:
     """The operations on ``facebook_ads``."""
 
     ads: _AsyncFacebookAdsAdsResource
+    advertisers: _AsyncFacebookAdsAdvertisersResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.ads = _AsyncFacebookAdsAdsResource(client)
+        self.advertisers = _AsyncFacebookAdsAdvertisersResource(client)
 
 
 class _AsyncFacebookGroupsPostsResource:
