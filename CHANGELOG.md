@@ -4,6 +4,17 @@ All notable changes to `lobstrio`, the Python SDK and CLI of lobstr.io's API v2,
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.29.0] - 2026-12-31
+
+### Added
+
+- `indeed/companies/get`: its typed method, options and record.
+- `indeed/jobs/get`: its typed method, options and record.
+- `indeed/jobs/search`: its typed method, options and record.
+- `indeed/reviews/list`: its typed method, options and record.
+- `indeed/salaries/get`: its typed method, options and record.
+- `indeed/salaries/list`: its typed method, options and record.
+
 ## [1.28.0] - 2026-12-30
 
 ### Added
@@ -321,6 +332,7 @@ The SDK of the API v2. It replaces the archived v1 CLI published as `lobstrio` 0
 - `scripts/generate.py`, which writes `src/lobstrio/_generated.py` from the OpenAPI, joining back the
   descriptions the OpenAPI cuts at a comma.
 
+[1.29.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.29.0
 [1.28.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.28.0
 [1.27.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.27.0
 [1.26.0]: https://github.com/lobstrio/lobstrio-python/releases/tag/v1.26.0

@@ -717,6 +717,9 @@ __all__ = [
     "GoogleMapsPlacesGetRecordAdmissionOffersItemPrice",
     "GoogleMapsPlacesGetRecordAdmissionPrice",
     "GoogleMapsPlacesGetRecordAttributesItem",
+    "GoogleMapsPlacesGetRecordCustomerUpdatesItem",
+    "GoogleMapsPlacesGetRecordCustomerUpdatesItemAuthor",
+    "GoogleMapsPlacesGetRecordCustomerUpdatesItemPhotosItem",
     "GoogleMapsPlacesGetRecordHighlightsItem",
     "GoogleMapsPlacesGetRecordHotel",
     "GoogleMapsPlacesGetRecordHotelPrice",
@@ -733,16 +736,29 @@ __all__ = [
     "GoogleMapsPlacesGetRecordMoreHoursItem",
     "GoogleMapsPlacesGetRecordMoreHoursItemHoursItem",
     "GoogleMapsPlacesGetRecordMoreHoursItemHoursItemIntervalsItem",
+    "GoogleMapsPlacesGetRecordOpenNow",
     "GoogleMapsPlacesGetRecordOwner",
+    "GoogleMapsPlacesGetRecordOwnerPostsItem",
+    "GoogleMapsPlacesGetRecordOwnerPostsItemButton",
+    "GoogleMapsPlacesGetRecordOwnerPostsItemEvent",
     "GoogleMapsPlacesGetRecordPhotosItem",
+    "GoogleMapsPlacesGetRecordPlusCode",
     "GoogleMapsPlacesGetRecordPopularTimes",
     "GoogleMapsPlacesGetRecordPopularTimesLive",
     "GoogleMapsPlacesGetRecordPopularTimesWeekItem",
     "GoogleMapsPlacesGetRecordPopularTimesWeekItemHoursItem",
+    "GoogleMapsPlacesGetRecordPriceRange",
+    "GoogleMapsPlacesGetRecordPriceRangeReportedItem",
     "GoogleMapsPlacesGetRecordRating",
     "GoogleMapsPlacesGetRecordRatingDistribution",
     "GoogleMapsPlacesGetRecordRelatedItem",
+    "GoogleMapsPlacesGetRecordRelatedItemPlacesItem",
+    "GoogleMapsPlacesGetRecordRelatedItemPlacesItemLocation",
     "GoogleMapsPlacesGetRecordReviewTopicsItem",
+    "GoogleMapsPlacesGetRecordReviewsItem",
+    "GoogleMapsPlacesGetRecordReviewsItemAuthor",
+    "GoogleMapsPlacesGetRecordReviewsItemOwnerReply",
+    "GoogleMapsPlacesGetRecordServicesItem",
     "GoogleMapsPlacesGetRecordThingsToDoItem",
     "GoogleMapsPlacesGetRecordThingsToDoItemPrice",
     "GoogleMapsPlacesGetRecordThingsToDoItemRating",
@@ -770,6 +786,7 @@ __all__ = [
     "GoogleMapsPlacesSearchRecordMoreHoursItem",
     "GoogleMapsPlacesSearchRecordMoreHoursItemHoursItem",
     "GoogleMapsPlacesSearchRecordMoreHoursItemHoursItemIntervalsItem",
+    "GoogleMapsPlacesSearchRecordOpenNow",
     "GoogleMapsPlacesSearchRecordOwner",
     "GoogleMapsPlacesSearchRecordPopularTimes",
     "GoogleMapsPlacesSearchRecordPopularTimesLive",
@@ -880,6 +897,65 @@ __all__ = [
     "IdealistaListingsSearchRecordSellerPhone",
     "IdealistaListingsSearchRecordSituation",
     "IdealistaListingsSearchRecordTransferPrice",
+    "IndeedCompaniesGetOptions",
+    "IndeedCompaniesGetOptionsCountry",
+    "IndeedCompaniesGetRecord",
+    "IndeedCompaniesGetRecordCeo",
+    "IndeedCompaniesGetRecordEmployees",
+    "IndeedCompaniesGetRecordHappiness",
+    "IndeedCompaniesGetRecordHappinessDimensionsItem",
+    "IndeedCompaniesGetRecordJobLocationsItem",
+    "IndeedCompaniesGetRecordJobTitlesItem",
+    "IndeedCompaniesGetRecordLatestJobsItem",
+    "IndeedCompaniesGetRecordQuestionsItem",
+    "IndeedCompaniesGetRecordQuestionsItemTopAnswer",
+    "IndeedCompaniesGetRecordRatings",
+    "IndeedCompaniesGetRecordRatingsByYearItem",
+    "IndeedCompaniesGetRecordRelatedCompaniesItem",
+    "IndeedCompaniesGetRecordRevenue",
+    "IndeedCompaniesGetRecordReviewJobTitlesItem",
+    "IndeedCompaniesGetRecordReviewLocationsItem",
+    "IndeedCompaniesGetRecordSalariesItem",
+    "IndeedCompaniesGetRecordSimilarCompaniesItem",
+    "IndeedJobsGetOptions",
+    "IndeedJobsGetOptionsCountry",
+    "IndeedJobsGetRecord",
+    "IndeedJobsGetRecordCompany",
+    "IndeedJobsGetRecordCompensation",
+    "IndeedJobsGetRecordDescription",
+    "IndeedJobsGetRecordIds",
+    "IndeedJobsGetRecordLocation",
+    "IndeedJobsSearchOptions",
+    "IndeedJobsSearchOptionsCountry",
+    "IndeedJobsSearchOptionsJobType",
+    "IndeedJobsSearchOptionsWorkSetting",
+    "IndeedJobsSearchRecord",
+    "IndeedJobsSearchRecordCompany",
+    "IndeedJobsSearchRecordCompensation",
+    "IndeedJobsSearchRecordDescription",
+    "IndeedJobsSearchRecordIds",
+    "IndeedJobsSearchRecordLocation",
+    "IndeedReviewsListOptions",
+    "IndeedReviewsListOptionsCountry",
+    "IndeedReviewsListOptionsSort",
+    "IndeedReviewsListRecord",
+    "IndeedReviewsListRecordCompany",
+    "IndeedReviewsListRecordRatings",
+    "IndeedReviewsListRecordResponsesItem",
+    "IndeedSalariesGetOptions",
+    "IndeedSalariesGetOptionsCountry",
+    "IndeedSalariesGetOptionsPeriod",
+    "IndeedSalariesGetRecord",
+    "IndeedSalariesGetRecordCategoryTitlesItem",
+    "IndeedSalariesGetRecordCompany",
+    "IndeedSalariesGetRecordLocationsItem",
+    "IndeedSalariesGetRecordRelatedTitlesItem",
+    "IndeedSalariesGetRecordTopPayingCitiesItem",
+    "IndeedSalariesListOptions",
+    "IndeedSalariesListOptionsCountry",
+    "IndeedSalariesListOptionsSort",
+    "IndeedSalariesListRecord",
+    "IndeedSalariesListRecordCompany",
     "InstagramCommentsListOptions",
     "InstagramCommentsListRecord",
     "InstagramCommentsListRecordAuthor",
@@ -2336,7 +2412,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (142), as ``source/resource/verb``.
+#: Every operation this module knows (148), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2383,6 +2459,12 @@ OPERATIONS: Tuple[str, ...] = (
     "google_trends/trends/list",
     "idealista/listings/get",
     "idealista/listings/search",
+    "indeed/companies/get",
+    "indeed/jobs/get",
+    "indeed/jobs/search",
+    "indeed/reviews/list",
+    "indeed/salaries/get",
+    "indeed/salaries/list",
     "instagram/comments/list",
     "instagram/explore/list",
     "instagram/followers/list",
@@ -14751,6 +14833,10 @@ class GoogleMapsPlacesGetRecordHoursItemIntervalsItem(TypedDict):
 
 class GoogleMapsPlacesGetRecordHoursItem(TypedDict):
     day: Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    date: Optional[str]
+    """The day these hours are for, YYYY-MM-DD."""
+    holiday: Optional[str]
+    """The holiday whose hours these are, in `language` (New Year's Day); null on a usual day."""
     intervals: Optional[List[GoogleMapsPlacesGetRecordHoursItemIntervalsItem]]
 
 
@@ -14763,16 +14849,32 @@ class GoogleMapsPlacesGetRecordMoreHoursItemHoursItemIntervalsItem(TypedDict):
 
 class GoogleMapsPlacesGetRecordMoreHoursItemHoursItem(TypedDict):
     day: Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    date: Optional[str]
+    """The day these hours are for, YYYY-MM-DD."""
+    holiday: Optional[str]
+    """The holiday whose hours these are, in `language`; null on a usual day."""
     intervals: Optional[List[GoogleMapsPlacesGetRecordMoreHoursItemHoursItemIntervalsItem]]
 
 
 class GoogleMapsPlacesGetRecordMoreHoursItem(TypedDict):
     label: str
     hours: Optional[List[GoogleMapsPlacesGetRecordMoreHoursItemHoursItem]]
-    """The week, Monday first, in local time (`timezone`). A day closed has no interval;
-    `intervals: null` is a day Google gives in a shape we cannot read (unknown, never closed); a
-    close earlier than its open ends the next day; null when Google shows no hours.
+    """The seven days from the day of the call, Monday first, in local time (`timezone`), each with
+    its `date` and the `holiday` whose hours it shows. A day closed has no interval; `intervals:
+    null` is a day Google gives in a shape we cannot read (unknown, never closed); a close
+    earlier than its open ends the next day; null when Google shows no hours.
     """
+
+
+class GoogleMapsPlacesGetRecordOpenNow(TypedDict):
+    """Whether the place is open when the call is made, as Google says it; null when Google shows
+    no hours.
+    """
+
+    open: Optional[bool]
+    """true open, false closed (opening soon included); null for a state Google words otherwise."""
+    label: str
+    """Google's words, in `language`: Closed · Opens 11:30 AM, Open 24 hours."""
 
 
 class GoogleMapsPlacesGetRecordAttributesItem(TypedDict):
@@ -14780,7 +14882,13 @@ class GoogleMapsPlacesGetRecordAttributesItem(TypedDict):
     label: Optional[str]
     group: str
     value: Optional[bool]
-    """true when Google shows the place has it; null for anything else it says."""
+    """true when Google shows the place has it, false when it shows the place does not (No
+    wheelchair accessible parking lot); null for anything else it says.
+    """
+    values: List[str]
+    """What it is, in Google's words, when Google says more than yes or no: Wi-Fi, [Free Wi-Fi];
+    credit cards, the cards taken. Empty otherwise.
+    """
 
 
 class GoogleMapsPlacesGetRecordHighlightsItem(TypedDict):
@@ -14795,9 +14903,12 @@ class GoogleMapsPlacesGetRecordActionsItemProvidersItem(TypedDict):
 
 
 class GoogleMapsPlacesGetRecordActionsItem(TypedDict):
-    type: Optional[Literal["reserve", "order"]]
+    type: Optional[Literal["reserve", "book", "order"]]
     """null for a kind of action we do not name yet; `label` says it."""
-    label: str
+    label: Optional[str]
+    """Google's words for it (Book online); null when Google shows the action through its providers
+    only.
+    """
     url: Optional[str]
     providers: List[GoogleMapsPlacesGetRecordActionsItemProvidersItem]
 
@@ -14833,6 +14944,85 @@ class GoogleMapsPlacesGetRecordPopularTimes(TypedDict):
 
     week: List[GoogleMapsPlacesGetRecordPopularTimesWeekItem]
     live: Optional[GoogleMapsPlacesGetRecordPopularTimesLive]
+
+
+class GoogleMapsPlacesGetRecordPriceRangeReportedItem(TypedDict):
+    text: Optional[str]
+    min: int
+    max: int
+    count: int
+    """How many visitors said they spent this much."""
+
+
+class GoogleMapsPlacesGetRecordPriceRange(TypedDict):
+    """The price range Google shows for the place ("$30–80" a person), and what visitors said they
+    spent a person, by range, with how many said it. null when Google shows none (most places
+    that are not restaurants, cafes or bars).
+    """
+
+    text: str
+    """Google's words for the range, in `language`."""
+    min: Optional[int]
+    max: Optional[int]
+    currency: Optional[str]
+    """ISO 4217"""
+    reported: List[GoogleMapsPlacesGetRecordPriceRangeReportedItem]
+
+
+class GoogleMapsPlacesGetRecordOwnerPostsItemEvent(TypedDict):
+    """For an event, when it takes place, and Google's words for it."""
+
+    starts_at: Optional[str]
+    ends_at: Optional[str]
+    label: Optional[str]
+
+
+class GoogleMapsPlacesGetRecordOwnerPostsItemButton(TypedDict):
+    label: Optional[str]
+    url: str
+
+
+class GoogleMapsPlacesGetRecordOwnerPostsItem(TypedDict):
+    id: str
+    type: Optional[Literal["update", "event"]]
+    title: Optional[str]
+    text: Optional[str]
+    published_at: Optional[str]
+    event: Optional[GoogleMapsPlacesGetRecordOwnerPostsItemEvent]
+    """For an event, when it takes place, and Google's words for it."""
+    button: Optional[GoogleMapsPlacesGetRecordOwnerPostsItemButton]
+    image_url: Optional[str]
+    url: Optional[str]
+    """The post on Google."""
+
+
+class GoogleMapsPlacesGetRecordServicesItem(TypedDict):
+    name: str
+    description: Optional[str]
+    category: Optional[str]
+    """The group Google files it under ("Automotive Services", "Plumber", "Les Macarons")."""
+
+
+class GoogleMapsPlacesGetRecordCustomerUpdatesItemAuthor(TypedDict):
+    name: str
+    url: Optional[str]
+    """Their profile on Google Maps."""
+    photo_url: Optional[str]
+    review_count: Optional[int]
+    """How many reviews they wrote on Google."""
+
+
+class GoogleMapsPlacesGetRecordCustomerUpdatesItemPhotosItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+
+
+class GoogleMapsPlacesGetRecordCustomerUpdatesItem(TypedDict):
+    text: Optional[str]
+    published_at: Optional[str]
+    author: GoogleMapsPlacesGetRecordCustomerUpdatesItemAuthor
+    photos: List[GoogleMapsPlacesGetRecordCustomerUpdatesItemPhotosItem]
 
 
 class GoogleMapsPlacesGetRecordAdmissionPrice(TypedDict):
@@ -14979,9 +15169,26 @@ class GoogleMapsPlacesGetRecordPhotosItem(TypedDict):
     height: Optional[int]
 
 
+class GoogleMapsPlacesGetRecordRelatedItemPlacesItemLocation(TypedDict):
+    latitude: float
+    longitude: float
+
+
+class GoogleMapsPlacesGetRecordRelatedItemPlacesItem(TypedDict):
+    feature_id: str
+    """Google's feature id as it gives it here (0x0:0x...): places/get reads it."""
+    cid: Optional[str]
+    name: Optional[str]
+    categories: List[str]
+    rating: Optional[float]
+    review_count: Optional[int]
+    location: Optional[GoogleMapsPlacesGetRecordRelatedItemPlacesItemLocation]
+
+
 class GoogleMapsPlacesGetRecordRelatedItem(TypedDict):
     label: str
     feature_ids: List[str]
+    places: List[GoogleMapsPlacesGetRecordRelatedItemPlacesItem]
 
 
 class GoogleMapsPlacesGetRecordInsideItemLocation(TypedDict):
@@ -14997,12 +15204,59 @@ class GoogleMapsPlacesGetRecordInsideItem(TypedDict):
 
 
 class GoogleMapsPlacesGetRecordLocatedIn(TypedDict):
-    """The place this one is in, as its page says it (Located in): a restaurant's hotel, a shop's
-    mall. Its feature_id is an id google_maps/places/get takes. Null when the page names none.
+    """The place this one is in, as Google Maps says it (Located in): a restaurant's hotel, a
+    shop's mall. Its feature_id is an id google_maps/places/get takes. Null when Google names
+    none.
     """
 
     name: str
     feature_id: str
+
+
+_GoogleMapsPlacesGetRecordPlusCodeRequired = TypedDict(
+    "_GoogleMapsPlacesGetRecordPlusCodeRequired",
+    {
+        "global": str,
+        "compound": Optional[str],  # The code with its town, as Google writes it.
+    },
+)
+
+
+class GoogleMapsPlacesGetRecordPlusCode(_GoogleMapsPlacesGetRecordPlusCodeRequired):
+    """The place's plus code, the short address Google gives every place; null when Google gives
+    none.
+    """
+
+
+class GoogleMapsPlacesGetRecordReviewsItemAuthor(TypedDict):
+    name: Optional[str]
+    id: Optional[str]
+    """The author's Google Maps contributor id."""
+    review_count: Optional[int]
+    photo_count: Optional[int]
+    is_local_guide: bool
+    local_guide_level: Optional[int]
+
+
+class GoogleMapsPlacesGetRecordReviewsItemOwnerReply(TypedDict):
+    text: str
+    published_at: Optional[str]
+
+
+class GoogleMapsPlacesGetRecordReviewsItem(TypedDict):
+    id: str
+    rating: int
+    text: Optional[str]
+    """The whole text; null for a rating without words."""
+    language: Optional[str]
+    """The language it was written in, ISO 639-1."""
+    published_at: Optional[str]
+    is_edited: bool
+    """true when its author changed it after publishing."""
+    author: GoogleMapsPlacesGetRecordReviewsItemAuthor
+    photo_urls: List[str]
+    owner_reply: Optional[GoogleMapsPlacesGetRecordReviewsItemOwnerReply]
+    url: Optional[str]
 
 
 class GoogleMapsPlacesGetRecord(TypedDict):
@@ -15038,35 +15292,57 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     and the id Google filters the reviews by; null when the answer has none (a list of results).
     """
     description: Optional[str]
-    """Google's short summary of the place, when it has one."""
+    """Google's short summary of the place, when it has one: Chic Italian eatery with a riverfront
+    terrace and patio offering craft pizza, pasta, grilled seafood, and wines.
+    """
+    tagline: Optional[str]
+    """Google's one-line tagline for the place, when it has one: Handmade pies by the river."""
     owner_description: Optional[str]
     """What the place says of itself on its profile, as its owner wrote it (From the owner); null
     when it says nothing.
     """
     booking_url: Optional[str]
+    """Where to book or reserve, Google's own Reserve or Book link, or else the first booking link
+    the place's actions give (its own or a provider's, as in `actions`); null when the place
+    takes no booking.
+    """
     hours: Optional[List[GoogleMapsPlacesGetRecordHoursItem]]
-    """The week, Monday first, in local time (`timezone`). A day closed has no interval;
-    `intervals: null` is a day Google gives in a shape we cannot read (unknown, never closed); a
-    close earlier than its open ends the next day; null when Google shows no hours.
+    """The seven days from the day of the call, Monday first, in local time (`timezone`), each with
+    its `date`: a holiday's own hours stand in place of the usual ones, the holiday named in
+    `holiday`. A day closed has no interval; `intervals: null` is a day Google gives in a shape
+    we cannot read (unknown, never closed); a close earlier than its open ends the next day;
+    null when Google shows no hours.
     """
     more_hours: List[GoogleMapsPlacesGetRecordMoreHoursItem]
     """Hours of a service apart from the place's own (Kitchen, Brunch, Takeout...), labelled in
     `language`.
     """
+    open_now: Optional[GoogleMapsPlacesGetRecordOpenNow]
+    """Whether the place is open when the call is made, as Google says it; null when Google shows
+    no hours.
+    """
+    business_status: Literal["operational", "closed_temporarily", "closed_permanently"]
+    """Open or closed, in the words of Google's own API: operational, closed_temporarily (closed
+    for now: works, a season), closed_permanently (closed for good).
+    """
+    claimed: bool
+    """Whether the place's owner verified it with Google; false when Google offers to claim it."""
     timezone: Optional[str]
     """IANA time zone."""
     attributes: List[GoogleMapsPlacesGetRecordAttributesItem]
-    """What Google lists about the place in its results (accessibility...). `id` is Google's own,
-    the same in every language; `value` is true when the place has it.
+    """Everything Google lists about the place, by group (service options, offerings,
+    accessibility, payments...). `id` is Google's own, the same in every language; `value` is
+    true when the place has it, false when Google says it does not; `values` holds Google's
+    words when it says more than yes or no.
     """
     highlights: List[GoogleMapsPlacesGetRecordHighlightsItem]
     """Google's badges on the place: LGBTQ+ friendly, women-owned. `id` is the same in every
     language.
     """
     actions: List[GoogleMapsPlacesGetRecordActionsItem]
-    """What people can do from Google: reserve a table, order online. `url` is Google's own page
-    for it; `providers` are the services it sends to (OpenTable, a delivery service, the place's
-    site).
+    """What people can do from Google: reserve a table, book online, order online. `url` is
+    Google's own page for it; `providers` are the services it sends to (OpenTable, a booking
+    service, a delivery service, the place's site).
     """
     owner: Optional[GoogleMapsPlacesGetRecordOwner]
     """The Google account that manages the place's profile, as Google shows it."""
@@ -15074,6 +15350,31 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     """Google's "Popular times": for each day, how busy each hour usually is, 0 (empty) to 100
     (busiest); and how busy it is now when Google says so (`live`, its label in `language`).
     null when Google shows none.
+    """
+    price_range: Optional[GoogleMapsPlacesGetRecordPriceRange]
+    """The price range Google shows for the place ("$30–80" a person), and what visitors said they
+    spent a person, by range, with how many said it. null when Google shows none (most places
+    that are not restaurants, cafes or bars).
+    """
+    owner_posts: List[GoogleMapsPlacesGetRecordOwnerPostsItem]
+    """The posts the place's owner published on Google ("From the owner"), latest first, up to 10:
+    an update or an event, its text, its picture, its button and its page on Google. Empty when
+    the owner published none.
+    """
+    services: List[GoogleMapsPlacesGetRecordServicesItem]
+    """The services, products or dishes the business lists on its profile, group by group, as
+    Google shows them: those its owner describes, with their description, then those of its
+    category (a plumber's "Faucet installation", a garage's "Oil change", a bakery's macarons).
+    Empty when it lists none (most shops and sights). Where to book: `booking_url` and
+    `actions`.
+    """
+    menu_url: Optional[str]
+    """The menu, or the page of services, the place links to from its profile (a restaurant's menu,
+    a garage's services page); null when it links to none.
+    """
+    customer_updates: List[GoogleMapsPlacesGetRecordCustomerUpdatesItem]
+    """What visitors last posted on the place (Google's "Updates from customers"): who and when,
+    their photos, and the caption or text when there is one. Empty when Google shows none.
     """
     admission: Optional[GoogleMapsPlacesGetRecordAdmission]
     """What a visit costs, for a place one visits (a museum, a monument): the price Google shows,
@@ -15088,7 +15389,11 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     ids: GoogleMapsPlacesGetRecordIds
     """Every id Google gives the place: the one another call or another tool may need."""
     photo_url: Optional[str]
-    """The place's main photo."""
+    """The place's main photo, at Google's default size (512 pixels at most; add =s0 to a Google
+    photo's link for the original).
+    """
+    photo_count: Optional[int]
+    """How many photos and videos Google has of the place."""
     url: str
     """The place on Google Maps (Maps URLs, query_place_id)."""
     source_url: str
@@ -15096,19 +15401,30 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     observed_at: str
     """When they were read, UTC."""
     photos: List[GoogleMapsPlacesGetRecordPhotosItem]
-    """The first 4 photos the place's page shows, at Google's default size (512 pixels at most; add
-    =s0 to a link for the original). All of a place's photos and videos, with their authors:
-    google_maps/photos/list.
+    """The photos Google shows first for the place (about 20, 4 when Google shows no more), at
+    Google's default size (512 pixels at most; add =s0 to a link for the original). All of a
+    place's photos and videos, with their authors: google_maps/photos/list.
     """
     related: List[GoogleMapsPlacesGetRecordRelatedItem]
-    """What Google shows as "People also search for", by group, each place by its feature id (read
-    it with places/get).
+    """What Google shows as "People also search for", by group: each place by its feature id (read
+    it with places/get), in `places` with its cid; the first places (5 as a rule) with their
+    name, categories, rating and location, the others by their ids alone (those fields null or
+    empty).
     """
     inside: List[GoogleMapsPlacesGetRecordInsideItem]
     """The places inside this one: a shop in a museum, a stand in a market."""
     located_in: Optional[GoogleMapsPlacesGetRecordLocatedIn]
-    """The place this one is in, as its page says it (Located in): a restaurant's hotel, a shop's
-    mall. Its feature_id is an id google_maps/places/get takes. Null when the page names none.
+    """The place this one is in, as Google Maps says it (Located in): a restaurant's hotel, a
+    shop's mall. Its feature_id is an id google_maps/places/get takes. Null when Google names
+    none.
+    """
+    plus_code: Optional[GoogleMapsPlacesGetRecordPlusCode]
+    """The place's plus code, the short address Google gives every place; null when Google gives
+    none.
+    """
+    reviews: List[GoogleMapsPlacesGetRecordReviewsItem]
+    """The reviews Google shows first for the place (up to 8), in Google's order. All of a place's
+    reviews, sorted and with every field: google_maps/reviews/list.
     """
 
 
@@ -15235,6 +15551,10 @@ class GoogleMapsPlacesSearchRecordHoursItemIntervalsItem(TypedDict):
 
 class GoogleMapsPlacesSearchRecordHoursItem(TypedDict):
     day: Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    date: Optional[str]
+    """The day these hours are for, YYYY-MM-DD."""
+    holiday: Optional[str]
+    """The holiday whose hours these are, in `language` (New Year's Day); null on a usual day."""
     intervals: Optional[List[GoogleMapsPlacesSearchRecordHoursItemIntervalsItem]]
 
 
@@ -15247,16 +15567,33 @@ class GoogleMapsPlacesSearchRecordMoreHoursItemHoursItemIntervalsItem(TypedDict)
 
 class GoogleMapsPlacesSearchRecordMoreHoursItemHoursItem(TypedDict):
     day: Literal["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    date: Optional[str]
+    """The day these hours are for, YYYY-MM-DD."""
+    holiday: Optional[str]
+    """The holiday whose hours these are, in `language` (New Year's Day); null on a usual day."""
     intervals: Optional[List[GoogleMapsPlacesSearchRecordMoreHoursItemHoursItemIntervalsItem]]
 
 
 class GoogleMapsPlacesSearchRecordMoreHoursItem(TypedDict):
     label: str
     hours: Optional[List[GoogleMapsPlacesSearchRecordMoreHoursItemHoursItem]]
-    """The week, Monday first, in local time (`timezone`). A day closed has no interval;
-    `intervals: null` is a day Google gives in a shape we cannot read (unknown, never closed); a
-    close earlier than its open ends the next day; null when Google shows no hours.
+    """The seven days from the day of the call, Monday first, in local time (`timezone`), each with
+    its `date`: a holiday's own hours stand in place of the usual ones, the holiday named in
+    `holiday`. A day closed has no interval; `intervals: null` is a day Google gives in a shape
+    we cannot read (unknown, never closed); a close earlier than its open ends the next day;
+    null when Google shows no hours.
     """
+
+
+class GoogleMapsPlacesSearchRecordOpenNow(TypedDict):
+    """Whether the place is open when the call is made, as Google says it; null when Google shows
+    no hours.
+    """
+
+    open: Optional[bool]
+    """true open, false closed (opening soon included); null for a state Google words otherwise."""
+    label: str
+    """Google's words, in `language`: Closed · Opens 11:30 AM, Open 24 hours."""
 
 
 class GoogleMapsPlacesSearchRecordAttributesItem(TypedDict):
@@ -15264,7 +15601,9 @@ class GoogleMapsPlacesSearchRecordAttributesItem(TypedDict):
     label: Optional[str]
     group: str
     value: Optional[bool]
-    """true when Google shows the place has it; null for anything else it says."""
+    """true when Google shows the place has it, false when it shows the place does not (No
+    wheelchair accessible parking lot); null for anything else it says.
+    """
 
 
 class GoogleMapsPlacesSearchRecordHighlightsItem(TypedDict):
@@ -15279,9 +15618,12 @@ class GoogleMapsPlacesSearchRecordActionsItemProvidersItem(TypedDict):
 
 
 class GoogleMapsPlacesSearchRecordActionsItem(TypedDict):
-    type: Optional[Literal["reserve", "order"]]
+    type: Optional[Literal["reserve", "book", "order"]]
     """null for a kind of action we do not name yet; `label` says it."""
-    label: str
+    label: Optional[str]
+    """Google's words for it (Book online); null when Google shows the action through its providers
+    only.
+    """
     url: Optional[str]
     providers: List[GoogleMapsPlacesSearchRecordActionsItemProvidersItem]
 
@@ -15491,35 +15833,56 @@ class GoogleMapsPlacesSearchRecord(TypedDict):
     and the id Google filters the reviews by; null when the answer has none (a list of results).
     """
     description: Optional[str]
-    """Google's short summary of the place, when it has one."""
+    """Google's short summary of the place, when it has one: Chic Italian eatery with a riverfront
+    terrace and patio offering craft pizza, pasta, grilled seafood, and wines.
+    """
+    tagline: Optional[str]
+    """Google's one-line tagline for the place, when it has one: Handmade pies by the river."""
     owner_description: Optional[str]
     """What the place says of itself on its profile, as its owner wrote it (From the owner); null
     when it says nothing.
     """
     booking_url: Optional[str]
+    """Where to book or reserve, Google's own Reserve or Book link, or else the first booking link
+    the place's actions give (its own or a provider's, as in `actions`); null when the place
+    takes no booking.
+    """
     hours: Optional[List[GoogleMapsPlacesSearchRecordHoursItem]]
-    """The week, Monday first, in local time (`timezone`). A day closed has no interval;
-    `intervals: null` is a day Google gives in a shape we cannot read (unknown, never closed); a
-    close earlier than its open ends the next day; null when Google shows no hours.
+    """The seven days from the day of the call, Monday first, in local time (`timezone`), each with
+    its `date`: a holiday's own hours stand in place of the usual ones, the holiday named in
+    `holiday`. A day closed has no interval; `intervals: null` is a day Google gives in a shape
+    we cannot read (unknown, never closed); a close earlier than its open ends the next day;
+    null when Google shows no hours.
     """
     more_hours: List[GoogleMapsPlacesSearchRecordMoreHoursItem]
     """Hours of a service apart from the place's own (Kitchen, Brunch, Takeout...), labelled in
     `language`.
     """
+    open_now: Optional[GoogleMapsPlacesSearchRecordOpenNow]
+    """Whether the place is open when the call is made, as Google says it; null when Google shows
+    no hours.
+    """
+    business_status: Literal["operational", "closed_temporarily", "closed_permanently"]
+    """Open or closed, in the words of Google's own API: operational, closed_temporarily (closed
+    for now: works, a season), closed_permanently (closed for good).
+    """
+    claimed: bool
+    """Whether the place's owner verified it with Google; false when Google offers to claim it."""
     timezone: Optional[str]
     """IANA time zone."""
     attributes: List[GoogleMapsPlacesSearchRecordAttributesItem]
     """What Google lists about the place in its results (accessibility...). `id` is Google's own,
-    the same in every language; `value` is true when the place has it.
+    the same in every language; `value` is true when the place has it, false when Google says it
+    does not.
     """
     highlights: List[GoogleMapsPlacesSearchRecordHighlightsItem]
     """Google's badges on the place: LGBTQ+ friendly, women-owned. `id` is the same in every
     language.
     """
     actions: List[GoogleMapsPlacesSearchRecordActionsItem]
-    """What people can do from Google: reserve a table, order online. `url` is Google's own page
-    for it; `providers` are the services it sends to (OpenTable, a delivery service, the place's
-    site).
+    """What people can do from Google: reserve a table, book online, order online. `url` is
+    Google's own page for it; `providers` are the services it sends to (OpenTable, a booking
+    service, a delivery service, the place's site).
     """
     owner: Optional[GoogleMapsPlacesSearchRecordOwner]
     """The Google account that manages the place's profile, as Google shows it."""
@@ -15541,7 +15904,11 @@ class GoogleMapsPlacesSearchRecord(TypedDict):
     ids: GoogleMapsPlacesSearchRecordIds
     """Every id Google gives the place: the one another call or another tool may need."""
     photo_url: Optional[str]
-    """The place's main photo."""
+    """The place's main photo, at Google's default size (512 pixels at most; add =s0 to a Google
+    photo's link for the original).
+    """
+    photo_count: Optional[int]
+    """How many photos and videos Google has of the place."""
     url: str
     """The place on Google Maps (Maps URLs, query_place_id)."""
     source_url: str
@@ -17313,6 +17680,1264 @@ class IdealistaListingsSearchRecord(TypedDict):
     """The listing's page on the site, as `url`."""
     observed_at: str
     """When lobstr.io read it (UTC)."""
+
+
+# -- indeed/companies/get
+
+
+IndeedCompaniesGetOptionsCountry = Literal[
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "IN",
+    "IE",
+    "SG",
+    "NZ",
+    "ZA",
+    "AE",
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "BE",
+    "ES",
+    "MX",
+    "IT",
+    "NL",
+    "PL",
+    "BR",
+    "JP",
+]
+
+
+class _IndeedCompaniesGetOptionsRequired(TypedDict):
+    company: str
+    """The company: the last part of its page's address on Indeed (Acme-Analytics in
+    https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in indeed/jobs/search's
+    records; any case), or a link to any of its pages on an Indeed site (its reviews, salaries
+    or jobs). Examples: "Acme-Analytics", "https://www.indeed.com/cmp/Acme-Analytics".
+    """
+
+
+class IndeedCompaniesGetOptions(_IndeedCompaniesGetOptionsRequired, total=False):
+    """The options of ``indeed/companies/get``."""
+
+    country: IndeedCompaniesGetOptionsCountry
+    """The Indeed site to read the company on, by its country (ISO 3166-1 alpha-2), as
+    indeed/jobs/search's `country`: its words are in that site's language, its open jobs and
+    places that country's. Left out: the site of `company`'s link (uk.indeed.com: GB), else the
+    US site.
+    """
+
+
+class IndeedCompaniesGetRecordEmployees(TypedDict):
+    """Its size, as Indeed's band: 501 to 1,000 employees is {min: 501, max: 1000}; more than
+    10,000 is {min: 10000, max: null}. Null when Indeed gives none.
+    """
+
+    min: Optional[int]
+    """The band’s fewest employees; null for an open lower end."""
+    max: Optional[int]
+    """The band’s most employees; null for an open upper end."""
+
+
+class IndeedCompaniesGetRecordRevenue(TypedDict):
+    """Its yearly revenue, as Indeed's band, its bounds as numbers: 100M to 500M is {min:
+    100000000, max: 500000000}; over 10B is {min: 10000000000, max: null}. Indeed names no
+    currency with it. Null when Indeed gives none.
+    """
+
+    min: Optional[int]
+    """The band's lower bound; null for an open lower end."""
+    max: Optional[int]
+    """The band's upper bound; null for an open upper end."""
+
+
+class IndeedCompaniesGetRecordCeo(TypedDict):
+    """Its CEO, as Indeed shows them; null when Indeed shows none."""
+
+    name: Optional[str]
+    """The CEO's name; null when Indeed names none."""
+    approval: Optional[int]
+    """The CEO's approval rating from the company's reviewers, in percent: 47."""
+    photo_url: Optional[str]
+    """The CEO's photo, 512 pixels square; null when Indeed has none."""
+
+
+class IndeedCompaniesGetRecordRatings(TypedDict):
+    """Its rating out of 5 in each of Indeed’s review categories; null when it has no reviews."""
+
+    work_life_balance: Optional[float]
+    """Work-life balance: 3.6."""
+    compensation_benefits: Optional[float]
+    """Pay and benefits."""
+    job_security_advancement: Optional[float]
+    """Job security and advancement."""
+    management: Optional[float]
+    """Management."""
+    culture: Optional[float]
+    """Culture."""
+
+
+class IndeedCompaniesGetRecordRatingsByYearItem(TypedDict):
+    year: int
+    rating: Optional[float]
+
+
+class IndeedCompaniesGetRecordHappinessDimensionsItem(TypedDict):
+    name: Optional[str]
+    """Happiness, Inclusion, Achievement, Flexibility..."""
+    description: Optional[str]
+    """What it measures: How enjoyable people find their day-to-day life at work."""
+    statement: Optional[str]
+    """The statement employees rated: I feel happy at work most of the time."""
+    score: Optional[int]
+    grade: Optional[str]
+
+
+class IndeedCompaniesGetRecordHappiness(TypedDict):
+    """Indeed's work happiness scores, from a survey of the company's employees; null when Indeed
+    shows none.
+    """
+
+    score: Optional[int]
+    """Its work happiness score, out of 100: 72."""
+    grade: Optional[str]
+    """Indeed's grade for the score: GREAT, GOOD, FAIR..."""
+    response_count: Optional[int]
+    """How many employees answered the survey."""
+    dimensions: List[IndeedCompaniesGetRecordHappinessDimensionsItem]
+    """Each dimension of the survey: its name, what it measures, the statement employees rated, its
+    score out of 100 and grade.
+    """
+
+
+class IndeedCompaniesGetRecordReviewLocationsItem(TypedDict):
+    name: Optional[str]
+    """New York, NY."""
+    rating: Optional[float]
+    url: Optional[str]
+
+
+class IndeedCompaniesGetRecordReviewJobTitlesItem(TypedDict):
+    title: Optional[str]
+    """Customer Service Representative."""
+    review_count: Optional[int]
+    rating: Optional[float]
+    url: Optional[str]
+
+
+class IndeedCompaniesGetRecordSalariesItem(TypedDict):
+    category: Optional[str]
+    """Popular Roles, Software Development... in the site's language."""
+    title: Optional[str]
+    """The role: Senior Software Engineer."""
+    salary: Optional[str]
+    """The pay as Indeed prints it, in the site's currency: $159,733."""
+    period: Optional[str]
+    """What the pay is per: YEARLY, MONTHLY, WEEKLY, DAILY, HOURLY."""
+    salary_count: Optional[int]
+    """How many salaries the pay rests on, as indeed/salaries/list counts them."""
+
+
+class IndeedCompaniesGetRecordJobLocationsItem(TypedDict):
+    name: Optional[str]
+    open_jobs: Optional[int]
+    url: Optional[str]
+
+
+class IndeedCompaniesGetRecordJobTitlesItem(TypedDict):
+    title: Optional[str]
+    open_jobs: Optional[int]
+    url: Optional[str]
+
+
+class IndeedCompaniesGetRecordLatestJobsItem(TypedDict):
+    id: Optional[str]
+    """The job's key, what indeed/jobs/get takes."""
+    title: Optional[str]
+    location: Optional[str]
+    salary: Optional[str]
+    """The pay as Indeed prints it; null when it shows none."""
+    job_types: List[str]
+    easy_apply: bool
+    """Whether it takes Indeed’s own application."""
+    urgently_hiring: bool
+    sponsored: bool
+    posted_ago: Optional[str]
+    """When it was posted, as Indeed prints it, in the site's language: 13 days ago."""
+    url: Optional[str]
+    """The job's page."""
+
+
+class IndeedCompaniesGetRecordQuestionsItemTopAnswer(TypedDict):
+    text: Optional[str]
+    language: Optional[str]
+    """The answer's language, a two-letter code."""
+    answered_at: Optional[str]
+    job_title: Optional[str]
+    """The answerer's job title."""
+    location: Optional[str]
+    """The answerer's place."""
+    official: bool
+    """Whether the company answered."""
+    current_employee: Optional[bool]
+    """Whether the answerer works there now; null when Indeed does not say."""
+
+
+class IndeedCompaniesGetRecordQuestionsItem(TypedDict):
+    category: Optional[str]
+    """Popular questions, Hiring Process, Benefits, Interviews..."""
+    id: Optional[str]
+    question: Optional[str]
+    """How often do you get a raise at Acme Analytics?"""
+    asked_at: Optional[str]
+    answer_count: Optional[int]
+    url: Optional[str]
+    """The question's page."""
+    top_answer: Optional[IndeedCompaniesGetRecordQuestionsItemTopAnswer]
+
+
+class IndeedCompaniesGetRecordRelatedCompaniesItem(TypedDict):
+    name: Optional[str]
+    slug: Optional[str]
+    url: Optional[str]
+    logo_url: Optional[str]
+    review_count: Optional[int]
+
+
+class IndeedCompaniesGetRecordSimilarCompaniesItem(TypedDict):
+    id: Optional[str]
+    name: Optional[str]
+    slug: Optional[str]
+    url: Optional[str]
+    logo_url: Optional[str]
+    rating: Optional[float]
+    review_count: Optional[int]
+    salary_count: Optional[int]
+    sectors: List[str]
+
+
+class IndeedCompaniesGetRecord(TypedDict):
+    """A record of ``indeed/companies/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["company"]
+    """The kind of record: a company on Indeed."""
+    id: str
+    """Indeed's key for the company, as `ids.company_key` in indeed/jobs/search's records."""
+    slug: str
+    """The last part of its page's address, as Indeed writes it (Acme-Analytics): what `company`
+    takes.
+    """
+    name: str
+    """The company name: Acme Analytics."""
+    url: str
+    """Its page on the country's Indeed site: https://www.indeed.com/cmp/Acme-Analytics."""
+    logo_url: Optional[str]
+    """Its logo, 256 pixels square; null when it has none."""
+    banner_url: Optional[str]
+    """The banner image of its page, 1960 by 400 pixels; null when it has none."""
+    rating: Optional[float]
+    """Its rating on Indeed, out of 5, from its reviews: 3.4. Null when it has no reviews."""
+    review_count: Optional[int]
+    """How many reviews of it Indeed counts; null when it has none."""
+    open_jobs: Optional[int]
+    """How many jobs it has open on the site."""
+    question_count: Optional[int]
+    """How many questions people asked about it on Indeed; null when none."""
+    description: Optional[str]
+    """The company's own description, in its words; null when it gave none."""
+    industry: Optional[str]
+    """Its industry, in the site's language: Information Technology."""
+    sectors: List[str]
+    """Its sectors, in the site's language."""
+    employees: Optional[IndeedCompaniesGetRecordEmployees]
+    """Its size, as Indeed's band: 501 to 1,000 employees is {min: 501, max: 1000}; more than
+    10,000 is {min: 10000, max: null}. Null when Indeed gives none.
+    """
+    revenue: Optional[IndeedCompaniesGetRecordRevenue]
+    """Its yearly revenue, as Indeed's band, its bounds as numbers: 100M to 500M is {min:
+    100000000, max: 500000000}; over 10B is {min: 10000000000, max: null}. Indeed names no
+    currency with it. Null when Indeed gives none.
+    """
+    founded: Optional[int]
+    """The year it was founded: 2009."""
+    headquarters: Optional[str]
+    """Its headquarters, as the company wrote it: 300 Park Avenue South, New York, NY 10010."""
+    website: Optional[str]
+    """Its website."""
+    ceo: Optional[IndeedCompaniesGetRecordCeo]
+    """Its CEO, as Indeed shows them; null when Indeed shows none."""
+    ratings: Optional[IndeedCompaniesGetRecordRatings]
+    """Its rating out of 5 in each of Indeed’s review categories; null when it has no reviews."""
+    ratings_by_year: List[IndeedCompaniesGetRecordRatingsByYearItem]
+    """Its rating out of 5 from each year's reviews, the latest first, to two decimals."""
+    happiness: Optional[IndeedCompaniesGetRecordHappiness]
+    """Indeed's work happiness scores, from a survey of the company's employees; null when Indeed
+    shows none.
+    """
+    review_locations: List[IndeedCompaniesGetRecordReviewLocationsItem]
+    """The places its reviewers work most, each with its rating from them and its page."""
+    review_job_titles: List[IndeedCompaniesGetRecordReviewJobTitlesItem]
+    """The job titles its reviewers hold most, each with how many reviews and their rating."""
+    salaries: List[IndeedCompaniesGetRecordSalariesItem]
+    """A few of its roles' salaries, as its page shows them by Indeed's category of role (a sample,
+    not a ranking): each role's average pay as Indeed prints it, what it is per, and how many
+    salaries it rests on. Every role with its count: indeed/salaries/list; a role's pay in full:
+    indeed/salaries/get.
+    """
+    job_locations: List[IndeedCompaniesGetRecordJobLocationsItem]
+    """Where its open jobs are, each place with how many and its jobs page."""
+    job_titles: List[IndeedCompaniesGetRecordJobTitlesItem]
+    """The titles of its open jobs most posted, each with how many and its jobs page."""
+    latest_jobs: List[IndeedCompaniesGetRecordLatestJobsItem]
+    """Its latest open jobs, as its page lists them (twenty at most): indeed/jobs/get reads one
+    whole.
+    """
+    questions: List[IndeedCompaniesGetRecordQuestionsItem]
+    """The questions people asked about the company that its page shows, by topic, each with its
+    top answer.
+    """
+    related_companies: List[IndeedCompaniesGetRecordRelatedCompaniesItem]
+    """The company's own other pages on Indeed, its brands and units (Amazon Web Services under
+    Amazon.com), each with its review count.
+    """
+    similar_companies: List[IndeedCompaniesGetRecordSimilarCompaniesItem]
+    """The companies Indeed finds similar, each with its rating and counts."""
+    source_url: str
+    """The company's page on the country's Indeed site, as `url`."""
+    observed_at: str
+    """When the page was read, in UTC."""
+
+
+# -- indeed/jobs/get
+
+
+IndeedJobsGetOptionsCountry = Literal[
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "IN",
+    "IE",
+    "SG",
+    "NZ",
+    "ZA",
+    "AE",
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "BE",
+    "ES",
+    "MX",
+    "IT",
+    "NL",
+    "PL",
+    "BR",
+    "JP",
+]
+
+
+class _IndeedJobsGetOptionsRequired(TypedDict):
+    job: str
+    """The job: Indeed's key for it (16 characters, 0-9 and a-f, as `id` in indeed/jobs/search's
+    records), or a link to it on any Indeed site: its page
+    (https://www.indeed.com/viewjob?jk=<key>), a search with the job open (`vjk=<key>`), or a
+    posting's address ending with its key (https://www.indeed.com/job/<title>-<key>). Examples:
+    "a1b2c3d4e5f60718", "https://www.indeed.com/viewjob?jk=a1b2c3d4e5f60718".
+    """
+
+
+class IndeedJobsGetOptions(_IndeedJobsGetOptionsRequired, total=False):
+    """The options of ``indeed/jobs/get``."""
+
+    country: IndeedJobsGetOptionsCountry
+    """The Indeed site to read the job on, by its country (ISO 3166-1 alpha-2), as
+    indeed/jobs/search's `country`: its labels are in that site's language and its links on that
+    site. Left out: the site of `job`'s link (uk.indeed.com: GB), else the US site. A job of any
+    country can be read on any site.
+    """
+
+
+class IndeedJobsGetRecordCompany(TypedDict):
+    """The company that posted the job."""
+
+    name: Optional[str]
+    """The company's name as Indeed shows it: Acme Analytics. It can be a group's name alone (NHS
+    on uk.indeed.com), the hospital or trust then named in `description.text`. Null only when
+    Indeed gives none.
+    """
+    slug: Optional[str]
+    """The last part of its Indeed company page's address (Acme-Analytics), what
+    indeed/companies/get takes; null when it has no page on Indeed.
+    """
+    url: Optional[str]
+    """Its company page on the country's Indeed site; null when it has none."""
+    logo_url: Optional[str]
+    """Its logo, 256 pixels square; null when it has none."""
+    rating: Optional[float]
+    """Its rating on Indeed, out of 5, from its reviews: 3.4. Null when it has none."""
+    review_count: Optional[int]
+    """How many reviews of it Indeed counts; null when Indeed gives none."""
+
+
+class IndeedJobsGetRecordLocation(TypedDict):
+    """Where the job is, as Indeed files it; null when Indeed gives none."""
+
+    formatted: Optional[str]
+    """The location in one line, as Indeed prints it: New York, NY 10001; Remote."""
+    city: Optional[str]
+    """The city: New York."""
+    region: Optional[str]
+    """The state or region code, as Indeed files it: NY, CA."""
+    postal_code: Optional[str]
+    """The ZIP or postal code: 10001."""
+    country: Optional[str]
+    """The two-letter country code: US."""
+    latitude: Optional[float]
+    """The place's latitude, as Indeed places the job (its address, else its city): 40.71427."""
+    longitude: Optional[float]
+    """The place's longitude: -74.00597."""
+
+
+class IndeedJobsGetRecordCompensation(TypedDict):
+    """The pay Indeed shows for the job, the employer's or Indeed's estimate; null when Indeed
+    shows none.
+    """
+
+    text: Optional[str]
+    """The pay as Indeed prints it, in the site's language: $95,000 - $120,000 a year."""
+    currency: Optional[str]
+    """The three-letter currency code: USD."""
+    period: Optional[Literal["HOUR", "DAY", "WEEK", "MONTH", "YEAR"]]
+    """What the pay is per."""
+    min: Optional[float]
+    """The lowest pay, in the currency's main unit (dollars, not cents): 95000."""
+    max: Optional[float]
+    """The highest pay, in the currency's main unit; equal to `min` for a single figure."""
+
+
+class IndeedJobsGetRecordDescription(TypedDict):
+    """The full job description, as the posting gives it; null when there is none."""
+
+    text: Optional[str]
+    """The description as plain text."""
+    html: Optional[str]
+    """The description with its formatting (paragraphs, lists, bold)."""
+
+
+class IndeedJobsGetRecordIds(TypedDict):
+    job_key: str
+    """Indeed's key for the job, as `id`."""
+    company_key: Optional[str]
+    """Indeed's key for the company; null when Indeed gives none."""
+
+
+class IndeedJobsGetRecord(TypedDict):
+    """A record of ``indeed/jobs/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["job"]
+    """The kind of record: a job on Indeed."""
+    id: str
+    """Indeed's key for the job, as its page's address takes it (jk)."""
+    title: str
+    """The job title, as the employer wrote it: Senior Data Analyst."""
+    normalized_title: Optional[str]
+    """Indeed's normalized title for the job, grouping like roles, in lower case: data analyst.
+    Null when Indeed gives none.
+    """
+    url: str
+    """The job's page on the country's Indeed site: https://www.indeed.com/viewjob?jk=<id>."""
+    original_url: Optional[str]
+    """The job's original posting: the employer's own careers page or applicant system when it has
+    one, else the job's page on Indeed. Null when Indeed gives none.
+    """
+    company: IndeedJobsGetRecordCompany
+    """The company that posted the job."""
+    location: Optional[IndeedJobsGetRecordLocation]
+    """Where the job is, as Indeed files it; null when Indeed gives none."""
+    compensation: Optional[IndeedJobsGetRecordCompensation]
+    """The pay Indeed shows for the job, the employer's or Indeed's estimate; null when Indeed
+    shows none.
+    """
+    description: Optional[IndeedJobsGetRecordDescription]
+    """The full job description, as the posting gives it; null when there is none."""
+    language: Optional[str]
+    """The language the job is written in, as a two-letter code: en."""
+    job_types: List[str]
+    """The job types Indeed tags, in the site's language: Full-time, Part-time, Contract,
+    Temporary, Internship.
+    """
+    schedule: List[str]
+    """The shifts and schedule Indeed tags, in the site's language: Monday to Friday, 8 hour shift,
+    Day shift.
+    """
+    benefits: List[str]
+    """The benefits Indeed tags, in the site's language: Health insurance, 401(k) matching, Paid
+    time off.
+    """
+    occupations: List[str]
+    """The occupations Indeed files the job under, broad and narrow, as Indeed lists them, in the
+    site's language: Healthcare Occupations, Nursing Occupations, Registered Nurses.
+    """
+    attributes: List[str]
+    """Every tag Indeed files the job under, in the site's language: its skills, requirements,
+    education and level, with its job types, schedule and benefits among them (grouped above).
+    """
+    work_setting: Optional[Literal["remote", "hybrid"]]
+    """Remote, or hybrid (part remote, part on site), as Indeed tags the job; null for neither (on
+    site, or not said).
+    """
+    sponsored: bool
+    """Whether Indeed features the job as a sponsored listing, paid for by its employer."""
+    urgently_hiring: bool
+    """Whether Indeed marks the employer as urgently hiring for the job."""
+    high_volume_hiring: bool
+    """Whether Indeed marks the job as hiring for many openings."""
+    easy_apply: bool
+    """Whether the job takes Indeed's own application (apply from Indeed), rather than only the
+    employer's site.
+    """
+    posted_at: Optional[str]
+    """When the employer posted the job, in UTC; often a date alone (05:00 UTC) and earlier than
+    `listed_at` for a job Indeed found later on the employer's site.
+    """
+    listed_at: Optional[str]
+    """When the job was listed on Indeed, in UTC, to the second."""
+    ids: IndeedJobsGetRecordIds
+    source_url: str
+    """The job's page on the country's Indeed site, as `url`."""
+    observed_at: str
+
+
+# -- indeed/jobs/search
+
+
+IndeedJobsSearchOptionsCountry = Literal[
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "IN",
+    "IE",
+    "SG",
+    "NZ",
+    "ZA",
+    "AE",
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "BE",
+    "ES",
+    "MX",
+    "IT",
+    "NL",
+    "PL",
+    "BR",
+    "JP",
+]
+
+
+IndeedJobsSearchOptionsJobType = Literal[
+    "full_time", "part_time", "contract", "temporary", "internship", "seasonal"
+]
+
+
+IndeedJobsSearchOptionsWorkSetting = Literal["remote", "hybrid"]
+
+
+class IndeedJobsSearchOptions(TypedDict, total=False):
+    """The options of ``indeed/jobs/search``."""
+
+    query: str
+    """What you would type in Indeed's search box: a job title (data analyst, registered nurse), a
+    skill, or a company's name. Give `query`, `location`, or both. Examples: "data analyst",
+    "registered nurse", "software engineer".
+    """
+    location: str
+    """Where, as Indeed's location box takes it: a city with its state ("New York, NY"), a ZIP code
+    (78701), a state (Texas), or "remote". Left out, the search covers the whole country. Give
+    `query`, `location`, or both. Examples: "New York, NY", "Austin, TX", "78701".
+    """
+    country: IndeedJobsSearchOptionsCountry
+    """The Indeed site to search, by its country (ISO 3166-1 alpha-2): US indeed.com, GB
+    uk.indeed.com, and <code>.indeed.com for the others (ca, au, in, ie, sg, nz, za, ae, de, at,
+    ch, fr, be, es, mx, it, nl, pl, br, jp). Each site lists its own country's jobs, its pay in
+    its currency, and writes its labels in its language (fr.indeed.com: "Temps plein", "Prime
+    panier"); amounts are numbers and `work_setting` the same words whatever the language.
+    `location` is a place in that country. Default: "US".
+    """
+    distance_miles: int
+    """How far around `location` to search, in miles, on every country's site (Indeed's own default
+    is 25, which around New York, NY takes in New Jersey and Long Island); 0 keeps to the place
+    itself. Ignored without a `location`. Default: 25.
+    """
+    posted_within_days: int
+    """Only the jobs Indeed listed in the last this many days (1 for the last 24 hours, 7 for the
+    last week), by `listed_at`. Left out, any date.
+    """
+    job_type: IndeedJobsSearchOptionsJobType
+    """Only the jobs Indeed tags with this job type, the same on every country's site. Left out,
+    any type.
+    """
+    work_setting: IndeedJobsSearchOptionsWorkSetting
+    """Only the jobs Indeed tags as remote, or as hybrid (part remote, part on site). Left out, any
+    setting.
+    """
+    easy_apply: bool
+    """true: only the jobs that take Indeed's own application (apply from Indeed, without the
+    employer's site). Default: false.
+    """
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the search it was
+    given with (otherwise `invalid_cursor`). Leave it out to start at the first page.
+    """
+
+
+class IndeedJobsSearchRecordCompany(TypedDict):
+    """The company that posted the job."""
+
+    name: Optional[str]
+    """The company's name as Indeed shows it: Acme Analytics. It can be a group's name alone (NHS
+    on uk.indeed.com), the hospital or trust then named in `description.text`. Null only when
+    Indeed gives none.
+    """
+    slug: Optional[str]
+    """The last part of its Indeed company page's address (Acme-Analytics), what
+    indeed/companies/get takes; null when it has no page on Indeed.
+    """
+    url: Optional[str]
+    """Its company page on the country's Indeed site; null when it has none."""
+    logo_url: Optional[str]
+    """Its logo, 256 pixels square; null when it has none."""
+    rating: Optional[float]
+    """Its rating on Indeed, out of 5, from its reviews: 3.4. Null when it has none."""
+    review_count: Optional[int]
+    """How many reviews of it Indeed counts; null when Indeed gives none."""
+
+
+class IndeedJobsSearchRecordLocation(TypedDict):
+    """Where the job is, as Indeed files it; null when Indeed gives none."""
+
+    formatted: Optional[str]
+    """The location in one line, as Indeed prints it: New York, NY 10001; Remote."""
+    city: Optional[str]
+    """The city: New York."""
+    region: Optional[str]
+    """The state or region code, as Indeed files it: NY, CA."""
+    postal_code: Optional[str]
+    """The ZIP or postal code: 10001."""
+    country: Optional[str]
+    """The two-letter country code: US."""
+    latitude: Optional[float]
+    """The place's latitude, as Indeed places the job (its address, else its city): 40.71427."""
+    longitude: Optional[float]
+    """The place's longitude: -74.00597."""
+
+
+class IndeedJobsSearchRecordCompensation(TypedDict):
+    """The pay Indeed shows for the job, the employer's or Indeed's estimate; null when Indeed
+    shows none.
+    """
+
+    text: Optional[str]
+    """The pay as Indeed prints it, in the site's language: $95,000 - $120,000 a year."""
+    currency: Optional[str]
+    """The three-letter currency code: USD."""
+    period: Optional[Literal["HOUR", "DAY", "WEEK", "MONTH", "YEAR"]]
+    """What the pay is per."""
+    min: Optional[float]
+    """The lowest pay, in the currency's main unit (dollars, not cents): 95000."""
+    max: Optional[float]
+    """The highest pay, in the currency's main unit; equal to `min` for a single figure."""
+
+
+class IndeedJobsSearchRecordDescription(TypedDict):
+    """The full job description, as the posting gives it; null when there is none."""
+
+    text: Optional[str]
+    """The description as plain text."""
+    html: Optional[str]
+    """The description with its formatting (paragraphs, lists, bold)."""
+
+
+class IndeedJobsSearchRecordIds(TypedDict):
+    job_key: str
+    """Indeed's key for the job, as `id`."""
+    company_key: Optional[str]
+    """Indeed's key for the company; null when Indeed gives none."""
+
+
+class IndeedJobsSearchRecord(TypedDict):
+    """A record of ``indeed/jobs/search``. With ``fields``, only the fields asked come."""
+
+    object: Literal["job"]
+    """The kind of record: a job on Indeed."""
+    position: int
+    """The job's rank in the search, across pages."""
+    id: str
+    """Indeed's key for the job, as its page's address takes it (jk): indeed/jobs/get takes it."""
+    title: str
+    """The job title, as the employer wrote it: Senior Data Analyst."""
+    normalized_title: Optional[str]
+    """Indeed's normalized title for the job, grouping like roles, in lower case: data analyst.
+    Null when Indeed gives none.
+    """
+    url: str
+    """The job's page on the country's Indeed site: https://www.indeed.com/viewjob?jk=<id>."""
+    original_url: Optional[str]
+    """The job's original posting: the employer's own careers page or applicant system when it has
+    one, else the job's page on Indeed. Null when Indeed gives none.
+    """
+    company: IndeedJobsSearchRecordCompany
+    """The company that posted the job."""
+    location: Optional[IndeedJobsSearchRecordLocation]
+    """Where the job is, as Indeed files it; null when Indeed gives none."""
+    compensation: Optional[IndeedJobsSearchRecordCompensation]
+    """The pay Indeed shows for the job, the employer's or Indeed's estimate; null when Indeed
+    shows none.
+    """
+    description: Optional[IndeedJobsSearchRecordDescription]
+    """The full job description, as the posting gives it; null when there is none."""
+    language: Optional[str]
+    """The language the job is written in, as a two-letter code: en."""
+    job_types: List[str]
+    """The job types Indeed tags, in the site's language: Full-time, Part-time, Contract,
+    Temporary, Internship.
+    """
+    schedule: List[str]
+    """The shifts and schedule Indeed tags, in the site's language: Monday to Friday, 8 hour shift,
+    Day shift.
+    """
+    benefits: List[str]
+    """The benefits Indeed tags, in the site's language: Health insurance, 401(k) matching, Paid
+    time off.
+    """
+    occupations: List[str]
+    """The occupations Indeed files the job under, broad and narrow, as Indeed lists them, in the
+    site's language: Healthcare Occupations, Nursing Occupations, Registered Nurses.
+    """
+    attributes: List[str]
+    """Every tag Indeed files the job under, in the site's language: its skills, requirements,
+    education and level, with its job types, schedule and benefits among them (grouped above).
+    """
+    work_setting: Optional[Literal["remote", "hybrid"]]
+    """Remote, or hybrid (part remote, part on site), as Indeed tags the job; null for neither (on
+    site, or not said).
+    """
+    sponsored: bool
+    """Whether Indeed features the job as a sponsored listing, paid for by its employer."""
+    urgently_hiring: bool
+    """Whether Indeed marks the employer as urgently hiring for the job."""
+    high_volume_hiring: bool
+    """Whether Indeed marks the job as hiring for many openings."""
+    easy_apply: bool
+    """Whether the job takes Indeed's own application (apply from Indeed), rather than only the
+    employer's site.
+    """
+    posted_at: Optional[str]
+    """When the employer posted the job, in UTC; often a date alone (05:00 UTC) and earlier than
+    `listed_at` for a job Indeed found later on the employer's site.
+    """
+    listed_at: Optional[str]
+    """When the job was listed on Indeed, in UTC, to the second; `posted_within_days` filters on
+    it.
+    """
+    ids: IndeedJobsSearchRecordIds
+    source_url: str
+    """The search's results page on the country's Indeed site, with its filters, as a browser opens
+    it.
+    """
+    observed_at: str
+
+
+# -- indeed/reviews/list
+
+
+IndeedReviewsListOptionsCountry = Literal[
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "IN",
+    "IE",
+    "SG",
+    "NZ",
+    "ZA",
+    "AE",
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "BE",
+    "ES",
+    "MX",
+    "IT",
+    "NL",
+    "PL",
+    "BR",
+    "JP",
+]
+
+
+IndeedReviewsListOptionsSort = Literal["newest", "highest", "lowest"]
+
+
+class _IndeedReviewsListOptionsRequired(TypedDict):
+    company: str
+    """The company: the last part of its page's address on Indeed (Acme-Analytics in
+    https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in indeed/jobs/search's
+    records; any case), or a link to any of its pages on an Indeed site. Examples:
+    "Acme-Analytics", "https://www.indeed.com/cmp/Acme-Analytics/reviews".
+    """
+
+
+class IndeedReviewsListOptions(_IndeedReviewsListOptionsRequired, total=False):
+    """The options of ``indeed/reviews/list``."""
+
+    country: IndeedReviewsListOptionsCountry
+    """The Indeed site to read the reviews on, by its country (ISO 3166-1 alpha-2): its reviews are
+    that country's, in its language (uk.indeed.com: the UK's reviews). Left out: the site of
+    `company`'s link, else the US site.
+    """
+    sort: IndeedReviewsListOptionsSort
+    """The order of the reviews: newest first, or by overall rating, highest or lowest first.
+    Default: "newest".
+    """
+    job_title: str
+    """Only the reviews of this job title, as Indeed groups its reviewers' titles (Customer Service
+    Representative takes Customer Service Agent). The titles a company's reviews are grouped
+    under are its `review_job_titles` in indeed/companies/get (1 credit): read them there rather
+    than guess titles one call at a time. For a kind of role across titles (warehouse), `query`
+    takes the word. Examples: "Customer Service Representative".
+    """
+    location: str
+    """Only the reviews of this place in the site's country, as Indeed writes it: New York, NY.
+    Examples: "New York, NY".
+    """
+    query: str
+    """Only the reviews that hold these words. Examples: "parking"."""
+    cursor: str
+    """Where to go on, from `next` in an answer, as it is: opaque, and only for the company, site,
+    sort and filters it was given with (otherwise `invalid_cursor`). Leave it out to start at
+    the first page.
+    """
+
+
+class IndeedReviewsListRecordRatings(TypedDict):
+    """The reviewer's ratings out of 5 in Indeed's categories, each null when not given; null when
+    they gave none.
+    """
+
+    work_life_balance: Optional[int]
+    compensation_benefits: Optional[int]
+    job_security_advancement: Optional[int]
+    management: Optional[int]
+    culture: Optional[int]
+
+
+class IndeedReviewsListRecordResponsesItem(TypedDict):
+    text: Optional[str]
+    date: Optional[str]
+    date_text: Optional[str]
+    """The date as Indeed writes it, in the site's language."""
+    official: bool
+    """Whether the company wrote it."""
+
+
+class IndeedReviewsListRecordCompany(TypedDict):
+    """The company reviewed."""
+
+    id: Optional[str]
+    """Indeed's key for the company, as indeed/companies/get's `id`."""
+    slug: str
+    """The last part of its page's address, as Indeed writes it."""
+    name: Optional[str]
+    """Its name, as the site writes it."""
+    url: str
+    """Its page on the country's Indeed site."""
+
+
+class IndeedReviewsListRecord(TypedDict):
+    """A record of ``indeed/reviews/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["review"]
+    """The kind of record: an employee review on Indeed."""
+    position: int
+    """The review's rank in the list, across pages."""
+    id: str
+    """Indeed's key for the review, as its page's address takes it (id=)."""
+    uid: Optional[str]
+    """Indeed's other key for the review."""
+    url: Optional[str]
+    """The review's own page on the country's Indeed site."""
+    title: Optional[str]
+    """The review's title, as the reviewer wrote it: Interesting job."""
+    text: Optional[str]
+    """The review's text, as the reviewer wrote it."""
+    pros: Optional[str]
+    """What the reviewer liked, when they said; null when they did not."""
+    cons: Optional[str]
+    """What the reviewer did not like, when they said."""
+    rating: Optional[int]
+    """The overall rating the reviewer gave, out of 5."""
+    ratings: Optional[IndeedReviewsListRecordRatings]
+    """The reviewer's ratings out of 5 in Indeed's categories, each null when not given; null when
+    they gave none.
+    """
+    job_title: Optional[str]
+    """The reviewer's job title, as they wrote it: Customer Service Agent. Null when they gave
+    none.
+    """
+    normalized_job_title: Optional[str]
+    """Indeed's title for it, grouping like titles: Customer Service Representative."""
+    location: Optional[str]
+    """Where the reviewer worked, as they wrote it: Jersey City, NJ. Null when they gave none."""
+    country: Optional[str]
+    """The reviewer's country, a two-letter code: US."""
+    current_employee: Optional[bool]
+    """Whether the reviewer worked there when they wrote it."""
+    date: Optional[str]
+    """The day the review was written: 2026-11-11. Null when Indeed writes it in a way we do not
+    read (date_text then holds it).
+    """
+    date_text: Optional[str]
+    """The date as Indeed writes it, in the site's language: November 11, 2026."""
+    helpful_count: Optional[int]
+    """How many visitors found the review helpful."""
+    unhelpful_count: Optional[int]
+    """How many visitors did not."""
+    responses: List[IndeedReviewsListRecordResponsesItem]
+    """The responses to the review, the company's own in the main."""
+    company: IndeedReviewsListRecordCompany
+    """The company reviewed."""
+    source_url: str
+    """The reviews page the review was read on, with its sort, filters and page, as a browser opens
+    it.
+    """
+    observed_at: str
+    """When the page was read, in UTC."""
+
+
+# -- indeed/salaries/get
+
+
+IndeedSalariesGetOptionsCountry = Literal[
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "IN",
+    "IE",
+    "SG",
+    "NZ",
+    "ZA",
+    "AE",
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "BE",
+    "ES",
+    "MX",
+    "IT",
+    "NL",
+    "PL",
+    "BR",
+    "JP",
+]
+
+
+IndeedSalariesGetOptionsPeriod = Literal["YEARLY", "MONTHLY", "WEEKLY", "DAILY", "HOURLY"]
+
+
+class _IndeedSalariesGetOptionsRequired(TypedDict):
+    company: str
+    """The company: the last part of its page's address on Indeed (Acme-Analytics in
+    https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in indeed/salaries/list's and
+    indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed site.
+    Examples: "Acme-Analytics", "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+    """
+    job_title: str
+    """The job title, as Indeed writes it (Senior Software Engineer, or its `slug` in
+    indeed/salaries/list's records: Senior-Software-Engineer; any case), or a link to its
+    salaries page at the company (`url` in indeed/salaries/list's records), a place at its end
+    or not. Examples: "Senior Software Engineer",
+    "https://www.indeed.com/cmp/Acme-Analytics/salaries/Senior-Software-Engineer".
+    """
+
+
+class IndeedSalariesGetOptions(_IndeedSalariesGetOptionsRequired, total=False):
+    """The options of ``indeed/salaries/get``."""
+
+    country: IndeedSalariesGetOptionsCountry
+    """The Indeed site to read the pay on, by its country (ISO 3166-1 alpha-2): its salaries are
+    that country's, in its currency (uk.indeed.com: the UK's, in pounds). Left out: the site of
+    `company`'s or `job_title`'s link, else the US site.
+    """
+    location: str
+    """Only the salaries of one place in the site's country: a `location` of the title's
+    `locations`, as written there (Los Angeles, CA; California). A state's salaries hold its
+    cities' (California holds Los Angeles's): ask the place named, not its state as well. Left
+    out: the whole country. Examples: "Los Angeles, CA", "California".
+    """
+    period: IndeedSalariesGetOptionsPeriod
+    """The period to give the pay per (HOURLY: the same salaries, as pay an hour). Left out: the
+    period most of the salaries were given in (`most_common_period`).
+    """
+
+
+class IndeedSalariesGetRecordLocationsItem(TypedDict):
+    location: str
+    """The place as `location` takes it: Los Angeles, CA."""
+    name: str
+    """Its name: Los Angeles."""
+    region: Optional[str]
+    """A city's state or region, as the site writes it: CA."""
+    url: Optional[str]
+    """The title's salaries page there."""
+
+
+class IndeedSalariesGetRecordCategoryTitlesItem(TypedDict):
+    title: Optional[str]
+    salary: Optional[str]
+    """The pay as the site prints it: $142,432."""
+    amount: Optional[float]
+    """The pay, in the currency's main unit."""
+    period: Optional[Literal["YEARLY", "MONTHLY", "WEEKLY", "DAILY", "HOURLY"]]
+    salary_count: Optional[int]
+    """How many salaries; 0: Indeed's estimate."""
+    minimum: Optional[float]
+    """The lowest of its range, on the sites that give one."""
+    maximum: Optional[float]
+    """The highest of its range, on the sites that give one."""
+    url: Optional[str]
+    """Its salaries page at the company."""
+
+
+class IndeedSalariesGetRecordTopPayingCitiesItem(TypedDict):
+    location: Optional[str]
+    """The city: San Francisco, CA."""
+    salary: Optional[str]
+    """The pay as the site prints it: $203,820."""
+    amount: Optional[float]
+    """The pay, in the currency's main unit."""
+    period: Optional[Literal["YEARLY", "MONTHLY", "WEEKLY", "DAILY", "HOURLY"]]
+
+
+class IndeedSalariesGetRecordRelatedTitlesItem(TypedDict):
+    title: Optional[str]
+    salary: Optional[str]
+    """The pay as the site prints it, with its period: $136,959 per year."""
+    amount: Optional[float]
+    """The pay, in the currency's main unit."""
+
+
+class IndeedSalariesGetRecordCompany(TypedDict):
+    """The company."""
+
+    id: Optional[str]
+    """Indeed's key for the company, as indeed/companies/get's `id`."""
+    slug: str
+    """The last part of its page's address, as Indeed writes it."""
+    name: Optional[str]
+    """Its name, as the site writes it."""
+    url: str
+    """Its page on the country's Indeed site."""
+
+
+class IndeedSalariesGetRecord(TypedDict):
+    """A record of ``indeed/salaries/get``. With ``fields``, only the fields asked come."""
+
+    object: Literal["salary"]
+    """The kind of record: a job title's pay at a company on Indeed."""
+    title: Optional[str]
+    """The job title, as Indeed writes it (Senior Software Engineer)."""
+    slug: str
+    """The title as its page's address writes it (Senior-Software-Engineer)."""
+    location: Optional[str]
+    """The place the pay is for, as `locations` writes it (Los Angeles, CA; California); null: the
+    whole country.
+    """
+    country: str
+    """The site's country (ISO 3166-1 alpha-2): US."""
+    category: Optional[str]
+    """Indeed's category of jobs the title is in, in the site's language (Software Development)."""
+    salary_count: Optional[int]
+    """How many salaries the pay is drawn from, reported by employees and read from the company's
+    jobs on Indeed. A place often has few.
+    """
+    estimated: bool
+    """Whether the pay is Indeed's estimate, the company having no salary for the title
+    (`salary_count` 0).
+    """
+    average: float
+    """The average pay, in the currency's main unit, per `period`: 159733.2."""
+    average_text: Optional[str]
+    """The average as the site prints it: $159,733."""
+    currency: str
+    """The pay's currency (ISO 4217), the site's own: USD."""
+    period: Optional[Literal["YEARLY", "MONTHLY", "WEEKLY", "DAILY", "HOURLY"]]
+    """What the pay is per."""
+    most_common_period: Optional[Literal["YEARLY", "MONTHLY", "WEEKLY", "DAILY", "HOURLY"]]
+    """The period most of the salaries were given in."""
+    minimum: Optional[float]
+    """The lowest pay of the range Indeed draws, per `period`; null when the salaries are too few
+    for a range.
+    """
+    maximum: Optional[float]
+    """The highest pay of the range Indeed draws, per `period`; null when the salaries are too few
+    for a range.
+    """
+    national_average: Optional[float]
+    """The title's average pay across companies in the country, per `period`."""
+    national_difference_percent: Optional[int]
+    """How far the average is above (8) or below (-7) the national average, in percent, as Indeed
+    rounds it (0: within half a percent).
+    """
+    updated: Optional[str]
+    """The day Indeed last updated the salaries."""
+    locations: List[IndeedSalariesGetRecordLocationsItem]
+    """The places the title's salaries at the company come from, states and their cities, as the
+    page lists them (the whole country's page lists the most): a place listed here has salaries,
+    and its pay is a call with it as `location`.
+    """
+    category_titles: List[IndeedSalariesGetRecordCategoryTitlesItem]
+    """The other titles of the category at the company, with their pay, as the page lists them (10
+    at most).
+    """
+    top_paying_cities: List[IndeedSalariesGetRecordTopPayingCitiesItem]
+    """The title's best paid cities across companies in the country."""
+    related_titles: List[IndeedSalariesGetRecordRelatedTitlesItem]
+    """The title and titles near it, with their pay across companies in the country."""
+    company: IndeedSalariesGetRecordCompany
+    """The company."""
+    url: str
+    """The title's salaries page at the company, in the place asked."""
+    source_url: str
+    """The page the pay was read on, with its period, as a browser opens it."""
+    observed_at: str
+    """When the page was read, in UTC."""
+
+
+# -- indeed/salaries/list
+
+
+IndeedSalariesListOptionsCountry = Literal[
+    "US",
+    "GB",
+    "CA",
+    "AU",
+    "IN",
+    "IE",
+    "SG",
+    "NZ",
+    "ZA",
+    "AE",
+    "DE",
+    "AT",
+    "CH",
+    "FR",
+    "BE",
+    "ES",
+    "MX",
+    "IT",
+    "NL",
+    "PL",
+    "BR",
+    "JP",
+]
+
+
+IndeedSalariesListOptionsSort = Literal["salary_count", "indeed"]
+
+
+class _IndeedSalariesListOptionsRequired(TypedDict):
+    company: str
+    """The company: the last part of its page's address on Indeed (Acme-Analytics in
+    https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in indeed/jobs/search's
+    records; any case), or a link to any of its pages on an Indeed site. Examples:
+    "Acme-Analytics", "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+    """
+
+
+class IndeedSalariesListOptions(_IndeedSalariesListOptionsRequired, total=False):
+    """The options of ``indeed/salaries/list``."""
+
+    country: IndeedSalariesListOptionsCountry
+    """The Indeed site to read the salaries on, by its country (ISO 3166-1 alpha-2): its salaries
+    are that country's, its titles in its language (uk.indeed.com: the UK's). Left out: the site
+    of `company`'s link, else the US site.
+    """
+    sort: IndeedSalariesListOptionsSort
+    """The order of the titles: salary_count, the most salaries first (Indeed's order among equal
+    counts); indeed, Indeed's own, category by category. Default: "salary_count".
+    """
+    category: str
+    """Only the titles of one of Indeed's categories of jobs, as the records' `category` writes it,
+    in the site's language (any case). A category the company does not have answers
+    `invalid_input`, naming the company's own. Examples: "Software Development".
+    """
+
+
+class IndeedSalariesListRecordCompany(TypedDict):
+    """The company."""
+
+    id: Optional[str]
+    """Indeed's key for the company, as indeed/companies/get's `id`."""
+    slug: str
+    """The last part of its page's address, as Indeed writes it."""
+    name: Optional[str]
+    """Its name, as the site writes it."""
+    url: str
+    """Its page on the country's Indeed site."""
+    salary_count: Optional[int]
+    """Its salaries on Indeed, all titles together: more than its titles' counts add up to, as
+    Indeed also counts salaries it lists under no title (FanDuel: 1,614, 1,120 under its titles,
+    30/12).
+    """
+    salaries_updated: Optional[str]
+    """The day Indeed last updated its salaries."""
+
+
+class IndeedSalariesListRecord(TypedDict):
+    """A record of ``indeed/salaries/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["job_title"]
+    """The kind of record: a job title with salaries at a company on Indeed."""
+    position: int
+    """The title's place in the list, in the order of `sort`."""
+    title: str
+    """The job title, as reported (Senior Software Engineer); in lower case for a title without a
+    salary (expense manager), as Indeed writes it.
+    """
+    slug: str
+    """The title as its page's address writes it (Senior-Software-Engineer): indeed/salaries/get's
+    `job_title`.
+    """
+    category: Optional[str]
+    """Indeed's category of jobs the title is in, in the site's language (Software Development);
+    the last, Others, holds the titles of categories Indeed does not name for the company.
+    """
+    salary_count: int
+    """How many salaries Indeed holds for the title at the company, reported by employees and read
+    from its jobs on Indeed. 0: none, and the title's page shows Indeed's estimate. Indeed's
+    counts can move by a few from one read to the next (FanDuel's Software Engineer: 20, then
+    22, 30/12).
+    """
+    url: str
+    """The title's salaries page at the company, on the country's Indeed site:
+    indeed/salaries/get's `job_title`.
+    """
+    company: IndeedSalariesListRecordCompany
+    """The company."""
+    source_url: str
+    """The salaries page the titles were read on, as a browser opens it."""
+    observed_at: str
+    """When the page was read, in UTC."""
 
 
 # -- instagram/comments/list
@@ -47027,8 +48652,10 @@ class _GoogleMapsPhotosListOperation:
 
 
 class _GoogleMapsPlacesGetOperation:
-    """``google_maps/places/get``: One place's page on Google Maps, by its id, its link or its
-    name, with everything places/search gives and its first 4 photos.
+    """``google_maps/places/get``: One place on Google Maps, by its id, its link or its name, with
+    everything places/search gives, its popular times, every attribute Google lists, its price
+    range, the places people also search for, its owner's posts, its first photos and the
+    reviews it shows first.
     """
 
     operation = "google_maps/places/get"
@@ -47046,8 +48673,10 @@ class _GoogleMapsPlacesGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[GoogleMapsPlacesGetRecord]":
-        """One place's page on Google Maps, by its id, its link or its name, with everything
-        places/search gives and its first 4 photos.
+        """One place on Google Maps, by its id, its link or its name, with everything places/search
+        gives, its popular times, every attribute Google lists, its price range, the places
+        people also search for, its owner's posts, its first photos and the reviews it shows
+        first.
 
         Args:
             place: The place, however you know it: its Google place id (ChIJ..., a search's
@@ -48092,6 +49721,659 @@ class _IdealistaListingsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[IdealistaListingsSearchRecord]", records)
+
+
+class _IndeedCompaniesGetOperation:
+    """``indeed/companies/get``: One company on Indeed, by its name in Indeed's address or a link:
+    its rating and ratings by category, reviews and salaries counts, CEO and approval, size,
+    revenue band, open jobs, places, roles and their pay, questions answered.
+    """
+
+    operation = "indeed/companies/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedCompaniesGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IndeedCompaniesGetRecord]":
+        """One company on Indeed, by its name in Indeed's address or a link: its rating and ratings
+        by category, reviews and salaries counts, CEO and approval, size, revenue band, open
+        jobs, places, roles and their pay, questions answered.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site (its reviews, salaries or jobs). Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics".
+            country: The Indeed site to read the company on, by its country (ISO 3166-1
+                alpha-2), as indeed/jobs/search's `country`: its words are in that site's language,
+                its open jobs and places that country's. Left out: the site of `company`'s link
+                (uk.indeed.com: GB), else the US site.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IndeedCompaniesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/companies/get
+        """
+        run = self._client.run(
+            "indeed/companies/get",
+            _options({"company": company, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IndeedCompaniesGetRecord]", run)
+
+
+class _IndeedJobsGetOperation:
+    """``indeed/jobs/get``: One job on Indeed, by its key or a link to it: its title, company and
+    its rating, location, pay, full description, job type, schedule, benefits, remote or hybrid,
+    and when it was posted.
+    """
+
+    operation = "indeed/jobs/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        job: str,
+        country: Optional[IndeedJobsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IndeedJobsGetRecord]":
+        """One job on Indeed, by its key or a link to it: its title, company and its rating,
+        location, pay, full description, job type, schedule, benefits, remote or hybrid, and
+        when it was posted.
+
+        Args:
+            job: The job: Indeed's key for it (16 characters, 0-9 and a-f, as `id` in
+                indeed/jobs/search's records), or a link to it on any Indeed site: its page
+                (https://www.indeed.com/viewjob?jk=<key>), a search with the job open (`vjk=<key>`),
+                or a posting's address ending with its key
+                (https://www.indeed.com/job/<title>-<key>). Examples: "a1b2c3d4e5f60718",
+                "https://www.indeed.com/viewjob?jk=a1b2c3d4e5f60718".
+            country: The Indeed site to read the job on, by its country (ISO 3166-1 alpha-2), as
+                indeed/jobs/search's `country`: its labels are in that site's language and its links
+                on that site. Left out: the site of `job`'s link (uk.indeed.com: GB), else the US
+                site. A job of any country can be read on any site.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IndeedJobsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/jobs/get
+        """
+        run = self._client.run(
+            "indeed/jobs/get",
+            _options({"job": job, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IndeedJobsGetRecord]", run)
+
+
+class _IndeedJobsSearchOperation:
+    """``indeed/jobs/search``: One page of the jobs Indeed lists for a search, in any of 22
+    countries, each with its title, company and its rating, location, pay, full description, job
+    type, schedule, benefits, remote or hybrid, and when it was posted.
+    """
+
+    operation = "indeed/jobs/search"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IndeedJobsSearchOptionsCountry] = None,
+        distance_miles: Optional[int] = None,
+        posted_within_days: Optional[int] = None,
+        job_type: Optional[IndeedJobsSearchOptionsJobType] = None,
+        work_setting: Optional[IndeedJobsSearchOptionsWorkSetting] = None,
+        easy_apply: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IndeedJobsSearchRecord]":
+        """One page of the jobs Indeed lists for a search, in any of 22 countries, each with its
+        title, company and its rating, location, pay, full description, job type, schedule,
+        benefits, remote or hybrid, and when it was posted.
+
+        Args:
+            query: What you would type in Indeed's search box: a job title (data analyst,
+                registered nurse), a skill, or a company's name. Give `query`, `location`, or both.
+                Examples: "data analyst", "registered nurse", "software engineer".
+            location: Where, as Indeed's location box takes it: a city with its state ("New
+                York, NY"), a ZIP code (78701), a state (Texas), or "remote". Left out, the search
+                covers the whole country. Give `query`, `location`, or both. Examples: "New York,
+                NY", "Austin, TX", "78701".
+            country: The Indeed site to search, by its country (ISO 3166-1 alpha-2): US
+                indeed.com, GB uk.indeed.com, and <code>.indeed.com for the others (ca, au, in, ie,
+                sg, nz, za, ae, de, at, ch, fr, be, es, mx, it, nl, pl, br, jp). Each site lists its
+                own country's jobs, its pay in its currency, and writes its labels in its language
+                (fr.indeed.com: "Temps plein", "Prime panier"); amounts are numbers and
+                `work_setting` the same words whatever the language. `location` is a place in that
+                country. Default: "US".
+            distance_miles: How far around `location` to search, in miles, on every country's
+                site (Indeed's own default is 25, which around New York, NY takes in New Jersey and
+                Long Island); 0 keeps to the place itself. Ignored without a `location`. Default:
+                25.
+            posted_within_days: Only the jobs Indeed listed in the last this many days (1 for
+                the last 24 hours, 7 for the last week), by `listed_at`. Left out, any date.
+            job_type: Only the jobs Indeed tags with this job type, the same on every country's
+                site. Left out, any type.
+            work_setting: Only the jobs Indeed tags as remote, or as hybrid (part remote, part
+                on site). Left out, any setting.
+            easy_apply: true: only the jobs that take Indeed's own application (apply from
+                Indeed, without the employer's site). Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IndeedJobsSearchRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/jobs/search
+        """
+        run = self._client.run(
+            "indeed/jobs/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "country": country,
+                    "distance_miles": distance_miles,
+                    "posted_within_days": posted_within_days,
+                    "job_type": job_type,
+                    "work_setting": work_setting,
+                    "easy_apply": easy_apply,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IndeedJobsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IndeedJobsSearchOptionsCountry] = None,
+        distance_miles: Optional[int] = None,
+        posted_within_days: Optional[int] = None,
+        job_type: Optional[IndeedJobsSearchOptionsJobType] = None,
+        work_setting: Optional[IndeedJobsSearchOptionsWorkSetting] = None,
+        easy_apply: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[IndeedJobsSearchRecord]":
+        """Every page's records of ``indeed/jobs/search``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            query: What you would type in Indeed's search box: a job title (data analyst,
+                registered nurse), a skill, or a company's name. Give `query`, `location`, or both.
+                Examples: "data analyst", "registered nurse", "software engineer".
+            location: Where, as Indeed's location box takes it: a city with its state ("New
+                York, NY"), a ZIP code (78701), a state (Texas), or "remote". Left out, the search
+                covers the whole country. Give `query`, `location`, or both. Examples: "New York,
+                NY", "Austin, TX", "78701".
+            country: The Indeed site to search, by its country (ISO 3166-1 alpha-2): US
+                indeed.com, GB uk.indeed.com, and <code>.indeed.com for the others (ca, au, in, ie,
+                sg, nz, za, ae, de, at, ch, fr, be, es, mx, it, nl, pl, br, jp). Each site lists its
+                own country's jobs, its pay in its currency, and writes its labels in its language
+                (fr.indeed.com: "Temps plein", "Prime panier"); amounts are numbers and
+                `work_setting` the same words whatever the language. `location` is a place in that
+                country. Default: "US".
+            distance_miles: How far around `location` to search, in miles, on every country's
+                site (Indeed's own default is 25, which around New York, NY takes in New Jersey and
+                Long Island); 0 keeps to the place itself. Ignored without a `location`. Default:
+                25.
+            posted_within_days: Only the jobs Indeed listed in the last this many days (1 for
+                the last 24 hours, 7 for the last week), by `listed_at`. Left out, any date.
+            job_type: Only the jobs Indeed tags with this job type, the same on every country's
+                site. Left out, any type.
+            work_setting: Only the jobs Indeed tags as remote, or as hybrid (part remote, part
+                on site). Left out, any setting.
+            easy_apply: true: only the jobs that take Indeed's own application (apply from
+                Indeed, without the employer's site). Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "indeed/jobs/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "country": country,
+                    "distance_miles": distance_miles,
+                    "posted_within_days": posted_within_days,
+                    "job_type": job_type,
+                    "work_setting": work_setting,
+                    "easy_apply": easy_apply,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[IndeedJobsSearchRecord]", records)
+
+
+class _IndeedReviewsListOperation:
+    """``indeed/reviews/list``: A company's employee reviews on Indeed, 20 a page: rating and
+    ratings by category, title, text, pros and cons, job title, place, date, current or former
+    employee, the company's responses. Newest, highest or lowest first.
+    """
+
+    operation = "indeed/reviews/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedReviewsListOptionsCountry] = None,
+        sort: Optional[IndeedReviewsListOptionsSort] = None,
+        job_title: Optional[str] = None,
+        location: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IndeedReviewsListRecord]":
+        """A company's employee reviews on Indeed, 20 a page: rating and ratings by category,
+        title, text, pros and cons, job title, place, date, current or former employee, the
+        company's responses. Newest, highest or lowest first.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/reviews".
+            country: The Indeed site to read the reviews on, by its country (ISO 3166-1
+                alpha-2): its reviews are that country's, in its language (uk.indeed.com: the UK's
+                reviews). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the reviews: newest first, or by overall rating, highest or
+                lowest first. Default: "newest".
+            job_title: Only the reviews of this job title, as Indeed groups its reviewers'
+                titles (Customer Service Representative takes Customer Service Agent). The titles a
+                company's reviews are grouped under are its `review_job_titles` in
+                indeed/companies/get (1 credit): read them there rather than guess titles one call
+                at a time. For a kind of role across titles (warehouse), `query` takes the word.
+                Examples: "Customer Service Representative".
+            location: Only the reviews of this place in the site's country, as Indeed writes it:
+                New York, NY. Examples: "New York, NY".
+            query: Only the reviews that hold these words. Examples: "parking".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                company, site, sort and filters it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IndeedReviewsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/reviews/list
+        """
+        run = self._client.run(
+            "indeed/reviews/list",
+            _options(
+                {
+                    "company": company,
+                    "country": country,
+                    "sort": sort,
+                    "job_title": job_title,
+                    "location": location,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IndeedReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedReviewsListOptionsCountry] = None,
+        sort: Optional[IndeedReviewsListOptionsSort] = None,
+        job_title: Optional[str] = None,
+        location: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[IndeedReviewsListRecord]":
+        """Every page's records of ``indeed/reviews/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/reviews".
+            country: The Indeed site to read the reviews on, by its country (ISO 3166-1
+                alpha-2): its reviews are that country's, in its language (uk.indeed.com: the UK's
+                reviews). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the reviews: newest first, or by overall rating, highest or
+                lowest first. Default: "newest".
+            job_title: Only the reviews of this job title, as Indeed groups its reviewers'
+                titles (Customer Service Representative takes Customer Service Agent). The titles a
+                company's reviews are grouped under are its `review_job_titles` in
+                indeed/companies/get (1 credit): read them there rather than guess titles one call
+                at a time. For a kind of role across titles (warehouse), `query` takes the word.
+                Examples: "Customer Service Representative".
+            location: Only the reviews of this place in the site's country, as Indeed writes it:
+                New York, NY. Examples: "New York, NY".
+            query: Only the reviews that hold these words. Examples: "parking".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                company, site, sort and filters it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "indeed/reviews/list",
+            _options(
+                {
+                    "company": company,
+                    "country": country,
+                    "sort": sort,
+                    "job_title": job_title,
+                    "location": location,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[IndeedReviewsListRecord]", records)
+
+
+class _IndeedSalariesGetOperation:
+    """``indeed/salaries/get``: One job title's pay at a company on Indeed, country-wide or in a
+    city or state: average, range, how many salaries, the national average for the title and the
+    difference, when last updated, the places it has salaries in.
+    """
+
+    operation = "indeed/salaries/get"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        company: str,
+        job_title: str,
+        country: Optional[IndeedSalariesGetOptionsCountry] = None,
+        location: Optional[str] = None,
+        period: Optional[IndeedSalariesGetOptionsPeriod] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IndeedSalariesGetRecord]":
+        """One job title's pay at a company on Indeed, country-wide or in a city or state: average,
+        range, how many salaries, the national average for the title and the difference, when
+        last updated, the places it has salaries in.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/salaries/list's and indeed/jobs/search's records; any case), or a link to any
+                of its pages on an Indeed site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+            job_title: The job title, as Indeed writes it (Senior Software Engineer, or its
+                `slug` in indeed/salaries/list's records: Senior-Software-Engineer; any case), or a
+                link to its salaries page at the company (`url` in indeed/salaries/list's records),
+                a place at its end or not. Examples: "Senior Software Engineer",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries/Senior-Software-Engineer".
+            country: The Indeed site to read the pay on, by its country (ISO 3166-1 alpha-2):
+                its salaries are that country's, in its currency (uk.indeed.com: the UK's, in
+                pounds). Left out: the site of `company`'s or `job_title`'s link, else the US site.
+            location: Only the salaries of one place in the site's country: a `location` of the
+                title's `locations`, as written there (Los Angeles, CA; California). A state's
+                salaries hold its cities' (California holds Los Angeles's): ask the place named, not
+                its state as well. Left out: the whole country. Examples: "Los Angeles, CA",
+                "California".
+            period: The period to give the pay per (HOURLY: the same salaries, as pay an hour).
+                Left out: the period most of the salaries were given in (`most_common_period`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IndeedSalariesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/salaries/get
+        """
+        run = self._client.run(
+            "indeed/salaries/get",
+            _options(
+                {
+                    "company": company,
+                    "job_title": job_title,
+                    "country": country,
+                    "location": location,
+                    "period": period,
+                }
+            ),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IndeedSalariesGetRecord]", run)
+
+
+class _IndeedSalariesListOperation:
+    """``indeed/salaries/list``: All of a company's job titles with salaries on Indeed, in one
+    call, the most reported first: each title's category and salary count, and the company's
+    total. No pay here: indeed/salaries/get gives a title's.
+    """
+
+    operation = "indeed/salaries/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedSalariesListOptionsCountry] = None,
+        sort: Optional[IndeedSalariesListOptionsSort] = None,
+        category: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[IndeedSalariesListRecord]":
+        """All of a company's job titles with salaries on Indeed, in one call, the most reported
+        first: each title's category and salary count, and the company's total. No pay here:
+        indeed/salaries/get gives a title's.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+            country: The Indeed site to read the salaries on, by its country (ISO 3166-1
+                alpha-2): its salaries are that country's, its titles in its language
+                (uk.indeed.com: the UK's). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the titles: salary_count, the most salaries first (Indeed's order
+                among equal counts); indeed, Indeed's own, category by category. Default:
+                "salary_count".
+            category: Only the titles of one of Indeed's categories of jobs, as the records'
+                `category` writes it, in the site's language (any case). A category the company does
+                not have answers `invalid_input`, naming the company's own. Examples: "Software
+                Development".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IndeedSalariesListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/salaries/list
+        """
+        run = self._client.run(
+            "indeed/salaries/list",
+            _options({"company": company, "country": country, "sort": sort, "category": category}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[IndeedSalariesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedSalariesListOptionsCountry] = None,
+        sort: Optional[IndeedSalariesListOptionsSort] = None,
+        category: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[IndeedSalariesListRecord]":
+        """Every page's records of ``indeed/salaries/list``, following ``next`` until it is null or
+        a cap is hit.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+            country: The Indeed site to read the salaries on, by its country (ISO 3166-1
+                alpha-2): its salaries are that country's, its titles in its language
+                (uk.indeed.com: the UK's). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the titles: salary_count, the most salaries first (Indeed's order
+                among equal counts); indeed, Indeed's own, category by category. Default:
+                "salary_count".
+            category: Only the titles of one of Indeed's categories of jobs, as the records'
+                `category` writes it, in the site's language (any case). A category the company does
+                not have answers `invalid_input`, naming the company's own. Examples: "Software
+                Development".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "indeed/salaries/list",
+            _options({"company": company, "country": country, "sort": sort, "category": category}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[IndeedSalariesListRecord]", records)
 
 
 class _InstagramCommentsListOperation:
@@ -59795,6 +62077,61 @@ class _IdealistaSource:
         self.listings = _IdealistaListingsResource(client)
 
 
+class _IndeedCompaniesResource:
+    """``indeed/companies/...``"""
+
+    get: _IndeedCompaniesGetOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _IndeedCompaniesGetOperation(client)
+
+
+class _IndeedJobsResource:
+    """``indeed/jobs/...``"""
+
+    get: _IndeedJobsGetOperation
+    search: _IndeedJobsSearchOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _IndeedJobsGetOperation(client)
+        self.search = _IndeedJobsSearchOperation(client)
+
+
+class _IndeedReviewsResource:
+    """``indeed/reviews/...``"""
+
+    list: _IndeedReviewsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _IndeedReviewsListOperation(client)
+
+
+class _IndeedSalariesResource:
+    """``indeed/salaries/...``"""
+
+    get: _IndeedSalariesGetOperation
+    list: _IndeedSalariesListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.get = _IndeedSalariesGetOperation(client)
+        self.list = _IndeedSalariesListOperation(client)
+
+
+class _IndeedSource:
+    """The operations on ``indeed``."""
+
+    companies: _IndeedCompaniesResource
+    jobs: _IndeedJobsResource
+    reviews: _IndeedReviewsResource
+    salaries: _IndeedSalariesResource
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.companies = _IndeedCompaniesResource(client)
+        self.jobs = _IndeedJobsResource(client)
+        self.reviews = _IndeedReviewsResource(client)
+        self.salaries = _IndeedSalariesResource(client)
+
+
 class _InstagramCommentsResource:
     """``instagram/comments/...``"""
 
@@ -60708,6 +63045,7 @@ class SyncOperations:
     google_shopping: _GoogleShoppingSource
     google_trends: _GoogleTrendsSource
     idealista: _IdealistaSource
+    indeed: _IndeedSource
     instagram: _InstagramSource
     lacentrale: _LacentraleSource
     leboncoin: _LeboncoinSource
@@ -60749,6 +63087,7 @@ class SyncOperations:
         self.google_shopping = _GoogleShoppingSource(client)
         self.google_trends = _GoogleTrendsSource(client)
         self.idealista = _IdealistaSource(client)
+        self.indeed = _IndeedSource(client)
         self.instagram = _InstagramSource(client)
         self.lacentrale = _LacentraleSource(client)
         self.leboncoin = _LeboncoinSource(client)
@@ -65884,8 +68223,10 @@ class _AsyncGoogleMapsPhotosListOperation:
 
 
 class _AsyncGoogleMapsPlacesGetOperation:
-    """``google_maps/places/get``: One place's page on Google Maps, by its id, its link or its
-    name, with everything places/search gives and its first 4 photos.
+    """``google_maps/places/get``: One place on Google Maps, by its id, its link or its name, with
+    everything places/search gives, its popular times, every attribute Google lists, its price
+    range, the places people also search for, its owner's posts, its first photos and the
+    reviews it shows first.
     """
 
     operation = "google_maps/places/get"
@@ -65903,8 +68244,10 @@ class _AsyncGoogleMapsPlacesGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[GoogleMapsPlacesGetRecord]":
-        """One place's page on Google Maps, by its id, its link or its name, with everything
-        places/search gives and its first 4 photos.
+        """One place on Google Maps, by its id, its link or its name, with everything places/search
+        gives, its popular times, every attribute Google lists, its price range, the places
+        people also search for, its owner's posts, its first photos and the reviews it shows
+        first.
 
         Args:
             place: The place, however you know it: its Google place id (ChIJ..., a search's
@@ -66949,6 +69292,659 @@ class _AsyncIdealistaListingsSearchOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[IdealistaListingsSearchRecord]", records)
+
+
+class _AsyncIndeedCompaniesGetOperation:
+    """``indeed/companies/get``: One company on Indeed, by its name in Indeed's address or a link:
+    its rating and ratings by category, reviews and salaries counts, CEO and approval, size,
+    revenue band, open jobs, places, roles and their pay, questions answered.
+    """
+
+    operation = "indeed/companies/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedCompaniesGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IndeedCompaniesGetRecord]":
+        """One company on Indeed, by its name in Indeed's address or a link: its rating and ratings
+        by category, reviews and salaries counts, CEO and approval, size, revenue band, open
+        jobs, places, roles and their pay, questions answered.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site (its reviews, salaries or jobs). Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics".
+            country: The Indeed site to read the company on, by its country (ISO 3166-1
+                alpha-2), as indeed/jobs/search's `country`: its words are in that site's language,
+                its open jobs and places that country's. Left out: the site of `company`'s link
+                (uk.indeed.com: GB), else the US site.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IndeedCompaniesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/companies/get
+        """
+        run = await self._client.run(
+            "indeed/companies/get",
+            _options({"company": company, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IndeedCompaniesGetRecord]", run)
+
+
+class _AsyncIndeedJobsGetOperation:
+    """``indeed/jobs/get``: One job on Indeed, by its key or a link to it: its title, company and
+    its rating, location, pay, full description, job type, schedule, benefits, remote or hybrid,
+    and when it was posted.
+    """
+
+    operation = "indeed/jobs/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        job: str,
+        country: Optional[IndeedJobsGetOptionsCountry] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IndeedJobsGetRecord]":
+        """One job on Indeed, by its key or a link to it: its title, company and its rating,
+        location, pay, full description, job type, schedule, benefits, remote or hybrid, and
+        when it was posted.
+
+        Args:
+            job: The job: Indeed's key for it (16 characters, 0-9 and a-f, as `id` in
+                indeed/jobs/search's records), or a link to it on any Indeed site: its page
+                (https://www.indeed.com/viewjob?jk=<key>), a search with the job open (`vjk=<key>`),
+                or a posting's address ending with its key
+                (https://www.indeed.com/job/<title>-<key>). Examples: "a1b2c3d4e5f60718",
+                "https://www.indeed.com/viewjob?jk=a1b2c3d4e5f60718".
+            country: The Indeed site to read the job on, by its country (ISO 3166-1 alpha-2), as
+                indeed/jobs/search's `country`: its labels are in that site's language and its links
+                on that site. Left out: the site of `job`'s link (uk.indeed.com: GB), else the US
+                site. A job of any country can be read on any site.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IndeedJobsGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/jobs/get
+        """
+        run = await self._client.run(
+            "indeed/jobs/get",
+            _options({"job": job, "country": country}),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IndeedJobsGetRecord]", run)
+
+
+class _AsyncIndeedJobsSearchOperation:
+    """``indeed/jobs/search``: One page of the jobs Indeed lists for a search, in any of 22
+    countries, each with its title, company and its rating, location, pay, full description, job
+    type, schedule, benefits, remote or hybrid, and when it was posted.
+    """
+
+    operation = "indeed/jobs/search"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        query: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IndeedJobsSearchOptionsCountry] = None,
+        distance_miles: Optional[int] = None,
+        posted_within_days: Optional[int] = None,
+        job_type: Optional[IndeedJobsSearchOptionsJobType] = None,
+        work_setting: Optional[IndeedJobsSearchOptionsWorkSetting] = None,
+        easy_apply: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IndeedJobsSearchRecord]":
+        """One page of the jobs Indeed lists for a search, in any of 22 countries, each with its
+        title, company and its rating, location, pay, full description, job type, schedule,
+        benefits, remote or hybrid, and when it was posted.
+
+        Args:
+            query: What you would type in Indeed's search box: a job title (data analyst,
+                registered nurse), a skill, or a company's name. Give `query`, `location`, or both.
+                Examples: "data analyst", "registered nurse", "software engineer".
+            location: Where, as Indeed's location box takes it: a city with its state ("New
+                York, NY"), a ZIP code (78701), a state (Texas), or "remote". Left out, the search
+                covers the whole country. Give `query`, `location`, or both. Examples: "New York,
+                NY", "Austin, TX", "78701".
+            country: The Indeed site to search, by its country (ISO 3166-1 alpha-2): US
+                indeed.com, GB uk.indeed.com, and <code>.indeed.com for the others (ca, au, in, ie,
+                sg, nz, za, ae, de, at, ch, fr, be, es, mx, it, nl, pl, br, jp). Each site lists its
+                own country's jobs, its pay in its currency, and writes its labels in its language
+                (fr.indeed.com: "Temps plein", "Prime panier"); amounts are numbers and
+                `work_setting` the same words whatever the language. `location` is a place in that
+                country. Default: "US".
+            distance_miles: How far around `location` to search, in miles, on every country's
+                site (Indeed's own default is 25, which around New York, NY takes in New Jersey and
+                Long Island); 0 keeps to the place itself. Ignored without a `location`. Default:
+                25.
+            posted_within_days: Only the jobs Indeed listed in the last this many days (1 for
+                the last 24 hours, 7 for the last week), by `listed_at`. Left out, any date.
+            job_type: Only the jobs Indeed tags with this job type, the same on every country's
+                site. Left out, any type.
+            work_setting: Only the jobs Indeed tags as remote, or as hybrid (part remote, part
+                on site). Left out, any setting.
+            easy_apply: true: only the jobs that take Indeed's own application (apply from
+                Indeed, without the employer's site). Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IndeedJobsSearchRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/jobs/search
+        """
+        run = await self._client.run(
+            "indeed/jobs/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "country": country,
+                    "distance_miles": distance_miles,
+                    "posted_within_days": posted_within_days,
+                    "job_type": job_type,
+                    "work_setting": work_setting,
+                    "easy_apply": easy_apply,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IndeedJobsSearchRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        query: Optional[str] = None,
+        location: Optional[str] = None,
+        country: Optional[IndeedJobsSearchOptionsCountry] = None,
+        distance_miles: Optional[int] = None,
+        posted_within_days: Optional[int] = None,
+        job_type: Optional[IndeedJobsSearchOptionsJobType] = None,
+        work_setting: Optional[IndeedJobsSearchOptionsWorkSetting] = None,
+        easy_apply: Optional[bool] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[IndeedJobsSearchRecord]":
+        """Every page's records of ``indeed/jobs/search`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            query: What you would type in Indeed's search box: a job title (data analyst,
+                registered nurse), a skill, or a company's name. Give `query`, `location`, or both.
+                Examples: "data analyst", "registered nurse", "software engineer".
+            location: Where, as Indeed's location box takes it: a city with its state ("New
+                York, NY"), a ZIP code (78701), a state (Texas), or "remote". Left out, the search
+                covers the whole country. Give `query`, `location`, or both. Examples: "New York,
+                NY", "Austin, TX", "78701".
+            country: The Indeed site to search, by its country (ISO 3166-1 alpha-2): US
+                indeed.com, GB uk.indeed.com, and <code>.indeed.com for the others (ca, au, in, ie,
+                sg, nz, za, ae, de, at, ch, fr, be, es, mx, it, nl, pl, br, jp). Each site lists its
+                own country's jobs, its pay in its currency, and writes its labels in its language
+                (fr.indeed.com: "Temps plein", "Prime panier"); amounts are numbers and
+                `work_setting` the same words whatever the language. `location` is a place in that
+                country. Default: "US".
+            distance_miles: How far around `location` to search, in miles, on every country's
+                site (Indeed's own default is 25, which around New York, NY takes in New Jersey and
+                Long Island); 0 keeps to the place itself. Ignored without a `location`. Default:
+                25.
+            posted_within_days: Only the jobs Indeed listed in the last this many days (1 for
+                the last 24 hours, 7 for the last week), by `listed_at`. Left out, any date.
+            job_type: Only the jobs Indeed tags with this job type, the same on every country's
+                site. Left out, any type.
+            work_setting: Only the jobs Indeed tags as remote, or as hybrid (part remote, part
+                on site). Left out, any setting.
+            easy_apply: true: only the jobs that take Indeed's own application (apply from
+                Indeed, without the employer's site). Default: false.
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                search it was given with (otherwise `invalid_cursor`). Leave it out to start at the
+                first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "indeed/jobs/search",
+            _options(
+                {
+                    "query": query,
+                    "location": location,
+                    "country": country,
+                    "distance_miles": distance_miles,
+                    "posted_within_days": posted_within_days,
+                    "job_type": job_type,
+                    "work_setting": work_setting,
+                    "easy_apply": easy_apply,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[IndeedJobsSearchRecord]", records)
+
+
+class _AsyncIndeedReviewsListOperation:
+    """``indeed/reviews/list``: A company's employee reviews on Indeed, 20 a page: rating and
+    ratings by category, title, text, pros and cons, job title, place, date, current or former
+    employee, the company's responses. Newest, highest or lowest first.
+    """
+
+    operation = "indeed/reviews/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedReviewsListOptionsCountry] = None,
+        sort: Optional[IndeedReviewsListOptionsSort] = None,
+        job_title: Optional[str] = None,
+        location: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IndeedReviewsListRecord]":
+        """A company's employee reviews on Indeed, 20 a page: rating and ratings by category,
+        title, text, pros and cons, job title, place, date, current or former employee, the
+        company's responses. Newest, highest or lowest first.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/reviews".
+            country: The Indeed site to read the reviews on, by its country (ISO 3166-1
+                alpha-2): its reviews are that country's, in its language (uk.indeed.com: the UK's
+                reviews). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the reviews: newest first, or by overall rating, highest or
+                lowest first. Default: "newest".
+            job_title: Only the reviews of this job title, as Indeed groups its reviewers'
+                titles (Customer Service Representative takes Customer Service Agent). The titles a
+                company's reviews are grouped under are its `review_job_titles` in
+                indeed/companies/get (1 credit): read them there rather than guess titles one call
+                at a time. For a kind of role across titles (warehouse), `query` takes the word.
+                Examples: "Customer Service Representative".
+            location: Only the reviews of this place in the site's country, as Indeed writes it:
+                New York, NY. Examples: "New York, NY".
+            query: Only the reviews that hold these words. Examples: "parking".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                company, site, sort and filters it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IndeedReviewsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/reviews/list
+        """
+        run = await self._client.run(
+            "indeed/reviews/list",
+            _options(
+                {
+                    "company": company,
+                    "country": country,
+                    "sort": sort,
+                    "job_title": job_title,
+                    "location": location,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IndeedReviewsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedReviewsListOptionsCountry] = None,
+        sort: Optional[IndeedReviewsListOptionsSort] = None,
+        job_title: Optional[str] = None,
+        location: Optional[str] = None,
+        query: Optional[str] = None,
+        cursor: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[IndeedReviewsListRecord]":
+        """Every page's records of ``indeed/reviews/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/reviews".
+            country: The Indeed site to read the reviews on, by its country (ISO 3166-1
+                alpha-2): its reviews are that country's, in its language (uk.indeed.com: the UK's
+                reviews). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the reviews: newest first, or by overall rating, highest or
+                lowest first. Default: "newest".
+            job_title: Only the reviews of this job title, as Indeed groups its reviewers'
+                titles (Customer Service Representative takes Customer Service Agent). The titles a
+                company's reviews are grouped under are its `review_job_titles` in
+                indeed/companies/get (1 credit): read them there rather than guess titles one call
+                at a time. For a kind of role across titles (warehouse), `query` takes the word.
+                Examples: "Customer Service Representative".
+            location: Only the reviews of this place in the site's country, as Indeed writes it:
+                New York, NY. Examples: "New York, NY".
+            query: Only the reviews that hold these words. Examples: "parking".
+            cursor: Where to go on, from `next` in an answer, as it is: opaque, and only for the
+                company, site, sort and filters it was given with (otherwise `invalid_cursor`).
+                Leave it out to start at the first page.
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "indeed/reviews/list",
+            _options(
+                {
+                    "company": company,
+                    "country": country,
+                    "sort": sort,
+                    "job_title": job_title,
+                    "location": location,
+                    "query": query,
+                    "cursor": cursor,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[IndeedReviewsListRecord]", records)
+
+
+class _AsyncIndeedSalariesGetOperation:
+    """``indeed/salaries/get``: One job title's pay at a company on Indeed, country-wide or in a
+    city or state: average, range, how many salaries, the national average for the title and the
+    difference, when last updated, the places it has salaries in.
+    """
+
+    operation = "indeed/salaries/get"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        company: str,
+        job_title: str,
+        country: Optional[IndeedSalariesGetOptionsCountry] = None,
+        location: Optional[str] = None,
+        period: Optional[IndeedSalariesGetOptionsPeriod] = None,
+        fields: _Fields = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IndeedSalariesGetRecord]":
+        """One job title's pay at a company on Indeed, country-wide or in a city or state: average,
+        range, how many salaries, the national average for the title and the difference, when
+        last updated, the places it has salaries in.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/salaries/list's and indeed/jobs/search's records; any case), or a link to any
+                of its pages on an Indeed site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+            job_title: The job title, as Indeed writes it (Senior Software Engineer, or its
+                `slug` in indeed/salaries/list's records: Senior-Software-Engineer; any case), or a
+                link to its salaries page at the company (`url` in indeed/salaries/list's records),
+                a place at its end or not. Examples: "Senior Software Engineer",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries/Senior-Software-Engineer".
+            country: The Indeed site to read the pay on, by its country (ISO 3166-1 alpha-2):
+                its salaries are that country's, in its currency (uk.indeed.com: the UK's, in
+                pounds). Left out: the site of `company`'s or `job_title`'s link, else the US site.
+            location: Only the salaries of one place in the site's country: a `location` of the
+                title's `locations`, as written there (Los Angeles, CA; California). A state's
+                salaries hold its cities' (California holds Los Angeles's): ask the place named, not
+                its state as well. Left out: the whole country. Examples: "Los Angeles, CA",
+                "California".
+            period: The period to give the pay per (HOURLY: the same salaries, as pay an hour).
+                Left out: the period most of the salaries were given in (`most_common_period`).
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its record (``IndeedSalariesGetRecord``) in ``results``.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/salaries/get
+        """
+        run = await self._client.run(
+            "indeed/salaries/get",
+            _options(
+                {
+                    "company": company,
+                    "job_title": job_title,
+                    "country": country,
+                    "location": location,
+                    "period": period,
+                }
+            ),
+            fields=fields,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IndeedSalariesGetRecord]", run)
+
+
+class _AsyncIndeedSalariesListOperation:
+    """``indeed/salaries/list``: All of a company's job titles with salaries on Indeed, in one
+    call, the most reported first: each title's category and salary count, and the company's
+    total. No pay here: indeed/salaries/get gives a title's.
+    """
+
+    operation = "indeed/salaries/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedSalariesListOptionsCountry] = None,
+        sort: Optional[IndeedSalariesListOptionsSort] = None,
+        category: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[IndeedSalariesListRecord]":
+        """All of a company's job titles with salaries on Indeed, in one call, the most reported
+        first: each title's category and salary count, and the company's total. No pay here:
+        indeed/salaries/get gives a title's.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+            country: The Indeed site to read the salaries on, by its country (ISO 3166-1
+                alpha-2): its salaries are that country's, its titles in its language
+                (uk.indeed.com: the UK's). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the titles: salary_count, the most salaries first (Indeed's order
+                among equal counts); indeed, Indeed's own, category by category. Default:
+                "salary_count".
+            category: Only the titles of one of Indeed's categories of jobs, as the records'
+                `category` writes it, in the site's language (any case). A category the company does
+                not have answers `invalid_input`, naming the company's own. Examples: "Software
+                Development".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``IndeedSalariesListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/indeed/salaries/list
+        """
+        run = await self._client.run(
+            "indeed/salaries/list",
+            _options({"company": company, "country": country, "sort": sort, "category": category}),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[IndeedSalariesListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        company: str,
+        country: Optional[IndeedSalariesListOptionsCountry] = None,
+        sort: Optional[IndeedSalariesListOptionsSort] = None,
+        category: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[IndeedSalariesListRecord]":
+        """Every page's records of ``indeed/salaries/list`` (``async for``), following ``next``
+        until it is null or a cap is hit.
+
+        Args:
+            company: The company: the last part of its page's address on Indeed (Acme-Analytics
+                in https://www.indeed.com/cmp/Acme-Analytics, as `company.slug` in
+                indeed/jobs/search's records; any case), or a link to any of its pages on an Indeed
+                site. Examples: "Acme-Analytics",
+                "https://www.indeed.com/cmp/Acme-Analytics/salaries".
+            country: The Indeed site to read the salaries on, by its country (ISO 3166-1
+                alpha-2): its salaries are that country's, its titles in its language
+                (uk.indeed.com: the UK's). Left out: the site of `company`'s link, else the US site.
+            sort: The order of the titles: salary_count, the most salaries first (Indeed's order
+                among equal counts); indeed, Indeed's own, category by category. Default:
+                "salary_count".
+            category: Only the titles of one of Indeed's categories of jobs, as the records'
+                `category` writes it, in the site's language (any case). A category the company does
+                not have answers `invalid_input`, naming the company's own. Examples: "Software
+                Development".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "indeed/salaries/list",
+            _options({"company": company, "country": country, "sort": sort, "category": category}),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[IndeedSalariesListRecord]", records)
 
 
 class _AsyncInstagramCommentsListOperation:
@@ -78652,6 +81648,61 @@ class _AsyncIdealistaSource:
         self.listings = _AsyncIdealistaListingsResource(client)
 
 
+class _AsyncIndeedCompaniesResource:
+    """``indeed/companies/...``"""
+
+    get: _AsyncIndeedCompaniesGetOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncIndeedCompaniesGetOperation(client)
+
+
+class _AsyncIndeedJobsResource:
+    """``indeed/jobs/...``"""
+
+    get: _AsyncIndeedJobsGetOperation
+    search: _AsyncIndeedJobsSearchOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncIndeedJobsGetOperation(client)
+        self.search = _AsyncIndeedJobsSearchOperation(client)
+
+
+class _AsyncIndeedReviewsResource:
+    """``indeed/reviews/...``"""
+
+    list: _AsyncIndeedReviewsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncIndeedReviewsListOperation(client)
+
+
+class _AsyncIndeedSalariesResource:
+    """``indeed/salaries/...``"""
+
+    get: _AsyncIndeedSalariesGetOperation
+    list: _AsyncIndeedSalariesListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.get = _AsyncIndeedSalariesGetOperation(client)
+        self.list = _AsyncIndeedSalariesListOperation(client)
+
+
+class _AsyncIndeedSource:
+    """The operations on ``indeed``."""
+
+    companies: _AsyncIndeedCompaniesResource
+    jobs: _AsyncIndeedJobsResource
+    reviews: _AsyncIndeedReviewsResource
+    salaries: _AsyncIndeedSalariesResource
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.companies = _AsyncIndeedCompaniesResource(client)
+        self.jobs = _AsyncIndeedJobsResource(client)
+        self.reviews = _AsyncIndeedReviewsResource(client)
+        self.salaries = _AsyncIndeedSalariesResource(client)
+
+
 class _AsyncInstagramCommentsResource:
     """``instagram/comments/...``"""
 
@@ -79565,6 +82616,7 @@ class AsyncOperations:
     google_shopping: _AsyncGoogleShoppingSource
     google_trends: _AsyncGoogleTrendsSource
     idealista: _AsyncIdealistaSource
+    indeed: _AsyncIndeedSource
     instagram: _AsyncInstagramSource
     lacentrale: _AsyncLacentraleSource
     leboncoin: _AsyncLeboncoinSource
@@ -79606,6 +82658,7 @@ class AsyncOperations:
         self.google_shopping = _AsyncGoogleShoppingSource(client)
         self.google_trends = _AsyncGoogleTrendsSource(client)
         self.idealista = _AsyncIdealistaSource(client)
+        self.indeed = _AsyncIndeedSource(client)
         self.instagram = _AsyncInstagramSource(client)
         self.lacentrale = _AsyncLacentraleSource(client)
         self.leboncoin = _AsyncLeboncoinSource(client)
