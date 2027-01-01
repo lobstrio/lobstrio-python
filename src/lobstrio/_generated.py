@@ -249,6 +249,8 @@ __all__ = [
     "BookingHotelsGetRecordCalendarDaysItem",
     "BookingHotelsGetRecordChildren",
     "BookingHotelsGetRecordChildrenRulesItem",
+    "BookingHotelsGetRecordDamageDeposit",
+    "BookingHotelsGetRecordDamageDepositInHotelCurrency",
     "BookingHotelsGetRecordExternalRating",
     "BookingHotelsGetRecordFacilitiesItem",
     "BookingHotelsGetRecordFacilitiesItemPrice",
@@ -257,8 +259,15 @@ __all__ = [
     "BookingHotelsGetRecordFacilityGroupsItem",
     "BookingHotelsGetRecordFaqItem",
     "BookingHotelsGetRecordHighlightedFacilitiesItem",
+    "BookingHotelsGetRecordHouseRules",
+    "BookingHotelsGetRecordHouseRulesCardsItem",
+    "BookingHotelsGetRecordHouseRulesCheckIn",
+    "BookingHotelsGetRecordHouseRulesCheckOut",
+    "BookingHotelsGetRecordHouseRulesPets",
     "BookingHotelsGetRecordLocation",
     "BookingHotelsGetRecordLocationBeach",
+    "BookingHotelsGetRecordMealsItem",
+    "BookingHotelsGetRecordMealsItemRating",
     "BookingHotelsGetRecordOffer",
     "BookingHotelsGetRecordOfferChildrenStayFree",
     "BookingHotelsGetRecordOfferMealPlan",
@@ -266,6 +275,7 @@ __all__ = [
     "BookingHotelsGetRecordOfferUnitsItemArea",
     "BookingHotelsGetRecordOfferUnitsItemBedsItem",
     "BookingHotelsGetRecordOfferUnitsItemRoomsItem",
+    "BookingHotelsGetRecordPhotosItem",
     "BookingHotelsGetRecordPrice",
     "BookingHotelsGetRecordPriceDealsItem",
     "BookingHotelsGetRecordPriceDiscountsItem",
@@ -274,6 +284,7 @@ __all__ = [
     "BookingHotelsGetRecordPriceInHotelCurrency",
     "BookingHotelsGetRecordRating",
     "BookingHotelsGetRecordRatingHighlight",
+    "BookingHotelsGetRecordRestaurantsItem",
     "BookingHotelsGetRecordReviewScoresItem",
     "BookingHotelsGetRecordReviewSummary",
     "BookingHotelsGetRecordRoomsItem",
@@ -332,6 +343,34 @@ __all__ = [
     "BookingReviewsListRecordStayRoom",
     "BookingReviewsListRecordText",
     "BookingReviewsListRecordTraveler",
+    "BookingRoomsListOptions",
+    "BookingRoomsListRecord",
+    "BookingRoomsListRecordBundle",
+    "BookingRoomsListRecordBundleBenefitsItem",
+    "BookingRoomsListRecordCancellation",
+    "BookingRoomsListRecordCancellationStagesItem",
+    "BookingRoomsListRecordChildrenSleep",
+    "BookingRoomsListRecordChildrenStayFree",
+    "BookingRoomsListRecordMealPlan",
+    "BookingRoomsListRecordMealPlanItemsItem",
+    "BookingRoomsListRecordOccupancy",
+    "BookingRoomsListRecordPoliciesItem",
+    "BookingRoomsListRecordPrepayment",
+    "BookingRoomsListRecordPrepaymentStagesItem",
+    "BookingRoomsListRecordPrice",
+    "BookingRoomsListRecordPriceExcludedCharges",
+    "BookingRoomsListRecordPriceExcludedChargesItemsItem",
+    "BookingRoomsListRecordPriceInHotelCurrency",
+    "BookingRoomsListRecordRecommended",
+    "BookingRoomsListRecordRecommendedRoomsItem",
+    "BookingRoomsListRecordRoom",
+    "BookingRoomsListRecordRoomBedsItemItem",
+    "BookingRoomsListRecordRoomChildren",
+    "BookingRoomsListRecordRoomChildrenAgeIntervalsItem",
+    "BookingRoomsListRecordRoomChildrenAgeIntervalsItemBedsItem",
+    "BookingRoomsListRecordRoomFacilitiesItem",
+    "BookingRoomsListRecordRoomHighlightsItem",
+    "BookingRoomsListRecordRoomPhotosItem",
     "ConnectAccountParams",
     "DeletedAccount",
     "EbayListingsGetOptions",
@@ -758,6 +797,8 @@ __all__ = [
     "GoogleMapsPlacesGetRecordReviewsItem",
     "GoogleMapsPlacesGetRecordReviewsItemAuthor",
     "GoogleMapsPlacesGetRecordReviewsItemOwnerReply",
+    "GoogleMapsPlacesGetRecordReviewsItemVideosItem",
+    "GoogleMapsPlacesGetRecordReviewsItemVideosItemFilesItem",
     "GoogleMapsPlacesGetRecordServicesItem",
     "GoogleMapsPlacesGetRecordThingsToDoItem",
     "GoogleMapsPlacesGetRecordThingsToDoItemPrice",
@@ -2412,7 +2453,7 @@ __all__ = [
     "OPERATIONS",
 ]
 
-#: Every operation this module knows (148), as ``source/resource/verb``.
+#: Every operation this module knows (149), as ``source/resource/verb``.
 OPERATIONS: Tuple[str, ...] = (
     "airbnb/homes/get",
     "airbnb/homes/search",
@@ -2426,6 +2467,7 @@ OPERATIONS: Tuple[str, ...] = (
     "booking/hotels/get",
     "booking/hotels/search",
     "booking/reviews/list",
+    "booking/rooms/list",
     "ebay/listings/get",
     "ebay/listings/search",
     "ebay/reviews/list",
@@ -6981,6 +7023,10 @@ class BookingHotelsGetRecordRoomsItem(TypedDict, total=False):
     description: Optional[str]
     type_id: Optional[int]
     """Booking's id for the kind of room."""
+    type_name: Optional[str]
+    """Booking's name for the kind of room, in the language asked: Double, Quad, Suite, Vacation
+    Home (its own rooms only).
+    """
     size_m2: Optional[float]
     bigger_than_average: bool
     """Bigger than the average room of its city, Booking says."""
@@ -7022,6 +7068,93 @@ class BookingHotelsGetRecordChildren(TypedDict, total=False):
     existing_beds_allowed: bool
     """Children may sleep in the beds already there."""
     rules: List[BookingHotelsGetRecordChildrenRulesItem]
+
+
+_BookingHotelsGetRecordHouseRulesCheckInOptional = TypedDict(
+    "_BookingHotelsGetRecordHouseRulesCheckInOptional",
+    {
+        "from": Optional[str],  # As the page writes it: 4:00 PM, 16:00.
+        "until": Optional[str],
+    },
+    total=False,
+)
+
+
+class BookingHotelsGetRecordHouseRulesCheckIn(_BookingHotelsGetRecordHouseRulesCheckInOptional):
+    pass
+
+
+_BookingHotelsGetRecordHouseRulesCheckOutOptional = TypedDict(
+    "_BookingHotelsGetRecordHouseRulesCheckOutOptional",
+    {
+        "from": Optional[str],
+        "until": Optional[str],  # As the page writes it: 11:00 AM, 12:00.
+    },
+    total=False,
+)
+
+
+class BookingHotelsGetRecordHouseRulesCheckOut(_BookingHotelsGetRecordHouseRulesCheckOutOptional):
+    pass
+
+
+class BookingHotelsGetRecordHouseRulesCardsItem(TypedDict, total=False):
+    id: Optional[int]
+    name: Optional[str]
+    """Visa, Mastercard, American Express..."""
+
+
+class BookingHotelsGetRecordHouseRulesPets(TypedDict, total=False):
+    allowed: Optional[str]
+    """YES, NO, ON_REQUEST..."""
+    charge: Optional[str]
+    """CHARGES_MAY_APPLY, FREE, NOT_APPLICABLE..."""
+
+
+class BookingHotelsGetRecordHouseRules(TypedDict, total=False):
+    """Its house rules, in the language asked."""
+
+    check_in: BookingHotelsGetRecordHouseRulesCheckIn
+    check_out: BookingHotelsGetRecordHouseRulesCheckOut
+    min_age: Optional[int]
+    """The youngest age to check in, when there is one: 21."""
+    age: Optional[str]
+    """The minimum age for check-in is 21."""
+    id_and_card: Optional[str]
+    """Guests are required to show a photo ID and credit card at check-in."""
+    arrival_time: Optional[str]
+    """You need to let the property know what time you'll be arriving in advance."""
+    group_limit: Optional[int]
+    """The most rooms booked before other policies may apply: 9."""
+    groups: Optional[str]
+    """When booking more than 9 rooms, different policies and additional fees may apply."""
+    parties: Optional[str]
+    """Parties/events are not allowed."""
+    smoking: Optional[str]
+    """Smoking is not allowed."""
+    cards: List[BookingHotelsGetRecordHouseRulesCardsItem]
+    """The cards it accepts, as the page lists them (Cash only among them, for some)."""
+    cash: Optional[bool]
+    """It takes cash; null when Booking does not say."""
+    pets: Optional[BookingHotelsGetRecordHouseRulesPets]
+
+
+class BookingHotelsGetRecordDamageDepositInHotelCurrency(TypedDict, total=False):
+    amount: Optional[float]
+    currency: Optional[str]
+
+
+class BookingHotelsGetRecordDamageDeposit(TypedDict, total=False):
+    """The damage deposit it asks, when it asks one."""
+
+    type: Optional[str]
+    """DAMAGE_DEPOSIT..."""
+    amount: Optional[float]
+    """In the currency asked: 50.0."""
+    currency: Optional[str]
+    in_hotel_currency: Optional[BookingHotelsGetRecordDamageDepositInHotelCurrency]
+    text: Optional[str]
+    """A damage deposit of $50 is required on arrival..."""
 
 
 class BookingHotelsGetRecordFacilitiesItemPrice(TypedDict, total=False):
@@ -7084,6 +7217,74 @@ class BookingHotelsGetRecordHighlightedFacilitiesItem(TypedDict, total=False):
     name: Optional[str]
     level: Optional[str]
     """property or room."""
+
+
+class BookingHotelsGetRecordRestaurantsItem(TypedDict, total=False):
+    id: Optional[str]
+    name: Optional[str]
+    """Mosaic Restaurant & Bar."""
+    meals: List[str]
+    """Breakfast, Lunch, Dinner, Cocktail hour..."""
+    cuisines: List[str]
+    """American, Mexican, Seafood..."""
+    dietary: List[str]
+    """Vegetarian, Vegan, Gluten-free..."""
+    ambiances: List[str]
+    """Family-friendly, Modern..."""
+    a_la_carte: bool
+    buffet: bool
+
+
+class BookingHotelsGetRecordMealsItemRating(TypedDict, total=False):
+    """Its guests' score for the meal, when they gave one."""
+
+    value: Optional[float]
+    """From 1 to 10."""
+    scale: Literal[10]
+    count: Optional[int]
+    """The reviews it is from."""
+
+
+class BookingHotelsGetRecordMealsItem(TypedDict, total=False):
+    type: Optional[str]
+    """BREAKFAST, LUNCH, DINNER, COCKTAIL_HOUR..."""
+    price_text: Optional[str]
+    """As the page writes it: $24.95, € 20."""
+    cuisines: List[str]
+    """Continental, American..."""
+    dietary: List[str]
+    """Vegetarian, Vegan, Gluten-free..."""
+    styles: List[str]
+    """Buffet, A la carte..."""
+    menu: List[str]
+    """Bread, Pastries, Eggs..."""
+    drinks: List[str]
+    """Coffee, Tea, Fruit juice..."""
+    opens: Optional[str]
+    """HH:MM"""
+    closes: Optional[str]
+    """HH:MM"""
+    rating: Optional[BookingHotelsGetRecordMealsItemRating]
+    """Its guests' score for the meal, when they gave one."""
+    photo_url: Optional[str]
+
+
+class BookingHotelsGetRecordPhotosItem(TypedDict, total=False):
+    id: Optional[str]
+    url: Optional[str]
+    alt: Optional[str]
+    """Booking's caption of it: a resort pool with chairs and palm trees..."""
+    width: Optional[int]
+    """Of the original, in pixels."""
+    height: Optional[int]
+    panorama: bool
+    """A 360-degree photo."""
+    room_id: Optional[str]
+    """The room it shows, among `rooms`; null for the gallery."""
+    new: bool
+    """Booking marks it new."""
+    recent: bool
+    """Booking marks it recent."""
 
 
 class BookingHotelsGetRecordFaqItem(TypedDict, total=False):
@@ -7182,7 +7383,11 @@ class BookingHotelsGetRecord(TypedDict):
     review_summary: Optional[BookingHotelsGetRecordReviewSummary]
     """Booking's summary of its guests' reviews, when it shows one."""
     description: Optional[str]
-    """Its description, when the search shows one."""
+    """Its description, whole, as its page shows it: in the language of `locale`, or, where Booking
+    has none in it, in the language Booking has it in (often British English). Plain text, its
+    paragraphs as Booking writes them, most often a blank line between two ("\\n\\n"), sometimes
+    one line break. Null for a stay Booking has no description for.
+    """
     location: Optional[BookingHotelsGetRecordLocation]
     """Where it is, from the search's card of it: none when the search does not give the hotel's
     card.
@@ -7225,6 +7430,20 @@ class BookingHotelsGetRecord(TypedDict):
     """The floor from which Booking calls a room high."""
     smoking_area: bool
     """It has a designated smoking area."""
+    private_bathroom_in_all_rooms: bool
+    """Every room has its own bathroom."""
+    house_rules: Optional[BookingHotelsGetRecordHouseRules]
+    """Its house rules, in the language asked."""
+    damage_deposit: Optional[BookingHotelsGetRecordDamageDeposit]
+    """The damage deposit it asks, when it asks one."""
+    hotel_currency: Optional[str]
+    """The hotel's own currency, by its code: USD, EUR."""
+    chain_ids: List[int]
+    """Booking's ids for its chain (33 for a DoubleTree by Hilton)."""
+    travel_proud: bool
+    """In Booking's Travel Proud programme (LGBTQ+ friendly stays)."""
+    legal_entity_id: Optional[str]
+    """Booking's id for who runs it, a business or a person, from its legal information: 1374."""
     facilities: List[BookingHotelsGetRecordFacilitiesItem]
     """Its facilities, as the page lists them."""
     facility_groups: List[BookingHotelsGetRecordFacilityGroupsItem]
@@ -7232,6 +7451,16 @@ class BookingHotelsGetRecord(TypedDict):
     """The facilities the page puts forward for the trip."""
     languages: List[str]
     """The languages its staff speaks, by code."""
+    restaurants: List[BookingHotelsGetRecordRestaurantsItem]
+    """Its restaurants, as the page describes them."""
+    meals: List[BookingHotelsGetRecordMealsItem]
+    """The meals it serves: breakfast with its price, food, hours and guests' score; the others by
+    their kind alone.
+    """
+    photos: List[BookingHotelsGetRecordPhotosItem]
+    """Its photos: the page's gallery in its order, its 360-degree photos, then each room's photos
+    with the room's id; each at the largest size Booking gives.
+    """
     faq: List[BookingHotelsGetRecordFaqItem]
     surroundings: List[BookingHotelsGetRecordSurroundingsItem]
     """The places around it, as the page lists them, with the shortest way there."""
@@ -7883,6 +8112,458 @@ class BookingReviewsListRecord(TypedDict):
     """The guest's photos."""
     source_url: str
     """The hotel's page on Booking.com, where a person opens its reviews."""
+    observed_at: str
+    """When it was read, UTC."""
+
+
+# -- booking/rooms/list
+
+
+class _BookingRoomsListOptionsRequired(TypedDict):
+    hotel: str
+    """The hotel: its page's address on Booking.com, as the browser shows it
+    (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of Booking's
+    sites and languages; its country and page name written short
+    (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`; or its id on
+    Booking.com (29873), booking/hotels/search's `id`. Examples:
+    "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+    """
+    check_in: str
+    """The first night, YYYY-MM-DD: from today to 500 days ahead, as Booking.com takes a stay. A
+    hotel lists its rates some months ahead; further, no offer yet. Examples: "2027-02-12".
+    """
+    check_out: str
+    """The day the guests leave, YYYY-MM-DD, after `check_in`. Examples: "2027-02-14"."""
+
+
+class BookingRoomsListOptions(_BookingRoomsListOptionsRequired, total=False):
+    """The options of ``booking/rooms/list``."""
+
+    adults: int
+    """The adults. Default: 2."""
+    children: List[int]
+    """The children's ages, one for each child ([4, 9]). Default: []."""
+    rooms: int
+    """The rooms, at most one for each adult. Default: 1."""
+    currency: str
+    """The currency of the prices, by its code (USD, EUR, GBP...). Default: "USD"."""
+    locale: str
+    """The language of Booking's words in the answer (rooms, policies, meal plans), as Booking.com
+    writes its languages: en-us, en-gb, fr, de, es... Default: "en-us". Examples: "en-us".
+    """
+
+
+class BookingRoomsListRecordRoomBedsItemItem(TypedDict):
+    type_id: Optional[int]
+    """Booking's id for the kind of bed."""
+    name: Optional[str]
+    """King bed(s), Queen bed(s)..."""
+    count: Optional[int]
+    text: Optional[str]
+    """1 king bed."""
+    width: Optional[str]
+    """181–210 cm wide."""
+    width_imperial: Optional[str]
+    """71–82 inches wide."""
+
+
+class BookingRoomsListRecordRoomHighlightsItem(TypedDict):
+    id: Optional[int]
+    """Booking's id for the facility, when it is one."""
+    name: Optional[str]
+    """Free WiFi, Air conditioning, City view..."""
+    icon: Optional[str]
+    """The app's icon for it."""
+
+
+class BookingRoomsListRecordRoomFacilitiesItem(TypedDict):
+    id: Optional[int]
+    """Booking's id for the facility, the same as on the hotel's page."""
+    name: Optional[str]
+    type_id: Optional[int]
+    """Booking's id for the facility's kind."""
+    group_id: Optional[int]
+    group: Optional[str]
+    """The group the app lists it in: Media & Technology, Bathroom..."""
+
+
+class BookingRoomsListRecordRoomPhotosItem(TypedDict):
+    id: Optional[str]
+    url: Optional[str]
+    """The photo, 500 pixels at most on its longer side."""
+    ratio: Optional[float]
+    """Its width over its height."""
+    updated_at: Optional[str]
+    """When the hotel last changed it, as Booking gives it (no offset)."""
+
+
+class BookingRoomsListRecordRoomChildrenAgeIntervalsItemBedsItem(TypedDict):
+    type: str
+    """crib, extra_bed, existing_bed..."""
+    price: Optional[float]
+    price_type: Optional[str]
+    """free, fixed..."""
+    price_mode: Optional[str]
+    """per_night, per_stay..."""
+    guaranteed: bool
+
+
+class BookingRoomsListRecordRoomChildrenAgeIntervalsItem(TypedDict):
+    min_age: Optional[int]
+    max_age: Optional[int]
+    beds: List[BookingRoomsListRecordRoomChildrenAgeIntervalsItemBedsItem]
+
+
+class BookingRoomsListRecordRoomChildren(TypedDict):
+    allowed: bool
+    """Children may stay."""
+    texts: List[str]
+    """The policy, as the app writes it: Children of all ages are welcome."""
+    cribs_and_extra_beds: List[str]
+    age_intervals: List[BookingRoomsListRecordRoomChildrenAgeIntervalsItem]
+    """The children's ages Booking prices a bed for, each with its beds and their price."""
+
+
+class BookingRoomsListRecordRoom(TypedDict):
+    id: Optional[str]
+    """Booking.com's id for the room, the same as booking/hotels/get's `rooms.id`."""
+    name: Optional[str]
+    """King Room with Sofa Bed and Pool View."""
+    type_id: Optional[int]
+    """Booking's id for the kind of room."""
+    description: Optional[str]
+    size_m2: Optional[float]
+    """Its area in square meters."""
+    size_ft2: Optional[float]
+    """Its area in square feet."""
+    beds: List[List[BookingRoomsListRecordRoomBedsItemItem]]
+    """The ways its beds come, one list of beds each (1 king bed and 1 sofa bed; or 2 queen beds)."""
+    bathrooms: Optional[int]
+    """Its bathrooms, when Booking counts them (homes); null for a hotel room."""
+    private_bathroom: bool
+    """Booking puts forward its private bathroom."""
+    smoking: bool
+    """Smoking is allowed in it."""
+    dormitory: bool
+    """A bed in a shared dormitory."""
+    badge: Optional[str]
+    """What sets it apart, when the app says it: Largest suite at this property."""
+    only_left: Optional[str]
+    """The app's scarcity line for the room, when it shows one: We have 6 left."""
+    highlights: List[BookingRoomsListRecordRoomHighlightsItem]
+    """What the room's card puts forward."""
+    facilities: List[BookingRoomsListRecordRoomFacilitiesItem]
+    photos: List[BookingRoomsListRecordRoomPhotosItem]
+    summary: Optional[str]
+    """Booking's one-line summary of the room, its words in <b>, when it writes one."""
+    layout: List[str]
+    """Its rooms, when the app counts them (homes): 1 bedroom."""
+    children: Optional[BookingRoomsListRecordRoomChildren]
+
+
+class BookingRoomsListRecordOccupancy(TypedDict):
+    max: Optional[int]
+    """The most guests the offer takes."""
+    adults: Optional[int]
+    """The adults it is priced for."""
+    children: Optional[int]
+    """The children it is priced for."""
+    children_ages: List[int]
+    fits: bool
+    """It takes every guest asked in one unit."""
+    max_children_free: Optional[int]
+    """The children who may stay free in the existing beds."""
+    max_children_free_age: Optional[int]
+    """Up to which age."""
+    extra_beds: Optional[int]
+    """The extra beds that can be added, when there are some."""
+    cribs: Optional[int]
+    """The cribs that can be added, when there are some."""
+
+
+class BookingRoomsListRecordPriceExcludedChargesItemsItem(TypedDict):
+    name: Optional[str]
+    """Tax, City tax, VAT..."""
+    kind: Optional[str]
+    included: bool
+    amount: Optional[float]
+    percentage: Optional[float]
+    """Its rate, when it is a percentage of the price."""
+    text: Optional[str]
+    """12.7 % Tax."""
+
+
+class BookingRoomsListRecordPriceExcludedCharges(TypedDict):
+    amount: Optional[float]
+    """Their total for the stay."""
+    items: List[BookingRoomsListRecordPriceExcludedChargesItemsItem]
+
+
+class BookingRoomsListRecordPriceInHotelCurrency(TypedDict):
+    """The same price in the hotel's own currency (a Paris hotel's euros for a stay asked in
+    dollars).
+    """
+
+    amount: float
+    currency: Optional[str]
+    text: Optional[str]
+    with_charges: Optional[float]
+
+
+class BookingRoomsListRecordPrice(TypedDict):
+    """The price of the whole stay for the guests the offer is for, as the app shows it."""
+
+    amount: float
+    """The stay, before the taxes and fees it leaves out."""
+    currency: Optional[str]
+    text: Optional[str]
+    """As Booking writes it: $471.76."""
+    per_night: Optional[float]
+    """The average per night."""
+    with_charges: Optional[float]
+    """The stay with the taxes and fees left out of `amount`."""
+    charges: Optional[str]
+    """What the price leaves out, as the app says it: Excluded: Tax $60."""
+    excluded_charges: Optional[BookingRoomsListRecordPriceExcludedCharges]
+    included_charges: Optional[float]
+    """The taxes and fees the price includes, when it does."""
+    in_hotel_currency: Optional[BookingRoomsListRecordPriceInHotelCurrency]
+    """The same price in the hotel's own currency (a Paris hotel's euros for a stay asked in
+    dollars).
+    """
+    genius_discount_percentage: Optional[int]
+    """Booking's Genius discount on the offer, when it has one."""
+    deals: List[str]
+    """The deals it is part of: flash, last_minute, smart."""
+
+
+class BookingRoomsListRecordMealPlanItemsItem(TypedDict):
+    title: Optional[str]
+    """Breakfast available (Continental)."""
+    price: Optional[float]
+    """Its price per person per night, when it is paid apart."""
+    currency: Optional[str]
+
+
+class BookingRoomsListRecordMealPlan(TypedDict):
+    text: Optional[str]
+    """As the offer says it: Continental breakfast costs $24.95 per person per night."""
+    included: List[str]
+    """The meals the price includes: breakfast, lunch, dinner, half_board, full_board,
+    all_inclusive.
+    """
+    items: List[BookingRoomsListRecordMealPlanItemsItem]
+    description: Optional[str]
+    """The included meal's description, with its guests' score when Booking has one."""
+
+
+_BookingRoomsListRecordCancellationStagesItemRequired = TypedDict(
+    "_BookingRoomsListRecordCancellationStagesItemRequired",
+    {
+        "from": Optional[
+            str
+        ],  # When the stage starts, in the hotel's local time (ISO 8601, no offset).
+        "until": Optional[str],  # When it ends, in the hotel's local time.
+        "free": bool,  # Cancelling in this stage costs nothing.
+        "state": Optional[str],  # FREE or PAID.
+        "fee": Optional[float],  # What cancelling in this stage costs, in the currency asked.
+        "text": Optional[str],  # As the app writes it: Free cancellation until 11:59 PM on Feb 9.
+        "refund_text": Optional[
+            str
+        ],  # The refund in words: You'll get a full refund if you cancel before...
+    },
+)
+
+
+class BookingRoomsListRecordCancellationStagesItem(
+    _BookingRoomsListRecordCancellationStagesItemRequired
+):
+    pass
+
+
+class BookingRoomsListRecordCancellation(TypedDict):
+    type: Optional[str]
+    """free_cancellation or non_refundable."""
+    name: Optional[str]
+    """Free to cancel, Non-refundable."""
+    policy: Optional[str]
+    """Booking's name for the policy: free_cancellation, grace_period (free within 24 hours of
+    booking), ctc_total_cost...
+    """
+    title: Optional[str]
+    """As the offer shows it, its words in <b>: <b>Free cancellation</b> before February 10, 2027."""
+    description: Optional[str]
+    """The policy in full."""
+    clarification: Optional[str]
+    """Cancellation deadlines are in the property's local time."""
+    refund_during_free_cancellation: Optional[str]
+    """Fully refundable during free cancellation, when the app says it."""
+    refundable: bool
+    """Refundable on cancellation until a date before the stay (`refundable_until`)."""
+    free_until: Optional[str]
+    """Free cancellation until then, with its offset (ISO 8601)."""
+    refundable_until: Optional[str]
+    """The last moment of a free cancellation before the stay, with its offset."""
+    timezone: Optional[str]
+    """The hotel's time zone: America/Los_Angeles."""
+    fee: bool
+    """Cancelling costs something now."""
+    stages: List[BookingRoomsListRecordCancellationStagesItem]
+    """The cancellation terms by period, as the app's timeline shows them."""
+
+
+class BookingRoomsListRecordPrepaymentStagesItem(TypedDict):
+    until: Optional[str]
+    """Until when, in the hotel's local time."""
+    free: bool
+    after_check_in: bool
+    """Paid at the property."""
+    amount: Optional[float]
+    """In the currency asked."""
+    text: Optional[str]
+    """Before you stay you'll pay, At the property you'll pay..."""
+
+
+class BookingRoomsListRecordPrepayment(TypedDict):
+    type: Optional[str]
+    """no_prepayment, partial_prepayment or full_prepayment."""
+    type_extended: Optional[str]
+    """refundable_prepayment, non_refundable_prepayment..."""
+    name: Optional[str]
+    """As the app names it: No payment needed today."""
+    policy: Optional[str]
+    """Booking's name for it: patp_without_prepayment (pay at the property), pbb_at_booking_time
+    (pay online now)...
+    """
+    title: Optional[str]
+    """As the offer shows it, its words in <b>: <b>No prepayment needed</b> – pay at the property."""
+    description: Optional[str]
+    refundable: bool
+    """What is paid ahead is refunded on a free cancellation."""
+    pay_in_advance: bool
+    """The whole price is paid when booking."""
+    deposit_required: bool
+    due_at: Optional[str]
+    """When the payment is due, with its offset, for an offer paid later."""
+    choose_when_to_pay: bool
+    """The guest may pay now or later."""
+    stages: List[BookingRoomsListRecordPrepaymentStagesItem]
+    """What is paid when: today, before the stay, at the property."""
+
+
+class BookingRoomsListRecordPoliciesItem(TypedDict):
+    type: Optional[str]
+    """POLICY_CANCELLATION, POLICY_PREPAY, POLICY_HOTEL_MEALPLAN, CHILD_STAYS_FREE..."""
+    title: Optional[str]
+    text: Optional[str]
+    price: Optional[float]
+    currency: Optional[str]
+
+
+class BookingRoomsListRecordChildrenSleep(TypedDict):
+    """Where the children asked would sleep, when children are asked."""
+
+    title: Optional[str]
+    """Where will my child sleep?"""
+    items: List[str]
+
+
+class BookingRoomsListRecordChildrenStayFree(TypedDict):
+    """A child who stays free on the offer Booking.com recommends, when one does."""
+
+    title: Optional[str]
+    """Free stay for your child."""
+    text: Optional[str]
+
+
+class BookingRoomsListRecordBundleBenefitsItem(TypedDict):
+    id: Optional[int]
+    category: Optional[str]
+    """flexible_checkin_out, internet..."""
+    name: Optional[str]
+    title: Optional[str]
+    """Early check-in."""
+    details: List[str]
+
+
+class BookingRoomsListRecordBundle(TypedDict):
+    """The extras the rate includes, when it is a rate with extras."""
+
+    id: Optional[str]
+    name: Optional[str]
+    """Early check-in + late check-out + high-speed internet."""
+    text: Optional[str]
+    """Includes early check-in + 2 more."""
+    footer: List[str]
+    benefits: List[BookingRoomsListRecordBundleBenefitsItem]
+
+
+class BookingRoomsListRecordRecommendedRoomsItem(TypedDict):
+    adults: Optional[int]
+    children: Optional[int]
+    babies: Optional[int]
+    extra_beds: int
+    extra_beds_price: Optional[float]
+
+
+class BookingRoomsListRecordRecommended(TypedDict):
+    """Booking.com's recommendation for the guests asked, when this offer is in it: the units to
+    take and who sleeps in each.
+    """
+
+    title: Optional[str]
+    """Recommended for 3 adults, 2 children (5 and 9 years old)."""
+    rooms: List[BookingRoomsListRecordRecommendedRoomsItem]
+
+
+class BookingRoomsListRecord(TypedDict):
+    """A record of ``booking/rooms/list``. With ``fields``, only the fields asked come."""
+
+    object: Literal["room_offer"]
+    id: str
+    """Booking.com's id for the offer (its block): the room, the rate, the guests and the meal plan
+    it is for (2987317_95154344_2_2_0). The same offer has the same id from one call to the
+    next.
+    """
+    name: Optional[str]
+    """The room and the rate, as the app names the offer: King Room - Non Refundable."""
+    rate: Optional[str]
+    """The rate's label, as the app shows it above the price: Saver, Flexible, Flexible +
+    Breakfast.
+    """
+    hotel_id: str
+    """The hotel's id on Booking.com (booking/hotels/search's `id`)."""
+    check_in: str
+    """The stay's first night."""
+    check_out: str
+    """The day the guests leave."""
+    room: BookingRoomsListRecordRoom
+    occupancy: BookingRoomsListRecordOccupancy
+    units_left: Optional[int]
+    """How many units of the room Booking.com can still sell at this offer for the stay."""
+    price: Optional[BookingRoomsListRecordPrice]
+    """The price of the whole stay for the guests the offer is for, as the app shows it."""
+    meal_plan: BookingRoomsListRecordMealPlan
+    cancellation: BookingRoomsListRecordCancellation
+    prepayment: BookingRoomsListRecordPrepayment
+    policies: List[BookingRoomsListRecordPoliciesItem]
+    """The offer's conditions as the app lists them: cancellation, prepayment, meals, children."""
+    children_sleep: Optional[BookingRoomsListRecordChildrenSleep]
+    """Where the children asked would sleep, when children are asked."""
+    children_stay_free: Optional[BookingRoomsListRecordChildrenStayFree]
+    """A child who stays free on the offer Booking.com recommends, when one does."""
+    bundle: Optional[BookingRoomsListRecordBundle]
+    """The extras the rate includes, when it is a rate with extras."""
+    free_parking: Optional[Literal["available", "required"]]
+    """Free parking comes with the offer: available to reserve, or required to reserve."""
+    recommended: Optional[BookingRoomsListRecordRecommended]
+    """Booking.com's recommendation for the guests asked, when this offer is in it: the units to
+    take and who sleeps in each.
+    """
+    source_url: str
+    """The hotel's page on Booking.com for the stay; for a hotel given by its id, Booking.com's
+    search of that hotel for the stay.
+    """
     observed_at: str
     """When it was read, UTC."""
 
@@ -14836,7 +15517,11 @@ class GoogleMapsPlacesGetRecordHoursItem(TypedDict):
     date: Optional[str]
     """The day these hours are for, YYYY-MM-DD."""
     holiday: Optional[str]
-    """The holiday whose hours these are, in `language` (New Year's Day); null on a usual day."""
+    """The holiday on that day, in `language` (New Year's Day); null on a usual day."""
+    holiday_hours_confirmed: Optional[bool]
+    """true when the hours are the holiday's own, as the place gave them; false when they are the
+    usual ones and Google warns that the holiday might affect them; null on a usual day.
+    """
     intervals: Optional[List[GoogleMapsPlacesGetRecordHoursItemIntervalsItem]]
 
 
@@ -14852,7 +15537,11 @@ class GoogleMapsPlacesGetRecordMoreHoursItemHoursItem(TypedDict):
     date: Optional[str]
     """The day these hours are for, YYYY-MM-DD."""
     holiday: Optional[str]
-    """The holiday whose hours these are, in `language`; null on a usual day."""
+    """The holiday on that day, in `language`; null on a usual day."""
+    holiday_hours_confirmed: Optional[bool]
+    """true when the hours are the holiday's own; false when they are the usual ones and Google
+    warns that the holiday might affect them; null on a usual day.
+    """
     intervals: Optional[List[GoogleMapsPlacesGetRecordMoreHoursItemHoursItemIntervalsItem]]
 
 
@@ -14860,9 +15549,10 @@ class GoogleMapsPlacesGetRecordMoreHoursItem(TypedDict):
     label: str
     hours: Optional[List[GoogleMapsPlacesGetRecordMoreHoursItemHoursItem]]
     """The seven days from the day of the call, Monday first, in local time (`timezone`), each with
-    its `date` and the `holiday` whose hours it shows. A day closed has no interval; `intervals:
-    null` is a day Google gives in a shape we cannot read (unknown, never closed); a close
-    earlier than its open ends the next day; null when Google shows no hours.
+    its `date` and the `holiday` on that day, `holiday_hours_confirmed` as in `hours`. A day
+    closed has no interval; `intervals: null` is a day Google gives in a shape we cannot read
+    (unknown, never closed); a close earlier than its open ends the next day; null when Google
+    shows no hours.
     """
 
 
@@ -14872,7 +15562,9 @@ class GoogleMapsPlacesGetRecordOpenNow(TypedDict):
     """
 
     open: Optional[bool]
-    """true open, false closed (opening soon included); null for a state Google words otherwise."""
+    """true open (closing soon included), false closed (opening soon included); null for a state
+    Google words otherwise.
+    """
     label: str
     """Google's words, in `language`: Closed · Opens 11:30 AM, Open 24 hours."""
 
@@ -14888,6 +15580,10 @@ class GoogleMapsPlacesGetRecordAttributesItem(TypedDict):
     values: List[str]
     """What it is, in Google's words, when Google says more than yes or no: Wi-Fi, [Free Wi-Fi];
     credit cards, the cards taken. Empty otherwise.
+    """
+    shown: bool
+    """Whether Google shows it on the place: false for what it keeps without showing it (Offers
+    wheel alignment at a garage, No outdoor seating at a restaurant).
     """
 
 
@@ -14970,7 +15666,9 @@ class GoogleMapsPlacesGetRecordPriceRange(TypedDict):
 
 
 class GoogleMapsPlacesGetRecordOwnerPostsItemEvent(TypedDict):
-    """For an event, when it takes place, and Google's words for it."""
+    """For an event, when it takes place; for an offer, the days it is valid; and Google's words
+    for them.
+    """
 
     starts_at: Optional[str]
     ends_at: Optional[str]
@@ -14980,16 +15678,23 @@ class GoogleMapsPlacesGetRecordOwnerPostsItemEvent(TypedDict):
 class GoogleMapsPlacesGetRecordOwnerPostsItemButton(TypedDict):
     label: Optional[str]
     url: str
+    """Where it leads: a web page, or the number to call as tel:+13053494969 for a Call now button."""
 
 
 class GoogleMapsPlacesGetRecordOwnerPostsItem(TypedDict):
     id: str
-    type: Optional[Literal["update", "event"]]
+    type: Optional[Literal["update", "event", "offer"]]
     title: Optional[str]
     text: Optional[str]
     published_at: Optional[str]
+    shown_until: Optional[str]
+    """When Google ends its display, about six months after it was published; Google still lists
+    older posts, past this date.
+    """
     event: Optional[GoogleMapsPlacesGetRecordOwnerPostsItemEvent]
-    """For an event, when it takes place, and Google's words for it."""
+    """For an event, when it takes place; for an offer, the days it is valid; and Google's words
+    for them.
+    """
     button: Optional[GoogleMapsPlacesGetRecordOwnerPostsItemButton]
     image_url: Optional[str]
     url: Optional[str]
@@ -15232,10 +15937,28 @@ class GoogleMapsPlacesGetRecordReviewsItemAuthor(TypedDict):
     name: Optional[str]
     id: Optional[str]
     """The author's Google Maps contributor id."""
+    photo_url: Optional[str]
+    """The author's profile picture."""
     review_count: Optional[int]
     photo_count: Optional[int]
     is_local_guide: bool
     local_guide_level: Optional[int]
+
+
+class GoogleMapsPlacesGetRecordReviewsItemVideosItemFilesItem(TypedDict):
+    url: str
+    width: Optional[int]
+    height: Optional[int]
+    format: Optional[Literal["mp4", "dash", "hls"]]
+    """A file (mp4), or a stream (dash, hls)."""
+
+
+class GoogleMapsPlacesGetRecordReviewsItemVideosItem(TypedDict):
+    url: Optional[str]
+    """The still image, to show."""
+    duration_ms: Optional[int]
+    files: List[GoogleMapsPlacesGetRecordReviewsItemVideosItemFilesItem]
+    """The video at each size Google keeps, and its streams."""
 
 
 class GoogleMapsPlacesGetRecordReviewsItemOwnerReply(TypedDict):
@@ -15253,8 +15976,13 @@ class GoogleMapsPlacesGetRecordReviewsItem(TypedDict):
     published_at: Optional[str]
     is_edited: bool
     """true when its author changed it after publishing."""
+    edited_at: Optional[str]
+    """When its author last changed it, UTC; null when `is_edited` is false."""
     author: GoogleMapsPlacesGetRecordReviewsItemAuthor
     photo_urls: List[str]
+    """The photos posted with it; its videos are in `videos`."""
+    videos: List[GoogleMapsPlacesGetRecordReviewsItemVideosItem]
+    """The videos posted with it, as google_maps/photos/list gives a place's."""
     owner_reply: Optional[GoogleMapsPlacesGetRecordReviewsItemOwnerReply]
     url: Optional[str]
 
@@ -15271,8 +15999,12 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     """As Google Maps names them, the main one first."""
     primary_category_id: Optional[str]
     """The main category's id as Google files it, the same in every language: lebanese_restaurant,
-    sewing_machine_store, cosmetic_dentist. Google gives it on a place's page for the main
-    category alone; categories has every category's name, in the search's language.
+    sewing_machine_store, cosmetic_dentist. `category_ids` has every category's id, `categories`
+    its name in the call's language.
+    """
+    category_ids: List[str]
+    """Each category's id as Google files it, the same in every language, in the order of
+    `categories`, the main one first: auto_repair_shop, brake_shop, tire_shop.
     """
     result_type: Optional[str]
     """Google's search-result type for the place, the same in every language: a family for most
@@ -15308,10 +16040,11 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     """
     hours: Optional[List[GoogleMapsPlacesGetRecordHoursItem]]
     """The seven days from the day of the call, Monday first, in local time (`timezone`), each with
-    its `date`: a holiday's own hours stand in place of the usual ones, the holiday named in
-    `holiday`. A day closed has no interval; `intervals: null` is a day Google gives in a shape
-    we cannot read (unknown, never closed); a close earlier than its open ends the next day;
-    null when Google shows no hours.
+    its `date`: a holiday on that day is named in `holiday`, and `holiday_hours_confirmed` says
+    whether the hours are its own, standing in place of the usual ones, or the usual ones the
+    holiday might change. A day closed has no interval; `intervals: null` is a day Google gives
+    in a shape we cannot read (unknown, never closed); a close earlier than its open ends the
+    next day; null when Google shows no hours.
     """
     more_hours: List[GoogleMapsPlacesGetRecordMoreHoursItem]
     """Hours of a service apart from the place's own (Kitchen, Brunch, Takeout...), labelled in
@@ -15333,7 +16066,8 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     """Everything Google lists about the place, by group (service options, offerings,
     accessibility, payments...). `id` is Google's own, the same in every language; `value` is
     true when the place has it, false when Google says it does not; `values` holds Google's
-    words when it says more than yes or no.
+    words when it says more than yes or no; `shown` is false for what Google knows of the place
+    without showing it.
     """
     highlights: List[GoogleMapsPlacesGetRecordHighlightsItem]
     """Google's badges on the place: LGBTQ+ friendly, women-owned. `id` is the same in every
@@ -15358,8 +16092,8 @@ class GoogleMapsPlacesGetRecord(TypedDict):
     """
     owner_posts: List[GoogleMapsPlacesGetRecordOwnerPostsItem]
     """The posts the place's owner published on Google ("From the owner"), latest first, up to 10:
-    an update or an event, its text, its picture, its button and its page on Google. Empty when
-    the owner published none.
+    an update, an event or an offer, its text, its picture, its button and its page on Google.
+    Empty when the owner published none.
     """
     services: List[GoogleMapsPlacesGetRecordServicesItem]
     """The services, products or dishes the business lists on its profile, group by group, as
@@ -44733,9 +45467,10 @@ class _BieniciListingsSearchOperation:
 
 
 class _BookingHotelsGetOperation:
-    """``booking/hotels/get``: A Booking.com hotel's page: what it is, where, its guests' scores by
-    topic, every room, its facilities, what is around it, its FAQ, the average price a night for
-    each day of a month, and for dates the price of the stay.
+    """``booking/hotels/get``: A Booking.com hotel's page: what it is, where, its description, its
+    guests' scores by topic, every room, its house rules, its facilities, restaurants and meals,
+    its photos, what is around it, its FAQ, the average price a night for each day of a month,
+    and for dates the price of the stay.
     """
 
     operation = "booking/hotels/get"
@@ -44758,9 +45493,10 @@ class _BookingHotelsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "Run[BookingHotelsGetRecord]":
-        """A Booking.com hotel's page: what it is, where, its guests' scores by topic, every room,
-        its facilities, what is around it, its FAQ, the average price a night for each day of a
-        month, and for dates the price of the stay.
+        """A Booking.com hotel's page: what it is, where, its description, its guests' scores by
+        topic, every room, its house rules, its facilities, restaurants and meals, its photos,
+        what is around it, its FAQ, the average price a night for each day of a month, and for
+        dates the price of the stay.
 
         Args:
             hotel: The hotel: its page's address on Booking.com, as the browser shows it
@@ -45242,6 +45978,164 @@ class _BookingReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("Iterator[BookingReviewsListRecord]", records)
+
+
+class _BookingRoomsListOperation:
+    """``booking/rooms/list``: Every offer of a Booking.com hotel for a stay, one record per room
+    and rate: the price for the stay and per night, taxes, meal plan, cancellation and
+    prepayment terms, the guests it fits, the units left, and the room itself.
+    """
+
+    operation = "booking/rooms/list"
+
+    def __init__(self, client: "Lobstr") -> None:
+        self._client = client
+
+    def __call__(
+        self,
+        *,
+        hotel: str,
+        check_in: str,
+        check_out: str,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "Run[BookingRoomsListRecord]":
+        """Every offer of a Booking.com hotel for a stay, one record per room and rate: the price
+        for the stay and per night, taxes, meal plan, cancellation and prepayment terms, the
+        guests it fits, the units left, and the room itself.
+
+        Args:
+            hotel: The hotel: its page's address on Booking.com, as the browser shows it
+                (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of
+                Booking's sites and languages; its country and page name written short
+                (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`; or
+                its id on Booking.com (29873), booking/hotels/search's `id`. Examples:
+                "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+            check_in: The first night, YYYY-MM-DD: from today to 500 days ahead, as Booking.com
+                takes a stay. A hotel lists its rates some months ahead; further, no offer yet.
+                Examples: "2027-02-12".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2027-02-14".
+            adults: The adults. Default: 2.
+            children: The children's ages, one for each child ([4, 9]). Default: [].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's words in the answer (rooms, policies, meal plans),
+                as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default: "en-us".
+                Examples: "en-us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``BookingRoomsListRecord``) in ``results``.
+                ``run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/booking/rooms/list
+        """
+        run = self._client.run(
+            "booking/rooms/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "currency": currency,
+                    "locale": locale,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("Run[BookingRoomsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        hotel: str,
+        check_in: str,
+        check_out: str,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "Iterator[BookingRoomsListRecord]":
+        """Every page's records of ``booking/rooms/list``, following ``next`` until it is null or a
+        cap is hit.
+
+        Args:
+            hotel: The hotel: its page's address on Booking.com, as the browser shows it
+                (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of
+                Booking's sites and languages; its country and page name written short
+                (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`; or
+                its id on Booking.com (29873), booking/hotels/search's `id`. Examples:
+                "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+            check_in: The first night, YYYY-MM-DD: from today to 500 days ahead, as Booking.com
+                takes a stay. A hotel lists its rates some months ahead; further, no offer yet.
+                Examples: "2027-02-12".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2027-02-14".
+            adults: The adults. Default: 2.
+            children: The children's ages, one for each child ([4, 9]). Default: [].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's words in the answer (rooms, policies, meal plans),
+                as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default: "en-us".
+                Examples: "en-us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "booking/rooms/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "currency": currency,
+                    "locale": locale,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("Iterator[BookingRoomsListRecord]", records)
 
 
 class _EbayListingsGetOperation:
@@ -61659,15 +62553,26 @@ class _BookingReviewsResource:
         self.list = _BookingReviewsListOperation(client)
 
 
+class _BookingRoomsResource:
+    """``booking/rooms/...``"""
+
+    list: _BookingRoomsListOperation
+
+    def __init__(self, client: "Lobstr") -> None:
+        self.list = _BookingRoomsListOperation(client)
+
+
 class _BookingSource:
     """The operations on ``booking``."""
 
     hotels: _BookingHotelsResource
     reviews: _BookingReviewsResource
+    rooms: _BookingRoomsResource
 
     def __init__(self, client: "Lobstr") -> None:
         self.hotels = _BookingHotelsResource(client)
         self.reviews = _BookingReviewsResource(client)
+        self.rooms = _BookingRoomsResource(client)
 
 
 class _EbayListingsResource:
@@ -64304,9 +65209,10 @@ class _AsyncBieniciListingsSearchOperation:
 
 
 class _AsyncBookingHotelsGetOperation:
-    """``booking/hotels/get``: A Booking.com hotel's page: what it is, where, its guests' scores by
-    topic, every room, its facilities, what is around it, its FAQ, the average price a night for
-    each day of a month, and for dates the price of the stay.
+    """``booking/hotels/get``: A Booking.com hotel's page: what it is, where, its description, its
+    guests' scores by topic, every room, its house rules, its facilities, restaurants and meals,
+    its photos, what is around it, its FAQ, the average price a night for each day of a month,
+    and for dates the price of the stay.
     """
 
     operation = "booking/hotels/get"
@@ -64329,9 +65235,10 @@ class _AsyncBookingHotelsGetOperation:
         timeout_s: Optional[int] = None,
         idempotency_key: Optional[str] = None,
     ) -> "AsyncRun[BookingHotelsGetRecord]":
-        """A Booking.com hotel's page: what it is, where, its guests' scores by topic, every room,
-        its facilities, what is around it, its FAQ, the average price a night for each day of a
-        month, and for dates the price of the stay.
+        """A Booking.com hotel's page: what it is, where, its description, its guests' scores by
+        topic, every room, its house rules, its facilities, restaurants and meals, its photos,
+        what is around it, its FAQ, the average price a night for each day of a month, and for
+        dates the price of the stay.
 
         Args:
             hotel: The hotel: its page's address on Booking.com, as the browser shows it
@@ -64813,6 +65720,164 @@ class _AsyncBookingReviewsListOperation:
             timeout_s=timeout_s,
         )
         return cast("AsyncIterator[BookingReviewsListRecord]", records)
+
+
+class _AsyncBookingRoomsListOperation:
+    """``booking/rooms/list``: Every offer of a Booking.com hotel for a stay, one record per room
+    and rate: the price for the stay and per night, taxes, meal plan, cancellation and
+    prepayment terms, the guests it fits, the units left, and the room itself.
+    """
+
+    operation = "booking/rooms/list"
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self._client = client
+
+    async def __call__(
+        self,
+        *,
+        hotel: str,
+        check_in: str,
+        check_out: str,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        idempotency_key: Optional[str] = None,
+    ) -> "AsyncRun[BookingRoomsListRecord]":
+        """Every offer of a Booking.com hotel for a stay, one record per room and rate: the price
+        for the stay and per night, taxes, meal plan, cancellation and prepayment terms, the
+        guests it fits, the units left, and the room itself.
+
+        Args:
+            hotel: The hotel: its page's address on Booking.com, as the browser shows it
+                (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of
+                Booking's sites and languages; its country and page name written short
+                (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`; or
+                its id on Booking.com (29873), booking/hotels/search's `id`. Examples:
+                "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+            check_in: The first night, YYYY-MM-DD: from today to 500 days ahead, as Booking.com
+                takes a stay. A hotel lists its rates some months ahead; further, no offer yet.
+                Examples: "2027-02-12".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2027-02-14".
+            adults: The adults. Default: 2.
+            children: The children's ages, one for each child ([4, 9]). Default: [].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's words in the answer (rooms, policies, meal plans),
+                as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default: "en-us".
+                Examples: "en-us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            idempotency_key: Sent as ``Idempotency-Key``; a UUID4 when left out, kept across
+                retries.
+
+        Returns:
+            The answer, its records (``BookingRoomsListRecord``) in ``results``. ``await
+                run.next_page()`` gives the following page; ``.iterate(...)`` every record.
+
+        The contract: https://api.lobstr.io/v2/catalog/booking/rooms/list
+        """
+        run = await self._client.run(
+            "booking/rooms/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "currency": currency,
+                    "locale": locale,
+                }
+            ),
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+            idempotency_key=idempotency_key,
+        )
+        return cast("AsyncRun[BookingRoomsListRecord]", run)
+
+    def iterate(
+        self,
+        *,
+        hotel: str,
+        check_in: str,
+        check_out: str,
+        adults: Optional[int] = None,
+        children: Optional[List[int]] = None,
+        rooms: Optional[int] = None,
+        currency: Optional[str] = None,
+        locale: Optional[str] = None,
+        fields: _Fields = None,
+        limit: Optional[int] = None,
+        timeout_s: Optional[int] = None,
+        max_records: Optional[int] = None,
+        max_pages: Optional[int] = None,
+    ) -> "AsyncIterator[BookingRoomsListRecord]":
+        """Every page's records of ``booking/rooms/list`` (``async for``), following ``next`` until
+        it is null or a cap is hit.
+
+        Args:
+            hotel: The hotel: its page's address on Booking.com, as the browser shows it
+                (https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html), from any of
+                Booking's sites and languages; its country and page name written short
+                (us/doubletree-san-diego-del-mar), as booking/hotels/search gives it in `page`; or
+                its id on Booking.com (29873), booking/hotels/search's `id`. Examples:
+                "https://www.booking.com/hotel/us/doubletree-san-diego-del-mar.html".
+            check_in: The first night, YYYY-MM-DD: from today to 500 days ahead, as Booking.com
+                takes a stay. A hotel lists its rates some months ahead; further, no offer yet.
+                Examples: "2027-02-12".
+            check_out: The day the guests leave, YYYY-MM-DD, after `check_in`. Examples:
+                "2027-02-14".
+            adults: The adults. Default: 2.
+            children: The children's ages, one for each child ([4, 9]). Default: [].
+            rooms: The rooms, at most one for each adult. Default: 1.
+            currency: The currency of the prices, by its code (USD, EUR, GBP...). Default:
+                "USD".
+            locale: The language of Booking's words in the answer (rooms, policies, meal plans),
+                as Booking.com writes its languages: en-us, en-gb, fr, de, es... Default: "en-us".
+                Examples: "en-us".
+            fields: Only these fields of each record, by path (``name``, ``address.city``);
+                ``object``, ``id`` and ``position`` always come.
+            limit: Only the first 1 to 1,000 records of the page; the call costs the same.
+            timeout_s: The most seconds the API waits for the site, up to the operation's
+                maximum.
+            max_records: Stop after this many records.
+            max_pages: Stop after this many pages (each page is one call, at the operation's
+                price).
+        """
+        records = self._client.iterate(
+            "booking/rooms/list",
+            _options(
+                {
+                    "hotel": hotel,
+                    "check_in": check_in,
+                    "check_out": check_out,
+                    "adults": adults,
+                    "children": children,
+                    "rooms": rooms,
+                    "currency": currency,
+                    "locale": locale,
+                }
+            ),
+            max_records=max_records,
+            max_pages=max_pages,
+            fields=fields,
+            limit=limit,
+            timeout_s=timeout_s,
+        )
+        return cast("AsyncIterator[BookingRoomsListRecord]", records)
 
 
 class _AsyncEbayListingsGetOperation:
@@ -81230,15 +82295,26 @@ class _AsyncBookingReviewsResource:
         self.list = _AsyncBookingReviewsListOperation(client)
 
 
+class _AsyncBookingRoomsResource:
+    """``booking/rooms/...``"""
+
+    list: _AsyncBookingRoomsListOperation
+
+    def __init__(self, client: "AsyncLobstr") -> None:
+        self.list = _AsyncBookingRoomsListOperation(client)
+
+
 class _AsyncBookingSource:
     """The operations on ``booking``."""
 
     hotels: _AsyncBookingHotelsResource
     reviews: _AsyncBookingReviewsResource
+    rooms: _AsyncBookingRoomsResource
 
     def __init__(self, client: "AsyncLobstr") -> None:
         self.hotels = _AsyncBookingHotelsResource(client)
         self.reviews = _AsyncBookingReviewsResource(client)
+        self.rooms = _AsyncBookingRoomsResource(client)
 
 
 class _AsyncEbayListingsResource:
